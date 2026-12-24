@@ -1,38 +1,29 @@
 {
   "ar": [
-    "شاشة بداية جديدة خفيفة بألوان الوضع الفاتح والداكن، مع تفعيل تذكير اختياري بالدعاء لأشرف.",
-    "تحسينات على التنبيهات الدورية للأذكار والأدعية."
+    "تحسين سلاسة الرئيسية والصفحات الداخلية والقوائم بحركات أسرع وأخف."
   ],
   "fa": [
-    "صفحه آغاز سبک و تازه با رنگ‌های روشن و تاریک، همراه با یادآوری اختیاری دعا برای اشرف.",
-    "بهبود اعلان‌های دوره‌ای ذکرها و دعاها."
+    "روانی صفحهٔ اصلی، صفحات داخلی و فهرست‌ها با حرکت‌های سریع‌تر و سبک‌تر بهتر شد."
   ],
   "en": [
-    "A lighter new splash screen for light and dark themes, plus an optional prayer reminder for Ashraf.",
-    "Improved recurring dhikr and dua reminders."
+    "Smoother, lighter transitions for the home screen, inner pages, and lists."
   ],
   "fr": [
-    "Un nouvel écran de démarrage léger pour les thèmes clair et sombre, avec un rappel de prière facultatif pour Ashraf.",
-    "Amélioration des rappels périodiques de dhikr et d’invocations."
+    "Transitions plus fluides et légères pour l’accueil, les pages internes et les listes."
   ],
   "tr": [
-    "Açık ve koyu temalar için hafif yeni açılış ekranı ve Ashraf için isteğe bağlı dua hatırlatıcısı.",
-    "Düzenli zikir ve dua hatırlatmaları iyileştirildi."
+    "Ana sayfa, iç sayfalar ve listeler için daha akıcı ve hafif geçişler."
   ],
   "ur": [
-    "لائٹ اور ڈارک تھیم کے لیے ہلکی نئی آغاز اسکرین اور اشرف کے لیے اختیاری دعا کی یاد دہانی۔",
-    "ذکر اور دعا کی بار بار آنے والی یاد دہانیوں میں بہتری۔"
+    "ہوم، اندرونی صفحات اور فہرستوں کے لیے زیادہ ہموار اور ہلکی تبدیلیاں۔"
   ],
   "id": [
-    "Layar pembuka baru yang ringan untuk tema terang dan gelap, serta pengingat doa opsional untuk Ashraf.",
-    "Pengingat zikir dan doa berkala telah ditingkatkan."
+    "Transisi yang lebih halus dan ringan untuk beranda, halaman dalam, dan daftar."
   ],
   "ru": [
-    "Новый лёгкий экран запуска для светлой и тёмной темы и необязательное напоминание о дуа за Ашрафа.",
-    "Улучшены периодические напоминания о зикре и дуа."
+    "Более плавные и лёгкие переходы на главном экране, внутренних страницах и в списках."
   ],
   "es": [
-    "Nueva pantalla de inicio ligera para temas claro y oscuro, con recordatorio opcional de dua por Ashraf.",
-    "Mejorados los recordatorios periódicos de dhikr y dua."
+    "Transiciones más fluidas y ligeras en inicio, páginas internas y listas."
   ]
 }

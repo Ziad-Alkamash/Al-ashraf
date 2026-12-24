@@ -26480,3 +26480,121 @@ body.theme-night .autoscroll-speed-thumb {
   background: var(--gold-soft);
   box-shadow: 0 0 0 2px rgba(0,0,0,.86), 0 1px 3px rgba(0,0,0,.45);
 }
+
+/* =========================================================================
+   سلاسة الواجهة خارج المصحف: دخول هادئ للصفحات، وقوائم وكروت تستجيب بسرعة.
+   كل القواعد هنا محصورة في الرئيسية والصفحات الداخلية؛ لا تستهدف #view-quran.
+   ========================================================================= */
+@keyframes appUiViewFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes appUiViewFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes appUiContentEnter {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes appUiListItemEnter {
+  from { opacity: 0; transform: translate3d(0, 7px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.view.view-enter-active:not(#view-quran) {
+  animation: appUiViewFadeIn 190ms ease-out both;
+  will-change: opacity;
+}
+.view.view-leaving:not(#view-quran) {
+  animation: appUiViewFadeOut 145ms ease-in both;
+  will-change: opacity;
+}
+#view-tools.view-enter-active { animation: none !important; }
+#view-tools.view-enter-active .tools-page {
+  animation: appUiContentEnter 210ms cubic-bezier(.2,.75,.3,1) both !important;
+}
+#view-tools.view-leaving { animation: none !important; }
+#view-tools.view-leaving > * {
+  animation: appUiViewFadeOut 145ms ease-in both !important;
+}
+
+/* الرئيسية: ظهور خفيف لمحتوى لوحة البداية، مع توزيع بسيط للحركة على
+   الكروت الأولى حتى تظل الصفحة سريعة ومافيش سلسلة انتظار طويلة. */
+#view-tools.view-enter-active .home-cards-group > .resume-card,
+#view-tools.view-enter-active .home-cards-group > .home-square-row,
+#view-tools.view-enter-active .home-cards-group > .khatma-reference-card {
+  animation: appUiListItemEnter 230ms cubic-bezier(.2,.75,.3,1) both !important;
+}
+#view-tools.view-enter-active .home-cards-group > .resume-card { animation-delay: 15ms !important; }
+#view-tools.view-enter-active .home-cards-group > .home-square-row { animation-delay: 45ms !important; }
+#view-tools.view-enter-active .home-cards-group > .khatma-reference-card { animation-delay: 75ms !important; }
+
+/* صفحات الأذكار والأدعية: دخول متدرّج قصير لأول الصفوف فقط، والباقي يظهر
+   طبيعيًا أثناء التمرير. */
+#view-azkar.view-enter-active #azkar-accordion > .azkar-modern-row,
+#view-duas.view-enter-active #duas-accordion > .azkar-modern-row {
+  animation: appUiListItemEnter 210ms cubic-bezier(.2,.75,.3,1) both !important;
+}
+#view-azkar.view-enter-active #azkar-accordion > .azkar-modern-row:nth-child(1),
+#view-duas.view-enter-active #duas-accordion > .azkar-modern-row:nth-child(1) { animation-delay: 15ms !important; }
+#view-azkar.view-enter-active #azkar-accordion > .azkar-modern-row:nth-child(2),
+#view-duas.view-enter-active #duas-accordion > .azkar-modern-row:nth-child(2) { animation-delay: 40ms !important; }
+#view-azkar.view-enter-active #azkar-accordion > .azkar-modern-row:nth-child(3),
+#view-duas.view-enter-active #duas-accordion > .azkar-modern-row:nth-child(3) { animation-delay: 65ms !important; }
+#view-azkar.view-enter-active #azkar-accordion > .azkar-modern-row:nth-child(4),
+#view-duas.view-enter-active #duas-accordion > .azkar-modern-row:nth-child(4) { animation-delay: 90ms !important; }
+
+/* استجابة لمس ناعمة في كروت وأزرار الواجهة والصفحات الداخلية فقط. */
+#view-tools :is(.resume-card, .home-quiz-card, .prayer-mini-card, .khatma-reference-card, .nav-grid .nav-item),
+#view-azkar .azkar-modern-row,
+#view-duas .azkar-modern-row,
+#view-live .live-radio-card,
+#view-live .live-radio-tab,
+#view-prayer .p-card,
+#view-home .khatma-dashboard-tab,
+#view-home .khatma-home-card {
+  transition-property: transform, box-shadow, border-color, background-color;
+  transition-duration: 170ms;
+  transition-timing-function: cubic-bezier(.2,.75,.3,1);
+}
+#view-tools :is(.resume-card, .home-quiz-card, .prayer-mini-card, .nav-grid .nav-item):active,
+#view-azkar .azkar-modern-row:active,
+#view-duas .azkar-modern-row:active,
+#view-live .live-radio-card:active,
+#view-live .live-radio-tab:active,
+#view-prayer .p-card:active,
+#view-home .khatma-dashboard-tab:active {
+  transform: scale(.985);
+}
+@media (hover: hover) and (pointer: fine) {
+  #view-tools :is(.resume-card, .home-quiz-card, .prayer-mini-card, .nav-grid .nav-item):hover,
+  #view-azkar .azkar-modern-row:hover,
+  #view-duas .azkar-modern-row:hover,
+  #view-live .live-radio-card:hover,
+  #view-live .live-radio-tab:hover,
+  #view-prayer .p-card:hover,
+  #view-home .khatma-dashboard-tab:hover {
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .view.view-enter-active:not(#view-quran),
+  .view.view-leaving:not(#view-quran),
+  #view-tools.view-enter-active .tools-page,
+  #view-tools.view-enter-active .home-cards-group > *,
+  #view-azkar.view-enter-active #azkar-accordion > *,
+  #view-duas.view-enter-active #duas-accordion > * {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+  }
+  #view-tools :is(.resume-card, .home-quiz-card, .prayer-mini-card, .nav-grid .nav-item),
+  #view-azkar .azkar-modern-row,
+  #view-duas .azkar-modern-row,
+  #view-live .live-radio-card,
+  #view-live .live-radio-tab,
+  #view-prayer .p-card,
+  #view-home .khatma-dashboard-tab {
+    transition-duration: 1ms;
+  }
+}
