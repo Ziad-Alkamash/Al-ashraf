@@ -211,7 +211,7 @@ svg { width: 22px; height: 22px; fill: currentColor; }
 ::-webkit-scrollbar-track { background: transparent; }
 
 /* =========================================================================
-   شاشة البداية: فيديو الشعار المناسب لوضع الألوان الحالي.
+   شاشة بداية خفيفة: أيقونة التطبيق وحركة قصيرة بألوان الوضع الحالي.
    ========================================================================= */
 #splash {
   position: fixed;
@@ -225,33 +225,116 @@ svg { width: 22px; height: 22px; fill: currentColor; }
   height: 100%;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: max(18px, env(safe-area-inset-top, 0px)) 16px max(18px, env(safe-area-inset-bottom, 0px));
+  padding: max(18px, env(safe-area-inset-top, 0px)) 20px max(18px, env(safe-area-inset-bottom, 0px));
   overflow: hidden;
-  background: #fff;
-  transition: opacity .52s cubic-bezier(.22,.61,.36,1), transform .52s cubic-bezier(.22,.61,.36,1);
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(174, 151, 87, .13), transparent 38%),
+    radial-gradient(ellipse at 15% 95%, rgba(55, 90, 65, .07), transparent 42%),
+    #f7f6f1;
+  color: #1f2d22;
+  transition: opacity .38s cubic-bezier(.22,.61,.36,1), transform .38s cubic-bezier(.22,.61,.36,1);
 }
-#splash.fade-out { opacity: 0; transform: scale(1.035); pointer-events: none; }
-.splash-video {
+#splash.fade-out { opacity: 0; transform: scale(1.018); pointer-events: none; }
+body.theme-night #splash {
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(158, 133, 67, .13), transparent 38%),
+    radial-gradient(ellipse at 8% 92%, rgba(21, 74, 50, .16), transparent 44%),
+    #050807;
+  color: #f5f1e5;
+}
+.splash-brand {
   position: absolute;
-  inset: 0;
+  display: flex;
+  width: min(100%, 320px);
+  align-items: center;
+  flex-direction: column;
+  gap: 21px;
+  animation: splash-brand-in .66s cubic-bezier(.2,.75,.25,1) both;
+}
+.splash-mark-shell {
+  position: relative;
+  display: grid;
+  width: 112px;
+  height: 112px;
+  place-items: center;
+  border: 1px solid rgba(153, 128, 65, .28);
+  border-radius: 32px;
+  background: linear-gradient(145deg, #183d2c, #0b1a12 74%);
+  box-shadow: 0 18px 54px rgba(29, 52, 34, .18), inset 0 1px rgba(255,255,255,.12);
+  animation: splash-mark-float 2.4s ease-in-out .7s infinite;
+}
+.splash-mark-halo {
+  position: absolute;
+  inset: -9px;
+  border: 1px solid rgba(157, 132, 66, .3);
+  border-radius: 38px;
+  animation: splash-halo-in .8s ease-out .12s both;
+}
+.splash-mark-halo::after {
+  position: absolute;
+  top: 13px;
+  right: 15px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b99a4e;
+  box-shadow: 0 0 13px 3px rgba(185,154,78,.48);
+  content: "";
+}
+.splash-app-icon {
+  display: block;
   width: 100%;
   height: 100%;
-  max-width: none;
+  border-radius: inherit;
   object-fit: cover;
-  backface-visibility: hidden;
 }
-body.theme-night #splash { background: #000; }
-.splash-video-cover {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: #fff;
-  opacity: 1;
-  transition: opacity .34s ease;
-  pointer-events: none;
+.splash-brand-copy { display: grid; gap: 5px; text-align: center; }
+.splash-brand-kicker {
+  color: #8c8059;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
 }
-body.theme-night .splash-video-cover { background: #000; }
-#splash.splash-video-ready .splash-video-cover { opacity: 0; }
+body.theme-night .splash-brand-kicker { color: #b8aa7a; }
+.splash-brand-copy strong {
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+.splash-loading-line {
+  width: 46px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(133, 119, 77, .17);
+}
+.splash-loading-line span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7c8c58, #bd9b49);
+  transform: scaleX(0);
+  transform-origin: right center;
+  animation: splash-loading .84s cubic-bezier(.45,0,.25,1) .12s forwards;
+}
+@keyframes splash-brand-in {
+  from { opacity: 0; transform: translateY(9px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes splash-mark-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes splash-halo-in {
+  from { opacity: 0; transform: scale(.88) rotate(-12deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes splash-loading { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .splash-brand, .splash-mark-shell, .splash-mark-halo, .splash-loading-line span { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
 /* =========================================================================
    توزيع الحاويات مع مراعاة Safe Areas الهواتف
    ========================================================================= */
@@ -16154,11 +16237,14 @@ body.theme-night #autoscroll-wrap:is(.page-color-green, .page-color-blue, .page-
 #mushaf-fab-cluster { justify-content: flex-end; }
 #mushaf-fab-cluster .mushaf-fab-back { margin-inline-end: 0; }
 
-/* خلفية سوداء ثابتة أثناء ظهور شاشة البداية، مع إبقاء طبقة السبلاش
+/* خلفية شاشة البداية تراعي الوضع الفاتح والداكن، مع إبقاء الطبقة
    مطابقة لحدود الـviewport لتجنّب اقتطاعها من الأعلى أو الأسفل. */
 html:has(#splash),
 html:has(#splash) body {
-  background: #000;
+  background: #f7f6f1;
+}
+html:has(#splash) body.theme-night {
+  background: #050807;
 }
 #splash {
   inset: 0;

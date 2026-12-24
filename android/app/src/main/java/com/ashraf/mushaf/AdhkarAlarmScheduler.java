@@ -14,15 +14,21 @@ final class AdhkarAlarmScheduler {
     private static final int SABAH_REQUEST_ID = 10610;
     private static final int MASAA_REQUEST_ID = 10611;
     private static final int GENERAL_REQUEST_ID = 10612;
+    private static final int ASHRAF_DUA_REQUEST_ID = 10613;
 
     private AdhkarAlarmScheduler() { }
 
     static boolean isValidKind(String kind) {
-        return "sabah".equals(kind) || "masaa".equals(kind) || "general".equals(kind);
+        return "sabah".equals(kind) || "masaa".equals(kind) || "general".equals(kind) || "ashraf".equals(kind);
     }
 
     static void configureInterval(Context context, boolean enabled, int intervalMinutes) {
-        String prefix = "general.";
+        configureInterval(context, "general", enabled, intervalMinutes);
+    }
+
+    static void configureInterval(Context context, String kind, boolean enabled, int intervalMinutes) {
+        if (!"general".equals(kind) && !"ashraf".equals(kind)) return;
+        String prefix = kind + ".";
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         if (intervalMinutes <= 0) intervalMinutes = 120;
         boolean sameInterval = prefs.getBoolean(prefix + "enabled", false)
@@ -33,14 +39,14 @@ final class AdhkarAlarmScheduler {
             .putInt(prefix + "intervalMinutes", intervalMinutes)
             .apply();
         if (!enabled) {
-            cancel(context, "general");
+            cancel(context, kind);
             prefs.edit().putLong(prefix + "nextAt", 0L).apply();
             return;
         }
         if (!sameInterval || nextAt <= System.currentTimeMillis()) {
             nextAt = System.currentTimeMillis() + intervalMinutes * 60_000L;
         }
-        scheduleAt(context, "general", nextAt);
+        scheduleAt(context, kind, nextAt);
     }
 
     static void configure(Context context, String kind, boolean enabled, int hour, int minute) {
@@ -72,7 +78,7 @@ final class AdhkarAlarmScheduler {
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         String prefix = kind + ".";
         if (!prefs.getBoolean(prefix + "enabled", false)) return;
-        if ("general".equals(kind)) {
+        if ("general".equals(kind) || "ashraf".equals(kind)) {
             long nextAt = prefs.getLong(prefix + "nextAt", 0L);
             if (nextAt <= System.currentTimeMillis()) nextAt = System.currentTimeMillis() + 60_000L;
             scheduleAt(context, kind, nextAt);
@@ -100,11 +106,12 @@ final class AdhkarAlarmScheduler {
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         String prefix = kind + ".";
         if (!prefs.getBoolean(prefix + "enabled", false)) return;
-        if ("general".equals(kind)) {
+        if ("general".equals(kind) || "ashraf".equals(kind)) {
             int intervalMinutes = prefs.getInt(prefix + "intervalMinutes", 120);
             if (intervalMinutes <= 0) intervalMinutes = 120;
             scheduleAt(context, kind, System.currentTimeMillis() + intervalMinutes * 60_000L);
-            AdhkarAlarmNotifications.showGeneral(context);
+            if ("ashraf".equals(kind)) AdhkarAlarmNotifications.showAshrafDua(context);
+            else AdhkarAlarmNotifications.showGeneral(context);
             return;
         }
         int hour = prefs.getInt(prefix + "hour", "sabah".equals(kind) ? 8 : 17);
@@ -147,7 +154,8 @@ final class AdhkarAlarmScheduler {
     private static int requestId(String kind) {
         if ("sabah".equals(kind)) return SABAH_REQUEST_ID;
         if ("masaa".equals(kind)) return MASAA_REQUEST_ID;
-        return GENERAL_REQUEST_ID;
+        if ("general".equals(kind)) return GENERAL_REQUEST_ID;
+        return ASHRAF_DUA_REQUEST_ID;
     }
 
     private static long nextOccurrence(int hour, int minute, long nowMillis) {

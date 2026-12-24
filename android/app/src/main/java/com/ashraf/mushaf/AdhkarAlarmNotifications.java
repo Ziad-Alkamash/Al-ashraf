@@ -39,6 +39,16 @@ final class AdhkarAlarmNotifications {
         "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ.",
         "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ."
     };
+    private static final int ASHRAF_DUA_NOTIFICATION_ID = 10613;
+    private static final String ASHRAF_DUA_CHANNEL_ID = "mushaf-ashraf-dua-v1";
+    private static final String[] ASHRAF_DUA = {
+        "اللَّهُمَّ اغْفِرْ لِأَشْرَفَ أَحْمَدَ جَاهِينٍ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ.",
+        "اللَّهُمَّ أَكْرِمْ نُزُلَ أَشْرَفَ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ.",
+        "اللَّهُمَّ نَوِّرْ قَبْرَ أَشْرَفَ، وَافْسَحْ لَهُ فِيهِ، وَاجْعَلْهُ رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ.",
+        "اللَّهُمَّ ارْفَعْ دَرَجَةَ أَشْرَفَ فِي الْمَهْدِيِّينَ، وَاغْفِرْ لَنَا وَلَهُ يَا رَبَّ الْعَالَمِينَ.",
+        "اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَ أَشْرَفَ، وَلَا تَفْتِنَّا بَعْدَهُ، وَاغْفِرْ لَنَا وَلَهُ.",
+        "اللَّهُمَّ اجْمَعْنَا بِأَشْرَفَ فِي جَنَّاتِ النَّعِيمِ، وَارْزُقْهُ رَحْمَتَكَ وَرِضْوَانَكَ."
+    };
 
     private AdhkarAlarmNotifications() { }
 
@@ -108,6 +118,38 @@ final class AdhkarAlarmNotifications {
         try {
             NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
             if (manager != null) manager.notify(GENERAL_NOTIFICATION_ID, builder.build());
+        } catch (SecurityException ignored) { /* الإشعارات قد تكون مرفوضة من المستخدم */ }
+    }
+
+    static void showAshrafDua(Context context) {
+        android.content.SharedPreferences prefs = context.getSharedPreferences(AdhkarAlarmScheduler.PREFS_NAME, Context.MODE_PRIVATE);
+        int previous = prefs.getInt("ashraf.lastMessage", -1);
+        int index = new Random().nextInt(ASHRAF_DUA.length);
+        if (ASHRAF_DUA.length > 1 && index == previous) index = (index + 1 + new Random().nextInt(ASHRAF_DUA.length - 1)) % ASHRAF_DUA.length;
+        prefs.edit().putInt("ashraf.lastMessage", index).apply();
+        ensureChannel(context, ASHRAF_DUA_CHANNEL_ID, "دعاء لأشرف أحمد جاهين", "notify");
+
+        Intent launchIntent = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
+        PendingIntent contentIntent = null;
+        if (launchIntent != null) {
+            launchIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            contentIntent = PendingIntent.getActivity(context, ASHRAF_DUA_NOTIFICATION_ID, launchIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        }
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(context, ASHRAF_DUA_CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_stat_notify)
+            .setColor(Color.rgb(142, 111, 48))
+            .setContentTitle("دعاء لأشرف أحمد جاهين 🕊️")
+            .setContentText(ASHRAF_DUA[index])
+            .setStyle(new NotificationCompat.BigTextStyle().bigText(ASHRAF_DUA[index]))
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setAutoCancel(true)
+            .setOnlyAlertOnce(false);
+        if (contentIntent != null) builder.setContentIntent(contentIntent);
+        try {
+            NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (manager != null) manager.notify(ASHRAF_DUA_NOTIFICATION_ID, builder.build());
         } catch (SecurityException ignored) { /* الإشعارات قد تكون مرفوضة من المستخدم */ }
     }
 

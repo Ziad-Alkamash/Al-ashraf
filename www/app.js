@@ -25925,6 +25925,7 @@
     wird: { enabled: true, time: '21:00', lastSent: '' },
     naom: { enabled: true, time: '22:00', lastSent: '' },
     mayyit4h: { enabled: true, intervalMinutes: 15, lastSentAt: 0 },
+    ashrafDua: { enabled: false, intervalMinutes: 120 },
     generalDhikr: { enabled: true, intervalMinutes: 120 },
     salawat: { enabled: false, intervalMinutes: 60, lastSentAt: 0 },
     prayers: { enabled: true, lastSent: {} }
@@ -26692,6 +26693,52 @@
       }
     }
 
+    const ashrafDuaToggle = $('#toggle-ashraf-dua');
+    const ashrafDuaValueInput = $('#ashraf-dua-interval-value');
+    const ashrafDuaUnitSelect = $('#ashraf-dua-interval-unit');
+    if (ashrafDuaToggle) {
+      if (!settings.ashrafDua) settings.ashrafDua = { enabled: false, intervalMinutes: 120 };
+      if (!settings.ashrafDua.intervalMinutes) settings.ashrafDua.intervalMinutes = 120;
+      ashrafDuaToggle.checked = !!settings.ashrafDua.enabled;
+      ashrafDuaToggle.disabled = !permGranted;
+      if (ashrafDuaValueInput && ashrafDuaUnitSelect) {
+        const savedMin = settings.ashrafDua.intervalMinutes;
+        if (savedMin % 60 === 0) {
+          ashrafDuaUnitSelect.value = 'hours';
+          ashrafDuaValueInput.value = savedMin / 60;
+        } else {
+          ashrafDuaUnitSelect.value = 'minutes';
+          ashrafDuaValueInput.value = savedMin;
+        }
+        ashrafDuaValueInput.disabled = !permGranted || !settings.ashrafDua.enabled;
+        ashrafDuaUnitSelect.disabled = !permGranted || !settings.ashrafDua.enabled;
+      }
+      const currentAshrafDuaInterval = () => {
+        const raw = Math.max(1, Number(ashrafDuaValueInput?.value) || 2);
+        return ashrafDuaUnitSelect?.value === 'hours' ? raw * 60 : raw;
+      };
+      ashrafDuaToggle.onchange = () => {
+        const s = getReminderSettings();
+        if (!s.ashrafDua) s.ashrafDua = { enabled: false, intervalMinutes: 120 };
+        s.ashrafDua.enabled = ashrafDuaToggle.checked;
+        s.ashrafDua.intervalMinutes = currentAshrafDuaInterval();
+        saveReminderSettings(s);
+        if (ashrafDuaValueInput) ashrafDuaValueInput.disabled = !permGranted || !ashrafDuaToggle.checked;
+        if (ashrafDuaUnitSelect) ashrafDuaUnitSelect.disabled = !permGranted || !ashrafDuaToggle.checked;
+        scheduleAllOsNotifications();
+        if (ashrafDuaToggle.checked) showToast('تم تفعيل الدعاء لأشرف أحمد جاهين');
+      };
+      const onAshrafDuaIntervalChange = () => {
+        const s = getReminderSettings();
+        if (!s.ashrafDua) s.ashrafDua = { enabled: false, intervalMinutes: 120 };
+        s.ashrafDua.intervalMinutes = currentAshrafDuaInterval();
+        saveReminderSettings(s);
+        scheduleAllOsNotifications();
+      };
+      ashrafDuaValueInput?.addEventListener('change', onAshrafDuaIntervalChange);
+      ashrafDuaUnitSelect?.addEventListener('change', onAshrafDuaIntervalChange);
+    }
+
     // تذكير بذكر متنوع على فاصل يحدده المستخدم، ويصل حتى مع إغلاق التطبيق.
     const generalDhikrToggle = $('#toggle-general-dhikr');
     const generalDhikrValueInput = $('#general-dhikr-interval-value');
@@ -27429,7 +27476,8 @@
     sabah: 9010, masaa: 9020, wird: 9030, naom: 9040, kahf: 9003,
     fajr: 9101, dhuhr: 9102, asr: 9103, maghrib: 9104, isha: 9105,
     mayyitBase: 9200, // 9200..9389 — مساحة محجوزة لدفعة قادمة من تذكير موتى المسلمين
-    generalDhikrBase: 9600 // 9600..9789 — إشعارات الذكر المتنوعة للمنصات غير أندرويد
+    generalDhikrBase: 30000, // 30000..30189 — إشعارات الذكر المتنوعة للمنصات غير أندرويد
+    ashrafDuaBase: 30200 // 30200..30389 — دعاء أشرف على المنصات غير أندرويد
     // ملحوظة: تذكير "صلِّ على محمد ﷺ" ما بقاش بيستخدم دفعة LocalNotifications
     // زي ده خالص — بقى منبّه أصلي ذاتي التجديد (SalawatAlarm)، راجع
     // scheduleNativeSalawatAlarm / SalawatAlarmService.java
@@ -27473,6 +27521,14 @@
     'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.',
     'سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ.',
     'اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ.'
+  ];
+  const ASHRAF_DUA_VARIATIONS = [
+    'اللَّهُمَّ اغْفِرْ لِأَشْرَفَ أَحْمَدَ جَاهِينٍ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ.',
+    'اللَّهُمَّ أَكْرِمْ نُزُلَ أَشْرَفَ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ.',
+    'اللَّهُمَّ نَوِّرْ قَبْرَ أَشْرَفَ، وَافْسَحْ لَهُ فِيهِ، وَاجْعَلْهُ رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ.',
+    'اللَّهُمَّ ارْفَعْ دَرَجَةَ أَشْرَفَ فِي الْمَهْدِيِّينَ، وَاغْفِرْ لَنَا وَلَهُ يَا رَبَّ الْعَالَمِينَ.',
+    'اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَ أَشْرَفَ، وَلَا تَفْتِنَّا بَعْدَهُ، وَاغْفِرْ لَنَا وَلَهُ.',
+    'اللَّهُمَّ اجْمَعْنَا بِأَشْرَفَ فِي جَنَّاتِ النَّعِيمِ، وَارْزُقْهُ رَحْمَتَكَ وَرِضْوَانَكَ.'
   ];
   function mayyitSlotsForInterval(intervalMinutes) {
     const target = Math.ceil((MAYYIT_TARGET_HOURS * 60) / Math.max(1, intervalMinutes));
@@ -27696,6 +27752,47 @@
     for (let offset = 0; offset < notifications.length; offset += MAYYIT_SCHEDULE_BATCH_SIZE) {
       try { await ln.schedule({ notifications: notifications.slice(offset, offset + MAYYIT_SCHEDULE_BATCH_SIZE) }); }
       catch (e) { console.warn(`[notifications] تعذرت جدولة إشعارات الذكر ${offset}:`, e); }
+    }
+  }
+
+  async function scheduleOsAshrafDua(intervalMinutes, enabled) {
+    const plugin = getAdhkarAlarmPlugin();
+    if (window.Capacitor && window.Capacitor.getPlatform?.() === 'android' && plugin && plugin.configure) {
+      try {
+        await plugin.configure({ kind: 'ashraf', enabled: !!enabled, intervalMinutes });
+        return;
+      } catch (e) { console.warn('[notifications] تعذر تحديث منبّه الدعاء لأشرف:', e); }
+    }
+
+    const ln = getLocalNotifPlugin();
+    if (!ln) return;
+    const cancelIds = [];
+    for (let i = 0; i < MAYYIT_MAX_SLOTS; i++) cancelIds.push({ id: OS_NOTIF_IDS.ashrafDuaBase + i });
+    await cancelOsNotificationsInBatches(cancelIds, 'الدعاء لأشرف');
+    if (!enabled) return;
+    const slots = mayyitSlotsForInterval(intervalMinutes);
+    const notifications = [];
+    let previousVariant = -1;
+    for (let i = 0; i < slots; i++) {
+      let variant = Math.floor(Math.random() * ASHRAF_DUA_VARIATIONS.length);
+      if (ASHRAF_DUA_VARIATIONS.length > 1 && variant === previousVariant) {
+        variant = (variant + 1 + Math.floor(Math.random() * (ASHRAF_DUA_VARIATIONS.length - 1))) % ASHRAF_DUA_VARIATIONS.length;
+      }
+      previousVariant = variant;
+      notifications.push({
+        id: OS_NOTIF_IDS.ashrafDuaBase + i,
+        title: 'دعاء لأشرف أحمد جاهين 🕊️',
+        body: ASHRAF_DUA_VARIATIONS[variant],
+        channelId: 'mushaf-heads-up',
+        sound: 'notify.mp3',
+        schedule: { at: new Date(Date.now() + (i + 1) * intervalMinutes * 60 * 1000), allowWhileIdle: true },
+        isExactNotification: true,
+        extra: { kind: 'ashraf-dua' }
+      });
+    }
+    for (let offset = 0; offset < notifications.length; offset += MAYYIT_SCHEDULE_BATCH_SIZE) {
+      try { await ln.schedule({ notifications: notifications.slice(offset, offset + MAYYIT_SCHEDULE_BATCH_SIZE) }); }
+      catch (e) { console.warn(`[notifications] تعذرت جدولة إشعارات الدعاء لأشرف ${offset}:`, e); }
     }
   }
 
@@ -28141,6 +28238,10 @@
             for (let i = 0; i < MAYYIT_MAX_SLOTS; i++) cancelIds.push({ id: OS_NOTIF_IDS.mayyitBase + i });
             await cancelOsNotificationsInBatches(cancelIds, 'دعاء الفقيد');
           }
+
+          const ashrafDua = settings.ashrafDua || { enabled: false, intervalMinutes: 120 };
+          const ashrafDuaInterval = Number(ashrafDua.intervalMinutes) > 0 ? Number(ashrafDua.intervalMinutes) : 120;
+          await scheduleOsAshrafDua(ashrafDuaInterval, !!ashrafDua.enabled);
 
           if (settings.salawat && settings.salawat.enabled) {
             const interval = Number(settings.salawat.intervalMinutes) > 0 ? Number(settings.salawat.intervalMinutes) : 60;
@@ -31323,7 +31424,7 @@
           splash.remove();
         }, 540);
       }
-    }, Math.max(420, 5200 - (Date.now() - (window.__splashStartedAt || Date.now()))));
+    }, Math.max(320, 1250 - (Date.now() - (window.__splashStartedAt || Date.now()))));
   }
 
   // ------------------------------------------------------------------

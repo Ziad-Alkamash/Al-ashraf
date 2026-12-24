@@ -51,10 +51,12 @@ public class BootReceiver extends BroadcastReceiver {
             AdhkarAlarmScheduler.rescheduleForLocalTime(context, "sabah");
             AdhkarAlarmScheduler.rescheduleForLocalTime(context, "masaa");
             AdhkarAlarmScheduler.restore(context, "general");
+            AdhkarAlarmScheduler.restore(context, "ashraf");
         } else {
             AdhkarAlarmScheduler.restore(context, "sabah");
             AdhkarAlarmScheduler.restore(context, "masaa");
             AdhkarAlarmScheduler.restore(context, "general");
+            AdhkarAlarmScheduler.restore(context, "ashraf");
         }
     }
 

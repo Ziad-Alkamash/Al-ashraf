@@ -137,7 +137,7 @@
     try {
       window.__skipSplashAfterShellRefresh = sessionStorage.getItem('alashraf:skip-splash-on-shell-refresh') === '1';
       if (window.__skipSplashAfterShellRefresh) sessionStorage.removeItem('alashraf:skip-splash-on-shell-refresh');
-      window.__splashStartedAt = Date.now() - (window.__skipSplashAfterShellRefresh ? 5200 : 0);
+      window.__splashStartedAt = Date.now() - (window.__skipSplashAfterShellRefresh ? 1250 : 0);
       var mode = localStorage.getItem('almus-hraf:theme') || 'system';
       var isNight = mode === 'night' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
       if (isNight) document.body.classList.add('theme-night');
@@ -150,8 +150,17 @@
 
 <!-- ===== شاشة البداية ===== -->
 <div id="splash" role="presentation">
-  <video id="splash-video" class="splash-video" autoplay muted playsinline preload="auto" aria-label="المصحف الأشرف"></video>
-  <div class="splash-video-cover" aria-hidden="true"></div>
+  <div class="splash-brand" aria-hidden="true">
+    <div class="splash-mark-shell">
+      <span class="splash-mark-halo"></span>
+      <img class="splash-app-icon" src="icon-192.png" alt="" fetchpriority="high" decoding="async">
+    </div>
+    <div class="splash-brand-copy">
+      <span class="splash-brand-kicker">القرآن الكريم</span>
+      <strong>المصحف الأشرف</strong>
+    </div>
+    <div class="splash-loading-line"><span></span></div>
+  </div>
   <script>
     (function () {
       if (window.__skipSplashAfterShellRefresh) {
@@ -159,22 +168,13 @@
         if (oldSplash) oldSplash.remove();
         return;
       }
-      var video = document.getElementById('splash-video');
-      if (!video) return;
-      // Never let the intro video cover the app indefinitely if startup stalls.
+      // Keep a short fallback in case app initialization is delayed.
       window.__splashWatchdogTimer = setTimeout(function () {
         var splash = document.getElementById('splash');
         if (!splash) return;
         splash.classList.add('fade-out');
         setTimeout(function () { splash.remove(); }, 540);
-      }, 6500);
-      video.addEventListener('playing', function () {
-        var splash = document.getElementById('splash');
-        if (splash) splash.classList.add('splash-video-ready');
-      }, { once: true });
-      video.src = document.body.classList.contains('theme-night') ? 'splash-night.mp4' : 'splash-light.mp4';
-      var play = video.play();
-      if (play && typeof play.catch === 'function') play.catch(function () {});
+      }, 3800);
     })();
   </script>
 </div>
@@ -2919,6 +2919,29 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
             </div>
             <label class="switch">
               <input type="checkbox" id="toggle-mayyit4h" checked>
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-card-row mayyit-row" data-reminder-row="ashrafDua">
+          <div class="settings-card-label">
+            <span class="settings-card-icon">🤲</span>
+            <div class="settings-card-text">
+              <span class="settings-card-title" data-i18n="reminders.ashraf_dua_title">دعاء لأشرف أحمد جاهين</span>
+              <span class="settings-card-sub" data-i18n="reminders.ashraf_dua_sub">تذكير اختياري بصيغ متنوعة للدعاء له رحمه الله</span>
+            </div>
+          </div>
+          <div class="settings-control">
+            <div class="interval-control">
+              <input type="number" id="ashraf-dua-interval-value" class="interval-num-input" min="1" max="999" value="2" inputmode="numeric">
+              <select id="ashraf-dua-interval-unit" class="interval-unit-select">
+                <option value="hours" selected data-i18n="reminders.unit_hour">ساعة</option>
+                <option value="minutes" data-i18n="reminders.unit_minute">دقيقة</option>
+              </select>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-ashraf-dua">
               <span class="switch-track"><span class="switch-thumb"></span></span>
             </label>
           </div>
