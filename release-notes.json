@@ -1,29 +1,11 @@
 {
-  "ar": [
-    "تحسين سلاسة الرئيسية والصفحات الداخلية والقوائم بحركات أسرع وأخف."
-  ],
-  "fa": [
-    "روانی صفحهٔ اصلی، صفحات داخلی و فهرست‌ها با حرکت‌های سریع‌تر و سبک‌تر بهتر شد."
-  ],
-  "en": [
-    "Smoother, lighter transitions for the home screen, inner pages, and lists."
-  ],
-  "fr": [
-    "Transitions plus fluides et légères pour l’accueil, les pages internes et les listes."
-  ],
-  "tr": [
-    "Ana sayfa, iç sayfalar ve listeler için daha akıcı ve hafif geçişler."
-  ],
-  "ur": [
-    "ہوم، اندرونی صفحات اور فہرستوں کے لیے زیادہ ہموار اور ہلکی تبدیلیاں۔"
-  ],
-  "id": [
-    "Transisi yang lebih halus dan ringan untuk beranda, halaman dalam, dan daftar."
-  ],
-  "ru": [
-    "Более плавные и лёгкие переходы на главном экране, внутренних страницах и в списках."
-  ],
-  "es": [
-    "Transiciones más fluidas y ligeras en inicio, páginas internas y listas."
-  ]
+  "ar": ["إصلاح فحص التحديث حتى يصل الإصدار الجديد للأجهزة."],
+  "fa": ["رفع مشکل بررسی به‌روزرسانی برای دریافت نسخهٔ جدید."],
+  "en": ["Fixed update checks so new releases reach installed devices."],
+  "fr": ["Correction de la recherche de mises à jour pour recevoir les nouvelles versions."],
+  "tr": ["Yeni sürümlerin cihazlara ulaşması için güncelleme denetimi düzeltildi."],
+  "ur": ["نئے ورژن آلات تک پہنچانے کے لیے اپ ڈیٹ چیک درست کیا گیا۔"],
+  "id": ["Pemeriksaan pembaruan diperbaiki agar versi baru sampai ke perangkat."],
+  "ru": ["Исправлена проверка обновлений, чтобы новые версии доходили до устройств."],
+  "es": ["Se corrigió la comprobación de actualizaciones para que lleguen las nuevas versiones."]
 }

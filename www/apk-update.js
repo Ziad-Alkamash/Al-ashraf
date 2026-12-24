@@ -103,7 +103,12 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
     try {
-      const response = await withTimeout(fetch(url, { cache: 'no-store', redirect: 'error', signal: controller.signal }), 5500);
+      // GitHub's raw-content CDN can serve an old update.json even when the
+      // request uses cache: no-store. A unique query string also bypasses
+      // intermediary caches, so installed users see the current manifest.
+      const freshUrl = new URL(url);
+      freshUrl.searchParams.set('_update_check', String(Date.now()));
+      const response = await withTimeout(fetch(freshUrl.href, { cache: 'no-store', redirect: 'error', signal: controller.signal }), 5500);
       if (!response.ok) throw new Error('manifest-unavailable');
       return await response.json();
     } finally {
