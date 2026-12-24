@@ -1,42 +1,52 @@
 {
   "enabled": true,
-  "versionName": "5.5.58",
-  "versionCode": 85,
+  "versionName": "5.5.59",
+  "versionCode": 86,
   "minimumVersionCode": 13,
-  "releaseDate": "2026-11-18",
-  "tagName": "v5.5.58",
+  "releaseDate": "2026-12-24",
+  "tagName": "v5.5.59",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "82a860d6dcd1bb7abaa1e99b318c99a378241f66d54f55d14397a4657d17cc52",
+  "sha256": "9b9ce083d62884803a758fb81e6520c4c046e2c29191e105552169ecb536cb29",
   "releaseNotes": [
-    "أدعية متنوعة لموتى المسلمين وإشعارات أذكار دورية قابلة لضبط الفاصل الزمني."
+    "شاشة بداية جديدة خفيفة بألوان الوضع الفاتح والداكن، مع تفعيل تذكير اختياري بالدعاء لأشرف.",
+    "تحسينات على التنبيهات الدورية للأذكار والأدعية."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "أدعية متنوعة لموتى المسلمين وإشعارات أذكار دورية قابلة لضبط الفاصل الزمني."
+      "شاشة بداية جديدة خفيفة بألوان الوضع الفاتح والداكن، مع تفعيل تذكير اختياري بالدعاء لأشرف.",
+      "تحسينات على التنبيهات الدورية للأذكار والأدعية."
     ],
     "fa": [
-      "دعاهای متنوع برای درگذشتگان مسلمان و اعلان‌های دوره‌ای ذکر با فاصله زمانی قابل تنظیم."
+      "صفحه آغاز سبک و تازه با رنگ‌های روشن و تاریک، همراه با یادآوری اختیاری دعا برای اشرف.",
+      "بهبود اعلان‌های دوره‌ای ذکرها و دعاها."
     ],
     "en": [
-      "Varied duas for deceased Muslims and periodic dhikr notifications with an adjustable interval."
+      "A lighter new splash screen for light and dark themes, plus an optional prayer reminder for Ashraf.",
+      "Improved recurring dhikr and dua reminders."
     ],
     "fr": [
-      "Des invocations variées pour les musulmans décédés et des notifications de dhikr périodiques à intervalle réglable."
+      "Un nouvel écran de démarrage léger pour les thèmes clair et sombre, avec un rappel de prière facultatif pour Ashraf.",
+      "Amélioration des rappels périodiques de dhikr et d’invocations."
     ],
     "tr": [
-      "Vefat eden Müslümanlar için farklı dualar ve aralığı ayarlanabilen dönemsel zikir bildirimleri."
+      "Açık ve koyu temalar için hafif yeni açılış ekranı ve Ashraf için isteğe bağlı dua hatırlatıcısı.",
+      "Düzenli zikir ve dua hatırlatmaları iyileştirildi."
     ],
     "ur": [
-      "مسلمان مرحومین کے لیے مختلف دعائیں اور اپنی مرضی کے وقفے پر ذکر کی اطلاعات۔"
+      "لائٹ اور ڈارک تھیم کے لیے ہلکی نئی آغاز اسکرین اور اشرف کے لیے اختیاری دعا کی یاد دہانی۔",
+      "ذکر اور دعا کی بار بار آنے والی یاد دہانیوں میں بہتری۔"
     ],
     "id": [
-      "Doa beragam untuk muslim yang wafat dan notifikasi zikir berkala dengan interval yang dapat diatur."
+      "Layar pembuka baru yang ringan untuk tema terang dan gelap, serta pengingat doa opsional untuk Ashraf.",
+      "Pengingat zikir dan doa berkala telah ditingkatkan."
     ],
     "ru": [
-      "Разные дуа за умерших мусульман и периодические уведомления с зикрами с настраиваемым интервалом."
+      "Новый лёгкий экран запуска для светлой и тёмной темы и необязательное напоминание о дуа за Ашрафа.",
+      "Улучшены периодические напоминания о зикре и дуа."
     ],
     "es": [
-      "Súplicas variadas por los musulmanes fallecidos y notificaciones periódicas de dhikr con intervalo ajustable."
+      "Nueva pantalla de inicio ligera para temas claro y oscuro, con recordatorio opcional de dua por Ashraf.",
+      "Mejorados los recordatorios periódicos de dhikr y dua."
     ]
   }
 }
