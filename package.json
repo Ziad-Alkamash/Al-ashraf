@@ -24,6 +24,7 @@
     "@capacitor/share": "^8.0.1",
     "@capacitor/status-bar": "^8.0.3",
     "@capgo/capacitor-speech-recognition": "^8.2.0",
+    "firebase": "^11.10.0",
     "hls.js": "^1.7.3"
   },
   "devDependencies": {

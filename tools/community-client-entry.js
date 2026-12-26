@@ -1,0 +1,117 @@
+import { initializeApp } from 'firebase/app';
+import { initializeAuth, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'firebase/auth';
+import { getFirestore, initializeFirestore, memoryLocalCache, doc, collection, getDoc, getDocs, setDoc, updateDoc, deleteDoc, query, where, orderBy, limit, startAfter, runTransaction, writeBatch, increment, getCountFromServer } from 'firebase/firestore';
+
+const categories = ['quran','hadith','azkar','thought','story','benefit','qa','advice'];
+const app = initializeApp(window.FIREBASE_KHATMA_CONFIG, 'ashraf-community');
+const auth = initializeAuth(app, { persistence: browserLocalPersistence });
+const db = initializeFirestore(app, { localCache: memoryLocalCache(), experimentalForceLongPolling: true });
+const ref = (c,id) => doc(db, 'community'+c, id);
+const coll = c => collection(db, 'community'+c);
+const read = async (c,id) => { const s=await getDoc(ref(c,id)); return s.exists()?{id:s.id,...s.data()}:null; };
+const list = async (c,...q) => (await getDocs(query(coll(c),...q))).docs.map(s=>({id:s.id,...s.data()}));
+const uid = () => { if (!auth.currentUser) throw new Error('سجّل الدخول أولًا'); return auth.currentUser.uid; };
+const pair = (a,b) => a+'_'+b;
+const id = () => doc(coll('Posts')).id;
+const stamp = () => Date.now();
+const count = async (c,field,value) => (await getCountFromServer(query(coll(c),where(field,'==',value)))).data().count;
+const profile = async u => {
+  const p=await read('Profiles',u); if(!p) return null;
+  const [posts,followers,following,edge]=await Promise.all([count('Posts','uid',u),count('Follows','target',u),count('Follows','uid',u),read('Follows',pair(uid(),u))]);
+  return {...p,uid:u,posts,followers,following,isFollowing:!!edge};
+};
+const notify = async (target,type,postId='',commentId='') => {
+  if(target===uid()) return;
+  await setDoc(ref('Notifications',id()),{uid:target,actor:uid(),type,postId,commentId,createdAt:stamp(),read:false});
+};
+async function decorate(p) {
+  const [like,save,comments]=await Promise.all([read('Likes',pair(uid(),p.id)),read('Bookmarks',pair(uid(),p.id)),count('Comments','postId',p.id)]);
+  return {...p,comments,liked:!!like,saved:!!save};
+}
+async function api(action,b={}) {
+  const u=uid();
+  if(action==='profileSave') {
+    const username=String(b.username||'').trim().toLowerCase(), name=String(b.name||'').trim();
+    if(!/^[a-z0-9_]{3,24}$/.test(username)||!name||name.length>60) throw new Error('تحقق من الاسم واسم المستخدم');
+    await runTransaction(db,async tx=>{
+      const [old,claim]=await Promise.all([tx.get(ref('Profiles',u)),tx.get(ref('Names',username))]);
+      if(claim.exists()&&claim.data().uid!==u) throw new Error('اسم المستخدم مستخدم');
+      if(old.exists()&&old.data().username!==username) tx.delete(ref('Names',old.data().username));
+      tx.set(ref('Names',username),{uid:u});
+      tx.set(ref('Profiles',u),{...(old.data()||{}),uid:u,name,username,bio:String(b.bio||'').slice(0,200),avatar:old.data()?.avatar||'',createdAt:old.data()?.createdAt||stamp()});
+    }); return profile(u);
+  }
+  if(action==='me') { const p=await profile(u); if(!p) throw new Error('أنشئ ملف المجتمع أولًا'); return {profile:p,admin:!!(await auth.currentUser.getIdTokenResult()).claims.admin}; }
+  const me=await read('Profiles',u); if(!me) throw new Error('أنشئ ملف المجتمع أولًا');
+  if(action==='profile') return profile(b.uid);
+  if(action==='upload') {
+    if(typeof b.image!=='string'||!/^data:image\/(jpeg|webp);base64,/.test(b.image)||b.image.length>180000) throw new Error('الصورة كبيرة');
+    if(b.avatar) await updateDoc(ref('Profiles',u),{avatar:b.image});
+    return {path:b.image,url:b.image};
+  }
+  if(action==='postCreate'||action==='postEdit') {
+    const content=String(b.content||'').trim(); if(!content||content.length>5000) throw new Error('اكتب نص المنشور');
+    const fields={content,category:categories.includes(b.category)?b.category:'advice',reference:String(b.reference||'').slice(0,300),image:'',imagePath:'',updatedAt:stamp()};
+    if(action==='postEdit') { await updateDoc(ref('Posts',b.id),fields); return {id:b.id}; }
+    let sharedPost=null; if(b.sharedPostId) {const p=await read('Posts',b.sharedPostId); if(p) sharedPost={id:p.id,name:p.name};}
+    const n=id(); await setDoc(ref('Posts',n),{...fields,uid:u,name:me.name,username:me.username,avatar:me.avatar||'',createdAt:stamp(),likes:0,comments:0,sharedPost}); return {id:n};
+  }
+  if(action==='postDelete') { await deleteDoc(ref('Posts',b.id)); return true; }
+  if(action==='postGet') {const p=await read('Posts',b.id); if(!p) throw new Error('المنشور غير موجود'); return decorate(p);}
+  if(action==='feed') {
+    let edges, ids;
+    if(b.mode==='saved') {edges=await list('Bookmarks',where('uid','==',u),orderBy('createdAt','desc')); const all=await Promise.all(edges.map(e=>read('Posts',e.target))); const filtered=all.filter(p=>p&&(!b.category||p.category===b.category)); const offset=Number(b.cursor)||0; return {posts:await Promise.all(filtered.slice(offset,offset+12).map(decorate)),cursor:offset+12<filtered.length?String(offset+12):null};}
+    if(b.mode==='following') { edges=await list('Follows',where('uid','==',u)); ids=new Set(edges.map(e=>e.target)); }
+    const blocked=new Set((await list('Blocks',where('uid','==',u))).map(e=>e.target));
+    const constraints=[]; if(b.mode==='profile') constraints.push(where('uid','==',b.uid||u));
+    if(b.category) constraints.push(where('category','==',b.category));
+    if(b.mode==='popular') constraints.push(orderBy('likes','desc'));
+    constraints.push(orderBy('createdAt','desc'));
+    // Cursor is a document id so the same ordering is used on subsequent requests.
+    if(b.cursor) {const s=await getDoc(ref('Posts',b.cursor)); if(s.exists()) constraints.push(startAfter(s));}
+    constraints.push(limit(40)); const raw=await list('Posts',...constraints);
+    const visible=raw.filter(p=>!blocked.has(p.uid)&&(!ids||ids.has(p.uid))); const page=visible.slice(0,12);
+    const last=page.length===12?page[11]:raw[raw.length-1];
+    return {posts:await Promise.all(page.map(decorate)),cursor:last&&(raw.length===40||visible.length>12)?last.id:null};
+  }
+  if(['like','bookmark','follow','block'].includes(action)) {
+    const c={like:'Likes',bookmark:'Bookmarks',follow:'Follows',block:'Blocks'}[action], target=b.id, edge=ref(c,pair(u,target));
+    const p=await read(action==='like'||action==='bookmark'?'Posts':'Profiles',target); if(!p) throw new Error('المحتوى غير موجود');
+    const batch=writeBatch(db); const enabled=b.enabled===true;
+    const old=await getDoc(edge); if(old.exists()===enabled) return true;
+    if(enabled) batch.set(edge,{uid:u,target,createdAt:stamp()}); else batch.delete(edge);
+    if(action==='like') batch.update(ref('Posts',target),{likes:increment(enabled?1:-1)});
+    await batch.commit();
+    if(enabled&&action==='like') await notify(p.uid,'like',target).catch(()=>{});
+    if(enabled&&action==='follow') await notify(target,'follow').catch(()=>{});
+    return true;
+  }
+  if(action==='comments') return list('Comments',where('postId','==',b.id),orderBy('createdAt','asc'),limit(100));
+  if(action==='commentSave') {
+    const content=String(b.content||'').trim(); if(!content||content.length>1500) throw new Error('تعليق غير صالح');
+    const n=b.id||id(); if(b.id) {await updateDoc(ref('Comments',n),{content,updatedAt:stamp()}); return {id:n};}
+    const p=await read('Posts',b.postId); if(!p) throw new Error('المنشور غير موجود');
+    await setDoc(ref('Comments',n),{uid:u,name:me.name,postId:b.postId,parentId:b.parentId||'',content,createdAt:stamp()});
+    await notify(p.uid,'comment',b.postId,n).catch(()=>{});
+    if(b.parentId) {const parent=await read('Comments',b.parentId); if(parent&&parent.uid!==p.uid) await notify(parent.uid,'reply',b.postId,n).catch(()=>{});}
+    return {id:n};
+  }
+  if(action==='commentDelete') { await deleteDoc(ref('Comments',b.id)); return true; }
+  if(action==='notifications') return list('Notifications',where('uid','==',u),orderBy('createdAt','desc'),limit(50));
+  if(action==='readNotification') {await updateDoc(ref('Notifications',b.id),{read:true}); return true;}
+  if(action==='connections') {const [a,z]=await Promise.all([list('Follows',where('target','==',b.uid),limit(100)),list('Follows',where('uid','==',b.uid),limit(100))]); return {followers:(await Promise.all(a.map(e=>profile(e.uid)))).filter(Boolean),following:(await Promise.all(z.map(e=>profile(e.target)))).filter(Boolean)};}
+  if(action==='blocked') {const a=await list('Blocks',where('uid','==',u),limit(100)); return (await Promise.all(a.map(e=>profile(e.target)))).filter(Boolean);}
+  if(action==='report') {await setDoc(ref('Reports',u+'_'+b.kind+'_'+b.id),{uid:u,kind:b.kind==='comment'?'comment':'post',target:b.id,reason:String(b.reason||'').slice(0,300),status:'pending',createdAt:stamp()}); return true;}
+  if(action==='pushRemove') return true;
+  if(action==='pushRegister') throw new Error('إشعارات الجهاز تحتاج خدمة إرسال مفعلة');
+  if(action.startsWith('admin')) {
+    if(!(await auth.currentUser.getIdTokenResult()).claims.admin) throw new Error('للمشرفين فقط');
+    if(action==='adminDashboard') {const [users,posts,comments,reports,items]=await Promise.all([getCountFromServer(coll('Profiles')),getCountFromServer(coll('Posts')),getCountFromServer(coll('Comments')),getCountFromServer(coll('Reports')),list('Reports',where('status','==','pending'),limit(50))]); return {users:users.data().count,posts:posts.data().count,comments:comments.data().count,reports:reports.data().count,pending:items.length,reportedPosts:items.filter(x=>x.kind==='post').length,reportedComments:items.filter(x=>x.kind==='comment').length,items};}
+    if(action==='adminUser') {const p=await profile(b.uid); return p?{...p,banned:!!(await read('Bans',b.uid))?.active}:null;}
+    if(action==='adminInspect') return read(b.kind==='comment'?'Comments':'Posts',b.id);
+    if(action==='adminBan') {await setDoc(ref('Bans',b.uid),{active:b.enabled===true}); return true;}
+    if(action==='adminResolve') {const r=await read('Reports',b.id); if(!r) throw new Error('البلاغ غير موجود'); if(b.remove) await deleteDoc(ref(r.kind==='comment'?'Comments':'Posts',r.target)); await updateDoc(ref('Reports',b.id),{status:'reviewed'}); return true;}
+  }
+  throw new Error('العملية غير متاحة');
+}
+window.CommunityFirebase = { ready:()=>auth.authStateReady(), signedIn:()=>!!auth.currentUser, authenticate:async (email,password,register)=>register?createUserWithEmailAndPassword(auth,email,password):signInWithEmailAndPassword(auth,email,password), signOut:()=>signOut(auth), api };

@@ -2,61 +2,74 @@
   'use strict';
   const overlay = document.getElementById('community-overlay'), root = document.getElementById('community-content');
   if (!overlay || !root) return;
-  const config = window.FIREBASE_KHATMA_CONFIG;
-  const endpoint = `https://us-central1-${config.projectId}.cloudfunctions.net/communityApi`;
   const categories = { quran:'القرآن الكريم', hadith:'الحديث الشريف', azkar:'الأذكار والأدعية', thought:'خواطر إيمانية', story:'قصص إسلامية', benefit:'فوائد دينية', qa:'سؤال وجواب', advice:'تذكير ونصيحة' };
   const modes = { latest:'أحدث المنشورات', popular:'الأكثر تفاعلًا', following:'أتابعهم' };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const paths = {
+    home:'M3 10l9-7 9 7v10h-6v-6H9v6H3z',
+    saved:'M6 3h12v18l-6-4-6 4z',
+    notifications:'M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4',
+    me:'M20 21v-2a7 7 0 0 0-14 0v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+    like:'M20 8c0 5-8 11-8 11S4 13 4 8a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2z',
+    details:'M21 11a9 9 0 0 1-9 9H5l1-4a9 9 0 1 1 15-5z',
+    share:'M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6',
+    save:'M6 3h12v18l-6-4-6 4z',
+    more:'M5 12h.1M12 12h.1M19 12h.1',
+    compose:'M12 5v14M5 12h14',
+    close:'M5 5l14 14M19 5 5 19',
+    settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2'
+  };
+  const icon = (key, filled=false) => '<svg class="c-icon" viewBox="0 0 24 24" width="22" height="22" fill="'+(filled?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(paths[key]||'')+'"/></svg>';
+  const navKeys = ['home','saved','compose','notifications','me'];
+  overlay.querySelectorAll('.community-nav button').forEach((el,i)=>{
+    const label=el.textContent.trim(); el.innerHTML=icon(navKeys[i]); el.setAttribute('aria-label',label); el.title=label;
+  });
+  overlay.querySelector('[data-c-action="close"]').innerHTML=icon('close');
+  overlay.querySelector('[data-c-action="settings"]').innerHTML=icon('settings');
   const btn = (a, label, id = '', extra = '') => `<button type="button" class="c-chip ${extra}" data-c-action="${a}" data-id="${esc(id)}">${label}</button>`;
   const date = t => new Date(Number(t) || Date.now()).toLocaleString('ar', { dateStyle:'medium', timeStyle:'short' });
   const avatar = p => p.avatar ? `<img class="c-avatar" alt="" src="${esc(p.avatar)}">` : `<span class="c-avatar">${esc((p.name || 'م').slice(0,1))}</span>`;
   let me = null, isAdmin = false, screen = '', mode = 'latest', category = '', cursor = null, posts = [], activePost = null, busy = false, generation = 0, imagePath = '', editing = '', reply = '', profileUid = '', sharedPostId = '';
   let pendingPost = new URL(location.href).searchParams.get('communityPost') || '';
-  const sessionKey = 'almus-hraf:communityAuth';
-  let session = null;
-  try { session = JSON.parse(localStorage.getItem(sessionKey) || 'null'); } catch (_) {}
-  function saveSession(s) { session = s; try { localStorage.setItem(sessionKey, JSON.stringify(s)); } catch (_) {} }
-  async function authRequest(url, body, form = false) {
-    const r = await fetch(url, { method:'POST', headers:{'Content-Type':form?'application/x-www-form-urlencoded':'application/json'}, body:form?new URLSearchParams(body):JSON.stringify(body), signal:AbortSignal.timeout(20000) });
-    const d = await r.json();
-    if (!r.ok) throw new Error('تعذّر تسجيل الدخول. تحقق من البيانات أو الاتصال.');
-    return d;
-  }
   async function authenticate(email, password, register) {
-    const d = await authRequest(`https://identitytoolkit.googleapis.com/v1/accounts:${register?'signUp':'signInWithPassword'}?key=${encodeURIComponent(config.apiKey)}`, {email,password,returnSecureToken:true});
-    saveSession({token:d.idToken,refresh:d.refreshToken,expires:Date.now()+Number(d.expiresIn)*1000});
-  }
-  async function authToken() {
-    if (!session?.refresh) throw new Error('سجّل الدخول أولًا');
-    if (session.expires < Date.now()+60000) {
-      const d = await authRequest(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(config.apiKey)}`, {grant_type:'refresh_token',refresh_token:session.refresh}, true);
-      saveSession({token:d.id_token,refresh:d.refresh_token,expires:Date.now()+Number(d.expires_in)*1000});
+    try { await window.CommunityFirebase.authenticate(email,password,register); }
+    catch (e) {
+      const messages = {'auth/email-already-in-use':'البريد مسجل بالفعل، سجّل الدخول.', 'auth/operation-not-allowed':'تسجيل البريد غير مفعّل حاليًا.', 'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة.', 'auth/weak-password':'اختر كلمة مرور من 8 أحرف على الأقل.'};
+      throw new Error(messages[e.code] || 'تعذّر تسجيل الدخول. تحقق من البيانات والاتصال.');
     }
-    return session.token;
   }
   function loginForm() {
     show(`<section class="c-hero"><h2>أهلًا بك في المجتمع</h2><p>سجّل الدخول للمشاركة وحفظ حسابك عبر الأجهزة.</p></section><form id="c-login-form"><label>البريد الإلكتروني</label><input name="email" type="email" required autocomplete="email"><label>كلمة المرور</label><input name="password" type="password" minlength="8" required autocomplete="current-password"><div class="c-actions"><button class="c-primary" name="action" value="login">تسجيل الدخول</button><button name="action" value="register">إنشاء حساب</button></div></form>`, 'login');
   }
   async function api(action, data = {}) {
-    const token = await authToken();
-    const r = await fetch(endpoint, { method:'POST', headers:{ 'Content-Type':'application/json', Authorization:`Bearer ${token}` }, body:JSON.stringify({ action, ...data }), signal:AbortSignal.timeout(30000) });
-    const body = await r.json();
-    if (!r.ok) throw new Error(body.error || 'تعذّر الاتصال بالمجتمع');
-    return body.result;
+    await window.CommunityFirebase.ready();
+    try { return await window.CommunityFirebase.api(action,data); }
+    catch(e) {
+      if (String(e.code||'').includes('permission-denied')) throw new Error('تعذّر تنفيذ العملية. تحقق من صلاحيات الحساب.');
+      if (e.code) throw new Error('تعذّر الاتصال بالمجتمع، حاول مجددًا.');
+      throw e;
+    }
   }
-  function show(html, page) { screen = page; root.innerHTML = html; root.scrollTop = 0; }
+  function show(html, page) {
+    screen = page; root.innerHTML = html; root.scrollTop = 0;
+    overlay.querySelectorAll('.community-nav button').forEach(el=>{
+      const key=el.dataset.cAction;
+      const active=key==='home'?page==='feed'&&!['saved','profile'].includes(mode):key==='saved'?page==='feed'&&mode==='saved':key==='notifications'?page==='notifications':page==='profile'&&profileUid===me?.uid;
+      el.classList.toggle('active',active); if(active) el.setAttribute('aria-current','page'); else el.removeAttribute('aria-current');
+    });
+  }
   function error(e) { const el = document.createElement('p'); el.className = 'c-error'; el.textContent = e.message || 'تعذّر الاتصال، حاول مجددًا'; root.prepend(el); }
   function loading(page) { show('<p class="c-muted">جارٍ التحميل…</p>', page); }
   function card(p) {
-    return `<article class="c-card"><div class="c-row">${avatar(p)}<button class="c-link" data-c-action="profile" data-id="${esc(p.uid)}">${esc(p.name)}</button><span class="c-muted">${date(p.createdAt)}</span></div>
-      <p class="c-muted">${esc(categories[p.category] || '')} · محتوى من المستخدم</p><p style="white-space:pre-wrap">${esc(p.content)}</p>
+    return `<article class="c-post"><div class="c-row">${avatar(p)}<div class="c-author"><button class="c-link" data-c-action="profile" data-id="${esc(p.uid)}">${esc(p.name)}</button><span class="c-muted">${date(p.createdAt)}</span></div><button class="c-more" data-c-action="more" data-id="${esc(p.id)}" aria-label="المزيد">${icon('more')}</button></div><div class="c-post-body">
+      <p style="white-space:pre-wrap">${esc(p.content)}</p>
       ${p.sharedPost ? btn('sharedPost',`منشور ${esc(p.sharedPost.name)}`,p.sharedPost.id) : ''}
-      ${p.reference ? `<p class="c-muted">المصدر المذكور: ${esc(p.reference)}</p>` : ''}${p.image ? `<img class="c-photo" src="${esc(p.image)}" alt="صورة المنشور" loading="lazy">` : ''}
-      <div class="c-actions">${btn('like',`${p.liked ? '♥' : '♡'} ${p.likes}`,p.id)}${btn('details',`تعليقات ${p.comments}`,p.id)}${btn('save',p.saved ? 'إزالة الحفظ' : 'حفظ',p.id)}${btn('share','مشاركة',p.id)}${btn('more','المزيد',p.id)}</div></article>`;
+      ${p.reference ? `<p class="c-muted">المصدر المذكور: ${esc(p.reference)}</p>` : ''}
+      <div class="c-actions">${btn('like',icon('like',p.liked)+' <span>'+p.likes+'</span>',p.id)}${btn('details',icon('details')+' <span>'+p.comments+'</span>',p.id)}${btn('share',icon('share'),p.id)}${btn('save',icon('save',p.saved),p.id)}</div></div></article>`;
   }
   function renderFeed() {
     const filters = ['saved','profile'].includes(mode) ? '' : `<div class="c-filters">${Object.entries(modes).map(([k,v]) => btn('mode',v,k,k===mode?'active':'')).join('')}</div>`;
-    show(`<section class="c-hero"><p class="c-muted">المجتمع الإسلامي</p><h2>${mode==='saved'?'المنشورات المحفوظة':mode==='profile'?'منشورات الحساب':'مساحة للمعرفة والرفقة'}</h2>${btn('compose','＋ إنشاء منشور','', 'c-primary')}</section>
+    show(`<section class="c-compose-row">${me?avatar(me):''}${btn('compose','بم تفكر؟','', 'c-compose-link')}</section>
       ${filters}<select id="c-category" aria-label="تصنيف المنشورات"><option value="">كل التصنيفات</option>${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${category===k?'selected':''}>${v}</option>`).join('')}</select>
       ${posts.length ? posts.map(card).join('') : '<p class="c-muted">لا توجد منشورات هنا بعد.</p>'}${cursor ? btn('moreFeed','تحميل المزيد') : ''}`, 'feed');
   }
@@ -75,7 +88,8 @@
   async function open() {
     window.AppBridge.openOverlay('#community-overlay'); loading('loading');
     try {
-      if (!session) { loginForm(); return; }
+      await window.CommunityFirebase.ready();
+      if (!window.CommunityFirebase.signedIn()) { loginForm(); return; }
       try { const r = await api('me'); me = r.profile; isAdmin = r.admin; }
       catch(e) { if (/أنشئ ملف المجتمع/.test(e.message)) { profileForm(); return; } throw e; }
       if (pendingPost && /^[A-Za-z0-9_-]{1,128}$/.test(pendingPost)) {
@@ -90,12 +104,26 @@
     } catch(e) { show(`${btn('retry','إعادة المحاولة')}`, 'error'); error(e); }
   }
   function compose(p = null) {
-    editing = p?.id || ''; imagePath = p?.imagePath || '';
-    show(`<h2>${p?'تعديل المنشور':'إنشاء منشور'}</h2><form id="c-post-form"><textarea name="content" maxlength="5000" required placeholder="شارك فائدة أو تذكيرًا…">${esc(p?.content || '')}</textarea><select name="category">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${p?.category===k?'selected':''}>${v}</option>`).join('')}</select><input name="reference" maxlength="300" placeholder="المصدر أو المرجع إن وجد" value="${esc(p?.reference || '')}"><label>إرفاق صورة</label><input type="file" id="c-image" accept="image/jpeg,image/png,image/webp"><div id="c-preview">${p?.image?`<img class="c-photo" src="${esc(p.image)}" alt="معاينة">`:''}</div>${btn('removeImage','إزالة الصورة')}<button class="c-primary">نشر</button></form>${btn('home','إلغاء')}`, 'compose');
+    editing = p?.id || '';
+    imagePath = '';
+    show(`<h2>${p?'تعديل المنشور':'إنشاء منشور'}</h2><form id="c-post-form"><textarea name="content" maxlength="5000" required placeholder="شارك فائدة أو تذكيرًا…">${esc(p?.content || '')}</textarea><select name="category">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${p?.category===k?'selected':''}>${v}</option>`).join('')}</select><input name="reference" maxlength="300" placeholder="المصدر أو المرجع إن وجد" value="${esc(p?.reference || '')}"><button class="c-primary">نشر</button></form>${btn('home','إلغاء')}`, 'compose');
   }
   async function upload(file, avatarUpload = false) {
     if (!file || !['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 2*1024*1024) throw new Error('اختر صورة JPG أو PNG أو WebP أقل من 2 MB');
-    const data = await new Promise((resolve,reject) => { const r = new FileReader(); r.onload=()=>resolve(r.result); r.onerror=reject; r.readAsDataURL(file); });
+    const bitmap = await createImageBitmap(file);
+    const canvas = document.createElement('canvas');
+    let scale = Math.min(1, (avatarUpload?160:900)/Math.max(bitmap.width,bitmap.height));
+    let data = '';
+    try {
+      for (let attempt=0; attempt<8; attempt++) {
+        canvas.width=Math.max(1,Math.round(bitmap.width*scale)); canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+        canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
+        data=canvas.toDataURL('image/jpeg',Math.max(.35,.78-attempt*.06));
+        if (data.length<=175000) break;
+        scale*=.8;
+      }
+    } finally { bitmap.close(); }
+    if (data.length>175000) throw new Error('تعذّر تصغير الصورة');
     return api('upload',{ image:data, avatar:avatarUpload });
   }
   async function details(id) {
@@ -127,6 +155,7 @@
   async function handle(a, id) {
     if (a==='close') { generation++; window.AppBridge.closeOverlay('#community-overlay'); return; }
     if (a==='retry') return open();
+    if (!me) return open();
     if (a==='home' || a==='saved' || a==='mode' || a==='profilePosts') {
       mode = a==='saved'?'saved':a==='mode'?id:a==='profilePosts'?'profile':'latest';
       if (a==='profilePosts') profileUid=id; else profileUid=''; category=''; return feed();
@@ -151,7 +180,7 @@
       try { await plugin.register(); } catch(e) { await listener.remove(); throw e; } return;
     }
     if (a==='disablePush') { await api('pushRemove'); root.prepend(document.createTextNode('تم إيقاف الإشعارات')); return; }
-    if (a==='logout') { try { await api('pushRemove'); } catch (_) {} saveSession(null); me=null; isAdmin=false; loginForm(); return; }
+    if (a==='logout') { await window.CommunityFirebase.signOut(); me=null; isAdmin=false; loginForm(); return; }
     if (a==='admin') return dashboard();
     if (a==='adminUser') {
       const uid=prompt('معرّف المستخدم'); if (!uid) return;
@@ -181,7 +210,7 @@
     if (a==='editComment' || a==='deleteComment') { const c=root._comments.find(x=>x.id===id); if (!c) return; if(a==='deleteComment') { if(!confirm('حذف التعليق؟')) return; await api('commentDelete',{id,postId:activePost.id}); } else { const content=prompt('تعديل التعليق',c.content); if(!content) return; await api('commentSave',{id,postId:activePost.id,content}); } return details(activePost.id); }
     if (a==='share' && p) { activePost=p; show(`<h2>مشاركة المنشور</h2>${btn('shareInternal','مشاركة داخل المجتمع',id)}${btn('shareExternal','مشاركة خارجية',id)}`, 'share'); return; }
     if (a==='shareInternal' && activePost) { sharedPostId=activePost.id; compose(); return; }
-    if (a==='shareExternal' && activePost) { const url=new URL('https://almushaf-alashraf-b284b.web.app/'); url.searchParams.set('communityPost',activePost.id); const data={title:'المجتمع الإسلامي',text:`${activePost.name}\n${activePost.content.slice(0,300)}`,url:String(url)}; if(navigator.share) await navigator.share(data); else await navigator.clipboard.writeText(data.text+'\n'+url); return; }
+    if (a==='shareExternal' && activePost) { const url=new URL('https://almushaf-alashraf-b284b.web.app/'); url.searchParams.set('communityPost',activePost.id); const data={title:'مجتمع الأشرف',text:`${activePost.name}\n${activePost.content.slice(0,300)}`,url:String(url)}; if(navigator.share) await navigator.share(data); else await navigator.clipboard.writeText(data.text+'\n'+url); return; }
     if (a==='sharedPost') { activePost=await api('postGet',{id}); return details(id); }
     if (a==='followers') { const r=await api('connections',{uid:id}); show(`<h2>المتابعون</h2>${r.followers.map(x=>btn('profile',esc(x.name),x.uid)).join('')}<h2>يتابع</h2>${r.following.map(x=>btn('profile',esc(x.name),x.uid)).join('')}`, 'connections'); }
   }
@@ -193,9 +222,6 @@
     if(e.target.id==='c-category') { category=e.target.value; await feed(); }
     if(e.target.id==='c-avatar-upload' && e.target.files[0]) {
       try { await upload(e.target.files[0],true); const r=await api('me'); me=r.profile; await profile(me.uid); } catch(err) { error(err); }
-    }
-    if(e.target.id==='c-image' && e.target.files[0]) {
-      try { const file=e.target.files[0]; const result=await upload(file); imagePath=result.path; root.querySelector('#c-preview').innerHTML=`<img class="c-photo" src="${esc(result.url)}" alt="معاينة">`; } catch(err) { error(err); }
     }
   });
   overlay.addEventListener('submit', async e => {
@@ -209,7 +235,6 @@
       else if(e.target.id==='c-ban-form') { await api('adminBan',{uid:f.get('uid'),enabled:e.submitter.value==='yes'}); await dashboard(); }
     } catch(err) { error(err); } finally { busy=false; }
   });
-  root.addEventListener('click', e => { if(e.target.closest('[data-c-action="removeImage"]')) { imagePath=''; root.querySelector('#c-preview').replaceChildren(); root.querySelector('#c-image').value=''; } });
   let startY = null;
   root.addEventListener('touchstart', e => { startY = root.scrollTop===0 ? e.touches[0].clientY : null; }, {passive:true});
   root.addEventListener('touchend', e => { if(screen==='feed' && startY!==null && e.changedTouches[0].clientY-startY>90 && !busy) feed(); startY=null; }, {passive:true});

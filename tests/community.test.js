@@ -7,7 +7,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
 test('community assets and Firebase configuration are connected', () => {
   const html = read('www/index.html');
-  for (const asset of ['community.js', 'community.css']) {
+  for (const asset of ['community.js', 'community.css', 'community-firebase.js']) {
     assert.ok(html.includes(`"${asset}"`));
     assert.ok(read('www/sw.js').includes(`./${asset}`));
     assert.ok(fs.existsSync(path.join(root, 'www', asset)));
@@ -29,6 +29,7 @@ test('community server exports authenticated API and notification trigger', () =
 test('community frontend escapes user content and has no production demo data', () => {
   const client = read('www/community.js');
   assert.match(client, /esc\(p\.content\)/);
-  assert.match(client, /Authorization:`Bearer \$\{token\}`/);
+  assert.match(client, /CommunityFirebase\.api/);
+  assert.match(read('tools/community-client-entry.js'), /createUserWithEmailAndPassword/);
   assert.match(client, /communityPost/);
 });

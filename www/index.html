@@ -1819,7 +1819,7 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
            اللي متربطة بيها عند initApp تفضل شغالة زي ما هي من غير أي تكرار
            لكود الربط (شوف openExploreCategory في app.js) -->
       <div class="nav-grid nav-cat-grid">
-        <button type="button" class="nav-item" id="community-entry" data-action="community"><span class="nav-item-icon clr-7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M2.5 20v-2a6.5 6.5 0 0 1 13 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3.5 5v1"/></svg></span><span>المجتمع الإسلامي</span></button>
+        <button type="button" class="nav-item" id="community-entry" data-action="community"><span class="nav-item-icon clr-7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M2.5 20v-2a6.5 6.5 0 0 1 13 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3.5 5v1"/></svg></span><span>مجتمع الأشرف</span></button>
         <button class="nav-item" data-tab="live">
           <span class="nav-item-icon clr-live">
             <span class="nav-item-live-dot"></span>
@@ -5614,12 +5614,13 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
 <script src="firestore-rest.js" defer></script>
 <script src="khatma-group.js" defer></script>
 <link rel="stylesheet" href="community.css">
+<script src="community-firebase.js" defer></script>
 <script src="community.js" defer></script>
-<div id="community-overlay" class="overlay overlay-fullpage" dir="rtl" role="dialog" aria-modal="true" aria-label="المجتمع الإسلامي">
+<div id="community-overlay" class="overlay overlay-fullpage" dir="rtl" role="dialog" aria-modal="true" aria-label="مجتمع الأشرف">
   <div class="overlay-sheet fullpage-shell community-shell">
-    <header class="community-header"><button type="button" data-c-action="close" aria-label="إغلاق">✕</button><strong>المجتمع الإسلامي</strong><button type="button" data-c-action="settings" aria-label="إعدادات المجتمع">⚙</button></header>
+    <header class="community-header"><button type="button" data-c-action="close" aria-label="إغلاق">✕</button><strong>مجتمع الأشرف</strong><button type="button" data-c-action="settings" aria-label="إعدادات المجتمع">⚙</button></header>
     <main id="community-content" class="community-content" aria-live="polite"></main>
-    <nav class="community-nav" aria-label="المجتمع"><button data-c-action="home">المنشورات</button><button data-c-action="saved">المحفوظات</button><button data-c-action="notifications">الإشعارات</button><button data-c-action="me">حسابي</button></nav>
+    <nav class="community-nav" aria-label="المجتمع"><button data-c-action="home">المنشورات</button><button data-c-action="saved">المحفوظات</button><button data-c-action="compose">إنشاء منشور</button><button data-c-action="notifications">الإشعارات</button><button data-c-action="me">حسابي</button></nav>
   </div>
 </div>
 

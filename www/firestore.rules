@@ -120,7 +120,113 @@ service cloud.firestore {
       allow create, update, delete: if request.auth != null && request.auth.uid == uid;
     }
 
-    // Community data is accessed only through the authenticated Cloud Function.
+    function communitySigned() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && (!exists(/databases/$(database)/documents/communityBans/$(request.auth.uid))
+          || get(/databases/$(database)/documents/communityBans/$(request.auth.uid)).data.active != true);
+    }
+    function communityAdmin() { return request.auth != null && request.auth.token.get('admin', false) == true; }
+    function textField(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
+    function own() { return communitySigned() && resource.data.uid == request.auth.uid; }
+    function mine() { return communitySigned() && request.resource.data.uid == request.auth.uid; }
+    function changedOnly(fields) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields); }
+    match /communityProfiles/{uid} {
+      allow read: if communitySigned();
+      allow create: if mine() && uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid','name','username','bio','avatar','createdAt'])
+        && textField(request.resource.data.name,60) && textField(request.resource.data.username,24)
+        && request.resource.data.username.matches('^[a-z0-9_]{3,24}$')
+        && request.resource.data.bio is string && request.resource.data.bio.size() <= 200
+        && request.resource.data.avatar is string && request.resource.data.avatar.size() <= 180000
+        && getAfter(/databases/$(database)/documents/communityNames/$(request.resource.data.username)).data.uid == uid;
+      allow update: if own() && uid == request.auth.uid
+        && changedOnly(['name','username','bio','avatar'])
+        && textField(request.resource.data.name,60) && request.resource.data.username.matches('^[a-z0-9_]{3,24}$')
+        && request.resource.data.bio is string && request.resource.data.bio.size() <= 200
+        && request.resource.data.avatar is string && request.resource.data.avatar.size() <= 180000
+        && getAfter(/databases/$(database)/documents/communityNames/$(request.resource.data.username)).data.uid == uid;
+    }
+    match /communityNames/{name} {
+      allow read: if communitySigned();
+      allow create: if mine() && name.matches('^[a-z0-9_]{3,24}$');
+      allow update: if own() && request.resource.data.uid == resource.data.uid;
+      allow delete: if own();
+    }
+    match /communityPosts/{post} {
+      allow read: if communitySigned();
+      allow create: if mine() && request.resource.data.keys().hasOnly(['uid','name','username','avatar','content','category','reference','image','imagePath','sharedPost','createdAt','updatedAt','likes','comments'])
+        && textField(request.resource.data.content,5000)
+        && request.resource.data.image == '' && request.resource.data.imagePath == ''
+        && request.resource.data.likes == 0 && request.resource.data.comments == 0
+        && request.resource.data.name == get(/databases/$(database)/documents/communityProfiles/$(request.auth.uid)).data.name;
+      allow update: if (own() && changedOnly(['content','category','reference','image','imagePath','updatedAt'])
+        && textField(request.resource.data.content,5000) && request.resource.data.image == '' && request.resource.data.imagePath == '')
+        || (communitySigned() && changedOnly(['likes']) && (
+          (request.resource.data.likes == resource.data.likes + 1
+            && !exists(/databases/$(database)/documents/communityLikes/$(request.auth.uid + '_' + post))
+            && existsAfter(/databases/$(database)/documents/communityLikes/$(request.auth.uid + '_' + post)))
+          || (request.resource.data.likes == resource.data.likes - 1
+            && exists(/databases/$(database)/documents/communityLikes/$(request.auth.uid + '_' + post))
+            && !existsAfter(/databases/$(database)/documents/communityLikes/$(request.auth.uid + '_' + post)))))
+        ;
+      allow delete: if own() || communityAdmin();
+    }
+    match /communityComments/{comment} {
+      allow read: if communitySigned();
+      allow create: if mine() && textField(request.resource.data.content,1500)
+        && exists(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId));
+      allow update: if own() && changedOnly(['content','updatedAt']) && textField(request.resource.data.content,1500);
+      allow delete: if own() || communityAdmin();
+    }
+    match /communityLikes/{edge} {
+      allow read: if communitySigned();
+      allow create: if mine() && edge == request.auth.uid + '_' + request.resource.data.target;
+      allow delete: if own();
+    }
+    match /communityBookmarks/{edge} {
+      allow read: if own() || (communitySigned() && !exists(/databases/$(database)/documents/communityBookmarks/$(edge)));
+      allow create: if mine() && edge == request.auth.uid + '_' + request.resource.data.target;
+      allow delete: if own();
+    }
+    match /communityFollows/{edge} {
+      allow read: if communitySigned();
+      allow create: if mine() && edge == request.auth.uid + '_' + request.resource.data.target && request.resource.data.target != request.auth.uid;
+      allow delete: if own();
+    }
+    match /communityBlocks/{edge} {
+      allow read: if own() || (communitySigned() && !exists(/databases/$(database)/documents/communityBlocks/$(edge)));
+      allow create: if mine() && edge == request.auth.uid + '_' + request.resource.data.target;
+      allow delete: if own();
+    }
+    match /communityNotifications/{n} {
+      allow read: if own();
+      allow create: if communitySigned() && request.resource.data.actor == request.auth.uid
+        && request.resource.data.type in ['like','comment','reply','follow']
+        && request.resource.data.keys().hasOnly(['uid','actor','type','postId','commentId','createdAt','read'])
+        && request.resource.data.uid != request.auth.uid && request.resource.data.read == false
+        && ((request.resource.data.type == 'follow'
+          && existsAfter(/databases/$(database)/documents/communityFollows/$(request.auth.uid + '_' + request.resource.data.uid)))
+          || (request.resource.data.type == 'like'
+          && exists(/databases/$(database)/documents/communityLikes/$(request.auth.uid + '_' + request.resource.data.postId))
+          && get(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId)).data.uid == request.resource.data.uid)
+          || (request.resource.data.type in ['comment','reply']
+          && get(/databases/$(database)/documents/communityComments/$(request.resource.data.commentId)).data.uid == request.auth.uid
+          && get(/databases/$(database)/documents/communityComments/$(request.resource.data.commentId)).data.postId == request.resource.data.postId
+          && (get(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId)).data.uid == request.resource.data.uid
+            || get(/databases/$(database)/documents/communityComments/$(request.resource.data.commentId)).data.parentId != '')));
+      allow update: if own() && changedOnly(['read']) && request.resource.data.read == true;
+    }
+    match /communityReports/{report} {
+      allow read, update, delete: if communityAdmin();
+      allow create: if mine() && request.resource.data.kind in ['post','comment']
+        && request.resource.data.reason is string && request.resource.data.reason.size() <= 300
+        && request.resource.data.status == 'pending';
+    }
+    match /communityBans/{uid} {
+      allow read: if communityAdmin();
+      allow write: if communityAdmin();
+    }
+    // Unmatched collections remain inaccessible.
     // Admin SDK operations bypass these rules. Clients cannot forge counters,
     // notifications, moderation decisions, or another user's content.
     match /{collection}/{document} {
