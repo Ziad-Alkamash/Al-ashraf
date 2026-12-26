@@ -519,6 +519,8 @@ const QuranAPI = (() => {
   }
 
   async function getAyahPage(surahNumber, ayahNumber) {
+    // The bundled Hafs text includes page numbers, including boundary verses.
+    // Prefer the existing QCF index below when it is installed.
     // Hafs is rendered from QCF4 pages. Prefer their downloaded verse index so
     // audio follow and direct verse navigation land on the page the user sees;
     // the generic text API has different page breaks for some boundary ayahs.
@@ -534,6 +536,13 @@ const QuranAPI = (() => {
     }
 
     const nativeReady = !!(window.QuranOffline && window.QuranOffline.isNativeReady && window.QuranOffline.isNativeReady());
+    if (edition === 'hafs') {
+      try {
+        const verses = await readLocalRecitation(surahNumber);
+        const page = Number(verses[Number(ayahNumber) - 1]?.p);
+        if (page >= 1 && page <= 604) return page;
+      } catch (_) { /* Continue with installed pages or the API. */ }
+    }
     if (nativeReady) {
       try {
         const p = await findAyahPageLocally(surahNumber, ayahNumber);
@@ -1118,9 +1127,50 @@ const QuranAPI = (() => {
       }));
   }
 
+  const localRecitationCache = new Map();
+
+  async function readLocalRecitation(surahNumber) {
+    const number = Number(surahNumber);
+    if (!Number.isInteger(number) || number < 1 || number > 114) throw new Error('Invalid surah');
+    if (!localRecitationCache.has(number)) {
+      const request = (async () => {
+        const response = await fetch(`./quran-text/surah-${String(number).padStart(3, '0')}.json`);
+        if (!response.ok) throw new Error('Local recitation unavailable');
+        const verses = await response.json();
+        const expected = SURAH_META[number - 1][2];
+        if (!Array.isArray(verses) || verses.length !== expected || verses.some((v, i) => v.n !== i + 1 || !v.t || v.p < 1 || v.p > 604)) {
+          throw new Error('Invalid local recitation');
+        }
+        return verses;
+      })();
+      localRecitationCache.set(number, request);
+      request.catch(() => localRecitationCache.delete(number));
+    }
+    return localRecitationCache.get(number);
+  }
+
+  async function getLocalRecitationRange(surahNumber, fromAyah, toAyah) {
+    const verses = await readLocalRecitation(surahNumber);
+    if (!Number.isInteger(fromAyah) || !Number.isInteger(toAyah) || fromAyah < 1 || toAyah < fromAyah || toAyah > verses.length) {
+      throw new Error('Invalid verse range');
+    }
+    return verses.slice(fromAyah - 1, toAyah).map((verse) => {
+      let text = verse.t.replace(/^\uFEFF/, '').trim();
+      if (verse.n === 1 && surahNumber !== 1 && surahNumber !== 9) {
+        text = text.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/, '');
+      }
+      const words = text.split(/\s+/).filter((word) => /[\u0621-\u064A\u0671]/.test(word));
+      if (!words.length) throw new Error('Invalid verse words');
+      return { numberInSurah: verse.n, text, words, wordLayout: [], page: verse.p };
+    });
+  }
+
   // Word-by-word Uthmani text for live tasmee. Fetch only the Quran.com
   // chapter pages intersecting the requested range and retain verse numbers.
   async function getAyahWordRange(surahNumber, fromAyah, toAyah) {
+    // Bundled text works in the APK and on Hosting without an external API.
+    try { return await getLocalRecitationRange(surahNumber, fromAyah, toAyah); }
+    catch (_) { /* Use the existing API when a bundled asset is unavailable. */ }
     const firstPage = Math.floor((fromAyah - 1) / 50) + 1;
     const lastPage = Math.floor((toAyah - 1) / 50) + 1;
     const byAyah = new Map();

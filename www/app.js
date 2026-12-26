@@ -26183,7 +26183,7 @@
   // ده بيتطلب فقط لما المستخدم يدخل فعليًا على ميزة "تسميع"
   // (tasmeeStartNativeRecognition)
   // ------------------------------------------------------------------
-  const ONB_STEPS = ['location', 'calc', 'madhab', 'notif', 'battery'];
+  const ONB_STEPS = ['location', 'calc', 'madhab', 'notif'];
 
   function initOnboardingWizard() {
     const overlay = $('#permissions-overlay');
@@ -26191,8 +26191,6 @@
     if (localStorage.getItem(PERMISSIONS_PRIMED_KEY) === '1') return;
 
     let stepIndex = -1; // -1 = خطوة اللغة، لسه ما بدأناش خطوات المعالج المرقّمة
-    let detectedCountryCode = null;
-
     const finish = () => {
       localStorage.setItem(PERMISSIONS_PRIMED_KEY, '1');
       overlay.classList.remove('is-location-step');
@@ -26200,6 +26198,7 @@
     };
 
     function showLangStep() {
+      stepIndex = -1;
       overlay.classList.remove('is-location-step');
       $('#onb-step-lang').classList.remove('hidden');
       $('.onb-step[data-onb-step="lang"]').classList.remove('hidden');
@@ -26207,9 +26206,12 @@
         const el = $(`.onb-step[data-onb-step="${name}"]`);
         if (el) el.classList.add('hidden');
       });
-      $('#onb-progress').hidden = true;
-      $('#onb-nav-row').hidden = true;
-      $('#btn-permissions-continue').hidden = false;
+      $('#onb-progress').hidden = false;
+      $('#onb-progress-label').textContent = '1 / ' + (ONB_STEPS.length + 1);
+      $('#onb-progress-fill').style.width = `${100 / (ONB_STEPS.length + 1)}%`;
+      $('#onb-nav-row').hidden = false;
+      $('#onb-btn-back').hidden = true;
+      $('#onb-btn-next').textContent = tUI('perm.continue', 'متابعة');
     }
 
     function showWizardStep(name) {
@@ -26222,18 +26224,18 @@
       });
 
       $('#onb-progress').hidden = false;
-      $('#onb-progress-label').textContent = `${toArabicDigits(stepIndex + 1)} / ${toArabicDigits(ONB_STEPS.length)}`;
-      $('#onb-progress-fill').style.width = `${((stepIndex + 1) / ONB_STEPS.length) * 100}%`;
+      $('#onb-progress-label').textContent = `${stepIndex + 2} / ${ONB_STEPS.length + 1}`;
+      $('#onb-progress-fill').style.width = `${((stepIndex + 2) / (ONB_STEPS.length + 1)) * 100}%`;
 
-      $('#btn-permissions-continue').hidden = true;
       $('#onb-nav-row').hidden = false;
-      $('#onb-btn-back').hidden = stepIndex === 0;
-      $('#onb-btn-next').textContent = stepIndex === ONB_STEPS.length - 1 ? 'إنهاء' : 'التالي';
+      $('#onb-btn-back').hidden = false;
+      $('#onb-btn-next').textContent = stepIndex === ONB_STEPS.length - 1
+        ? tUI('perm.start_tour', 'ابدأ الجولة التعريفية')
+        : tUI('perm.next', 'التالي');
 
       if (name === 'calc') renderOnbCalcMethodList();
       if (name === 'madhab') syncOnbMadhabUI();
       if (name === 'notif') refreshOnbNotifUI();
-      if (name === 'battery') refreshOnbBatteryUI();
     }
 
     function goToStep(idx) {
@@ -26241,13 +26243,11 @@
       showWizardStep(ONB_STEPS[stepIndex]);
     }
 
-    // ------- خطوة اللغة -------
-    $('#btn-permissions-continue').addEventListener('click', () => goToStep(0));
+    // ------- زر أساسي واحد لكل خطوات الإعداد -------
     $('#btn-permissions-skip').addEventListener('click', finish);
 
     // ------- خطوة تحديد الموقع -------
     function applyCountryDefaultsIfFirstTime(countryCode) {
-      detectedCountryCode = countryCode;
       // نظبط الافتراضي بس لو المستخدم لسه ما غيّرش حاجة بنفسه في نفس الجلسة —
       // بما إننا في أول تشغيل، القيم المحفوظة (لو موجودة) هي نفس افتراضيات
       // الكود العامة، فمن الآمن نستبدلها بافتراضي الدولة الأدق
@@ -26424,50 +26424,9 @@
       });
     }
 
-    // ------- خطوة تعطيل تحسين البطارية -------
-    async function refreshOnbBatteryUI() {
-      const statusEl = $('#onb-battery-status');
-      const btn = $('#onb-btn-allow-battery');
-      const plugin = getAdhanAlarmPlugin();
-      if (!plugin || !plugin.checkBatteryOptimizationExemption) {
-        if (statusEl) statusEl.textContent = 'غير متاح على هذه النسخة من أندرويد';
-        if (btn) btn.hidden = true;
-        return;
-      }
-      try {
-        const res = await plugin.checkBatteryOptimizationExemption();
-        const granted = !!(res && res.granted);
-        if (statusEl) {
-          statusEl.textContent = granted ? 'تحسين البطارية معطّل' : 'تحسين البطارية مفعّل';
-          statusEl.classList.toggle('is-granted', granted);
-        }
-        if (btn) {
-          btn.textContent = granted ? 'تم التعطيل' : 'تعطيل تحسين البطارية';
-          btn.disabled = granted;
-        }
-      } catch (e) { /* تجاهل */ }
-    }
-    const batteryBtn = $('#onb-btn-allow-battery');
-    if (batteryBtn) {
-      batteryBtn.addEventListener('click', async () => {
-        const plugin = getAdhanAlarmPlugin();
-        if (!plugin || !plugin.requestBatteryOptimizationExemption) {
-          showToast('غير متاح على هذه النسخة من أندرويد');
-          return;
-        }
-        try { await plugin.requestBatteryOptimizationExemption(); } catch (e) { /* تجاهل */ }
-      });
-      // المستخدم بيرجع من شاشة إعدادات النظام لتطبيقنا تاني بعد الضغط على
-      // الزر أعلاه، فنعيد الفحص فور رجوعه عشان الحالة تتحدّث تلقائيًا
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && !overlay.classList.contains('hidden') && stepIndex === ONB_STEPS.indexOf('battery')) {
-          refreshOnbBatteryUI();
-        }
-      });
-    }
-
     // ------- التنقّل بين الخطوات (التالي / رجوع) -------
     $('#onb-btn-next').addEventListener('click', () => {
+      if (stepIndex < 0) { goToStep(0); return; }
       if (stepIndex === ONB_STEPS.length - 1) { finish(); return; }
       goToStep(stepIndex + 1);
     });

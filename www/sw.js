@@ -8,7 +8,7 @@
 // 'install' يجيب كل الملفات من جديد بمحتواها المحدَّث
 // Keep the shell cache suffix aligned with versionCode in version.properties.
 // MainActivity uses that value to clear only old app-shell caches on APK upgrade.
-const CACHE_NAME = 'mushaf-ashraf-v93';
+const CACHE_NAME = 'mushaf-ashraf-v94';
 
 // طبقة تخزين منفصلة لبيانات القرآن المجلوبة من الإنترنت (صفحات المصحف، التفسير، الصوتيات، معاني الكلمات)
 // تبقى هذه البيانات محفوظة دائمًا حتى بعد تحديث التطبيق، ولا تُمسح إلا يدويًا من إعدادات المتصفح
@@ -342,6 +342,18 @@ self.addEventListener('fetch', (event) => {
   // Keep the updater manifest fresh so a maintainer can disable a broken
   // release without an old service-worker copy continuing to force it.
   if (reqURL.hostname === 'raw.githubusercontent.com' && /\/update\.json$/.test(reqURL.pathname)) {
+    return;
+  }
+
+  // Keep each surah opened for recitation available on later offline visits.
+  if (reqURL.origin === self.location.origin && /\/quran-text\/surah-\d{3}\.json$/.test(reqURL.pathname)) {
+    event.respondWith(caches.open(API_CACHE_NAME).then(async (cache) => {
+      const saved = await cache.match(event.request);
+      if (saved) return saved;
+      const response = await swFetchWithTimeout(event.request, 8000);
+      if (response.ok) { try { await cache.put(event.request, response.clone()); } catch (_) {} }
+      return response;
+    }));
     return;
   }
 

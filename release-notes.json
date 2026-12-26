@@ -1,11 +1,31 @@
 {
-  "ar": ["إصلاح فحص التحديث حتى يصل الإصدار الجديد للأجهزة."],
-  "fa": ["رفع مشکل بررسی به‌روزرسانی برای دریافت نسخهٔ جدید."],
-  "en": ["Fixed update checks so new releases reach installed devices."],
-  "fr": ["Correction de la recherche de mises à jour pour recevoir les nouvelles versions."],
-  "tr": ["Yeni sürümlerin cihazlara ulaşması için güncelleme denetimi düzeltildi."],
-  "ur": ["نئے ورژن آلات تک پہنچانے کے لیے اپ ڈیٹ چیک درست کیا گیا۔"],
-  "id": ["Pemeriksaan pembaruan diperbaiki agar versi baru sampai ke perangkat."],
-  "ru": ["Исправлена проверка обновлений, чтобы новые версии доходили до устройств."],
-  "es": ["Se corrigió la comprobación de actualizaciones para que lleguen las nuevas versiones."]
+  "ar": [
+    "تصميم جديد للإعداد الأول مع خطوات واضحة للموقع والمواقيت والمذهب والتنبيهات.",
+    "إصلاح تحميل نص الآيات للتسميع الصوتي باستخدام نصوص محلية."
+  ],
+  "fa": [
+    "طراحی تازه راه‌اندازی اولیه با مراحل روشن برای موقعیت، اوقات و اعلان‌ها."
+  ],
+  "en": [
+    "Redesigned first setup with clearer location, prayer times, school and notification steps.",
+    "Recitation verse text is now bundled locally."
+  ],
+  "fr": [
+    "Nouvelle configuration initiale pour la position, les horaires, le rite et les notifications."
+  ],
+  "tr": [
+    "Konum, namaz vakitleri, mezhep ve bildirimler için yeni ilk kurulum."
+  ],
+  "ur": [
+    "مقام، نماز کے اوقات، مسلک اور اطلاعات کے لیے ابتدائی سیٹ اپ کا نیا ڈیزائن۔"
+  ],
+  "id": [
+    "Tampilan awal baru untuk lokasi, waktu salat, mazhab, dan notifikasi."
+  ],
+  "ru": [
+    "Обновлена начальная настройка места, времени молитв, мазхаба и уведомлений."
+  ],
+  "es": [
+    "Nueva configuración inicial de ubicación, horarios, escuela y notificaciones."
+  ]
 }

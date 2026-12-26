@@ -216,8 +216,9 @@ async function preparePageTextAssets() {
 }
 
 async function main() {
-  await fs.rm(publicDir, { recursive: true, force: true });
-  await fs.cp(sourceDir, publicDir, { recursive: true });
+  // Preserve verified Quran assets across app-only deployments.
+  await fs.mkdir(publicDir, { recursive: true });
+  await fs.cp(sourceDir, publicDir, { recursive: true, force: true });
   await Promise.all([fs.mkdir(pageDir, { recursive: true }), fs.mkdir(fontDir, { recursive: true }), fs.mkdir(pageTextDir, { recursive: true })]);
   await preparePageTextAssets();
 

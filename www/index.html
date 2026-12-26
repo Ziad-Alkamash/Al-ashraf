@@ -227,24 +227,25 @@
 
 <!-- ===== معالج الإعداد الأول (تظهر مرة واحدة عند أول تشغيل بعد التثبيت) —
      خطوة بخطوة: اللغة، ثم طريقة تحديد الموقع (وهنا فقط يُطلب إذن الموقع)،
-     طريقة الحساب، المذهب، الإشعارات (وهنا فقط يُطلب إذن الإشعارات)، تعطيل
-     تحسين البطارية. كل إذن نظام يُطلب من داخل خطوته وبعد ضغطة صريحة من
+     طريقة الحساب، المذهب، والإشعارات (وهنا فقط يُطلب إذن الإشعارات). كل
+     إذن نظام يُطلب من داخل خطوته وبعد ضغطة صريحة من
      المستخدم، مش كلهم دفعة واحدة عند الدخول. إذن المايكروفون غير موجود هنا
      خالص — بيتطلب فقط عند دخول ميزة "تسميع" (راجع tasmeeStartNativeRecognition) ===== -->
 <div id="permissions-overlay" class="overlay overlay-fullpage permissions-overlay">
   <div class="overlay-sheet fullpage-shell permissions-sheet">
     <div class="fullpage-scroll permissions-scroll">
 
-      <div class="onb-progress" id="onb-progress" hidden>
-        <span class="onb-progress-label" id="onb-progress-label">١ / ٥</span>
+      <div class="onb-progress" id="onb-progress">
+        <span class="onb-progress-label" id="onb-progress-label" dir="ltr">1 / 5</span>
         <div class="onb-progress-bar"><div class="onb-progress-fill" id="onb-progress-fill"></div></div>
       </div>
 
       <header class="ap-hero perm-hero" id="onb-step-lang">
-        <div class="ap-hero-art" aria-hidden="true"></div>
+        <div class="onb-hero-art" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none"><path d="M40 5 50 19 67 17 65 34 79 40 65 48 67 65 50 63 40 77 30 63 13 65 15 48 1 40 15 32 13 15 30 17Z"/><path d="M40 22v36M22 40h36M27 27l26 26M53 27 27 53"/><circle cx="40" cy="40" r="8"/></svg></div>
         <div class="ap-hero-text">
-          <h2 class="ap-title permissions-title" data-i18n="perm.title">قبل أن نبدأ</h2>
-          <p class="ap-subtitle permissions-sub" data-i18n="perm.sub">اختر لغة التطبيق للبدء</p>
+          <span class="onb-eyebrow" data-i18n="perm.setup_label">الإعداد الأول</span>
+          <h2 class="ap-title permissions-title" data-i18n="perm.title">خلّينا نجهّز التطبيق لك</h2>
+          <p class="ap-subtitle permissions-sub" data-i18n="perm.sub">خطوات بسيطة لضبط اللغة والمواقيت والتنبيهات</p>
         </div>
       </header>
 
@@ -252,10 +253,11 @@
       <section class="onb-step" data-onb-step="lang">
         <div class="perm-lang-card ap-card">
           <div class="perm-lang-head">
-            <span class="perm-lang-icon" aria-hidden="true">🌐</span>
+            <span class="perm-lang-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></span>
             <span class="perm-lang-label" id="perm-lang-label" data-i18n="perm.lang_label">اللغة</span>
           </div>
           <div id="perm-language-chips" class="perm-lang-chips" role="listbox" aria-labelledby="perm-lang-label"></div>
+          <p class="perm-lang-note"><span aria-hidden="true">✓</span><span data-i18n="perm.lang_note">تقدر تغيّر اللغة لاحقًا من الإعدادات.</span></p>
         </div>
       </section>
 
@@ -263,8 +265,8 @@
       <section class="onb-step hidden" data-onb-step="location">
         <div class="onb-step-head">
           <span class="onb-step-icon" aria-hidden="true"><svg><use href="#icon-location-pin"></use></svg></span>
-          <h3 class="onb-step-title">تحديد موقعك</h3>
-          <p class="onb-step-sub">لحساب مواقيت الصلاة واتجاه القبلة بدقة</p>
+          <h3 class="onb-step-title">مواقيت الصلاة حسب موقعك</h3>
+          <p class="onb-step-sub">استخدم موقعك أو ابحث عن مدينتك. تقدر تتابع من غير تحديد الموقع.</p>
         </div>
         <div class="ap-card onb-location-card">
           <button type="button" id="onb-btn-use-gps" class="city-gps-btn">
@@ -285,9 +287,9 @@
       <!-- خطوة ٣: طريقة حساب مواقيت الصلاة — متعلّمة تلقائيًا حسب دولة الموقع، قابلة للتغيير -->
       <section class="onb-step hidden" data-onb-step="calc">
         <div class="onb-step-head">
-          <span class="onb-step-icon" aria-hidden="true">Σ</span>
+          <span class="onb-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-clock"></use></svg></span>
           <h3 class="onb-step-title">طريقة الحساب</h3>
-          <p class="onb-step-sub" id="onb-calc-subtitle">اخترنا لك الأنسب حسب منطقتك، وتقدر تغيّرها</p>
+          <p class="onb-step-sub" id="onb-calc-subtitle">نقترح طريقة مناسبة لبلدك، وتقدر تغيّرها في أي وقت.</p>
           <p class="onb-location-confirmation hidden" id="onb-location-confirmation" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-location-pin"></use></svg><span></span></p>
         </div>
         <div class="ap-card">
@@ -298,9 +300,9 @@
       <!-- خطوة ٤: المذهب الفقهي (لحساب وقت العصر) — متعلّم تلقائيًا حسب الدولة -->
       <section class="onb-step hidden" data-onb-step="madhab">
         <div class="onb-step-head">
-          <span class="onb-step-icon" aria-hidden="true">🕌</span>
+          <span class="onb-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-mosque"></use></svg></span>
           <h3 class="onb-step-title">المذهب الفقهي</h3>
-          <p class="onb-step-sub">لحساب وقت صلاة العصر</p>
+          <p class="onb-step-sub">يؤثر الاختيار على وقت صلاة العصر فقط، ويمكنك تغييره لاحقًا.</p>
         </div>
         <div class="ap-card onb-madhab-card">
           <div class="segmented-control prayer-ap-segmented prayer-ap-segmented-wrap" id="onb-madhab-control">
@@ -314,8 +316,8 @@
       <section class="onb-step hidden" data-onb-step="notif">
         <div class="onb-step-head">
           <span class="onb-step-icon" aria-hidden="true"><svg><use href="#icon-bell"></use></svg></span>
-          <h3 class="onb-step-title">تنبيهات الصلاة</h3>
-          <p class="onb-step-sub">اسمح بالإشعارات لتلقّي تنبيهات الأذان والأذكار في أوقاتها</p>
+          <h3 class="onb-step-title">التنبيهات على راحتك</h3>
+          <p class="onb-step-sub">فعّل الإشعارات لو تحب توصلك تنبيهات الصلاة والأذكار. تقدر تكمل من غيرها.</p>
         </div>
         <div class="ap-card onb-permit-card" id="onb-notif-card">
           <p class="onb-permit-status" id="onb-notif-status">الإشعارات معطّلة</p>
@@ -323,27 +325,13 @@
         </div>
       </section>
 
-      <!-- خطوة ٦: تعطيل تحسين البطارية -->
-      <section class="onb-step hidden" data-onb-step="battery">
-        <div class="onb-step-head">
-          <span class="onb-step-icon" aria-hidden="true">🔋</span>
-          <h3 class="onb-step-title">تعطيل تحسين البطارية</h3>
-          <p class="onb-step-sub">لضمان وصول إشعارات الأذان في الوقت المحدد بدون تأخير من النظام</p>
-        </div>
-        <div class="ap-card onb-permit-card" id="onb-battery-card">
-          <p class="onb-permit-status" id="onb-battery-status">تحسين البطارية مفعّل</p>
-          <button type="button" id="onb-btn-allow-battery" class="onb-permit-btn">تعطيل تحسين البطارية</button>
-        </div>
-      </section>
-
     </div>
 
     <div class="permissions-footer">
-      <div class="onb-nav-row" id="onb-nav-row" hidden>
+      <div class="onb-nav-row" id="onb-nav-row">
         <button id="onb-btn-back" class="onb-back-btn" hidden>رجوع</button>
-        <button id="onb-btn-next" class="permissions-primary-btn">التالي</button>
+        <button id="onb-btn-next" class="permissions-primary-btn" data-i18n="perm.continue">متابعة</button>
       </div>
-      <button id="btn-permissions-continue" class="permissions-primary-btn" data-i18n="perm.continue">متابعة</button>
       <button id="btn-permissions-skip" class="permissions-skip-btn" data-i18n="perm.later">تخطي الآن</button>
     </div>
   </div>
