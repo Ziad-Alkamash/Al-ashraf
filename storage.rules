@@ -1,0 +1,9 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Community uploads are validated and written by the server.
+    match /community/{path=**} { allow read, write: if false; }
+    // Other paths are denied until explicitly configured by the project owner.
+    match /{path=**} { allow read, write: if false; }
+  }
+}

@@ -1814,6 +1814,8 @@
           openQuranGuidePage('topics');
         } else if (action === 'memorization-mode') {
           openMemorizationModeOverlay();
+        } else if (action === 'community') {
+          if (window.openIslamicCommunity) window.openIslamicCommunity();
         } else if (action === 'tasmee') {
           openTasmeeOverlay();
         } else if (action === 'qadaa') {

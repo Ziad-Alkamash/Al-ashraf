@@ -8,6 +8,7 @@ android/app/google-services.json
 
 # Build outputs and local release artifacts
 node_modules/
+functions/node_modules/
 android/.gradle/
 android/build/
 android/app/build/
@@ -19,6 +20,7 @@ work/
 
 # Firebase local state
 .firebase/
+*-debug.log
 
 # Common local editor files
 .idea/

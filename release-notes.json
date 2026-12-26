@@ -1,31 +1,31 @@
 {
   "ar": [
-    "تصميم جديد للإعداد الأول مع خطوات واضحة للموقع والمواقيت والمذهب والتنبيهات.",
-    "إصلاح تحميل نص الآيات للتسميع الصوتي باستخدام نصوص محلية."
-  ],
-  "fa": [
-    "طراحی تازه راه‌اندازی اولیه با مراحل روشن برای موقعیت، اوقات و اعلان‌ها."
+    "إطلاق المجتمع الإسلامي للمنشورات والتعليقات والمتابعة والمشاركة.",
+    "ملفات شخصية وإشعارات وحفظ المنشورات مع أدوات الإبلاغ والإدارة."
   ],
   "en": [
-    "Redesigned first setup with clearer location, prayer times, school and notification steps.",
-    "Recitation verse text is now bundled locally."
+    "New Islamic Community with posts, comments, following and sharing.",
+    "Profiles, notifications, bookmarks and moderation tools."
+  ],
+  "fa": [
+    "جامعه اسلامی با پست، دیدگاه و دنبال کردن."
   ],
   "fr": [
-    "Nouvelle configuration initiale pour la position, les horaires, le rite et les notifications."
+    "Nouvelle communauté islamique avec publications, commentaires et suivi."
   ],
   "tr": [
-    "Konum, namaz vakitleri, mezhep ve bildirimler için yeni ilk kurulum."
+    "Gönderi, yorum ve takip özellikleriyle yeni İslami topluluk."
   ],
   "ur": [
-    "مقام، نماز کے اوقات، مسلک اور اطلاعات کے لیے ابتدائی سیٹ اپ کا نیا ڈیزائن۔"
+    "پوسٹس، تبصروں اور فالو کے ساتھ نئی اسلامی کمیونٹی۔"
   ],
   "id": [
-    "Tampilan awal baru untuk lokasi, waktu salat, mazhab, dan notifikasi."
+    "Komunitas Islam baru dengan postingan, komentar dan mengikuti akun."
   ],
   "ru": [
-    "Обновлена начальная настройка места, времени молитв, мазхаба и уведомлений."
+    "Новое исламское сообщество с публикациями, комментариями и подписками."
   ],
   "es": [
-    "Nueva configuración inicial de ubicación, horarios, escuela y notificaciones."
+    "Nueva comunidad islámica con publicaciones, comentarios y seguimiento."
   ]
 }

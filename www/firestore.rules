@@ -120,5 +120,12 @@ service cloud.firestore {
       allow create, update, delete: if request.auth != null && request.auth.uid == uid;
     }
 
+    // Community data is accessed only through the authenticated Cloud Function.
+    // Admin SDK operations bypass these rules. Clients cannot forge counters,
+    // notifications, moderation decisions, or another user's content.
+    match /{collection}/{document} {
+      allow read, write: if false;
+    }
+
   }
 }

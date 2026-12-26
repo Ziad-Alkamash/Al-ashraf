@@ -1,0 +1,21 @@
+#community-overlay { z-index: 250; background: var(--ap-bg, #f6f5ef); }
+#community-overlay .community-shell { width: min(100%, 760px); margin-inline: auto; background: var(--ap-bg, #f6f5ef) !important; color: var(--ap-ink, #232c24); }
+#community-overlay .community-header, #community-overlay .community-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; flex: 0 0 auto; border-bottom: 1px solid var(--ap-line, #ddd); }
+#community-overlay button { cursor: pointer; font: inherit; color: inherit; }
+#community-overlay .community-header button, #community-overlay .community-nav button, #community-overlay .c-chip, #community-overlay .c-actions button { border: 1px solid var(--ap-line, #ddd); border-radius: 14px; padding: 9px 12px; background: var(--ap-card, #fff); }
+#community-overlay .community-nav { border-top: 1px solid var(--ap-line, #ddd); border-bottom: 0; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+#community-overlay .community-nav button { flex: 1; font-size: 12px; padding: 10px 3px; }
+#community-overlay .community-content { overflow: auto; flex: 1; min-height: 0; padding: 16px; }
+#community-overlay .c-hero { border-radius: 23px; padding: 22px; color: #fff; background: linear-gradient(135deg,#153d30,#456348); margin-bottom: 14px; }
+#community-overlay h2, #community-overlay h3, #community-overlay p { margin: 0 0 9px; }
+#community-overlay .c-card { padding: 15px; margin: 12px 0; border: 1px solid var(--ap-line, #ddd); border-radius: 20px; background: var(--ap-card, #fff); box-shadow: 0 4px 16px #00000008; overflow-wrap: anywhere; }
+#community-overlay .c-row, #community-overlay .c-actions, #community-overlay .c-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+#community-overlay .c-filters { margin: 12px 0; }
+#community-overlay .c-primary, #community-overlay .c-chip.active { background: #31533e !important; color: white !important; border: 0; border-radius: 14px; padding: 11px 16px; }
+#community-overlay .c-avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; background: #79916a; color: white; display: grid; place-items: center; }
+#community-overlay .c-muted { opacity: .72; font-size: 12px; }
+#community-overlay .c-photo { width: 100%; max-height: 400px; object-fit: contain; border-radius: 15px; margin: 8px 0; }
+#community-overlay input, #community-overlay textarea, #community-overlay select { width: 100%; padding: 12px; margin: 6px 0; border: 1px solid var(--ap-line,#ccc); border-radius: 13px; font: inherit; color: var(--ap-ink,#222); background: var(--ap-card,#fff); }
+#community-overlay textarea { min-height: 110px; resize: vertical; }
+#community-overlay .c-error { color: #bd4242; padding: 8px; }
+#community-overlay .c-link { background: none; border: 0; color: var(--ap-olive,#456348); font-weight: 700; }
