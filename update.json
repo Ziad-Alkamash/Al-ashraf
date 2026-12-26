@@ -1,42 +1,45 @@
 {
   "enabled": true,
-  "versionName": "5.5.61",
-  "versionCode": 88,
+  "versionName": "5.5.62",
+  "versionCode": 94,
   "minimumVersionCode": 13,
-  "releaseDate": "2026-12-24",
-  "tagName": "v5.5.61",
+  "releaseDate": "2026-12-26",
+  "tagName": "v5.5.62",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "a8a36f742d3900cb2e31d3eaf665707ea32e1c7c78a6acf9ade3d5b28a7198d7",
+  "sha256": "3f1abcd6a0ab44b2c40655a7e44d482e11a3c18225b2206db415f43c6d072ec3",
   "releaseNotes": [
-    "إصلاح فحص التحديث حتى يصل الإصدار الجديد للأجهزة."
+    "تصميم جديد للإعداد الأول مع خطوات واضحة للموقع والمواقيت والمذهب والتنبيهات.",
+    "إصلاح تحميل نص الآيات للتسميع الصوتي باستخدام نصوص محلية."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "إصلاح فحص التحديث حتى يصل الإصدار الجديد للأجهزة."
+      "تصميم جديد للإعداد الأول مع خطوات واضحة للموقع والمواقيت والمذهب والتنبيهات.",
+      "إصلاح تحميل نص الآيات للتسميع الصوتي باستخدام نصوص محلية."
     ],
     "fa": [
-      "رفع مشکل بررسی به‌روزرسانی برای دریافت نسخهٔ جدید."
+      "طراحی تازه راه‌اندازی اولیه با مراحل روشن برای موقعیت، اوقات و اعلان‌ها."
     ],
     "en": [
-      "Fixed update checks so new releases reach installed devices."
+      "Redesigned first setup with clearer location, prayer times, school and notification steps.",
+      "Recitation verse text is now bundled locally."
     ],
     "fr": [
-      "Correction de la recherche de mises à jour pour recevoir les nouvelles versions."
+      "Nouvelle configuration initiale pour la position, les horaires, le rite et les notifications."
     ],
     "tr": [
-      "Yeni sürümlerin cihazlara ulaşması için güncelleme denetimi düzeltildi."
+      "Konum, namaz vakitleri, mezhep ve bildirimler için yeni ilk kurulum."
     ],
     "ur": [
-      "نئے ورژن آلات تک پہنچانے کے لیے اپ ڈیٹ چیک درست کیا گیا۔"
+      "مقام، نماز کے اوقات، مسلک اور اطلاعات کے لیے ابتدائی سیٹ اپ کا نیا ڈیزائن۔"
     ],
     "id": [
-      "Pemeriksaan pembaruan diperbaiki agar versi baru sampai ke perangkat."
+      "Tampilan awal baru untuk lokasi, waktu salat, mazhab, dan notifikasi."
     ],
     "ru": [
-      "Исправлена проверка обновлений, чтобы новые версии доходили до устройств."
+      "Обновлена начальная настройка места, времени молитв, мазхаба и уведомлений."
     ],
     "es": [
-      "Se corrigió la comprobación de actualizaciones para que lleguen las nuevas versiones."
+      "Nueva configuración inicial de ubicación, horarios, escuela y notificaciones."
     ]
   }
 }
