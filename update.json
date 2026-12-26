@@ -1,45 +1,45 @@
 {
   "enabled": true,
-  "versionName": "5.5.62",
-  "versionCode": 94,
+  "versionName": "5.5.63",
+  "versionCode": 95,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-26",
-  "tagName": "v5.5.62",
+  "tagName": "v5.5.63",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "3f1abcd6a0ab44b2c40655a7e44d482e11a3c18225b2206db415f43c6d072ec3",
+  "sha256": "a10dfacec4b30b1510c07a79bf3e9ac82e68fb709d0814517bab2473faff9ad4",
   "releaseNotes": [
-    "تصميم جديد للإعداد الأول مع خطوات واضحة للموقع والمواقيت والمذهب والتنبيهات.",
-    "إصلاح تحميل نص الآيات للتسميع الصوتي باستخدام نصوص محلية."
+    "إطلاق المجتمع الإسلامي للمنشورات والتعليقات والمتابعة والمشاركة.",
+    "ملفات شخصية وإشعارات وحفظ المنشورات مع أدوات الإبلاغ والإدارة."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تصميم جديد للإعداد الأول مع خطوات واضحة للموقع والمواقيت والمذهب والتنبيهات.",
-      "إصلاح تحميل نص الآيات للتسميع الصوتي باستخدام نصوص محلية."
-    ],
-    "fa": [
-      "طراحی تازه راه‌اندازی اولیه با مراحل روشن برای موقعیت، اوقات و اعلان‌ها."
+      "إطلاق المجتمع الإسلامي للمنشورات والتعليقات والمتابعة والمشاركة.",
+      "ملفات شخصية وإشعارات وحفظ المنشورات مع أدوات الإبلاغ والإدارة."
     ],
     "en": [
-      "Redesigned first setup with clearer location, prayer times, school and notification steps.",
-      "Recitation verse text is now bundled locally."
+      "New Islamic Community with posts, comments, following and sharing.",
+      "Profiles, notifications, bookmarks and moderation tools."
+    ],
+    "fa": [
+      "جامعه اسلامی با پست، دیدگاه و دنبال کردن."
     ],
     "fr": [
-      "Nouvelle configuration initiale pour la position, les horaires, le rite et les notifications."
+      "Nouvelle communauté islamique avec publications, commentaires et suivi."
     ],
     "tr": [
-      "Konum, namaz vakitleri, mezhep ve bildirimler için yeni ilk kurulum."
+      "Gönderi, yorum ve takip özellikleriyle yeni İslami topluluk."
     ],
     "ur": [
-      "مقام، نماز کے اوقات، مسلک اور اطلاعات کے لیے ابتدائی سیٹ اپ کا نیا ڈیزائن۔"
+      "پوسٹس، تبصروں اور فالو کے ساتھ نئی اسلامی کمیونٹی۔"
     ],
     "id": [
-      "Tampilan awal baru untuk lokasi, waktu salat, mazhab, dan notifikasi."
+      "Komunitas Islam baru dengan postingan, komentar dan mengikuti akun."
     ],
     "ru": [
-      "Обновлена начальная настройка места, времени молитв, мазхаба и уведомлений."
+      "Новое исламское сообщество с публикациями, комментариями и подписками."
     ],
     "es": [
-      "Nueva configuración inicial de ubicación, horarios, escuela y notificaciones."
+      "Nueva comunidad islámica con publicaciones, comentarios y seguimiento."
     ]
   }
 }
