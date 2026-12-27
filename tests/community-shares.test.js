@@ -13,9 +13,10 @@ test('old shares expand the original content and deduplicate reads', async () =>
   assert.deepEqual(calls,['x']);
 });
 
-test('deleted originals and cycles are safe', async () => {
+test('deleted originals and share cycles are safe without nested share chains', async () => {
   const { hydratePostShares } = await import('../tools/community-shared-previews.mjs');
   const [missing,cycle]=await hydratePostShares([{id:'a',sharedPost:{id:'missing'}},{id:'b',sharedPost:{id:'x'}}],async id=>id==='x'?{id:'x',content:'text',sharedPost:{id:'b'}}:null);
   assert.equal(missing.sharedPost.unavailable,true);
-  assert.equal(cycle.sharedPost.sharedPost.unavailable,true);
+  assert.equal(cycle.sharedPost.unavailable,true);
+  assert.equal(cycle.sharedPost.sharedPost,undefined);
 });
