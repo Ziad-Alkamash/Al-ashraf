@@ -67,13 +67,13 @@ const notifyMentions = async (text,postId='',commentId='') => {
   const names=[...new Set([...String(text||'').matchAll(/@([a-z0-9_]{3,24})/gi)].map(m=>m[1].toLowerCase()))].slice(0,10);
   for(const name of names){const record=await read('Names',name).catch(()=>null);if(record?.uid&&record.uid!==uid()) await notify(record.uid,'mention',postId,commentId).catch(()=>{});}
 };
-const recordShare = async postId => {
+const recordShare = async (postId,sharePostId='') => {
   if(typeof postId!=='string'||!postId) return false;
   const post=await read('Posts',postId);
   if(!post||post.uid===uid()) return false;
-  try { await setDoc(ref('ShareEvents',pair(uid(),postId)),{uid:uid(),postId,createdAt:stamp()}); }
+  try { await setDoc(ref('ShareEvents',pair(uid(),postId)),{uid:uid(),postId,sharePostId,createdAt:stamp()}); }
   catch (_) { return false; }
-  await notify(post.uid,'share',postId).catch(()=>{});
+  await notify(post.uid,'share',postId,sharePostId).catch(()=>{});
   return true;
 };
 async function decorate(p) {
@@ -170,7 +170,7 @@ async function api(action,b={}) {
     const tags=Array.isArray(b.tags)?[...new Set(b.tags.filter(t=>allowedTags.includes(t)))].slice(0,5):[];
     const fields={content,category:categories.includes(b.category)?b.category:'advice',reference:String(b.reference||'').slice(0,300),tags,image:'',imagePath:'',updatedAt:stamp()};
     if(action==='postEdit') { await updateDoc(ref('Posts',b.id),fields); await notifyMentions(content,b.id); return {id:b.id}; }
-    const n=id(); await setDoc(ref('Posts',n),{...fields,audience:'public',uid:u,name:me.name,username:me.username,avatar:me.avatar||'',createdAt:stamp(),likes:0,comments:0,sharedPost,...(b.khatma?{khatma:{id:b.khatma.id,title:String(b.khatma.title).slice(0,79),code:String(b.khatma.inviteCode).slice(0,32)}}:{})}); await notifyMentions(content,n); if(originalPost) await recordShare(originalPost.id); return {id:n};
+    const n=id(); await setDoc(ref('Posts',n),{...fields,audience:'public',uid:u,name:me.name,username:me.username,avatar:me.avatar||'',createdAt:stamp(),likes:0,comments:0,sharedPost,...(b.khatma?{khatma:{id:b.khatma.id,title:String(b.khatma.title).slice(0,79),code:String(b.khatma.inviteCode).slice(0,32)}}:{})}); await notifyMentions(content,n); if(originalPost) await recordShare(originalPost.id,n); return {id:n};
   }
   if(action==='postDelete') { await deleteDoc(ref('Posts',b.id)); return true; }
   if(action==='postGet') {const p=await read('Posts',b.id); if(!p) throw new Error('المنشور غير موجود'); return (await decoratePosts([p]))[0];}
@@ -245,12 +245,21 @@ async function api(action,b={}) {
     if(enabled&&action==='follow') await notify(target,'follow').catch(()=>{});
     return true;
   }
-  if(action==='comments') return list('Comments',where('postId','==',b.id),orderBy('createdAt','asc'),limit(100));
+  if(action==='comments') {const comments=await list('Comments',where('postId','==',b.id),orderBy('createdAt','asc'),limit(100));return Promise.all(comments.map(async c=>({ ...c, likes:Number(c.likes)||0, liked:!!(await read('CommentLikes',pair(u,c.id)).catch(()=>null)) })));}
+  if(action==='commentLike') {
+    const target=b.id,comment=await read('Comments',target);if(!comment)throw new Error('التعليق غير موجود');
+    const edge=ref('CommentLikes',pair(u,target)),old=await getDoc(edge),enabled=b.enabled===true;
+    if(old.exists()===enabled)return {liked:enabled,likes:Number(comment.likes)||0};
+    const batch=writeBatch(db);if(enabled)batch.set(edge,{uid:u,target,postId:comment.postId,createdAt:stamp()});else batch.delete(edge);
+    batch.update(ref('Comments',target),{likes:increment(enabled?1:-1)});await batch.commit();
+    const likes=Math.max(0,(Number(comment.likes)||0)+(enabled?1:-1));if(enabled)await notify(comment.uid,'commentLike',comment.postId,target).catch(()=>{});
+    return {liked:enabled,likes};
+  }
   if(action==='commentSave') {
     const content=String(b.content||'').trim(); if(!content||content.length>1500) throw new Error('تعليق غير صالح');
     const n=b.id||id(); if(b.id) {await updateDoc(ref('Comments',n),{content,updatedAt:stamp()}); return {id:n};}
     const p=await read('Posts',b.postId); if(!p) throw new Error('المنشور غير موجود');
-    await setDoc(ref('Comments',n),{uid:u,name:me.name,postId:b.postId,parentId:b.parentId||'',content,createdAt:stamp()});
+    await setDoc(ref('Comments',n),{uid:u,name:me.name,postId:b.postId,parentId:b.parentId||'',content,likes:0,createdAt:stamp()});
     await notify(p.uid,'comment',b.postId,n).catch(()=>{});
     await notifyMentions(content,b.postId,n);
     if(b.parentId) {const parent=await read('Comments',b.parentId); if(parent&&parent.uid!==p.uid) await notify(parent.uid,'reply',b.postId,n).catch(()=>{});}
@@ -259,7 +268,9 @@ async function api(action,b={}) {
   if(action==='commentDelete') { await deleteDoc(ref('Comments',b.id)); return true; }
   if(action==='notifications' || action==='unreadNotifications') {
     if(action==='unreadNotifications') return (await list('Notifications',where('uid','==',u),where('read','==',false),limit(1))).length>0;
-    const listItems=await list('Notifications',where('uid','==',u),orderBy('createdAt','desc'),limit(50));
+    let listItems=await list('Notifications',where('uid','==',u),orderBy('createdAt','desc'),limit(50));
+    await Promise.all(listItems.filter(n=>!n.read).map(n=>updateDoc(ref('Notifications',n.id),{read:true}).catch(()=>{})));
+    listItems=listItems.map(n=>({...n,read:true}));
     const actors=[...new Set(listItems.map(n=>n.actor).filter(Boolean))], names=new Map();
     for(let i=0;i<actors.length;i+=12) {
       const batch=actors.slice(i,i+12), profiles=await Promise.all(batch.map(a=>read('Profiles',a).catch(()=>null)));
@@ -289,6 +300,7 @@ async function api(action,b={}) {
 }
 window.CommunityFirebase = {
   ready:()=>auth.authStateReady(), signedIn:()=>!!sessionAuth.currentUser,
+  currentUid:()=>auth.currentUser?.uid||'',
   authenticate:async (email,password,register)=>{
     const result=await (register?createUserWithEmailAndPassword(auth,email,password):signInWithEmailAndPassword(auth,email,password));
     if(register) { auth.languageCode='ar'; await sendEmailVerification(result.user); }

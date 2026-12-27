@@ -6,8 +6,60 @@
   const modes = { recommended:'لك', latest:'الأحدث', popular:'الأكثر تفاعلًا', following:'أتابعهم' };
   const tagOptions=['تدبر','حديث','سؤال','ختمة','ذكر','فائدة','تذكير'];
   const hiddenPrefKey=uid=>'ashraf:community-hidden:'+uid, draftKey=uid=>'ashraf:community-draft:'+uid;
-  const expandedPosts=new Set(); let hiddenCategories=new Set(), quietReading=false;
+  const expandedPosts=new Set(), expandedReplyThreads=new Set(); let hiddenCategories=new Set(), quietReading=false;
   function loadCommunityPrefs(){try{hiddenCategories=new Set(JSON.parse(localStorage.getItem(hiddenPrefKey(me.uid))||'[]'));}catch(_){hiddenCategories=new Set();}}
+  const communityLangKey='ashraf:community-language';
+  const languageNames={ar:'العربية',fa:'فارسی',en:'English',fr:'Français',tr:'Türkçe',ur:'اردو',id:'Bahasa Indonesia',ru:'Русский',es:'Español'};
+  function communityLanguage(){try{return localStorage.getItem(communityLangKey)||window.appI18n?.getSavedLang?.()||'ar';}catch(_){return window.appI18n?.getSavedLang?.()||'ar';}}
+  function communityIsRTL(lang=communityLanguage()){return ['ar','fa','ur'].includes(lang);}
+  const communityCopy={
+    en:{'مجتمع الأشرف':'Al-Ashraf Community','مساحة المجتمع':'Community','تواصل وشارك الفوائد والختمات.':'Connect and share reflections and reading goals.','شارك ما تود قوله…':'Share what is on your mind…','التصنيف':'Category','كل التصنيفات':'All categories','الأنسب لك':'For you','الأحدث':'Recent','الأكثر تفاعلًا':'Popular','أتابعهم':'Following','المحفوظات':'Saved','منشورات الحساب':'Posts','الإشعارات':'Notifications','آخر التفاعلات مع حسابك':'Recent activity on your account','لا توجد إشعارات بعد':'No notifications yet','ستظهر تفاعلات المجتمع هنا.':'Community activity will appear here.','أعجب بمنشورك':'liked your post','علّق على منشورك':'commented on your post','أعجب بتعليقك':'liked your comment','شارك منشورك':'shared your post','رد على تعليقك':'replied to your comment','بدأ متابعتك':'started following you','أشار إليك في منشور أو تعليق':'mentioned you in a post or comment','خيارات المنشور':'Post options','إدارة المنشور ومشاركته':'Manage and share this post','مشاركة المنشور':'Share post','اختار طريقة المشاركة':'Choose how to share','إعادة النشر داخل المجتمع':'Repost in community','مشاركة خارج التطبيق':'Share outside the app','نسخ الرابط':'Copy link','تعديل المنشور':'Edit post','حذف المنشور':'Delete post','تثبيت الختمة على ملفي':'Pin khatma to profile','إبلاغ عن المنشور':'Report post','حظر صاحب المنشور':'Block author','التعليقات':'Comments','كن أول من يعلّق.':'Be the first to comment.','رد':'Reply','إخفاء الردود':'Hide replies','عرض الردود':'Show replies','رد على':'Replying to','اكتب تعليقًا…':'Write a comment…','نشر التعليق':'Post comment','إلغاء':'Cancel','تعديل':'Edit','حذف':'Delete','إبلاغ':'Report','الإعدادات':'Settings','إعدادات المجتمع':'Community settings','إدارة حسابك وتفضيلات مجتمع الأشرف':'Manage your account and community preferences','الحساب':'Account','الملف الشخصي':'Profile','الاسم واسم المستخدم والنبذة':'Name, username, and bio','ربط حساب الختمات':'Link khatma account','مشاركة ختمة':'Share a khatma','تفضيلات الخلاصة':'Feed preferences','الخصوصية والإدارة':'Privacy and moderation','تسجيل الخروج':'Sign out','حفظ':'Save','حفظ التغييرات':'Save changes','إنشاء حساب':'Create account','تسجيل الدخول':'Sign in','البريد الإلكتروني':'Email','كلمة المرور':'Password','المتابعة باستخدام Google':'Continue with Google','تحقق من بريدك الإلكتروني':'Verify your email','تحديث حالة التحقق':'Refresh verification status','إعادة إرسال رسالة التحقق':'Resend verification email','تحديث':'Refresh','كل شيء جاهز':'All set','إنهاء القراءة الهادئة':'Exit quiet reading','قراءة هادئة':'Quiet reading','عرض المزيد':'Read more','عرض أقل':'Show less','جارٍ تحميل المنشورات…':'Loading posts…','تحميل المزيد':'Load more','لا توجد منشورات هنا بعد':'No posts here yet','يمكنك بدء الحوار بمنشور جديد.':'Start the conversation with a post.','إنشاء منشور':'Create post','التصنيف':'Category','التصنيفات':'Categories','التصنيفات المخفية':'Hidden categories','إخفاء تصنيفات من الخلاصة':'Hide categories from feed','تفضيل محفوظ على هذا الجهاز، ويمكن تغييره في أي وقت.':'Saved on this device. You can change it anytime.','مستخدم المجتمع':'Community member','ربط Google بالحساب':'Link Google account','Google مرتبط بالحساب':'Google linked to account','دخول أسرع بدون انتظار رسالة تحقق':'Sign in faster without waiting for an email','تعديل الحساب':'Edit account','المتابعون':'Followers','يتابع':'Following','النشر':'Post','نشر':'Publish','إلغاء':'Cancel','الرد على':'Reply to','إخفاء الردود':'Hide replies','تم نسخ رابط المنشور':'Post link copied','تعذّر نسخ الرابط':'Could not copy link','تمت مشاركة المنشور':'Post shared','أنت غير متصل. هذه منشورات محفوظة من زيارتك السابقة.':'You are offline. Showing posts saved from your last visit.','التعليقات والنشر يتطلبان اتصالًا':'Commenting and posting require a connection.'},
+    fr:{'مجتمع الأشرف':'Communauté Al-Ashraf','مساحة المجتمع':'Communauté','التصنيف':'Catégorie','كل التصنيفات':'Toutes les catégories','الأحدث':'Récentes','الأكثر تفاعلًا':'Populaires','أتابعهم':'Abonnements','المحفوظات':'Enregistrés','الإشعارات':'Notifications','خيارات المنشور':'Options de publication','مشاركة المنشور':'Partager la publication','إعادة النشر داخل المجتمع':'Republier dans la communauté','مشاركة خارج التطبيق':'Partager ailleurs','نسخ الرابط':'Copier le lien','تعديل المنشور':'Modifier la publication','حذف المنشور':'Supprimer la publication','إبلاغ عن المنشور':'Signaler la publication','حظر صاحب المنشور':'Bloquer l’auteur','التعليقات':'Commentaires','رد':'Répondre','إخفاء الردود':'Masquer les réponses','الإعدادات':'Paramètres','تسجيل الخروج':'Se déconnecter','إنشاء حساب':'Créer un compte','تسجيل الدخول':'Se connecter','البريد الإلكتروني':'E-mail','كلمة المرور':'Mot de passe','حفظ':'Enregistrer','نشر':'Publier','إلغاء':'Annuler'},
+    tr:{'مجتمع الأشرف':'Al-Ashraf Topluluğu','مساحة المجتمع':'Topluluk','التصنيف':'Kategori','كل التصنيفات':'Tüm kategoriler','الأحدث':'En yeni','الأكثر تفاعلًا':'Popüler','أتابعهم':'Takip ettiklerim','المحفوظات':'Kaydedilenler','الإشعارات':'Bildirimler','خيارات المنشور':'Gönderi seçenekleri','مشاركة المنشور':'Gönderiyi paylaş','إعادة النشر داخل المجتمع':'Toplulukta yeniden paylaş','مشاركة خارج التطبيق':'Uygulama dışında paylaş','نسخ الرابط':'Bağlantıyı kopyala','تعديل المنشور':'Gönderiyi düzenle','حذف المنشور':'Gönderiyi sil','إبلاغ عن المنشور':'Gönderiyi bildir','حظر صاحب المنشور':'Yazarı engelle','التعليقات':'Yorumlar','رد':'Yanıtla','إخفاء الردود':'Yanıtları gizle','الإعدادات':'Ayarlar','تسجيل الخروج':'Çıkış yap','إنشاء حساب':'Hesap oluştur','تسجيل الدخول':'Giriş yap','البريد الإلكتروني':'E-posta','كلمة المرور':'Şifre','حفظ':'Kaydet','نشر':'Yayınla','إلغاء':'İptal'},
+    es:{'مجتمع الأشرف':'Comunidad Al-Ashraf','مساحة المجتمع':'Comunidad','التصنيف':'Categoría','كل التصنيفات':'Todas las categorías','الأحدث':'Recientes','الأكثر تفاعلًا':'Popular','أتابعهم':'Siguiendo','المحفوظات':'Guardados','الإشعارات':'Notificaciones','خيارات المنشور':'Opciones de publicación','مشاركة المنشور':'Compartir publicación','إعادة النشر داخل المجتمع':'Compartir en la comunidad','مشاركة خارج التطبيق':'Compartir fuera de la app','نسخ الرابط':'Copiar enlace','تعديل المنشور':'Editar publicación','حذف المنشور':'Eliminar publicación','إبلاغ عن المنشور':'Reportar publicación','حظر صاحب المنشور':'Bloquear autor','التعليقات':'Comentarios','رد':'Responder','إخفاء الردود':'Ocultar respuestas','الإعدادات':'Ajustes','تسجيل الخروج':'Cerrar sesión','إنشاء حساب':'Crear cuenta','تسجيل الدخول':'Iniciar sesión','البريد الإلكتروني':'Correo electrónico','كلمة المرور':'Contraseña','حفظ':'Guardar','نشر':'Publicar','إلغاء':'Cancelar'},
+    id:{'مجتمع الأشرف':'Komunitas Al-Ashraf','مساحة المجتمع':'Komunitas','التصنيف':'Kategori','كل التصنيفات':'Semua kategori','الأحدث':'Terbaru','الأكثر تفاعلًا':'Populer','أتابعهم':'Mengikuti','المحفوظات':'Tersimpan','الإشعارات':'Notifikasi','خيارات المنشور':'Opsi postingan','مشاركة المنشور':'Bagikan postingan','إعادة النشر داخل المجتمع':'Bagikan ulang di komunitas','مشاركة خارج التطبيق':'Bagikan ke aplikasi lain','نسخ الرابط':'Salin tautan','تعديل المنشور':'Edit postingan','حذف المنشور':'Hapus postingan','إبلاغ عن المنشور':'Laporkan postingan','حظر صاحب المنشور':'Blokir penulis','التعليقات':'Komentar','رد':'Balas','إخفاء الردود':'Sembunyikan balasan','الإعدادات':'Pengaturan','تسجيل الخروج':'Keluar','إنشاء حساب':'Buat akun','تسجيل الدخول':'Masuk','البريد الإلكتروني':'Email','كلمة المرور':'Kata sandi','حفظ':'Simpan','نشر':'Posting','إلغاء':'Batal'},
+    ru:{'مجتمع الأشرف':'Сообщество Аль-Ашраф','مساحة المجتمع':'Сообщество','التصنيف':'Категория','كل التصنيفات':'Все категории','الأحدث':'Новые','الأكثر تفاعلًا':'Популярные','أتابعهم':'Подписки','المحفوظات':'Сохранённое','الإشعارات':'Уведомления','خيارات المنشور':'Параметры публикации','مشاركة المنشور':'Поделиться публикацией','إعادة النشر داخل المجتمع':'Поделиться в сообществе','مشاركة خارج التطبيق':'Поделиться вне приложения','نسخ الرابط':'Скопировать ссылку','تعديل المنشور':'Изменить публикацию','حذف المنشور':'Удалить публикацию','إبلاغ عن المنشور':'Пожаловаться на публикацию','حظر صاحب المنشور':'Заблокировать автора','التعليقات':'Комментарии','رد':'Ответить','إخفاء الردود':'Скрыть ответы','الإعدادات':'Настройки','تسجيل الخروج':'Выйти','إنشاء حساب':'Создать аккаунт','تسجيل الدخول':'Войти','البريد الإلكتروني':'Электронная почта','كلمة المرور':'Пароль','حفظ':'Сохранить','نشر':'Опубликовать','إلغاء':'Отмена'},
+    fa:{'مجتمع الأشرف':'جامعه‌ٔ الاشرف','مساحة المجتمع':'جامعه','التصنيف':'دسته‌بندی','كل التصنيفات':'همه دسته‌بندی‌ها','الأحدث':'جدیدترین','الأكثر تفاعلًا':'محبوب','أتابعهم':'دنبال‌شده‌ها','المحفوظات':'ذخیره‌شده‌ها','الإشعارات':'اعلان‌ها','خيارات المنشور':'گزینه‌های پست','مشاركة المنشور':'اشتراک‌گذاری پست','إعادة النشر داخل المجتمع':'بازنشر در جامعه','مشاركة خارج التطبيق':'اشتراک‌گذاری بیرون برنامه','نسخ الرابط':'کپی پیوند','تعديل المنشور':'ویرایش پست','حذف المنشور':'حذف پست','إبلاغ عن المنشور':'گزارش پست','حظر صاحب المنشور':'مسدودکردن نویسنده','التعليقات':'دیدگاه‌ها','رد':'پاسخ','إخفاء الردود':'پنهان‌کردن پاسخ‌ها','الإعدادات':'تنظیمات','تسجيل الخروج':'خروج','إنشاء حساب':'ساخت حساب','تسجيل الدخول':'ورود','البريد الإلكتروني':'ایمیل','كلمة المرور':'گذرواژه','حفظ':'ذخیره','نشر':'انتشار','إلغاء':'لغو'},
+    ur:{'مجتمع الأشرف':'الاشرف کمیونٹی','مساحة المجتمع':'کمیونٹی','التصنيف':'زمرہ','كل التصنيفات':'تمام زمرے','الأحدث':'تازہ ترین','الأكثر تفاعلًا':'مقبول','أتابعهم':'فالو کر رہے ہیں','المحفوظات':'محفوظ شدہ','الإشعارات':'اطلاعات','خيارات المنشور':'پوسٹ کے اختیارات','مشاركة المنشور':'پوسٹ شیئر کریں','إعادة النشر داخل المجتمع':'کمیونٹی میں دوبارہ شیئر','مشاركة خارج التطبيق':'ایپ سے باہر شیئر','نسخ الرابط':'لنک کاپی کریں','تعديل المنشور':'پوسٹ میں ترمیم','حذف المنشور':'پوسٹ حذف کریں','إبلاغ عن المنشور':'پوسٹ رپورٹ کریں','حظر صاحب المنشور':'مصنف کو بلاک کریں','التعليقات':'تبصرے','رد':'جواب','إخفاء الردود':'جوابات چھپائیں','الإعدادات':'ترتیبات','تسجيل الخروج':'لاگ آؤٹ','إنشاء حساب':'اکاؤنٹ بنائیں','تسجيل الدخول':'سائن ان','البريد الإلكتروني':'ای میل','كلمة المرور':'پاس ورڈ','حفظ':'محفوظ کریں','نشر':'پوسٹ کریں','إلغاء':'منسوخ'},
+  };
+  const sharedCommunityPhrases={
+    en:{'تواصل وشارك الفوائد والختمات.':'Connect and share benefits and khatmas.','الاسم واسم المستخدم والنبذة':'Name, username, and bio','إدارة حسابك وتفضيلات مجتمع الأشرف':'Manage your Al-Ashraf Community account and preferences','الحساب':'Account','اللغة':'Language','لغة المجتمع':'Community language','اتبع لغة التطبيق أو اختر لغة مستقلة لهذا القسم.':'Follow the app language or choose a separate language for this section.','لغة التطبيق تلقائيًا':'Use app language','تفضيلات الخلاصة':'Feed preferences','إخفاء تصنيفات من الخلاصة':'Hide categories from feed','تفضيل محفوظ على هذا الجهاز، ويمكن تغييره في أي وقت.':'Saved on this device. You can change it anytime.','الخصوصية والإدارة':'Privacy and moderation','أولوية الموقع':'Location priority','تحكم في استخدام موقع تقريبي لترتيب المنشورات':'Control the use of approximate location to rank posts','متابعوك ومتابَعوهم':'Your followers and following','قوائم حسابك الخاصة':'Your private account lists','الحسابات المحظورة':'Blocked accounts','إدارة الحسابات التي حظرتها':'Manage accounts you blocked','لوحة الإدارة':'Admin dashboard','مراجعة البلاغات':'Review reports','إنهاء جلسة المجتمع على هذا الجهاز':'Sign out of the community on this device','الملف الشخصي':'Profile','ربط حساب الختمات':'Link khatma account','مشاركة ختمة':'Share a khatma','تسجيل الخروج':'Sign out','حفظ التغييرات':'Save changes','إنشاء حساب':'Create account','تسجيل الدخول':'Sign in','البريد الإلكتروني':'Email','كلمة المرور':'Password','المتابعة باستخدام Google':'Continue with Google','تحقق من بريدك الإلكتروني':'Verify your email','تحديث حالة التحقق':'Refresh verification status','إعادة إرسال رسالة التحقق':'Resend verification email','تم التحقق من البريد':'Email verified','كل شيء جاهز':'All set','إنهاء القراءة الهادئة':'Exit quiet reading','قراءة هادئة':'Quiet reading','عرض المزيد':'Read more','عرض أقل':'Show less','تحميل المزيد':'Load more','لا توجد منشورات هنا بعد':'No posts here yet','يمكنك بدء الحوار بمنشور جديد.':'Start the conversation with a post.','إنشاء منشور':'Create post','التصنيفات':'Categories','التصنيفات المخفية':'Hidden categories','مستخدم المجتمع':'Community member','تعديل الحساب':'Edit account','المتابعون':'Followers','يتابع':'Following','النشر':'Post','نشر':'Publish','رد على':'Replying to','تم نسخ رابط المنشور':'Post link copied','تعذّر نسخ الرابط':'Could not copy link','تمت مشاركة المنشور':'Post shared','أنت غير متصل. هذه منشورات محفوظة من زيارتك السابقة.':'You are offline. Showing posts saved from your last visit.','التعليقات والنشر يتطلبان اتصالًا':'Commenting and posting require a connection.','البحث عن حساب':'Find an account','ابحث باسم المستخدم للوصول إلى ملفه.':'Search by username to open a profile.','اسم المستخدم':'Username','اكتب اسم المستخدم للبحث.':'Enter a username to search.','اكتب اسم مستخدم صالحًا للبحث.':'Enter a valid username.','لم نجد حسابات مطابقة.':'No matching accounts found.','المنشورات':'Posts','منشور تمت مشاركته':'Shared post','ختمة جماعية':'Group khatma','عرض والانضمام':'View and join','المصدر المذكور:':'Source:','عضو المجتمع':'Community member','رد':'Reply','إخفاء الردود':'Hide replies','عرض الردود':'Show replies','اكتب تعليقًا…':'Write a comment…','نشر التعليق':'Post comment','إلغاء':'Cancel','إبلاغ':'Report','حذف':'Delete','تعديل':'Edit','إعدادات المجتمع':'Community settings','جارٍ تحميل المنشورات…':'Loading posts…','آخر التفاعلات مع حسابك':'Recent activity on your account','لا توجد إشعارات بعد':'No notifications yet','ستظهر تفاعلات المجتمع هنا.':'Community activity will appear here.','أعجب بمنشورك':'liked your post','علّق على منشورك':'commented on your post','أعجب بتعليقك':'liked your comment','شارك منشورك':'shared your post','رد على تعليقك':'replied to your comment','بدأ متابعتك':'started following you','أشار إليك في منشور أو تعليق':'mentioned you in a post or comment'},
+    fr:{'تواصل وشارك الفوائد والختمات.':'Échangez et partagez des bienfaits et des khatmas.','اللغة':'Langue','لغة المجتمع':'Langue de la communauté','اتبع لغة التطبيق أو اختر لغة مستقلة لهذا القسم.':'Suivez la langue de l’application ou choisissez une langue distincte.','لغة التطبيق تلقائيًا':'Langue de l’application','الحساب':'Compte','الملف الشخصي':'Profil','إنشاء منشور':'Créer une publication','إنشاء حساب':'Créer un compte','تسجيل الدخول':'Se connecter','البريد الإلكتروني':'E-mail','كلمة المرور':'Mot de passe','المتابعة باستخدام Google':'Continuer avec Google','جارٍ تحميل المنشورات…':'Chargement des publications…','لا توجد منشورات هنا بعد':'Aucune publication pour le moment','يمكنك بدء الحوار بمنشور جديد.':'Lancez la conversation avec une publication.','اكتب تعليقًا…':'Écrire un commentaire…','نشر التعليق':'Publier le commentaire','رد':'Répondre','عرض الردود':'Afficher les réponses','إخفاء الردود':'Masquer les réponses','حفظ':'Enregistrer','إلغاء':'Annuler','حذف':'Supprimer','تعديل':'Modifier','البحث عن حساب':'Rechercher un compte','اسم المستخدم':'Nom d’utilisateur','تحميل المزيد':'Charger plus','لا توجد إشعارات بعد':'Aucune notification','آخر التفاعلات مع حسابك':'Activité récente sur votre compte'},
+    tr:{'تواصل وشارك الفوائد والختمات.':'Faydalı bilgileri ve hatimleri paylaşın.','اللغة':'Dil','لغة المجتمع':'Topluluk dili','اتبع لغة التطبيق أو اختر لغة مستقلة لهذا القسم.':'Uygulama dilini kullanın veya bu bölüm için ayrı bir dil seçin.','لغة التطبيق تلقائيًا':'Uygulama dili','الحساب':'Hesap','الملف الشخصي':'Profil','إنشاء منشور':'Gönderi oluştur','إنشاء حساب':'Hesap oluştur','تسجيل الدخول':'Giriş yap','البريد الإلكتروني':'E-posta','كلمة المرور':'Şifre','جارٍ تحميل المنشورات…':'Gönderiler yükleniyor…','لا توجد منشورات هنا بعد':'Henüz gönderi yok','يمكنك بدء الحوار بمنشور جديد.':'Yeni bir gönderiyle sohbete başlayın.','اكتب تعليقًا…':'Yorum yaz…','نشر التعليق':'Yorumu gönder','رد':'Yanıtla','عرض الردود':'Yanıtları göster','إخفاء الردود':'Yanıtları gizle','تحميل المزيد':'Daha fazla yükle','البحث عن حساب':'Hesap ara','اسم المستخدم':'Kullanıcı adı','إلغاء':'İptal','حذف':'Sil','تعديل':'Düzenle'},
+    es:{'تواصل وشارك الفوائد والختمات.':'Comparte beneficios y lecturas.','اللغة':'Idioma','لغة المجتمع':'Idioma de la comunidad','اتبع لغة التطبيق أو اختر لغة مستقلة لهذا القسم.':'Usa el idioma de la app o elige otro solo para esta sección.','لغة التطبيق تلقائيًا':'Idioma de la app','الحساب':'Cuenta','الملف الشخصي':'Perfil','إنشاء منشور':'Crear publicación','إنشاء حساب':'Crear cuenta','تسجيل الدخول':'Iniciar sesión','البريد الإلكتروني':'Correo electrónico','كلمة المرور':'Contraseña','جارٍ تحميل المنشورات…':'Cargando publicaciones…','لا توجد منشورات هنا بعد':'Todavía no hay publicaciones','يمكنك بدء الحوار بمنشور جديد.':'Empieza la conversación con una publicación.','اكتب تعليقًا…':'Escribe un comentario…','نشر التعليق':'Publicar comentario','رد':'Responder','عرض الردود':'Mostrar respuestas','إخفاء الردود':'Ocultar respuestas','تحميل المزيد':'Cargar más','البحث عن حساب':'Buscar una cuenta','اسم المستخدم':'Nombre de usuario','إلغاء':'Cancelar','حذف':'Eliminar','تعديل':'Editar'},
+    id:{'تواصل وشارك الفوائد والختمات.':'Berbagi manfaat dan khatam bersama.','اللغة':'Bahasa','لغة المجتمع':'Bahasa komunitas','اتبع لغة التطبيق أو اختر لغة مستقلة لهذا القسم.':'Ikuti bahasa aplikasi atau pilih bahasa khusus untuk bagian ini.','لغة التطبيق تلقائيًا':'Bahasa aplikasi','الحساب':'Akun','الملف الشخصي':'Profil','إنشاء منشور':'Buat postingan','إنشاء حساب':'Buat akun','تسجيل الدخول':'Masuk','البريد الإلكتروني':'Email','كلمة المرور':'Kata sandi','جارٍ تحميل المنشورات…':'Memuat postingan…','لا توجد منشورات هنا بعد':'Belum ada postingan','يمكنك بدء الحوار بمنشور جديد.':'Mulai percakapan dengan postingan baru.','اكتب تعليقًا…':'Tulis komentar…','نشر التعليق':'Kirim komentar','رد':'Balas','عرض الردود':'Lihat balasan','إخفاء الردود':'Sembunyikan balasan','تحميل المزيد':'Muat lainnya','البحث عن حساب':'Cari akun','اسم المستخدم':'Nama pengguna','إلغاء':'Batal','حذف':'Hapus','تعديل':'Edit'},
+    ru:{'تواصل وشارك الفوائد والختمات.':'Делитесь полезным и чтением Корана.','اللغة':'Язык','لغة المجتمع':'Язык сообщества','اتبع لغة التطبيق أو اختر لغة مستقلة لهذا القسم.':'Использовать язык приложения или выбрать отдельный язык.','لغة التطبيق تلقائيًا':'Язык приложения','الحساب':'Аккаунт','الملف الشخصي':'Профиль','إنشاء منشور':'Создать публикацию','إنشاء حساب':'Создать аккаунт','تسجيل الدخول':'Войти','البريد الإلكتروني':'Электронная почта','كلمة المرور':'Пароль','جارٍ تحميل المنشورات…':'Загрузка публикаций…','لا توجد منشورات هنا بعد':'Публикаций пока нет','يمكنك بدء الحوار بمنشور جديد.':'Начните общение с новой публикации.','اكتب تعليقًا…':'Написать комментарий…','نشر التعليق':'Опубликовать комментарий','رد':'Ответить','عرض الردود':'Показать ответы','إخفاء الردود':'Скрыть ответы','تحميل المزيد':'Загрузить ещё','البحث عن حساب':'Найти аккаунт','اسم المستخدم':'Имя пользователя','إلغاء':'Отмена','حذف':'Удалить','تعديل':'Изменить'},
+    fa:{'تواصل وشارك الفوائد والختمات.':'دانسته‌ها و ختم‌ها را به اشتراک بگذارید.','اللغة':'زبان','لغة المجتمع':'زبان جامعه','اتبع لغة التطبيق أو اختر لغة مستقلة لهذا القسم.':'از زبان برنامه پیروی کنید یا زبانی جدا انتخاب کنید.','لغة التطبيق تلقائيًا':'زبان برنامه','الحساب':'حساب','الملف الشخصي':'نمایه','إنشاء منشور':'ایجاد پست','إنشاء حساب':'ایجاد حساب','تسجيل الدخول':'ورود','البريد الإلكتروني':'ایمیل','كلمة المرور':'گذرواژه','جارٍ تحميل المنشورات…':'در حال بارگذاری پست‌ها…','لا توجد منشورات هنا بعد':'هنوز پستی وجود ندارد','يمكنك بدء الحوار بمنشور جديد.':'با یک پست تازه گفتگو را آغاز کنید.','اكتب تعليقًا…':'دیدگاهی بنویسید…','نشر التعليق':'ارسال دیدگاه','رد':'پاسخ','عرض الردود':'نمایش پاسخ‌ها','إخفاء الردود':'پنهان‌کردن پاسخ‌ها','تحميل المزيد':'بارگذاری بیشتر','البحث عن حساب':'جستجوی حساب','اسم المستخدم':'نام کاربری','إلغاء':'لغو','حذف':'حذف','تعديل':'ویرایش'},
+    ur:{'تواصل وشارك الفوائد والختمات.':'فائدہ مند باتیں اور ختمے شیئر کریں۔','اللغة':'زبان','لغة المجتمع':'کمیونٹی کی زبان','اتبع لغة التطبيق أو اختر لغة مستقلة لهذا القسم.':'ایپ کی زبان اپنائیں یا اس حصے کے لیے الگ زبان منتخب کریں۔','لغة التطبيق تلقائيًا':'ایپ کی زبان','الحساب':'اکاؤنٹ','الملف الشخصي':'پروفائل','إنشاء منشور':'پوسٹ بنائیں','إنشاء حساب':'اکاؤنٹ بنائیں','تسجيل الدخول':'سائن اِن','البريد الإلكتروني':'ای میل','كلمة المرور':'پاس ورڈ','جارٍ تحميل المنشورات…':'پوسٹس لوڈ ہو رہی ہیں…','لا توجد منشورات هنا بعد':'ابھی کوئی پوسٹ نہیں','يمكنك بدء الحوار بمنشور جديد.':'نئی پوسٹ سے گفتگو شروع کریں۔','اكتب تعليقًا…':'تبصرہ لکھیں…','نشر التعليق':'تبصرہ پوسٹ کریں','رد':'جواب','عرض الردود':'جوابات دکھائیں','إخفاء الردود':'جوابات چھپائیں','تحميل المزيد':'مزید لوڈ کریں','البحث عن حساب':'اکاؤنٹ تلاش کریں','اسم المستخدم':'صارف نام','إلغاء':'منسوخ','حذف':'حذف','تعديل':'ترمیم'}
+  };
+  for(const [lang,phrases] of Object.entries(sharedCommunityPhrases))Object.assign(communityCopy[lang]||= {},phrases);
+  function tx(text){const lang=communityLanguage();return lang==='ar'?text:(communityCopy[lang]?.[text]||text);}
+  function applyCommunityLocale(scope=root){
+    const lang=communityLanguage();
+    scope.dir=communityIsRTL(lang)?'rtl':'ltr';
+    const skipped='.c-post-body,.c-comment-text,.c-shared-content,.c-author,.c-username,[data-user-content]';
+    const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);
+    while(walker.nextNode()){
+      const node=walker.currentNode, parent=node.parentElement;
+      if(!parent||parent.closest(skipped)||!node.nodeValue.trim())continue;
+      if(!node._communitySource)node._communitySource=node.nodeValue;
+      const source=node._communitySource, translated=tx(source.trim());
+      node.nodeValue=source.replace(source.trim(),translated);
+    }
+    scope.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{
+      for(const attr of ['placeholder','aria-label','title'])if(el.hasAttribute(attr)){
+        const key='communitySource'+attr;if(!el.dataset[key])el.dataset[key]=el.getAttribute(attr);
+        el.setAttribute(attr,tx(el.dataset[key]));
+      }
+    });
+  }
+  const feedCacheKey=(uid,feedMode,feedCategory,owner='')=>`ashraf:community-feed:${uid}:${feedMode}:${feedCategory||'all'}:${owner||''}`;
+  const profileCacheKey=uid=>`ashraf:community-profile:${uid}`;
+  function offlineProfile(uid){try{const p=JSON.parse(localStorage.getItem(profileCacheKey(uid))||'null');return p?.uid===uid?p:null;}catch(_){return null;}}
+  function storeProfile(p){try{const safe={uid:p.uid,name:p.name,username:p.username,bio:p.bio||'',avatar:typeof p.avatar==='string'&&p.avatar.length<30000?p.avatar:''};localStorage.setItem(profileCacheKey(p.uid),JSON.stringify(safe));}catch(_){}}
+  function safeCachedPost(p){const safe={...p,avatar:typeof p.avatar==='string'&&p.avatar.length<30000?p.avatar:''};if(p.sharedPost)safe.sharedPost=safeCachedPost(p.sharedPost);return safe;}
+  function readFeedCache(uid,feedMode=mode,feedCategory=category,owner=profileUid){try{const rows=JSON.parse(localStorage.getItem(feedCacheKey(uid,feedMode,feedCategory,owner))||'[]');return Array.isArray(rows)?rows:[];}catch(_){return[];}}
+  function storeFeedCache(items){try{const key=feedCacheKey(me.uid,mode,category,profileUid),merged=new Map(readFeedCache(me.uid,mode,category,profileUid).map(p=>[p.id,p]));for(const p of items)merged.set(p.id,safeCachedPost(p));const rows=[...merged.values()].sort((a,b)=>Number(b.createdAt)-Number(a.createdAt)).slice(0,48);localStorage.setItem(key,JSON.stringify(rows));}catch(_){}}
   const actionWords={
     ar:['إعجاب','تعليق','مشاركة','حفظ'],en:['Like','Comment','Share','Save'],
     fa:['پسند','نظر','اشتراک','ذخیره'],fr:['J’aime','Commenter','Partager','Enregistrer'],
@@ -15,7 +67,7 @@
     id:['Suka','Komentar','Bagikan','Simpan'],ru:['Нравится','Комментарий','Поделиться','Сохранить'],
     es:['Me gusta','Comentar','Compartir','Guardar']
   };
-  const words=()=>actionWords[window.appI18n?.getSavedLang?.()||'ar']||actionWords.ar;
+  const words=()=>actionWords[communityLanguage()]||actionWords.ar;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const paths = {
     home:'M3 10l9-7 9 7v10h-6v-6H9v6H3z',
@@ -25,6 +77,7 @@
     like:'M20 8c0 5-8 11-8 11S4 13 4 8a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2z',
     details:'M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.7-4.2A8.5 8.5 0 1 1 21 11.5z',
     share:'M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6',
+    send:'M4 12h15m-6-6 6 6-6 6',
     save:'M6 3h12v18l-6-4-6 4z',
     more:'M5 12h.1M12 12h.1M19 12h.1',
     copy:'M8 8h12v13H8zM16 8V4H4v13h4',
@@ -57,19 +110,28 @@
     if(me && overlay.classList.contains('open')) refreshUnread();
   });
   window.addEventListener('focus',()=>{if(screen==='verifyEmail') void syncVerification();});
+  window.addEventListener('online',()=>{if(me&&offlineMode&&overlay.classList.contains('open')){offlineMode=false;void feed();}});
   const backButton=overlay.querySelector('.community-header [data-c-action="back"]');
   backButton.innerHTML=icon('close');
   overlay.querySelector('.community-header [data-c-action="userSearch"]').innerHTML=icon('search');
   const headerSettings=overlay.querySelector('.community-header [data-c-action="settings"]');
   if(headerSettings){headerSettings.innerHTML=icon('settings');headerSettings.setAttribute('aria-label','الإعدادات');headerSettings.title='الإعدادات';}
   const actionLabels = {like:'إعجاب',details:'التعليقات',share:'مشاركة',save:'حفظ',compose:'إنشاء منشور'};
-  const btn = (a, label, id = '', extra = '') => `<button type="button" class="c-chip ${extra}" data-c-action="${a}" data-id="${esc(id)}"${label.includes('<svg') ? ` aria-label="${actionLabels[a]||a}"` : ''}>${label}</button>`;
-  const menuItem=(a,label,key,id='',danger=false)=>`<button type="button" class="c-menu-item${danger?' danger':''}" data-c-action="${a}" data-id="${esc(id)}"><span class="c-menu-icon">${icon(key)}</span><span>${esc(label)}</span></button>`;
+  const btn = (a, label, id = '', extra = '') => `<button type="button" class="c-chip ${extra}" data-c-action="${a}" data-id="${esc(id)}"${label.includes('<svg') ? ` aria-label="${tx(actionLabels[a]||a)}"` : ''}>${label.includes('<svg')?label:tx(label)}</button>`;
+  const menuItem=(a,label,key,id='',danger=false)=>`<button type="button" class="c-menu-item${danger?' danger':''}" data-c-action="${a}" data-id="${esc(id)}"><span class="c-menu-icon">${icon(key)}</span><span>${esc(tx(label))}</span></button>`;
+  function openPostSheet(post,kind){
+    overlay.querySelector('.c-action-sheet')?.remove();
+    const items=kind==='share'
+      ? menuItem('shareInternal','إعادة النشر داخل المجتمع','compose',post.id)+menuItem('shareExternal','مشاركة خارج التطبيق','share',post.id)+menuItem('copyPostLink','نسخ الرابط','copy',post.id)
+      : menuItem('copyPostLink','نسخ الرابط','copy',post.id)+menuItem('share','مشاركة المنشور','share',post.id)+(post.uid===me.uid?menuItem('editPost','تعديل المنشور','editPost',post.id)+menuItem('deletePost','حذف المنشور','deletePost',post.id,true)+(post.khatma?menuItem('pinKhatma','تثبيت الختمة على ملفي','saved',post.id):''):menuItem('report','إبلاغ عن المنشور','flag',post.id,true)+menuItem('block','حظر صاحب المنشور','block',post.uid,true));
+  const dialog=document.createElement('dialog');dialog.className='c-action-sheet';dialog.innerHTML=`<div class="c-sheet-grabber"></div><header><div><h2>${tx(kind==='share'?'مشاركة المنشور':'خيارات المنشور')}</h2><p>${tx(kind==='share'?'اختار طريقة المشاركة':'إدارة المنشور ومشاركته')}</p></div><button type="button" class="c-sheet-close" data-c-action="closeSheet" aria-label="${tx('إغلاق')}">×</button></header><div class="c-action-menu">${items}</div>`;applyCommunityLocale(dialog);
+    dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});overlay.append(dialog);dialog.showModal();
+  }
   const postURL=id=>{const url=new URL('https://almushaf-alashraf-b284b.web.app/');url.searchParams.set('communityPost',id);return String(url);};
   async function copyPostLink(id){const url=postURL(id);let copied=false;try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);copied=true;}}catch(_){}if(!copied){const field=document.createElement('textarea');field.value=url;field.style.cssText='position:fixed;inset:-1000px auto auto -1000px;opacity:0';document.body.append(field);field.select();copied=document.execCommand('copy');field.remove();}if(!copied)throw new Error('تعذّر نسخ الرابط');await api('recordShare',{postId:id});notice('تم نسخ رابط المنشور');}
-  const date = t => new Date(Number(t) || Date.now()).toLocaleString('ar', { dateStyle:'medium', timeStyle:'short' });
+  const date = t => new Date(Number(t) || Date.now()).toLocaleString(({ar:'ar',fa:'fa',en:'en',fr:'fr',tr:'tr',ur:'ur',id:'id',ru:'ru',es:'es'})[communityLanguage()]||'ar', { dateStyle:'medium', timeStyle:'short' });
   const avatar = p => p.avatar ? `<img class="c-avatar" alt="" src="${esc(p.avatar)}">` : `<span class="c-avatar">${esc((p.name || 'م').slice(0,1))}</span>`;
-  let me = null, isAdmin = false, screen = '', mode = 'recommended', category = '', cursor = null, posts = [], activePost = null, busy = false, generation = 0, imagePath = '', editing = '', reply = '', profileUid = '', sharedPostId = '', sharedKhatma = null;
+  let me = null, isAdmin = false, screen = '', mode = 'recommended', category = '', cursor = null, posts = [], activePost = null, busy = false, generation = 0, imagePath = '', editing = '', reply = '', profileUid = '', sharedPostId = '', sharedKhatma = null, offlineMode=false;
   let pendingPost = new URL(location.href).searchParams.get('communityPost') || '';
   let khatmaLinked = false, feedScroll=0, searchGeneration=0, searchTimer, detailHistory=false;
   async function authenticate(email, password, register) {
@@ -118,7 +180,7 @@
   }
   function show(html, page) {
     if(screen==='feed' && page!=='feed') feedScroll=root.scrollTop;
-    screen = page; root.innerHTML = html; root.scrollTop = 0; overlay.classList.toggle('quiet-reading',quietReading);
+    screen = page; root.innerHTML = html; root.scrollTop = 0; overlay.classList.toggle('quiet-reading',quietReading);applyCommunityLocale(overlay);
     overlay.querySelectorAll('.community-nav button').forEach(el=>{
       const key=el.dataset.cAction;
       const active=key==='home'?page==='feed'&&!['saved','profile'].includes(mode):key==='saved'?page==='feed'&&mode==='saved':key==='notifications'?page==='notifications':key==='settings'?page==='settings':key==='me'&&page==='profile'&&profileUid===me?.uid;
@@ -127,7 +189,7 @@
     const atHome=page==='feed' && !['saved','profile'].includes(mode);
     const exit=atHome||['login','signup','loading','error'].includes(page);
     backButton.innerHTML=icon(exit?'close':'back');
-    backButton.setAttribute('aria-label',exit?'إغلاق المجتمع':'رجوع');
+    backButton.setAttribute('aria-label',tx(exit?'إغلاق المجتمع':'رجوع'));
   }
   function error(e) { const el = document.createElement('p'); el.className = 'c-error'; el.textContent = e.message || 'تعذّر الاتصال، حاول مجددًا'; root.prepend(el); }
   function loading(page) { show('<div class="c-skeleton" role="status" aria-label="جارٍ التحميل"><div class="c-skeleton-head"></div><div class="c-skeleton-row"><i></i><div><b></b><b></b></div></div><div class="c-skeleton-row"><i></i><div><b></b><b></b></div></div></div>', page); }
@@ -153,6 +215,7 @@
     const googleLinked=window.CommunityFirebase.googleLinked?.();
     show(`<section class="c-settings-intro"><div class="c-setting-icon">${icon('settings')}</div><div><h2>إعدادات المجتمع</h2><p>إدارة حسابك وتفضيلات مجتمع الأشرف</p></div></section>
       <h3 class="c-group-title">الحساب</h3><section class="c-setting-group">${row('editProfile','الملف الشخصي','الاسم واسم المستخدم والنبذة','me')}${row('googleSignIn',googleLinked?'Google مرتبط بالحساب':'ربط Google بالحساب',googleLinked?'يمكنك تسجيل الدخول باستخدام Google':'دخول أسرع بدون انتظار رسالة تحقق','me')}${row('linkKhatma',khatmaLinked?'حساب الختمات مرتبط':'ربط حساب الختمات',khatmaLinked?'عرض تفاصيل الربط':'مشاركة ختماتك مع المجتمع','share')}${row('shareKhatma','مشاركة ختمة','اختر ختمة عامة للنشر','saved')}</section>
+      <h3 class="c-group-title">اللغة</h3><section class="c-setting-group c-community-language"><label for="c-community-language">لغة المجتمع</label><small>اتبع لغة التطبيق أو اختر لغة مستقلة لهذا القسم.</small><select id="c-community-language"><option value="app" ${localStorage.getItem(communityLangKey)?'':'selected'}>لغة التطبيق تلقائيًا</option>${Object.entries(languageNames).map(([code,name])=>`<option value="${code}" ${localStorage.getItem(communityLangKey)===code?'selected':''}>${name}</option>`).join('')}</select></section>
       <h3 class="c-group-title">تفضيلات الخلاصة</h3><section class="c-setting-group"><div class="c-hidden-cats"><strong>إخفاء تصنيفات من الخلاصة</strong><small>تفضيل محفوظ على هذا الجهاز، ويمكن تغييره في أي وقت.</small>${Object.entries(categories).map(([k,v])=>`<label><input type="checkbox" data-hidden-category="${k}" ${hiddenCategories.has(k)?'checked':''}>${v}</label>`).join('')}</div></section>
       <h3 class="c-group-title">الخصوصية والإدارة</h3><section class="c-setting-group">${row('regionSettings','أولوية الموقع','تحكم في استخدام موقع تقريبي لترتيب المنشورات','settings')}${row('followers','متابعوك ومتابَعوهم','قوائم حسابك الخاصة','me')}${row('blocked','الحسابات المحظورة','إدارة الحسابات التي حظرتها','saved')}${isAdmin?row('admin','لوحة الإدارة','مراجعة البلاغات','settings'):''}${row('logout','تسجيل الخروج','إنهاء جلسة المجتمع على هذا الجهاز','back')}</section>`, 'settings');
   }
@@ -166,11 +229,12 @@
     target.innerHTML='<div class="c-inline-loader" role="status" aria-label="جارٍ البحث"></div>';
     try {
       const users=await api('searchUsers',{term}); if(gen!==searchGeneration || !target.isConnected) return;
-      target.innerHTML=users.map(p=>`<button class="c-user-result" data-c-action="profile" data-id="${esc(p.uid)}">${avatar(p)}<span><strong>${esc(p.name)}</strong><small dir="ltr">@${esc(p.username)}</small></span></button>`).join('')||'<p class="c-muted">لم نجد حسابات مطابقة.</p>';
+      target.innerHTML=users.map(p=>`<button class="c-user-result" data-c-action="profile" data-id="${esc(p.uid)}">${avatar(p)}<span><strong>${esc(p.name)}</strong><small dir="ltr">@${esc(p.username)}</small></span></button>`).join('')||'<p class="c-muted">لم نجد حسابات مطابقة.</p>';applyCommunityLocale(target);
     } catch(e) { if(gen===searchGeneration && target.isConnected) target.textContent=e.message; }
   }
   window.CommunityBack=(fromPop=false)=>{
     if(!overlay.classList.contains('open')) return false;
+    const actionSheet=overlay.querySelector('.c-action-sheet[open]');if(actionSheet){actionSheet.close();return true;}
     if(screen==='details' && detailHistory) {
       if(!fromPop && history.state?.communityDetails) { history.back(); return true; }
       detailHistory=false; renderFeed(); root.scrollTop=feedScroll; return true;
@@ -192,9 +256,9 @@
   }
   function card(p) {
     const labels=words();
-    const action=(a,key,index,selected,count)=>`<button type="button" class="c-reaction ${selected?'selected':''}" data-c-action="${a}" data-id="${esc(p.id)}" ${['like','save'].includes(a)?`aria-pressed="${!!selected}"`:''}>${icon(key,!!selected&&a==='like')}<span>${esc(labels[index])}${count!=null?' · '+count:''}</span></button>`;
+    const action=(a,key,index,selected,count)=>`<button type="button" class="c-reaction ${selected?'selected':''}" data-c-action="${a}" data-id="${esc(p.id)}" ${offlineMode?'disabled aria-disabled="true"':''} ${['like','save'].includes(a)?`aria-pressed="${!!selected}"`:''}>${icon(key,!!selected&&a==='like')}<span>${esc(labels[index])}${count!=null?' · '+count:''}</span></button>`;
     const full=String(p.content||''), long=full.length>420, expanded=expandedPosts.has(p.id), visible=long&&!expanded?full.slice(0,420).trimEnd()+'…':full;
-    return `<article class="c-post" id="community-post-${esc(p.id)}"><div class="c-row">${avatar(p)}<div class="c-author"><button class="c-link" data-c-action="profile" data-id="${esc(p.uid)}">${esc(p.name)}</button><span class="c-muted">${date(p.createdAt)}</span></div><button class="c-more" data-c-action="more" data-id="${esc(p.id)}" aria-label="المزيد">${icon('more')}</button></div><div class="c-post-body">
+    return `<article class="c-post" id="community-post-${esc(p.id)}"><div class="c-row">${avatar(p)}<div class="c-author"><button class="c-link" data-c-action="profile" data-id="${esc(p.uid)}">${esc(p.name)}</button><span class="c-muted">${date(p.createdAt)}</span></div><button class="c-more" data-c-action="more" data-id="${esc(p.id)}" aria-label="المزيد" ${offlineMode?'disabled':''}>${icon('more')}</button></div><div class="c-post-body">
       ${p.content ? `<p style="white-space:pre-wrap">${esc(visible)}</p>${long?btn('togglePost',expanded?'عرض أقل':'عرض المزيد',p.id,'c-read-more'):''}` : ''}
       ${Array.isArray(p.tags)&&p.tags.length?`<div class="c-post-tags">${p.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>`:''}
       ${p.khatma ? `<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(p.khatma.title)}</strong>${btn('joinKhatma','عرض والانضمام',p.khatma.code)}</div>` : ''}
@@ -206,19 +270,20 @@
     const filters = ['saved','profile'].includes(mode) ? '' : `<div class="c-filters">${Object.entries(modes).map(([k,v]) => btn('mode',v,k,k===mode?'active':'')).join('')}</div>`;
     const title=mode==='saved'?'المحفوظات':mode==='profile'?'منشورات الحساب':'مساحة المجتمع';
     show(`<section class="c-feed-heading"><div class="c-feed-kicker"><span></span> مجتمع الأشرف</div><h2>${title}</h2><p>تواصل وشارك الفوائد والختمات.</p></section>
-      <section class="c-compose-row">${me?avatar(me):''}<div class="c-compose-text">${btn('compose','شارك ما تود قوله…','', 'c-compose-link')}</div>${btn('compose',icon('compose'),'','c-compose-add')}</section>
+      ${offlineMode?'<aside class="c-offline-banner"><span>◌</span> أنت غير متصل. هذه منشورات محفوظة من زيارتك السابقة.</aside>':`<section class="c-compose-row">${me?avatar(me):''}<div class="c-compose-text">${btn('compose','شارك ما تود قوله…','', 'c-compose-link')}</div>${btn('compose',icon('compose'),'','c-compose-add')}</section>`}
       ${filters}<div class="c-feed-tools"><label for="c-category">التصنيف</label><select id="c-category" aria-label="تصنيف المنشورات"><option value="">كل التصنيفات</option>${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${category===k?'selected':''}>${v}</option>`).join('')}</select>${btn('toggleQuiet',quietReading?'إنهاء القراءة الهادئة':'قراءة هادئة','','c-quiet-toggle')}</div>
-      ${me&&!khatmaLinked?`<aside class="c-link-prompt"><span>شارك ختماتك العامة بعد ربط حسابك</span>${btn('linkKhatma','ربط الحساب')}</aside>`:''}
+      ${me&&!offlineMode&&!khatmaLinked?`<aside class="c-link-prompt"><span>شارك ختماتك العامة بعد ربط حسابك</span>${btn('linkKhatma','ربط الحساب')}</aside>`:''}
       <div class="c-feed-list">${posts.length ? posts.map(card).join('') : '<div class="c-empty"><strong>لا توجد منشورات هنا بعد</strong><p>يمكنك بدء الحوار بمنشور جديد.</p></div>'}</div>${cursor ? btn('moreFeed','تحميل المزيد') : ''}`, 'feed');
   }
   async function feed(reset = true) {
     const g = ++generation;
-    if (reset) { cursor = null; posts = []; renderFeed(); root.insertAdjacentHTML('beforeend','<p class="c-feed-status">جارٍ تحميل المنشورات…</p>'); }
+    if(offlineMode&&!navigator.onLine){const cached=readFeedCache(me.uid);if(reset){posts=cached.slice(0,12);}else{const seen=new Set(posts.map(p=>p.id));posts.push(...cached.filter(p=>!seen.has(p.id)).slice(0,12));}const seen=new Set(posts.map(p=>p.id));cursor=cached.some(p=>!seen.has(p.id))?'offline-more':null;renderFeed();return;}
+    if (reset) { offlineMode=false; cursor = null; posts = []; renderFeed(); root.insertAdjacentHTML('beforeend',`<div class="c-feed-status" role="status"><span class="c-feed-spinner" aria-hidden="true"></span><span>${tx('جارٍ تحميل المنشورات…')}</span></div>`); }
     try {
       const result = await api('feed',{ mode, category, cursor, uid:profileUid || me.uid, sortPreference:'balanced', hiddenCategories:[...hiddenCategories] });
       if (g !== generation) return;
-      posts.push(...result.posts); cursor = result.cursor; renderFeed();
-    } catch (e) { if (g === generation) { if (reset) renderFeed(); root.insertAdjacentHTML('beforeend',`<div class="c-state"><p>${esc(e.message)}</p>${btn('retryFeed','إعادة تحميل المنشورات','','c-primary')}</div>`); } }
+      offlineMode=false;posts.push(...result.posts); cursor = result.cursor;storeFeedCache(posts);renderFeed();
+    } catch (e) { if (g === generation) { const cached=readFeedCache(me.uid);if(cached.length&&(!navigator.onLine||/تعذّر الاتصال|offline|unavailable/i.test(e.message))){offlineMode=true;if(reset)posts=cached.slice(0,12);else{const seen=new Set(posts.map(p=>p.id));posts.push(...cached.filter(p=>!seen.has(p.id)).slice(0,12));}const seen=new Set(posts.map(p=>p.id));cursor=cached.some(p=>!seen.has(p.id))?'offline-more':null;renderFeed();return;}if (reset) renderFeed(); root.insertAdjacentHTML('beforeend',`<div class="c-state"><p>${esc(e.message)}</p>${btn('retryFeed','إعادة تحميل المنشورات','','c-primary')}</div>`); } }
   }
   function profileForm(p = {}) {
     show(`<h2>ملف المجتمع</h2><p class="c-muted">اختر اسمًا يظهر للآخرين.</p><form id="c-profile-form"><label>الاسم</label><input name="name" maxlength="60" required value="${esc(p.name)}"><label>اسم المستخدم</label><input name="username" dir="ltr" pattern="[a-zA-Z0-9_]{3,24}" required value="${esc(p.username)}"><label>نبذة قصيرة</label><input name="bio" maxlength="200" value="${esc(p.bio)}"><button class="c-primary">حفظ الملف</button></form>${p.uid ? '<label>صورة الحساب</label><input type="file" id="c-avatar-upload" accept="image/jpeg,image/png,image/webp">' : ''}`, 'profileForm');
@@ -229,8 +294,13 @@
       await window.CommunityFirebase.ready();
       if (!window.CommunityFirebase.signedIn()) { loginForm(); return; }
       if(window.CommunityFirebase.isEmailVerified && !window.CommunityFirebase.isEmailVerified()){verificationPage();return;}
-      try { const r = await api('me'); me = r.profile; isAdmin = r.admin; }
-      catch(e) { if (/أنشئ ملف المجتمع/.test(e.message)) { profileForm(); return; } throw e; }
+      try { const r = await api('me'); me = r.profile; isAdmin = r.admin; storeProfile(me); offlineMode=false; }
+      catch(e) {
+        if (/أنشئ ملف المجتمع/.test(e.message)) { profileForm(); return; }
+        const cached=offlineProfile(window.CommunityFirebase.currentUid?.()||''), savedPosts=readFeedCache(window.CommunityFirebase.currentUid?.()||'','recommended','','');
+        if(cached&&savedPosts.length&&(!navigator.onLine||/تعذّر الاتصال|offline|unavailable/i.test(e.message))){me=cached;isAdmin=false;khatmaLinked=false;loadCommunityPrefs();mode='recommended';category='';profileUid='';offlineMode=true;posts=savedPosts.slice(0,12);cursor=savedPosts.length>12?'offline-more':null;renderFeed();return;}
+        throw e;
+      }
       khatmaLinked=true;
       refreshUnread();
       const sessionUid=me.uid;
@@ -249,7 +319,7 @@
         if (url.searchParams.has('communityPost')) { url.searchParams.delete('communityPost'); history.replaceState(history.state,'',url); }
         return details(id);
       }
-      loadCommunityPrefs(); mode = 'recommended'; category = ''; await feed();
+      loadCommunityPrefs(); mode = 'recommended'; category = ''; profileUid='';offlineMode=false;await feed();
     } catch(e) { show(`<div class="c-state"><div class="c-state-icon">↻</div><h2>تعذّر فتح المجتمع</h2><p class="c-muted">${esc(e.message)}</p>${btn('retry','إعادة المحاولة','','c-primary')}${btn('recoverSession','إعادة تسجيل الدخول')}</div>`, 'error'); }
   }
   function compose(p = null) {
@@ -278,6 +348,11 @@
     if (data.length>175000) throw new Error('تعذّر تصغير الصورة');
     return api('upload',{ image:data, avatar:avatarUpload });
   }
+  function commentView(c,byId,childrenByParent) {
+    const children=childrenByParent.get(c.id)||[], expanded=expandedReplyThreads.has(c.id), parent=c.parentId?byId.get(c.parentId):null;
+    return `<article class="c-comment${c.parentId?' c-comment-reply':''}" id="community-comment-${esc(c.id)}">${avatar(c)}<div class="c-comment-main"><div class="c-comment-meta"><strong>${esc(c.name||'عضو المجتمع')}</strong><time>${date(c.createdAt)}</time></div>${parent?`<p class="c-comment-context">رد على <b>${esc(parent.name||'عضو المجتمع')}</b></p>`:''}<p class="c-comment-text">${esc(c.content)}</p><div class="c-comment-actions"><button type="button" class="c-comment-like${c.liked?' selected':''}" data-c-action="commentLike" data-id="${esc(c.id)}" aria-pressed="${!!c.liked}">${icon('like',!!c.liked)}<span>${Number(c.likes)||0}</span></button><button type="button" data-c-action="reply" data-id="${esc(c.id)}">رد</button>${children.length?`<button type="button" class="c-comment-toggle" data-c-action="toggleReplies" data-id="${esc(c.id)}">${expanded?'إخفاء الردود':`عرض الردود · ${children.length}`}</button>`:''}${c.uid===me.uid?btn('editComment','تعديل',c.id,'c-comment-chip')+btn('deleteComment','حذف',c.id,'c-comment-chip c-danger-text'):btn('reportComment','إبلاغ',c.id,'c-comment-chip c-danger-text')}</div>${expanded&&children.length?`<div class="c-comment-thread">${children.map(child=>commentView(child,byId,childrenByParent)).join('')}</div>`:''}</div></article>`;
+  }
+  function expandReplyPath(commentId,comments){const byId=new Map(comments.map(c=>[c.id,c]));let current=byId.get(commentId);while(current?.parentId){expandedReplyThreads.add(current.parentId);current=byId.get(current.parentId);}}
   async function details(id) {
     activePost = posts.find(p=>p.id===id) || activePost;
     if (!activePost || activePost.id !== id) throw new Error('افتح المنشور من القائمة');
@@ -286,9 +361,11 @@
       try { history.pushState({...history.state,communityDetails:true},'',''); detailHistory=true; } catch (_) {}
     }
     reply = ''; loading('details');
-    const comments = await api('comments',{id});
-    show(`${card(activePost)}<div class="c-section-title"><h3>التعليقات</h3>${btn('back','رجوع')}</div>${comments.map(c=>`<article class="c-card" id="community-comment-${esc(c.id)}"><strong>${esc(c.name)}</strong><p>${c.parentId?'رد · ':''}${esc(c.content)}</p><div class="c-actions">${btn('reply','رد',c.id)}${c.uid===me.uid?btn('editComment','تعديل',c.id)+btn('deleteComment','حذف',c.id):''}${btn('reportComment','إبلاغ',c.id)}</div></article>`).join('') || '<p class="c-muted">كن أول من يعلّق.</p>'}
-      <form id="c-comment-form"><input name="content" maxlength="1500" required placeholder="اكتب تعليقًا أو أشر إلى شخص باستخدام @اسم_المستخدم"><p id="c-reply-label" class="c-muted"></p><button class="c-primary">إرسال</button></form>`, 'details');
+    const comments=await api('comments',{id}),byId=new Map(comments.map(c=>[c.id,c])),childrenByParent=new Map();
+    for(const c of comments)if(c.parentId){if(!childrenByParent.has(c.parentId))childrenByParent.set(c.parentId,[]);childrenByParent.get(c.parentId).push(c);}
+    const topLevel=comments.filter(c=>!c.parentId||!byId.has(c.parentId)),replyTarget=reply?byId.get(reply):null;
+    show(`${card(activePost)}<div class="c-section-title"><h3>التعليقات</h3>${btn('back','رجوع')}</div><section class="c-comment-list">${topLevel.map(c=>commentView(c,byId,childrenByParent)).join('')||'<p class="c-muted c-comment-empty">كن أول من يعلّق.</p>'}</section>
+      <div class="c-comment-composer">${replyTarget?`<div class="c-replying-to"><span>الرد على <b>${esc(replyTarget.name||'عضو المجتمع')}</b></span>${btn('cancelReply','إلغاء')}</div>`:''}<form id="c-comment-form"><textarea id="c-comment-content" name="content" rows="1" maxlength="1500" required placeholder="${replyTarget?`رد على ${esc(replyTarget.name||'عضو المجتمع')}…`:'اكتب تعليقًا…'}"></textarea><button class="c-comment-send" type="submit" aria-label="نشر التعليق">${icon('send')}</button></form></div>`, 'details');
     root._comments = comments;
   }
   async function profile(uid) {
@@ -310,10 +387,10 @@
   }
   async function notifications() {
     loading('notifications'); const list=await api('notifications');
-    const labels={like:'أعجب بمنشورك',comment:'علّق على منشورك',share:'شارك منشورك',reply:'رد على تعليقك',follow:'بدأ متابعتك',mention:'أشار إليك في منشور أو تعليق'};
-    const symbols={like:'like',comment:'details',share:'share',reply:'details',follow:'me',mention:'me'};
-    show(`<section class="c-notify-head"><h2>الإشعارات</h2><p>آخر التفاعلات مع حسابك</p></section><div class="c-notify-list">${list.map(n=>`<article class="c-notify-item ${n.read?'':'unread'}"><span class="c-setting-icon">${icon(symbols[n.type]||'notifications')}</span><div>${n.actor?`<button type="button" class="c-notify-actor" data-c-action="profile" data-id="${esc(n.actor)}">${esc(n.actorName||'عضو المجتمع')}</button>`:`<strong>${esc(n.actorName||'عضو المجتمع')}</strong>`} <span>${labels[n.type]||'تفاعل مع حسابك'}</span><small>${date(n.createdAt)}</small><div>${n.postId?btn('openNotificationPost','فتح المنشور',n.id):''}${n.read?'':btn('read','تحديد كمقروء',n.id)}</div></div></article>`).join('')||'<div class="c-empty"><strong>لا توجد إشعارات بعد</strong><p>ستظهر تفاعلات المجتمع هنا.</p></div>'}</div>`, 'notifications');
-    setUnread(list.some(n=>!n.read));
+    const labels={like:'أعجب بمنشورك',comment:'علّق على منشورك',commentLike:'أعجب بتعليقك',share:'شارك منشورك',reply:'رد على تعليقك',follow:'بدأ متابعتك',mention:'أشار إليك في منشور أو تعليق'};
+    const symbols={like:'like',comment:'details',commentLike:'like',share:'share',reply:'details',follow:'me',mention:'me'};
+    show(`<section class="c-notify-head"><h2>الإشعارات</h2><p>آخر التفاعلات مع حسابك</p></section><div class="c-notify-list">${list.map(n=>`<button type="button" class="c-notify-item" data-c-action="openNotificationPost" data-id="${esc(n.id)}"><span class="c-setting-icon">${icon(symbols[n.type]||'notifications')}</span><span class="c-notify-copy"><strong>${esc(n.actorName||'عضو المجتمع')}</strong> <span>${labels[n.type]||'تفاعل مع حسابك'}</span><small>${date(n.createdAt)}</small></span></button>`).join('')||'<div class="c-empty"><strong>لا توجد إشعارات بعد</strong><p>ستظهر تفاعلات المجتمع هنا.</p></div>'}</div>`, 'notifications');
+    setUnread(false);
   }
   async function dashboard() {
     loading('admin'); const d = await api('adminDashboard');
@@ -324,6 +401,7 @@
   async function handle(a, id) {
     if (a==='back') { if(!window.CommunityBack()) window.AppBridge.closeOverlay('#community-overlay'); return; }
     if (a==='close') { generation++; window.AppBridge.closeOverlay('#community-overlay'); return; }
+    if (a==='closeSheet') return;
     if (a==='signIn' || a==='signUp') return authForm(a==='signUp');
     if(a==='googleSignIn'){try{await window.CommunityFirebase.signInGoogle();return open();}catch(e){if(e.code==='auth/credential-already-in-use'||e.code==='auth/account-exists-with-different-credential')throw new Error('حساب Google ده مربوط بحساب مجتمع آخر. سجّل الدخول بالحساب المرتبط أو استخدم Google المطابق للبريد الحالي.');if(e.code==='auth/popup-closed-by-user')return;throw e;}}
     if(a==='checkVerification'){if(!(await syncVerification())) notice('ما زال البريد غير مؤكد. افتح رابط تحقق واحد من رسائلك ثم أعد المحاولة.');return;}
@@ -341,7 +419,7 @@
     if (a==='toggleQuiet') { quietReading=!quietReading; renderFeed(); return; }
     if (a==='myActivity') return activityPage();
     if (a==='clearDraft') { localStorage.removeItem(draftKey(me.uid)); return compose(); }
-    if (a==='openNotificationPost') { const n=(await api('notifications')).find(x=>x.id===id); if(!n?.postId) return; if(!n.read) await api('readNotification',{id}); activePost=await api('postGet',{id:n.postId}); await details(n.postId); if(n.commentId) setTimeout(()=>root.querySelector('#community-comment-'+CSS.escape(n.commentId))?.scrollIntoView({block:'center',behavior:'smooth'}),60); return refreshUnread(); }
+    if (a==='openNotificationPost') { const n=(await api('notifications')).find(x=>x.id===id);if(!n?.postId)return;const targetPostId=n.type==='share'&&n.commentId?n.commentId:n.postId;activePost=await api('postGet',{id:targetPostId});if(['comment','commentLike','reply'].includes(n.type)&&n.commentId){const list=await api('comments',{id:n.postId});expandReplyPath(n.commentId,list);const target=list.find(c=>c.id===n.commentId);if(target?.parentId)expandedReplyThreads.add(target.parentId);}await details(targetPostId);if(['comment','commentLike','reply'].includes(n.type)&&n.commentId)setTimeout(()=>root.querySelector('#community-comment-'+CSS.escape(n.commentId))?.scrollIntoView({block:'center',behavior:'smooth'}),80);return refreshUnread(); }
     if (a==='compose') { sharedPostId=''; sharedKhatma=null; return compose(); }
     if (a==='me' || a==='profile') return profile(a==='me'?me.uid:id);
     if (a==='editProfile') return profileForm(me);
@@ -427,19 +505,22 @@
     }
     if (a==='resolve' || a==='removeReport') { if (a==='removeReport' && !confirm('حذف المحتوى؟')) return; await api('adminResolve',{id,remove:a==='removeReport'}); return dashboard(); }
     if (a==='details') return details(id);
+    if (a==='toggleReplies') {if(expandedReplyThreads.has(id))expandedReplyThreads.delete(id);else expandedReplyThreads.add(id);return details(activePost.id);}
+    if (a==='commentLike') {const comment=root._comments?.find(c=>c.id===id);if(!comment)return;const result=await api('commentLike',{id,enabled:!comment.liked});comment.liked=result.liked;comment.likes=result.likes;return details(activePost.id);}
     const p = posts.find(x=>x.id===id) || (activePost?.id===id?activePost:null);
     if (['like','save'].includes(a) && p) { const key=a==='like'?'liked':'saved'; await api(a==='like'?'like':'bookmark',{id,enabled:!p[key]}); p[key]=!p[key]; if(a==='like') p.likes+=p[key]?1:-1; if(screen==='details') return details(p.id); return renderFeed(); }
     if (a==='follow' || a==='block' || a==='unblock') { const pr=await api('profile',{uid:id}); await api(a==='unblock'?'block':a,{id,enabled:a==='block'?true:a==='unblock'?false:!pr.isFollowing}); return a==='block'?feed():profile(id); }
     if (a==='blocked') { const list=await api('blocked'); show(`<h2>الحسابات المحظورة</h2>${list.map(p=>`<article class="c-card">${esc(p.name)} ${btn('unblock','إلغاء الحظر',p.uid)}</article>`).join('') || '<p>لا توجد حسابات محظورة.</p>'}`, 'blocked'); return; }
     if (a==='manageBlocks') return handle('blocked','');
-    if (a==='more' && p) { activePost=p; show(`<section class="c-action-menu"><header><h2>خيارات المنشور</h2><p>إدارة المنشور ومشاركته</p></header>${menuItem('copyPostLink','نسخ الرابط','copy',p.id)}${menuItem('share','مشاركة المنشور','share',p.id)}${p.uid===me.uid?menuItem('editPost','تعديل المنشور','editPost',p.id)+menuItem('deletePost','حذف المنشور','deletePost',p.id,true)+(p.khatma?menuItem('pinKhatma','تثبيت الختمة على ملفي','saved',p.id):''):menuItem('report','إبلاغ عن المنشور','flag',p.id,true)+menuItem('block','حظر صاحب المنشور','block',p.uid,true)}</section>`, 'options'); return; }
+    if (a==='more' && p) { activePost=p;openPostSheet(p,'post');return; }
     if (a==='editPost' && p) return compose(p);
     if (a==='deletePost') { if(confirm('حذف المنشور؟')) { await api('postDelete',{id}); return feed(); } return; }
     if (a==='report' || a==='reportComment') { const reason=prompt('سبب الإبلاغ'); if(reason) { await api('report',{id,kind:a==='report'?'post':'comment',reason}); root.prepend(document.createTextNode('تم إرسال البلاغ')); } return; }
-    if (a==='reply') { reply=id; root.querySelector('#c-reply-label').textContent='الرد على تعليق'; root.querySelector('[name=content]').focus(); return; }
+    if (a==='reply') { reply=id; expandReplyPath(id,root._comments||[]);root.querySelector('#c-comment-content')?.focus();return; }
+    if (a==='cancelReply') {reply='';return details(activePost.id);}
     if (a==='editComment' || a==='deleteComment') { const c=root._comments.find(x=>x.id===id); if (!c) return; if(a==='deleteComment') { if(!confirm('حذف التعليق؟')) return; await api('commentDelete',{id,postId:activePost.id}); } else { const content=prompt('تعديل التعليق',c.content); if(!content) return; await api('commentSave',{id,postId:activePost.id,content}); } return details(activePost.id); }
     if (a==='copyPostLink') return copyPostLink(id);
-    if (a==='share' && p) { activePost=p; show(`<section class="c-action-menu"><header><h2>مشاركة المنشور</h2><p>اختار طريقة المشاركة</p></header>${menuItem('copyPostLink','نسخ الرابط','copy',id)}${menuItem('shareExternal','مشاركة خارج التطبيق','share',id)}${menuItem('shareInternal','إعادة النشر داخل المجتمع','compose',id)}</section>`, 'share'); return; }
+    if (a==='share' && p) { activePost=p;openPostSheet(p,'share');return; }
     if (a==='shareInternal' && activePost) { sharedPostId=activePost.id; sharedKhatma=null; compose(); return; }
     if (a==='shareExternal' && activePost) { const post=activePost;const url=postURL(post.id);const data={title:'مجتمع الأشرف',text:`${post.name}\n${post.content.slice(0,300)}`,url};if(navigator.share){try{await navigator.share(data);await api('recordShare',{postId:post.id});notice('تمت مشاركة المنشور');}catch(e){if(e.name!=='AbortError')throw e;}}else return copyPostLink(post.id);return; }
     if (a==='sharedPost') { activePost=await api('postGet',{id}); return details(id); }
@@ -447,9 +528,11 @@
   }
   overlay.addEventListener('click', async e => {
     const b=e.target.closest('[data-c-action]'); if(!b || busy) return;
+    const sheet=b.closest('.c-action-sheet');if(sheet&&b.dataset.cAction!=='closeSheet')sheet.close();
     busy=true; try { await handle(b.dataset.cAction,b.dataset.id || ''); } catch(err) { error(err); } finally { busy=false; }
   });
   overlay.addEventListener('change', async e => {
+    if(e.target.id==='c-community-language') {try{if(e.target.value==='app')localStorage.removeItem(communityLangKey);else localStorage.setItem(communityLangKey,e.target.value);}catch(_){}applyCommunityLocale(overlay);return;}
     if(e.target.closest('#c-post-form') && me && !editing){const f=e.target.form;if(f){const d={content:f.elements.content?.value||'',category:f.elements.category?.value||'advice',reference:f.elements.reference?.value||'',tags:[...f.querySelectorAll('[name="tags"]:checked')].map(x=>x.value),savedAt:Date.now()};try{localStorage.setItem(draftKey(me.uid),JSON.stringify(d));}catch(_){}}}
     if(e.target.id==='c-category') { category=e.target.value; await feed(); }
     if(e.target.matches('[data-hidden-category]')) { const k=e.target.dataset.hiddenCategory; e.target.checked?hiddenCategories.add(k):hiddenCategories.delete(k); localStorage.setItem(hiddenPrefKey(me.uid),JSON.stringify([...hiddenCategories])); if(screen==='feed') await feed(); }
@@ -459,6 +542,7 @@
   });
   let draftTimer;
   overlay.addEventListener('input',e=>{
+    if(e.target.id==='c-comment-content'){e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,128)+'px';}
     if(e.target.closest('#c-post-form') && me) { clearTimeout(draftTimer); draftTimer=setTimeout(()=>{const f=e.target.form;if(!f||editing)return; const d={content:f.elements.content?.value||'',category:f.elements.category?.value||'advice',reference:f.elements.reference?.value||'',tags:[...f.querySelectorAll('[name="tags"]:checked')].map(x=>x.value),savedAt:Date.now()}; try{localStorage.setItem(draftKey(me.uid),JSON.stringify(d)); const status=f.querySelector('.c-draft-status'); if(status) status.textContent='تم حفظ المسودة على هذا الجهاز';}catch(_){}},350); }
     if(e.target.id!=='c-user-query') return;
     const term=e.target.value.trim(), gen=++searchGeneration;
@@ -479,7 +563,7 @@
         if(sharedKhatma && f.has('pin') && result.id) {try {await api('pinKhatma',{postId:result.id}); notice('تم نشر الختمة وتثبيتها');} catch(e){notice('تم النشر، تعذّر التثبيت');}}
         sharedPostId=''; sharedKhatma=null; mode='recommended'; await feed();
       }
-      else if(e.target.id==='c-comment-form') { await api('commentSave',{postId:activePost.id,content:f.get('content'),parentId:reply}); await details(activePost.id); }
+      else if(e.target.id==='c-comment-form') {const parentId=reply;if(parentId)expandReplyPath(parentId,root._comments||[]);await api('commentSave',{postId:activePost.id,content:f.get('content'),parentId});if(parentId)expandedReplyThreads.add(parentId);reply='';await details(activePost.id);}
       else if(e.target.id==='c-ban-form') { await api('adminBan',{uid:f.get('uid'),enabled:e.submitter.value==='yes'}); await dashboard(); }
     } catch(err) { error(err); } finally { busy=false; }
   });
@@ -493,4 +577,9 @@
     const id = event?.notification?.data?.communityPost;
     if (typeof id === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(id)) { pendingPost = id; open(); }
   })).catch(() => {});
+  window.appI18n?.onLanguageChange?.(()=>{
+    if(localStorage.getItem(communityLangKey))return;
+    applyCommunityLocale(overlay);
+    const picker=root.querySelector('#c-community-language');if(picker)picker.value='app';
+  });
 })();
