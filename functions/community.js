@@ -26,6 +26,13 @@ const notify = (tx, uid, actor, type, postId, commentId = '') => {
   if (uid === actor) return;
   tx.set(col('Notifications').doc(), { uid, actor, type, postId, commentId, createdAt: now(), read: false });
 };
+const notifyMentions = async (text, actor, postId = '', commentId = '') => {
+  const usernames = [...new Set([...String(text || '').matchAll(/@([a-z0-9_]{3,24})/gi)].map(m => m[1].toLowerCase()))].slice(0, 10);
+  for (const username of usernames) {
+    const name = await col('Names').doc(username).get();
+    if (name.exists && name.data().uid !== actor) await col('Notifications').add({ uid: name.data().uid, actor, type: 'mention', postId, commentId, createdAt: now(), read: false });
+  }
+};
 const allowedOrigins = new Set(['https://almushaf-alashraf-b284b.web.app', 'https://almushaf-alashraf-b284b.firebaseapp.com', 'http://localhost', 'https://localhost', 'capacitor://localhost']);
 
 exports.communityApi = onRequest({ region: 'us-central1', timeoutSeconds: 60, memory: '512MiB' }, async (req, res) => {
@@ -185,6 +192,7 @@ exports.communityApi = onRequest({ region: 'us-central1', timeoutSeconds: 60, me
       } else if (action === 'postCreate' || action === 'postEdit') {
         const content = str(b.content, 5000, true), category = cats.includes(b.category) ? b.category : 'advice';
         const reference = str(b.reference || '', 300), imagePath = str(b.imagePath || '', 200);
+        const tags = Array.isArray(b.tags) ? [...new Set(b.tags.filter(t => ['تدبر','حديث','سؤال','ختمة','ذكر','فائدة','تذكير'].includes(t)))].slice(0, 5) : [];
         let sharedPost = null;
         if (b.sharedPostId) {
           const source = await col('Posts').doc(id(b.sharedPostId)).get();
@@ -204,12 +212,13 @@ exports.communityApi = onRequest({ region: 'us-central1', timeoutSeconds: 60, me
           const p = await tx.get(profileRef), old = await tx.get(ref);
           if (action === 'postEdit' && (!old.exists || old.data().uid !== uid)) fail(403, 'غير مسموح');
           if (action === 'postCreate' && now() - (p.data().lastPostAt || 0) < 15000) fail(429, 'انتظر قليلًا قبل النشر');
-          const fields = { content, category, reference, image, imagePath, sharedPost: action === 'postEdit' ? old.data().sharedPost || null : sharedPost, updatedAt: now() };
+          const fields = { content, category, reference, tags, image, imagePath, sharedPost: action === 'postEdit' ? old.data().sharedPost || null : sharedPost, updatedAt: now() };
           if (action === 'postCreate') {
             tx.set(ref, { ...fields, uid, name: profile.name, username: profile.username, avatar: profile.avatar || '', createdAt: now(), likes: 0, comments: 0 });
             tx.update(profileRef, { posts: FieldValue.increment(1), lastPostAt: now() });
           } else tx.update(ref, fields);
         });
+        await notifyMentions(content, uid, ref.id);
         result = { id: ref.id };
       } else if (action === 'postDelete') {
         const ref = col('Posts').doc(id(b.id));
@@ -276,7 +285,7 @@ exports.communityApi = onRequest({ region: 'us-central1', timeoutSeconds: 60, me
               if (p.data().uid !== post.data().uid) notify(tx, post.data().uid, uid, 'comment', postId, ref.id);
             } else notify(tx, post.data().uid, uid, 'comment', postId, ref.id);
           }
-        }); result = { id: ref.id };
+        }); if (action === 'commentSave' && !b.id) await notifyMentions(content, uid, postId, ref.id); result = { id: ref.id };
       } else if (action === 'pushRegister') {
         const pushToken = str(b.token, 4096, true);
         await col('PushTokens').doc(uid).set({ token: pushToken, updatedAt: now() }); result = true;

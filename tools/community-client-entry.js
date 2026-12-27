@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { initializeAuth, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'firebase/auth';
+import { initializeAuth, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, GoogleAuthProvider, signInWithPopup, reload, signOut } from 'firebase/auth';
 import { createCommunityStore } from './community-firestore-rest.js';
 import { hydratePostAvatars } from './community-author-avatars.mjs';
 import { hydratePostShares } from './community-shared-previews.mjs';
@@ -62,6 +62,10 @@ const profile = async u => {
 const notify = async (target,type,postId='',commentId='') => {
   if(target===uid()) return;
   await setDoc(ref('Notifications',id()),{uid:target,actor:uid(),type,postId,commentId,createdAt:stamp(),read:false});
+};
+const notifyMentions = async (text,postId='',commentId='') => {
+  const names=[...new Set([...String(text||'').matchAll(/@([a-z0-9_]{3,24})/gi)].map(m=>m[1].toLowerCase()))].slice(0,10);
+  for(const name of names){const record=await read('Names',name).catch(()=>null);if(record?.uid&&record.uid!==uid()) await notify(record.uid,'mention',postId,commentId).catch(()=>{});}
 };
 async function decorate(p) {
   const [like,save,comments]=await Promise.allSettled([read('Likes',pair(uid(),p.id)),read('Bookmarks',pair(uid(),p.id)),count('Comments','postId',p.id)]);
@@ -153,9 +157,11 @@ async function api(action,b={}) {
       const existing=await read('Posts',b.id);
       if(!existing?.sharedPost?.id) throw new Error('اكتب نص المنشور');
     }
-    const fields={content,category:categories.includes(b.category)?b.category:'advice',reference:String(b.reference||'').slice(0,300),image:'',imagePath:'',updatedAt:stamp()};
-    if(action==='postEdit') { await updateDoc(ref('Posts',b.id),fields); return {id:b.id}; }
-    const n=id(); await setDoc(ref('Posts',n),{...fields,audience:'public',uid:u,name:me.name,username:me.username,avatar:me.avatar||'',createdAt:stamp(),likes:0,comments:0,sharedPost,...(b.khatma?{khatma:{id:b.khatma.id,title:String(b.khatma.title).slice(0,79),code:String(b.khatma.inviteCode).slice(0,32)}}:{})}); return {id:n};
+    const allowedTags=['تدبر','حديث','سؤال','ختمة','ذكر','فائدة','تذكير'];
+    const tags=Array.isArray(b.tags)?[...new Set(b.tags.filter(t=>allowedTags.includes(t)))].slice(0,5):[];
+    const fields={content,category:categories.includes(b.category)?b.category:'advice',reference:String(b.reference||'').slice(0,300),tags,image:'',imagePath:'',updatedAt:stamp()};
+    if(action==='postEdit') { await updateDoc(ref('Posts',b.id),fields); await notifyMentions(content,b.id); return {id:b.id}; }
+    const n=id(); await setDoc(ref('Posts',n),{...fields,audience:'public',uid:u,name:me.name,username:me.username,avatar:me.avatar||'',createdAt:stamp(),likes:0,comments:0,sharedPost,...(b.khatma?{khatma:{id:b.khatma.id,title:String(b.khatma.title).slice(0,79),code:String(b.khatma.inviteCode).slice(0,32)}}:{})}); await notifyMentions(content,n); return {id:n};
   }
   if(action==='postDelete') { await deleteDoc(ref('Posts',b.id)); return true; }
   if(action==='postGet') {const p=await read('Posts',b.id); if(!p) throw new Error('المنشور غير موجود'); return (await decoratePosts([p]))[0];}
@@ -185,8 +191,9 @@ async function api(action,b={}) {
         const rad=x=>x*Math.PI/180, h=Math.sin(rad(z.lat-a.lat)/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(z.lat))*Math.sin(rad(z.lng-a.lng)/2)**2;
         return Math.asin(Math.sqrt(Math.min(1,h)));
       };
-      const rows=raw.filter(p=>!blocked.has(p.uid)&&(!b.category||p.category===b.category))
-        .sort((a,z)=>Number(followed.has(z.uid))-Number(followed.has(a.uid)) ||
+      const hidden=new Set(Array.isArray(b.hiddenCategories)?b.hiddenCategories:[]);
+      const rows=raw.filter(p=>!blocked.has(p.uid)&&(!b.category||p.category===b.category)&&(b.category||!hidden.has(p.category)))
+        .sort((a,z)=>b.sortPreference==='popular'?(Number(z.likes||0)-Number(a.likes||0)||z.createdAt-a.createdAt):b.sortPreference==='latest'?z.createdAt-a.createdAt:Number(followed.has(z.uid))-Number(followed.has(a.uid)) ||
           (distance(region,regions.get(a.uid))-distance(region,regions.get(z.uid))) || z.createdAt-a.createdAt);
       const offset=Number(b.cursor)||0, page=rows.slice(offset,offset+12);
       return {posts:await decoratePosts(page),cursor:offset+12<rows.length?String(offset+12):null};
@@ -211,7 +218,8 @@ async function api(action,b={}) {
       const edges=await Promise.all(authors.map(a=>read('Blocks',pair(u,a))));
       blocked=new Set(authors.filter((_,i)=>!!edges[i]));
     }
-    const visible=raw.filter(p=>!blocked.has(p.uid)&&(!ids||ids.has(p.uid))); const page=visible.slice(0,12);
+    const hidden=new Set(Array.isArray(b.hiddenCategories)?b.hiddenCategories:[]);
+    const visible=raw.filter(p=>!blocked.has(p.uid)&&(!ids||ids.has(p.uid))&&(b.category||!hidden.has(p.category))); const page=visible.slice(0,12);
     const last=page.length===12?page[11]:raw[raw.length-1];
     return {posts:await decoratePosts(page),cursor:last&&(raw.length===40||visible.length>12)?last.id:null};
   }
@@ -234,6 +242,7 @@ async function api(action,b={}) {
     const p=await read('Posts',b.postId); if(!p) throw new Error('المنشور غير موجود');
     await setDoc(ref('Comments',n),{uid:u,name:me.name,postId:b.postId,parentId:b.parentId||'',content,createdAt:stamp()});
     await notify(p.uid,'comment',b.postId,n).catch(()=>{});
+    await notifyMentions(content,b.postId,n);
     if(b.parentId) {const parent=await read('Comments',b.parentId); if(parent&&parent.uid!==p.uid) await notify(parent.uid,'reply',b.postId,n).catch(()=>{});}
     return {id:n};
   }
@@ -272,7 +281,12 @@ window.CommunityFirebase = {
   ready:()=>auth.authStateReady(), signedIn:()=>!!sessionAuth.currentUser,
   authenticate:async (email,password,register)=>{
     const result=await (register?createUserWithEmailAndPassword(auth,email,password):signInWithEmailAndPassword(auth,email,password));
+    if(register) await sendEmailVerification(result.user);
     clearLegacy(); return result;
   },
+  isEmailVerified:()=>!auth.currentUser||auth.currentUser.emailVerified,
+  reloadUser:async()=>{if(auth.currentUser) await reload(auth.currentUser); return !auth.currentUser||auth.currentUser.emailVerified;},
+  resendVerification:async()=>{if(!auth.currentUser) throw new Error('سجّل الدخول أولًا'); await sendEmailVerification(auth.currentUser);},
+  signInGoogle:async()=>{const provider=new GoogleAuthProvider(); const result=await signInWithPopup(auth,provider); clearLegacy(); return result;},
   signOut:async()=>{ await signOut(auth); clearLegacy(); }, api
 };

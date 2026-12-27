@@ -188,3 +188,35 @@ body.theme-night #community-overlay { --c-gold:var(--gold-soft,#eac96c); }
 #community-overlay .c-shared-author small, #community-overlay .c-shared-khatma { color:var(--c-muted); font-size:11px; }
 #community-overlay .c-shared-content { display:block; white-space:pre-wrap; overflow-wrap:anywhere; margin-top:8px; line-height:1.65; }
 #community-overlay .c-shared-nested { display:grid; gap:6px; border-inline-start:2px solid var(--c-line); margin-top:10px; padding-inline-start:10px; }
+#community-overlay .community-header-actions { display:flex; align-items:center; gap:4px; }
+#community-overlay .community-header-actions button { width:38px; height:38px; border-radius:13px; color:var(--c-muted); }
+#community-overlay .c-google-auth { display:flex; justify-content:center; align-items:center; gap:10px; width:calc(100% - 36px); margin:12px 18px; padding:12px; border:1px solid var(--c-line); border-radius:14px; color:var(--c-ink); background:var(--c-bg); }
+#community-overlay .c-google-auth span { color:#4285f4; font-weight:800; font-size:18px; }
+#community-overlay .c-verify { text-align:center; }
+#community-overlay .c-verify .c-primary { display:block; width:calc(100% - 36px); margin:18px auto 10px; }
+#community-overlay .community-nav { position:relative; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:center; }
+#community-overlay .community-nav button { width:100%; }
+#community-overlay .community-nav button.community-compose-nav { width:52px; height:48px; justify-self:center; border-radius:17px; color:var(--c-bg); background:linear-gradient(145deg,var(--c-gold,#8b6914),var(--c-accent,#596b31)); box-shadow:0 5px 14px color-mix(in srgb,var(--c-accent,#596b31) 28%,transparent); transform:translateY(-7px); }
+#community-overlay .community-nav button.community-compose-nav .c-icon { width:25px; height:25px; stroke-width:2.3; }
+#community-overlay .c-read-more { display:inline-flex; margin:2px 0 8px; padding:2px 0; color:var(--c-accent); font-weight:700; border:0; background:none; }
+#community-overlay .c-post-tags { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 9px; }
+#community-overlay .c-post-tags span, #community-overlay .c-tag-picker span { border-radius:999px; padding:4px 9px; color:var(--c-accent); background:var(--c-soft); font-size:11px; }
+#community-overlay .c-feed-tools { flex-wrap:wrap; }
+#community-overlay .c-feed-tools select#c-sort { max-width:42%; }
+#community-overlay .c-quiet-toggle { padding:6px 9px; font-size:11px; }
+#community-overlay .c-hidden-cats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding:14px; }
+#community-overlay .c-hidden-cats > strong, #community-overlay .c-hidden-cats > small { grid-column:1/-1; }
+#community-overlay .c-hidden-cats > small { color:var(--c-muted); }
+#community-overlay .c-hidden-cats label { display:flex; align-items:center; gap:6px; font-size:12px; }
+#community-overlay .c-hidden-cats input, #community-overlay .c-tag-picker input { accent-color:var(--c-accent); }
+#community-overlay .c-tag-picker { display:flex; flex-wrap:wrap; gap:7px; margin:8px 0 12px; }
+#community-overlay .c-tag-picker label { cursor:pointer; }
+#community-overlay .c-tag-picker input { position:absolute; opacity:0; pointer-events:none; }
+#community-overlay .c-tag-picker label:has(input:checked) span { color:var(--c-bg); background:var(--c-accent); }
+#community-overlay .c-form-label { display:block; margin:12px 0 5px; font-size:13px; color:var(--c-muted); }
+#community-overlay .c-draft-status { min-height:18px; margin:4px 0 10px; color:var(--c-muted); font-size:11px; }
+#community-overlay .c-draft-banner { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:8px 18px; padding:10px 12px; border-radius:14px; color:var(--c-muted); background:var(--c-soft); font-size:12px; }
+#community-overlay.quiet-reading .c-actions, #community-overlay.quiet-reading .c-more { display:none !important; }
+#community-overlay.quiet-reading .c-post-body { font-size:17px; line-height:2; }
+#community-overlay.quiet-reading .c-post { padding-block:18px; }
+@media (max-width:360px) { #community-overlay .c-feed-tools select#c-sort { max-width:100%; } #community-overlay .community-nav button.community-compose-nav { width:46px; height:44px; } }

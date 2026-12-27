@@ -180,7 +180,8 @@ service cloud.firestore {
     }
     match /communityPosts/{post} {
       allow read: if communitySigned();
-      allow create: if mine() && request.resource.data.keys().hasOnly(['uid','name','username','avatar','content','category','reference','image','imagePath','sharedPost','createdAt','updatedAt','likes','comments','khatma','audience'])
+      allow create: if mine() && request.resource.data.keys().hasOnly(['uid','name','username','avatar','content','category','reference','tags','image','imagePath','sharedPost','createdAt','updatedAt','likes','comments','khatma','audience'])
+        && (!('tags' in request.resource.data) || (request.resource.data.tags is list && request.resource.data.tags.size() <= 5))
         && request.resource.data.get('audience','public') == 'public'
         && (!('khatma' in request.resource.data) || (
           request.resource.data.khatma.keys().hasOnly(['id','title','code'])
@@ -197,7 +198,8 @@ service cloud.firestore {
         && request.resource.data.image == '' && request.resource.data.imagePath == ''
         && request.resource.data.likes == 0 && request.resource.data.comments == 0
         && request.resource.data.name == get(/databases/$(database)/documents/communityProfiles/$(request.auth.uid)).data.name;
-      allow update: if (own() && changedOnly(['content','category','reference','image','imagePath','updatedAt'])
+      allow update: if (own() && changedOnly(['content','category','reference','tags','image','imagePath','updatedAt'])
+        && (!('tags' in request.resource.data) || (request.resource.data.tags is list && request.resource.data.tags.size() <= 5))
         && (textField(request.resource.data.content,5000) || (request.resource.data.content == '' && resource.data.get('sharedPost',null) is map)) && request.resource.data.image == '' && request.resource.data.imagePath == '')
         || (communitySigned() && changedOnly(['likes']) && (
           (request.resource.data.likes == resource.data.likes + 1
@@ -248,7 +250,7 @@ service cloud.firestore {
     match /communityNotifications/{n} {
       allow read: if own();
       allow create: if communitySigned() && request.resource.data.actor == request.auth.uid
-        && request.resource.data.type in ['like','comment','reply','follow']
+        && request.resource.data.type in ['like','comment','reply','follow','mention']
         && request.resource.data.keys().hasOnly(['uid','actor','type','postId','commentId','createdAt','read'])
         && request.resource.data.uid != request.auth.uid && request.resource.data.read == false
         && ((request.resource.data.type == 'follow'
@@ -260,7 +262,16 @@ service cloud.firestore {
           && get(/databases/$(database)/documents/communityComments/$(request.resource.data.commentId)).data.uid == request.auth.uid
           && get(/databases/$(database)/documents/communityComments/$(request.resource.data.commentId)).data.postId == request.resource.data.postId
           && (get(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId)).data.uid == request.resource.data.uid
-            || get(/databases/$(database)/documents/communityComments/$(request.resource.data.commentId)).data.parentId != '')));
+            || get(/databases/$(database)/documents/communityComments/$(request.resource.data.commentId)).data.parentId != ''))
+          || (request.resource.data.type == 'mention' && (
+            (request.resource.data.postId is string
+              && exists(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId))
+              && get(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId)).data.uid == request.auth.uid
+              && get(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId)).data.content.matches('.*@' + get(/databases/$(database)/documents/communityProfiles/$(request.resource.data.uid)).data.username + '.*'))
+            || (request.resource.data.commentId is string
+              && exists(/databases/$(database)/documents/communityComments/$(request.resource.data.commentId))
+              && get(/databases/$(database)/documents/communityComments/$(request.resource.data.commentId)).data.uid == request.auth.uid
+              && get(/databases/$(database)/documents/communityComments/$(request.resource.data.commentId)).data.content.matches('.*@' + get(/databases/$(database)/documents/communityProfiles/$(request.resource.data.uid)).data.username + '.*')))));
       allow update: if own() && changedOnly(['read']) && request.resource.data.read == true;
     }
     match /communityReports/{report} {
