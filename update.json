@@ -1,21 +1,21 @@
 {
   "enabled": true,
-  "versionName": "5.5.80",
-  "versionCode": 112,
+  "versionName": "5.5.81",
+  "versionCode": 113,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.80",
+  "tagName": "v5.5.81",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "45bc8f2e2dee93746a8e9de266a3f3012b66ae19ea54898a54eab3c63af3e84b",
+  "sha256": "cddb0e237448915133a676d0e7e1260c9a1e1da8c546bce4eed1a5ff1b827d93",
   "releaseNotes": [
-    "تحسين المجتمع: لغة مستقلة، تحميل أنعم، تعليقات وإشعارات ومشاركة أفضل."
+    "إصلاح فتح المجتمع وتحسين اللغة والتحميل."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تحسين المجتمع: لغة مستقلة، تحميل أنعم، تعليقات وإشعارات ومشاركة أفضل."
+      "إصلاح فتح المجتمع وتحسين اللغة والتحميل."
     ],
     "en": [
-      "Improved the community with independent language settings, smoother loading, and better comments, notifications, and sharing."
+      "Fixed community loading and improved language settings."
     ],
     "fa": [
       "ورود آسان‌تر با Google و بهبودهای انجمن."
