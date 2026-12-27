@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.0.3",
-  "versionCode": 136,
+  "versionName": "6.0.4",
+  "versionCode": 137,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v6.0.3",
+  "tagName": "v6.0.4",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "af37b82eec7187c0e0749ab892111a6272c25cb289b345c0f40a4ed8e27a52db",
+  "sha256": "0b7a389c7eafa42d0ddd247d23e2dd7b30647017281f7b07cfc7a2035b65eb1e",
   "releaseNotes": [
-    "تحسين سحب الخلاصات وإظهار المنشور التالي أثناء السحب."
+    "سحب مباشر وانسيابي بين الخلاصات مع إظهار زر إنشاء المنشور أثناء التمرير."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تحسين سحب الخلاصات وإظهار المنشور التالي أثناء السحب."
+      "سحب مباشر وانسيابي بين الخلاصات مع إظهار زر إنشاء المنشور أثناء التمرير."
     ],
     "en": [
-      "Smoother feed swipes with the next feed revealed during the gesture."
+      "Direct, smooth feed swipes and a floating create post button while scrolling."
     ],
     "fa": [
-      "حرکت روان‌تر میان خوراک‌ها با نمایش خوراک بعدی هنگام کشیدن."
+      "کشیدن مستقیم و روان میان خوراک‌ها و نمایش دکمه شناور ایجاد پست هنگام پیمایش."
     ],
     "fr": [
-      "Glissement plus fluide entre les fils, avec aperçu du fil suivant."
+      "Glissement direct et fluide entre les fils, avec un bouton de publication flottant au défilement."
     ],
     "tr": [
-      "Kaydırma sırasında sonraki akışı gösteren daha akıcı geçiş."
+      "Akışlar arasında doğrudan ve akıcı kaydırma; gezinirken yüzen gönderi oluşturma düğmesi."
     ],
     "ur": [
-      "سوائپ کے دوران اگلی فیڈ دکھانے کے ساتھ مزید ہموار تبدیلی۔"
+      "فیڈز کے درمیان براہِ راست ہموار سوائپ، اور اسکرول کے دوران تیرتا ہوا پوسٹ بٹن۔"
     ],
     "id": [
-      "Geser antar-feed lebih mulus dengan feed berikutnya terlihat saat digeser."
+      "Geser feed langsung dan mulus, dengan tombol posting mengambang saat menggulir."
     ],
     "ru": [
-      "Плавное переключение лент с показом следующей ленты во время свайпа."
+      "Плавное перелистывание лент и плавающая кнопка создания публикации при прокрутке."
     ],
     "es": [
-      "Deslizamiento más fluido entre feeds con vista del siguiente durante el gesto."
+      "Deslizamiento directo y fluido entre feeds, con botón flotante para publicar al desplazarse."
     ]
   }
 }
