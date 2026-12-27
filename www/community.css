@@ -168,11 +168,14 @@ body.theme-night #community-overlay { --c-gold:var(--gold-soft,#eac96c); }
 
 /* The app-wide SVG fill rule also applies to inline community icons. */
 #community-overlay svg.c-icon { fill:none !important; stroke:currentColor; }
-#community-overlay .c-reaction.selected[data-c-action="like"] svg.c-icon,
-#community-overlay .c-reaction.selected[data-c-action="save"] svg.c-icon { fill:currentColor !important; }
+#community-overlay .c-reaction.selected[data-c-action="like"] svg.c-icon { fill:currentColor !important; }
 #community-overlay .c-feed-heading { margin:8px 16px; padding:9px 14px; border-radius:16px; background:linear-gradient(105deg,var(--c-soft),color-mix(in srgb,var(--c-accent) 14%,var(--c-bg))); color:var(--c-ink); border:1px solid var(--c-line); }
 #community-overlay .c-feed-heading::before { opacity:.14; }
 #community-overlay .c-feed-kicker { display:none; }
 #community-overlay .c-feed-heading h2 { font-size:17px; margin:0; }
 #community-overlay .c-feed-heading p { color:var(--c-muted); font-size:12px; }
 #community-overlay .c-pin-card { display:grid; gap:7px; margin:12px 16px; padding:14px; border:1px solid var(--c-line); border-radius:18px; background:linear-gradient(120deg,var(--c-soft),var(--c-bg)); }
+#community-overlay .community-nav button[data-c-action="notifications"] { position:relative; }
+#community-overlay .c-unread-dot { position:absolute; top:3px; left:calc(50% - 15px); width:9px; height:9px; border-radius:50%; background:var(--gold-deep,#8b6914); border:2px solid var(--c-bg); }
+#community-overlay .c-unread-dot[hidden] { display:none !important; }
+#community-overlay .c-notify-actor { color:var(--c-ink); font-weight:700; border:0; padding:0; background:none; }

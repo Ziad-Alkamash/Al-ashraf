@@ -212,7 +212,16 @@ async function api(action,b={}) {
     return {id:n};
   }
   if(action==='commentDelete') { await deleteDoc(ref('Comments',b.id)); return true; }
-  if(action==='notifications') return list('Notifications',where('uid','==',u),orderBy('createdAt','desc'),limit(50));
+  if(action==='notifications' || action==='unreadNotifications') {
+    if(action==='unreadNotifications') return (await list('Notifications',where('uid','==',u),where('read','==',false),limit(1))).length>0;
+    const listItems=await list('Notifications',where('uid','==',u),orderBy('createdAt','desc'),limit(50));
+    const actors=[...new Set(listItems.map(n=>n.actor).filter(Boolean))], names=new Map();
+    for(let i=0;i<actors.length;i+=12) {
+      const batch=actors.slice(i,i+12), profiles=await Promise.all(batch.map(a=>read('Profiles',a).catch(()=>null)));
+      batch.forEach((a,j)=>names.set(a,profiles[j]?.name||'عضو المجتمع'));
+    }
+    return listItems.map(n=>({...n,actorName:names.get(n.actor)||'عضو المجتمع'}));
+  }
   if(action==='connections') {
     if(b.uid!==u) throw new Error('يمكنك عرض متابعيك ومتابَعيك فقط');
     const [a,z]=await Promise.all([list('Follows',where('target','==',u),limit(100)),list('Follows',where('uid','==',u),limit(100))]);

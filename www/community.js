@@ -34,6 +34,14 @@
   overlay.querySelectorAll('.community-nav button').forEach((el,i)=>{
     const label=el.textContent.trim(); el.innerHTML=icon(navKeys[i])+'<span>'+esc(label)+'</span>'; el.setAttribute('aria-label',label); el.title=label;
   });
+  const bell=overlay.querySelector('.community-nav [data-c-action="notifications"]');
+  const dot=document.createElement('i'); dot.className='c-unread-dot'; dot.hidden=true; bell.append(dot);
+  function setUnread(value) { dot.hidden=!value; bell.setAttribute('aria-label',value?'الإشعارات، توجد إشعارات غير مقروءة':'الإشعارات'); }
+  async function refreshUnread() {
+    try { setUnread(await api('unreadNotifications')); } catch (_) { setUnread(false); }
+  }
+  setInterval(()=>{if(me && overlay.classList.contains('open') && !document.hidden) refreshUnread();},60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden && me && overlay.classList.contains('open')) refreshUnread();});
   const backButton=overlay.querySelector('.community-header [data-c-action="back"]');
   backButton.innerHTML=icon('close');
   overlay.querySelector('.community-header [data-c-action="userSearch"]').innerHTML=icon('search');
@@ -174,6 +182,7 @@
       try { const r = await api('me'); me = r.profile; isAdmin = r.admin; }
       catch(e) { if (/أنشئ ملف المجتمع/.test(e.message)) { profileForm(); return; } throw e; }
       khatmaLinked=true;
+      refreshUnread();
       const sessionUid=me.uid;
       api('khatmaLink').then(link=>{
         if(me?.uid!==sessionUid) return;
@@ -246,7 +255,8 @@
     loading('notifications'); const list=await api('notifications');
     const labels={like:'أعجب بمنشورك',comment:'علّق على منشورك',reply:'رد على تعليقك',follow:'بدأ متابعتك'};
     const symbols={like:'like',comment:'details',reply:'details',follow:'me'};
-    show(`<section class="c-notify-head"><h2>الإشعارات</h2><p>آخر التفاعلات مع حسابك</p></section><div class="c-notify-list">${list.map(n=>`<article class="c-notify-item ${n.read?'':'unread'}"><span class="c-setting-icon">${icon(symbols[n.type]||'notifications')}</span><div><strong>${labels[n.type]||'تفاعل جديد'}</strong><small>${date(n.createdAt)}</small><div>${n.postId?btn('sharedPost','فتح المنشور',n.postId):''}${n.read?'':btn('read','تحديد كمقروء',n.id)}</div></div></article>`).join('')||'<div class="c-empty"><strong>لا توجد إشعارات بعد</strong><p>ستظهر تفاعلات المجتمع هنا.</p></div>'}</div>`, 'notifications');
+    show(`<section class="c-notify-head"><h2>الإشعارات</h2><p>آخر التفاعلات مع حسابك</p></section><div class="c-notify-list">${list.map(n=>`<article class="c-notify-item ${n.read?'':'unread'}"><span class="c-setting-icon">${icon(symbols[n.type]||'notifications')}</span><div>${n.actor?`<button type="button" class="c-notify-actor" data-c-action="profile" data-id="${esc(n.actor)}">${esc(n.actorName||'عضو المجتمع')}</button>`:`<strong>${esc(n.actorName||'عضو المجتمع')}</strong>`} <span>${labels[n.type]||'تفاعل مع حسابك'}</span><small>${date(n.createdAt)}</small><div>${n.postId?btn('sharedPost','فتح المنشور',n.postId):''}${n.read?'':btn('read','تحديد كمقروء',n.id)}</div></div></article>`).join('')||'<div class="c-empty"><strong>لا توجد إشعارات بعد</strong><p>ستظهر تفاعلات المجتمع هنا.</p></div>'}</div>`, 'notifications');
+    setUnread(list.some(n=>!n.read));
   }
   async function dashboard() {
     loading('admin'); const d = await api('adminDashboard');
@@ -276,7 +286,7 @@
       input.click(); return;
     }
     if (a==='notifications') return notifications();
-    if (a==='read') { await api('readNotification',{id}); return notifications(); }
+    if (a==='read') { await api('readNotification',{id}); await notifications(); return refreshUnread(); }
     if (a==='settings') return settingsPage();
     if (a==='regionSettings') {
       const region=await api('region');
