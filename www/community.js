@@ -29,8 +29,9 @@
   const btn = (a, label, id = '', extra = '') => `<button type="button" class="c-chip ${extra}" data-c-action="${a}" data-id="${esc(id)}">${label}</button>`;
   const date = t => new Date(Number(t) || Date.now()).toLocaleString('ar', { dateStyle:'medium', timeStyle:'short' });
   const avatar = p => p.avatar ? `<img class="c-avatar" alt="" src="${esc(p.avatar)}">` : `<span class="c-avatar">${esc((p.name || 'م').slice(0,1))}</span>`;
-  let me = null, isAdmin = false, screen = '', mode = 'latest', category = '', cursor = null, posts = [], activePost = null, busy = false, generation = 0, imagePath = '', editing = '', reply = '', profileUid = '', sharedPostId = '';
+  let me = null, isAdmin = false, screen = '', mode = 'latest', category = '', cursor = null, posts = [], activePost = null, busy = false, generation = 0, imagePath = '', editing = '', reply = '', profileUid = '', sharedPostId = '', sharedKhatma = null;
   let pendingPost = new URL(location.href).searchParams.get('communityPost') || '';
+  let khatmaLinked = false;
   async function authenticate(email, password, register) {
     try { await window.CommunityFirebase.authenticate(email,password,register); }
     catch (e) {
@@ -39,7 +40,12 @@
     }
   }
   function loginForm() {
-    show(`<section class="c-hero"><h2>أهلًا بك في المجتمع</h2><p>سجّل الدخول للمشاركة وحفظ حسابك عبر الأجهزة.</p></section><form id="c-login-form"><label>البريد الإلكتروني</label><input name="email" type="email" required autocomplete="email"><label>كلمة المرور</label><input name="password" type="password" minlength="8" required autocomplete="current-password"><div class="c-actions"><button class="c-primary" name="action" value="login">تسجيل الدخول</button><button name="action" value="register">إنشاء حساب</button></div></form>`, 'login');
+    authForm(false);
+  }
+  function authForm(register) {
+    show(`<section class="c-auth"><div class="c-brand-mark">✳</div><h2>${register?'إنشاء حساب':'تسجيل الدخول'}</h2><p>${register?'انضم إلى مجتمع الأشرف وشارك القراءة والختمات.':'مرحبًا بعودتك إلى مجتمع الأشرف.'}</p>
+      <form id="c-login-form"><input type="hidden" name="register" value="${register?'yes':'no'}"><label>البريد الإلكتروني</label><input name="email" type="email" required autocomplete="email"><label>كلمة المرور</label><input name="password" type="password" minlength="8" required autocomplete="${register?'new-password':'current-password'}"><button class="c-primary" type="submit">${register?'إنشاء الحساب':'تسجيل الدخول'}</button></form>
+      ${btn(register?'signIn':'signUp',register?'لديك حساب؟ سجّل الدخول':'ليس لديك حساب؟ أنشئ حسابًا')}</section>`,register?'signup':'login');
   }
   async function api(action, data = {}) {
     await window.CommunityFirebase.ready();
@@ -63,13 +69,14 @@
   function card(p) {
     return `<article class="c-post"><div class="c-row">${avatar(p)}<div class="c-author"><button class="c-link" data-c-action="profile" data-id="${esc(p.uid)}">${esc(p.name)}</button><span class="c-muted">${date(p.createdAt)}</span></div><button class="c-more" data-c-action="more" data-id="${esc(p.id)}" aria-label="المزيد">${icon('more')}</button></div><div class="c-post-body">
       <p style="white-space:pre-wrap">${esc(p.content)}</p>
+      ${p.khatma ? `<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(p.khatma.title)}</strong>${btn('joinKhatma','عرض والانضمام',p.khatma.code)}</div>` : ''}
       ${p.sharedPost ? btn('sharedPost',`منشور ${esc(p.sharedPost.name)}`,p.sharedPost.id) : ''}
       ${p.reference ? `<p class="c-muted">المصدر المذكور: ${esc(p.reference)}</p>` : ''}
       <div class="c-actions">${btn('like',icon('like',p.liked)+' <span>'+p.likes+'</span>',p.id)}${btn('details',icon('details')+' <span>'+p.comments+'</span>',p.id)}${btn('share',icon('share'),p.id)}${btn('save',icon('save',p.saved),p.id)}</div></div></article>`;
   }
   function renderFeed() {
     const filters = ['saved','profile'].includes(mode) ? '' : `<div class="c-filters">${Object.entries(modes).map(([k,v]) => btn('mode',v,k,k===mode?'active':'')).join('')}</div>`;
-    show(`<section class="c-compose-row">${me?avatar(me):''}${btn('compose','بم تفكر؟','', 'c-compose-link')}</section>
+    show(`${me&&!khatmaLinked?`<aside class="c-link-prompt"><span>اربط حساب الختمات لمشاركة ختماتك العامة</span>${btn('linkKhatma','ربط الحساب')}</aside>`:''}<section class="c-compose-row">${me?avatar(me):''}${btn('compose','بم تفكر؟','', 'c-compose-link')}</section>
       ${filters}<select id="c-category" aria-label="تصنيف المنشورات"><option value="">كل التصنيفات</option>${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${category===k?'selected':''}>${v}</option>`).join('')}</select>
       ${posts.length ? posts.map(card).join('') : '<p class="c-muted">لا توجد منشورات هنا بعد.</p>'}${cursor ? btn('moreFeed','تحميل المزيد') : ''}`, 'feed');
   }
@@ -90,7 +97,7 @@
     try {
       await window.CommunityFirebase.ready();
       if (!window.CommunityFirebase.signedIn()) { loginForm(); return; }
-      try { const r = await api('me'); me = r.profile; isAdmin = r.admin; }
+      try { const r = await api('me'); me = r.profile; isAdmin = r.admin; const link=await api('khatmaLink'); khatmaLinked=!!link; }
       catch(e) { if (/أنشئ ملف المجتمع/.test(e.message)) { profileForm(); return; } throw e; }
       if (pendingPost && /^[A-Za-z0-9_-]{1,128}$/.test(pendingPost)) {
         const id = pendingPost;
@@ -106,7 +113,7 @@
   function compose(p = null) {
     editing = p?.id || '';
     imagePath = '';
-    show(`<h2>${p?'تعديل المنشور':'إنشاء منشور'}</h2><form id="c-post-form"><textarea name="content" maxlength="5000" required placeholder="شارك فائدة أو تذكيرًا…">${esc(p?.content || '')}</textarea><select name="category">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${p?.category===k?'selected':''}>${v}</option>`).join('')}</select><input name="reference" maxlength="300" placeholder="المصدر أو المرجع إن وجد" value="${esc(p?.reference || '')}"><button class="c-primary">نشر</button></form>${btn('home','إلغاء')}`, 'compose');
+    show(`<h2>${p?'تعديل المنشور':'إنشاء منشور'}</h2><form id="c-post-form"><textarea name="content" maxlength="5000" required placeholder="شارك فائدة أو تذكيرًا…">${esc(p?.content || '')}</textarea>${sharedKhatma?`<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(sharedKhatma.title)}</strong></div>`:''}<select name="category">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${p?.category===k?'selected':''}>${v}</option>`).join('')}</select><input name="reference" maxlength="300" placeholder="المصدر أو المرجع إن وجد" value="${esc(p?.reference || '')}"><button class="c-primary">نشر</button></form>${btn('home','إلغاء')}`, 'compose');
   }
   async function upload(file, avatarUpload = false) {
     if (!file || !['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 2*1024*1024) throw new Error('اختر صورة JPG أو PNG أو WebP أقل من 2 MB');
@@ -154,6 +161,7 @@
   }
   async function handle(a, id) {
     if (a==='close') { generation++; window.AppBridge.closeOverlay('#community-overlay'); return; }
+    if (a==='signIn' || a==='signUp') return authForm(a==='signUp');
     if (a==='retry') return open();
     if (!me) return open();
     if (a==='home' || a==='saved' || a==='mode' || a==='profilePosts') {
@@ -161,12 +169,33 @@
       if (a==='profilePosts') profileUid=id; else profileUid=''; category=''; return feed();
     }
     if (a==='moreFeed') return feed(false);
-    if (a==='compose') { sharedPostId=''; return compose(); }
+    if (a==='compose') { sharedPostId=''; sharedKhatma=null; return compose(); }
     if (a==='me' || a==='profile') return profile(a==='me'?me.uid:id);
     if (a==='editProfile') return profileForm(me);
     if (a==='notifications') return notifications();
     if (a==='read') { await api('readNotification',{id}); return notifications(); }
-    if (a==='settings') { show(`<h2>إعدادات المجتمع</h2>${btn('editProfile','تعديل الملف')}${btn('blocked','الحسابات المحظورة')}${btn('enablePush','تفعيل إشعارات الجهاز')}${btn('disablePush','إيقاف إشعارات الجهاز')}${isAdmin?btn('admin','لوحة الإدارة'):''}${btn('logout','تسجيل الخروج')}<p class="c-muted">المحتوى المنشور من المستخدمين يحتاج مراجعة مصادره.</p>`, 'settings'); return; }
+    if (a==='settings') { show(`<h2>إعدادات المجتمع</h2>${btn('editProfile','تعديل الملف')}${btn('linkKhatma','ربط حساب الختمات')}${btn('shareKhatma','مشاركة ختمة')}${btn('blocked','الحسابات المحظورة')}${isAdmin?btn('admin','لوحة الإدارة'):''}${btn('logout','تسجيل الخروج')}<p class="c-muted">المحتوى المنشور من المستخدمين يحتاج مراجعة مصادره.</p>`, 'settings'); return; }
+    if (a==='linkKhatma') {
+      const uid=await window.AppBridge.kgEnsureCommunityUid?.();
+      if(!uid) throw new Error('افتح الختمات أولًا لتجهيز الحساب');
+      const link=await api('khatmaLink');
+      if(link && link.khatmaUid!==uid) throw new Error('حساب المجتمع مرتبط بحساب ختمات آخر');
+      await api('linkKhatma',{khatmaUid:uid});
+      khatmaLinked=true; root.prepend(document.createTextNode('تم ربط الحسابين')); return;
+    }
+    if (a==='shareKhatma') {
+      const uid=await window.AppBridge.kgEnsureCommunityUid?.();
+      const link=await api('khatmaLink');
+      if(!link || link.khatmaUid!==uid) throw new Error('اربط حساب الختمات من إعدادات المجتمع أولًا');
+      const groups=await window.AppBridge.kgCommunityGroups();
+      show(`<h2>مشاركة ختمة</h2><p>اختر ختمة من ختماتك النشطة.</p>${groups.map(g=>btn('publishKhatma',esc(g.title),g.inviteCode)).join('')||'<p>لا توجد ختمات نشطة أنشأتها.</p>'}`,'khatmas'); return;
+    }
+    if (a==='publishKhatma') {
+      const groups=await window.AppBridge.kgCommunityGroups(), g=groups.find(x=>x.inviteCode===id);
+      if(!g) throw new Error('الختمة غير متاحة');
+      sharedKhatma=g; sharedPostId=''; return compose();
+    }
+    if (a==='joinKhatma') { window.AppBridge.kgOpenInvite(id); return; }
     if (a==='enablePush') {
       const plugin=window.Capacitor?.Plugins?.PushNotifications;
       if (!plugin) throw new Error('إشعارات الجهاز متاحة في التطبيق المثبت');
@@ -209,7 +238,7 @@
     if (a==='reply') { reply=id; root.querySelector('#c-reply-label').textContent='الرد على تعليق'; root.querySelector('[name=content]').focus(); return; }
     if (a==='editComment' || a==='deleteComment') { const c=root._comments.find(x=>x.id===id); if (!c) return; if(a==='deleteComment') { if(!confirm('حذف التعليق؟')) return; await api('commentDelete',{id,postId:activePost.id}); } else { const content=prompt('تعديل التعليق',c.content); if(!content) return; await api('commentSave',{id,postId:activePost.id,content}); } return details(activePost.id); }
     if (a==='share' && p) { activePost=p; show(`<h2>مشاركة المنشور</h2>${btn('shareInternal','مشاركة داخل المجتمع',id)}${btn('shareExternal','مشاركة خارجية',id)}`, 'share'); return; }
-    if (a==='shareInternal' && activePost) { sharedPostId=activePost.id; compose(); return; }
+    if (a==='shareInternal' && activePost) { sharedPostId=activePost.id; sharedKhatma=null; compose(); return; }
     if (a==='shareExternal' && activePost) { const url=new URL('https://almushaf-alashraf-b284b.web.app/'); url.searchParams.set('communityPost',activePost.id); const data={title:'مجتمع الأشرف',text:`${activePost.name}\n${activePost.content.slice(0,300)}`,url:String(url)}; if(navigator.share) await navigator.share(data); else await navigator.clipboard.writeText(data.text+'\n'+url); return; }
     if (a==='sharedPost') { activePost=await api('postGet',{id}); return details(id); }
     if (a==='followers') { const r=await api('connections',{uid:id}); show(`<h2>المتابعون</h2>${r.followers.map(x=>btn('profile',esc(x.name),x.uid)).join('')}<h2>يتابع</h2>${r.following.map(x=>btn('profile',esc(x.name),x.uid)).join('')}`, 'connections'); }
@@ -228,9 +257,9 @@
     e.preventDefault(); if(busy) return; busy=true;
     try {
       const f=new FormData(e.target);
-      if(e.target.id==='c-login-form') { await authenticate(f.get('email'),f.get('password'),e.submitter?.value==='register'); await open(); }
+      if(e.target.id==='c-login-form') { await authenticate(f.get('email'),f.get('password'),f.get('register')==='yes'); await open(); }
       else if(e.target.id==='c-profile-form') { me=await api('profileSave',Object.fromEntries(f)); await open(); }
-      else if(e.target.id==='c-post-form') { await api(editing?'postEdit':'postCreate',{...Object.fromEntries(f),id:editing,imagePath,sharedPostId}); sharedPostId=''; mode='latest'; await feed(); }
+      else if(e.target.id==='c-post-form') { await api(editing?'postEdit':'postCreate',{...Object.fromEntries(f),id:editing,imagePath,sharedPostId,khatma:sharedKhatma}); sharedPostId=''; sharedKhatma=null; mode='latest'; await feed(); }
       else if(e.target.id==='c-comment-form') { await api('commentSave',{postId:activePost.id,content:f.get('content'),parentId:reply}); await details(activePost.id); }
       else if(e.target.id==='c-ban-form') { await api('adminBan',{uid:f.get('uid'),enabled:e.submitter.value==='yes'}); await dashboard(); }
     } catch(err) { error(err); } finally { busy=false; }

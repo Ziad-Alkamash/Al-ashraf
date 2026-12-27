@@ -2654,6 +2654,20 @@
   // معرّف المستخدم الحالي (uid) في Firebase — محتاجه app.js عشان يحسب نصيب
   // المستخدم في كارت "ختمتي" بالصفحة الرئيسية (شوف renderKhatmaHomeCard)
   window.AppBridge.kgMyUid = () => myUid;
+  window.AppBridge.kgEnsureCommunityUid = async () => { await ensureReady(); return myUid; };
+  window.AppBridge.kgLinkCommunity = async (communityUid, proof) => {
+    await ensureReady();
+    const existing = await FS.getDoc('communityKhatmaLinks', myUid);
+    if (existing && existing.communityUid !== communityUid) throw new Error('حساب الختمات مرتبط بحساب مجتمع آخر');
+    await FS.updateDoc('communityKhatmaLinks', myUid, { khatmaUid:myUid, communityUid, proof });
+    return myUid;
+  };
+  window.AppBridge.kgCommunityGroups = async () => {
+    await ensureReady();
+    return (await listMyGroups()).filter(k=>k.creatorId===myUid && k.status==='active' && k.type==='public')
+      .map(k=>({id:k.id,title:k.title,inviteCode:k.inviteCode}));
+  };
+  window.AppBridge.kgOpenInvite = code => openInvitedKhatma(code);
   // نطاق صفحات وحدة (صفحة/جزء) بعينها في ختمة جماعية — محتاجه app.js عشان
   // يعرض "الخطوة التالية" الفعلية (نطاق الصفحات) لكارت "ختمتي" بالصفحة
   // الرئيسية من غير ما يكرر منطق unitStartPage/unitEndPage

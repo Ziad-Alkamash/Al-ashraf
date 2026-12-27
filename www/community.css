@@ -1,5 +1,5 @@
-#community-overlay { --c-bg:#fff; --c-ink:#171717; --c-muted:#737373; --c-line:#e5e5e5; --c-soft:#f5f5f5; --c-accent:#526442; z-index:250; background:var(--c-bg); }
-body.theme-night #community-overlay { --c-bg:#101010; --c-ink:#f5f5f5; --c-muted:#aaa; --c-line:#303030; --c-soft:#202020; --c-accent:#b4c59b; }
+#community-overlay { --c-bg:var(--paper,#fff); --c-ink:var(--ink,#1f211a); --c-muted:var(--ink-soft,#5c6250); --c-line:var(--paper-line,#d9e0cc); --c-soft:var(--paper-deep,#f0f2e8); --c-accent:var(--olive-deep,#4e5c1e); z-index:250; background:var(--c-bg); }
+body.theme-night #community-overlay { --c-bg:var(--paper,#121212); --c-ink:var(--ink,#eaeaea); --c-muted:var(--ink-soft,#aaa); --c-line:var(--paper-line,#363636); --c-soft:var(--paper-deep,#242424); --c-accent:var(--olive-soft,#c3d96f); }
 #community-overlay .community-shell { width:min(100%,660px); margin-inline:auto; background:var(--c-bg)!important; color:var(--c-ink); border-radius:0; }
 #community-overlay button { font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 #community-overlay .community-header { display:flex; align-items:center; justify-content:space-between; padding:10px 16px; border-bottom:1px solid var(--c-line); flex:0 0 auto; }
@@ -25,7 +25,7 @@ body.theme-night #community-overlay { --c-bg:#101010; --c-ink:#f5f5f5; --c-muted
 #community-overlay .c-compose-link { border:0; background:none; text-align:start; flex:1; color:var(--c-muted); padding:12px; }
 #community-overlay .c-filters { display:flex; overflow:auto; gap:5px; padding:9px 14px; border-bottom:1px solid var(--c-line); }
 #community-overlay .c-chip { border:1px solid var(--c-line); background:var(--c-bg); padding:7px 12px; border-radius:18px; white-space:nowrap; }
-#community-overlay .c-chip.active, #community-overlay .c-primary { background:var(--c-ink); color:var(--c-bg); border:0; border-radius:20px; padding:9px 15px; }
+#community-overlay .c-chip.active, #community-overlay .c-primary { background:var(--c-accent); color:var(--c-bg); border:0; border-radius:20px; padding:9px 15px; }
 #community-overlay .c-card, #community-overlay .c-hero, #community-overlay form, #community-overlay .community-content > h2, #community-overlay .community-content > h3, #community-overlay .community-content > .c-muted, #community-overlay .c-error { margin:14px 18px; }
 #community-overlay .c-card, #community-overlay .c-hero { border:1px solid var(--c-line); border-radius:16px; padding:14px; }
 #community-overlay .c-hero { background:var(--c-soft); }
@@ -34,3 +34,17 @@ body.theme-night #community-overlay { --c-bg:#101010; --c-ink:#f5f5f5; --c-muted
 #community-overlay textarea { min-height:110px; resize:vertical; }
 #community-overlay .c-error { color:#c43d3d; }
 @media(min-width:700px) { #community-overlay .community-shell { border-inline:1px solid var(--c-line); } }
+#community-overlay .community-header { background:linear-gradient(110deg,var(--c-soft),var(--c-bg)); }
+#community-overlay .community-nav button.active { color:var(--c-accent); background:var(--c-soft); }
+#community-overlay .c-post { padding:18px 20px; }
+#community-overlay .c-post-body { margin-inline-start:50px; }
+#community-overlay .c-actions button:active, #community-overlay .community-nav button:active { transform:scale(.94); }
+#community-overlay .c-auth { max-width:400px; margin:clamp(20px,8vh,80px) auto; padding:24px; }
+#community-overlay .c-auth h2 { margin:16px 0 6px; }
+#community-overlay .c-auth p { color:var(--c-muted); }
+#community-overlay .c-auth form { margin:20px 0 12px; display:grid; gap:8px; }
+#community-overlay .c-auth .c-primary { min-height:44px; margin-top:8px; }
+#community-overlay .c-brand-mark { width:48px; height:48px; display:grid; place-items:center; font-size:32px; border-radius:16px; color:var(--c-accent); background:linear-gradient(140deg,var(--c-soft),var(--c-bg)); border:1px solid var(--c-line); }
+#community-overlay .c-khatma-card { display:grid; gap:5px; padding:14px; margin:10px 0; border:1px solid var(--c-line); border-radius:16px; background:linear-gradient(120deg,var(--c-soft),var(--c-bg)); }
+#community-overlay .c-khatma-card small { color:var(--c-muted); }
+#community-overlay .c-khatma-card button { justify-self:start; color:var(--c-accent); }

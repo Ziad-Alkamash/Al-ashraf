@@ -1,11 +1,11 @@
 import { initializeApp } from 'firebase/app';
 import { initializeAuth, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'firebase/auth';
-import { getFirestore, initializeFirestore, memoryLocalCache, doc, collection, getDoc, getDocs, setDoc, updateDoc, deleteDoc, query, where, orderBy, limit, startAfter, runTransaction, writeBatch, increment, getCountFromServer } from 'firebase/firestore';
+import { createCommunityStore } from './community-firestore-rest.js';
 
 const categories = ['quran','hadith','azkar','thought','story','benefit','qa','advice'];
 const app = initializeApp(window.FIREBASE_KHATMA_CONFIG, 'ashraf-community');
 const auth = initializeAuth(app, { persistence: browserLocalPersistence });
-const db = initializeFirestore(app, { localCache: memoryLocalCache(), experimentalForceLongPolling: true });
+const { db, doc, collection, getDoc, getDocs, setDoc, updateDoc, deleteDoc, query, where, orderBy, limit, startAfter, runTransaction, writeBatch, increment, getCountFromServer } = createCommunityStore(auth,window.FIREBASE_KHATMA_CONFIG.projectId);
 const ref = (c,id) => doc(db, 'community'+c, id);
 const coll = c => collection(db, 'community'+c);
 const read = async (c,id) => { const s=await getDoc(ref(c,id)); return s.exists()?{id:s.id,...s.data()}:null; };
@@ -43,6 +43,15 @@ async function api(action,b={}) {
   }
   if(action==='me') { const p=await profile(u); if(!p) throw new Error('أنشئ ملف المجتمع أولًا'); return {profile:p,admin:!!(await auth.currentUser.getIdTokenResult()).claims.admin}; }
   const me=await read('Profiles',u); if(!me) throw new Error('أنشئ ملف المجتمع أولًا');
+  if(action==='linkKhatma') {
+    const bytes=new Uint8Array(32); crypto.getRandomValues(bytes);
+    const proof=Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
+    await setDoc(ref('KhatmaPairs',u),{khatmaUid:b.khatmaUid,proof});
+    try { await window.AppBridge.kgLinkCommunity(u,proof); }
+    catch(e) { await deleteDoc(ref('KhatmaPairs',u)).catch(()=>{}); throw e; }
+    return true;
+  }
+  if(action==='khatmaLink') return read('KhatmaPairs',u);
   if(action==='profile') return profile(b.uid);
   if(action==='upload') {
     if(typeof b.image!=='string'||!/^data:image\/(jpeg|webp);base64,/.test(b.image)||b.image.length>180000) throw new Error('الصورة كبيرة');
@@ -54,7 +63,7 @@ async function api(action,b={}) {
     const fields={content,category:categories.includes(b.category)?b.category:'advice',reference:String(b.reference||'').slice(0,300),image:'',imagePath:'',updatedAt:stamp()};
     if(action==='postEdit') { await updateDoc(ref('Posts',b.id),fields); return {id:b.id}; }
     let sharedPost=null; if(b.sharedPostId) {const p=await read('Posts',b.sharedPostId); if(p) sharedPost={id:p.id,name:p.name};}
-    const n=id(); await setDoc(ref('Posts',n),{...fields,uid:u,name:me.name,username:me.username,avatar:me.avatar||'',createdAt:stamp(),likes:0,comments:0,sharedPost}); return {id:n};
+    const n=id(); await setDoc(ref('Posts',n),{...fields,uid:u,name:me.name,username:me.username,avatar:me.avatar||'',createdAt:stamp(),likes:0,comments:0,sharedPost,...(b.khatma?{khatma:{id:b.khatma.id,title:String(b.khatma.title).slice(0,79),code:String(b.khatma.inviteCode).slice(0,32)}}:{})}); return {id:n};
   }
   if(action==='postDelete') { await deleteDoc(ref('Posts',b.id)); return true; }
   if(action==='postGet') {const p=await read('Posts',b.id); if(!p) throw new Error('المنشور غير موجود'); return decorate(p);}

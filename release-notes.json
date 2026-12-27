@@ -1,32 +1,33 @@
 {
   "ar": [
-    "تصميم جديد لمجتمع الأشرف بأسلوب قريب من Threads.",
-    "إصلاح تسجيل الحسابات وربط المجتمع بـFirebase دون الحاجة إلى Cloud Functions.",
-    "المنشورات نصية فقط مع بقاء صور الحسابات."
+    "واجهة جديدة لمجتمع الأشرف بألوان التطبيق وشاشتي دخول وتسجيل مستقلتين.",
+    "ربط حساب الختمات بالمجتمع ومشاركة الختمات العامة والانضمام إليها.",
+    "إصلاح اتصال المجتمع بـ Firebase في WebView."
   ],
   "en": [
-    "Redesigned Ashraf Community with a Threads-inspired layout.",
-    "Fixed account registration. Posts are now text-only."
+    "Refined community design and separate sign-in and sign-up screens.",
+    "Link Khatma accounts and share public reading groups.",
+    "Improved Firebase connectivity in WebView."
   ],
   "fa": [
-    "طراحی تازه جامعه اشرف و رفع مشکل ثبت‌نام؛ پست‌ها فقط متنی هستند."
+    "طراحی تازه جامعه و اتصال ختمه‌ها."
   ],
   "fr": [
-    "Nouvelle interface de la communauté Ashraf, inscription corrigée et publications textuelles."
+    "Nouvelle interface et partage des khatmas publiques."
   ],
   "tr": [
-    "Eşref topluluğu yenilendi, kayıt düzeltildi ve gönderiler metinle sınırlandı."
+    "Yeni topluluk tasarımı ve hatim paylaşımı."
   ],
   "ur": [
-    "اشرف کمیونٹی کا نیا ڈیزائن، رجسٹریشن کی اصلاح اور صرف متنی پوسٹس۔"
+    "نیا کمیونٹی ڈیزائن اور ختمہ شیئرنگ۔"
   ],
   "id": [
-    "Desain baru Komunitas Ashraf, perbaikan pendaftaran dan posting teks saja."
+    "Desain komunitas baru dan berbagi khatma."
   ],
   "ru": [
-    "Новый дизайн сообщества Ашраф, исправлена регистрация, публикации только текстовые."
+    "Новый дизайн сообщества и обмен хатмами."
   ],
   "es": [
-    "Nuevo diseño de Comunidad Ashraf, registro corregido y publicaciones solo de texto."
+    "Nuevo diseño y publicaciones de khatmas públicas."
   ]
 }

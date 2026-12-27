@@ -130,6 +130,19 @@ service cloud.firestore {
     function own() { return communitySigned() && resource.data.uid == request.auth.uid; }
     function mine() { return communitySigned() && request.resource.data.uid == request.auth.uid; }
     function changedOnly(fields) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields); }
+    match /communityKhatmaPairs/{uid} {
+      allow read, delete: if communitySigned() && request.auth.uid == uid;
+      allow create, update: if communitySigned() && request.auth.uid == uid
+        && request.resource.data.proof is string && request.resource.data.proof.size() >= 32
+        && request.resource.data.khatmaUid is string;
+    }
+    match /communityKhatmaLinks/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.khatmaUid == uid
+        && get(/databases/$(database)/documents/communityKhatmaPairs/$(request.resource.data.communityUid)).data.khatmaUid == uid
+        && get(/databases/$(database)/documents/communityKhatmaPairs/$(request.resource.data.communityUid)).data.proof == request.resource.data.proof;
+    }
     match /communityProfiles/{uid} {
       allow read: if communitySigned();
       allow create: if mine() && uid == request.auth.uid
@@ -154,7 +167,15 @@ service cloud.firestore {
     }
     match /communityPosts/{post} {
       allow read: if communitySigned();
-      allow create: if mine() && request.resource.data.keys().hasOnly(['uid','name','username','avatar','content','category','reference','image','imagePath','sharedPost','createdAt','updatedAt','likes','comments'])
+      allow create: if mine() && request.resource.data.keys().hasOnly(['uid','name','username','avatar','content','category','reference','image','imagePath','sharedPost','createdAt','updatedAt','likes','comments','khatma'])
+        && (!('khatma' in request.resource.data) || (
+          request.resource.data.khatma.keys().hasOnly(['id','title','code'])
+          && textField(request.resource.data.khatma.title,79)
+          && request.resource.data.khatma.code is string && request.resource.data.khatma.code.matches('^[A-Z0-9]{6,32}$')
+          && get(/databases/$(database)/documents/communityKhatmaLinks/$(get(/databases/$(database)/documents/communityKhatmaPairs/$(request.auth.uid)).data.khatmaUid)).data.communityUid == request.auth.uid
+          && get(/databases/$(database)/documents/khatmaGroups/$(request.resource.data.khatma.id)).data.creatorId == get(/databases/$(database)/documents/communityKhatmaPairs/$(request.auth.uid)).data.khatmaUid
+          && get(/databases/$(database)/documents/khatmaGroups/$(request.resource.data.khatma.id)).data.inviteCode == request.resource.data.khatma.code
+          && get(/databases/$(database)/documents/khatmaGroups/$(request.resource.data.khatma.id)).data.type == 'public'))
         && textField(request.resource.data.content,5000)
         && request.resource.data.image == '' && request.resource.data.imagePath == ''
         && request.resource.data.likes == 0 && request.resource.data.comments == 0
