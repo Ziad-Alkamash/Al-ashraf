@@ -30,7 +30,7 @@ export function createCommunityStore(auth, projectId) {
   async function getDocs(q) {
     const sq={from:[{collectionId:q.c}]}, filters=[], orders=[];
     for(const x of q.constraints) {
-      if(x.type==='where') filters.push({fieldFilter:{field:{fieldPath:x.f},op:({'==':'EQUAL','>=':'GREATER_THAN_OR_EQUAL','<=':'LESS_THAN_OR_EQUAL'})[x.op]||'EQUAL',value:val(x.v)}});
+      if(x.type==='where') filters.push({fieldFilter:{field:{fieldPath:x.f},op:({'==':'EQUAL','>':'GREATER_THAN','>=':'GREATER_THAN_OR_EQUAL','<=':'LESS_THAN_OR_EQUAL'})[x.op]||'EQUAL',value:val(x.v)}});
       if(x.type==='order') orders.push({field:{fieldPath:x.f},direction:x.d==='desc'?'DESCENDING':'ASCENDING'});
       if(x.type==='limit') sq.limit=x.n;
       if(x.type==='cursor') sq.startAt={values:orders.map(o=>val(x.s.data()[o.field.fieldPath])),before:false};

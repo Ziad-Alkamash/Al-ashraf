@@ -1,5 +1,7 @@
 import { initializeApp } from 'firebase/app';
-import { initializeAuth, browserLocalPersistence, browserPopupRedirectResolver, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, GoogleAuthProvider, signInWithPopup, linkWithPopup, reload, signOut } from 'firebase/auth';
+import { Capacitor } from '@capacitor/core';
+import { FirebaseAuthentication } from '@capacitor-firebase/authentication';
+import { initializeAuth, browserLocalPersistence, browserPopupRedirectResolver, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, GoogleAuthProvider, signInWithPopup, linkWithPopup, signInWithCredential, linkWithCredential, reload, signOut } from 'firebase/auth';
 import { createCommunityStore } from './community-firestore-rest.js';
 import { hydratePostAvatars } from './community-author-avatars.mjs';
 import { hydratePostShares } from './community-shared-previews.mjs';
@@ -241,6 +243,25 @@ async function api(action,b={}) {
     const last=page.length===12?page[11]:raw[raw.length-1];
     return {posts:await decoratePosts(page),cursor:last&&(raw.length===40||visible.length>12)?last.id:null};
   }
+  if(action==='newPosts') {
+    const known=new Set(Array.isArray(b.knownIds)?b.knownIds:[]), since=Number(b.since)||0;
+    let raw=await list('Posts',where('createdAt','>=',since),orderBy('createdAt','desc'),limit(30));
+    raw=raw.filter(p=>!known.has(p.id)&&(!b.category||p.category===b.category));
+    if(b.mode==='following') {
+      const followed=new Set((await list('Follows',where('uid','==',u))).map(x=>x.target));
+      raw=raw.filter(p=>followed.has(p.uid));
+    }
+    if(!b.category) {const hidden=new Set(Array.isArray(b.hiddenCategories)?b.hiddenCategories:[]);raw=raw.filter(p=>!hidden.has(p.category));}
+    let blocked;
+    try {blocked=new Set((await list('Blocks',where('uid','==',u))).map(x=>x.target));}
+    catch (_) {blocked=null;}
+    if(!blocked) {
+      const authors=[...new Set(raw.map(p=>p.uid).filter(a=>a!==u))];
+      const edges=await Promise.all(authors.map(a=>read('Blocks',pair(u,a))));
+      blocked=new Set(authors.filter((_,i)=>!!edges[i]));
+    }
+    return decoratePosts(raw.filter(p=>!blocked.has(p.uid)));
+  }
   if(action==='recordShare') return recordShare(b.postId);
   if(['like','bookmark','follow','block'].includes(action)) {
     const c={like:'Likes',bookmark:'Bookmarks',follow:'Follows',block:'Blocks'}[action], target=b.id, edge=ref(c,pair(u,target));
@@ -316,14 +337,31 @@ window.CommunityFirebase = {
   currentUid:()=>auth.currentUser?.uid||'',
   authenticate:async (email,password,register)=>{
     const result=await (register?createUserWithEmailAndPassword(auth,email,password):signInWithEmailAndPassword(auth,email,password));
-    if(register) { auth.languageCode='ar'; await sendEmailVerification(result.user); }
-    clearLegacy(); return result;
+    let verificationSent=null;
+    if(register) { auth.languageCode='ar'; try { await sendEmailVerification(result.user); verificationSent=true; } catch (_) { verificationSent=false; } }
+    clearLegacy(); return { ...result, verificationSent };
   },
   currentEmail:()=>auth.currentUser?.email||'',
   googleLinked:()=>!!auth.currentUser?.providerData?.some(provider=>provider.providerId==='google.com'),
   isEmailVerified:()=>!auth.currentUser||auth.currentUser.emailVerified,
   reloadUser:async()=>{const user=auth.currentUser;if(!user)return true;await reload(user);await user.getIdToken(true);return user.emailVerified;},
   resendVerification:async()=>{if(!auth.currentUser) throw new Error('سجّل الدخول أولًا'); auth.languageCode='ar'; await sendEmailVerification(auth.currentUser);},
-  signInGoogle:async()=>{const provider=new GoogleAuthProvider(); const user=auth.currentUser; const result=user?(auth.currentUser.providerData.some(item=>item.providerId==='google.com')?{user}:await linkWithPopup(user,provider)):await signInWithPopup(auth,provider); await reload(result.user); clearLegacy(); return result;},
+  signInGoogle:async()=>{
+    const provider=new GoogleAuthProvider();
+    let result;
+    if(Capacitor.getPlatform()==='android') {
+      const native=await FirebaseAuthentication.signInWithGoogle({useCredentialManager:true});
+      const googleIdToken=native.credential?.idToken;
+      const googleAccessToken=native.credential?.accessToken;
+      if(!googleIdToken&&!googleAccessToken) throw new Error('لم يرجع Google بيانات الدخول. تحقق من إعداد Google Sign-In لهذا التطبيق.');
+      const credential=GoogleAuthProvider.credential(googleIdToken||null,googleAccessToken||null);
+      const user=auth.currentUser;
+      result=user?(user.providerData.some(item=>item.providerId==='google.com')?{user}:await linkWithCredential(user,credential)):await signInWithCredential(auth,credential);
+    } else {
+      const user=auth.currentUser;
+      result=user?(user.providerData.some(item=>item.providerId==='google.com')?{user}:await linkWithPopup(user,provider)):await signInWithPopup(auth,provider);
+    }
+    await reload(result.user); clearLegacy(); return result;
+  },
   signOut:async()=>{ await signOut(auth); clearLegacy(); }, api
 };

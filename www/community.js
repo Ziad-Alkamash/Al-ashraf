@@ -97,8 +97,8 @@
     close:'M5 5l14 14M19 5 5 19',
     settings:'M4 6h16M4 12h16M4 18h16',
     search:'M10.5 3.5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5',
-    eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
-    eyeOff:'M3 3l18 18M10.6 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a14 14 0 0 1-3.1 3.8M6.2 6.3C3.5 8.1 2 12 2 12s3.5 7 10 7c1.5 0 2.8-.4 4-1',
+    eye:'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+    eyeOff:'M3 3l18 18M10.6 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a14 14 0 0 1-3.1 3.8M6.2 6.3C3.5 8.1 2 12 2 12s3.5 7 10 7c1.5 0 2.8-.4 4-1M9.9 9.9a3 3 0 0 0 4.2 4.2',
     back:'M4 12h15m-6-6 6 6-6 6'
   };
   const icon = (key, filled=false) => '<svg class="c-icon" viewBox="0 0 24 24" width="22" height="22" fill="'+(filled?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(paths[key]||'')+'"/></svg>';
@@ -145,9 +145,9 @@
   let pendingPost = new URL(location.href).searchParams.get('communityPost') || '';
   let khatmaLinked = false, feedScroll=0, searchGeneration=0, searchTimer, detailHistory=false;
   async function authenticate(email, password, register) {
-    try { await window.CommunityFirebase.authenticate(email,password,register); }
+    try { return await window.CommunityFirebase.authenticate(email,password,register); }
     catch (e) {
-      const messages = {'auth/email-already-in-use':'البريد مسجل بالفعل، سجّل الدخول.', 'auth/operation-not-allowed':'تسجيل البريد غير مفعّل حاليًا.', 'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة.', 'auth/weak-password':'اختر كلمة مرور من 8 أحرف على الأقل.', 'auth/too-many-requests':'تم طلب رسائل كثيرة خلال وقت قصير. انتظر قليلًا ثم أعد المحاولة.', 'auth/network-request-failed':'تعذّر الاتصال بخدمة البريد. تحقق من الإنترنت ثم أعد المحاولة.'};
+      const messages = {'auth/email-already-in-use':'البريد مسجل بالفعل. سجّل الدخول بهذا البريد وكلمة المرور بدل إنشاء الحساب مرة أخرى.', 'auth/operation-not-allowed':'تسجيل البريد غير مفعّل حاليًا. جرّب Google أو تواصل مع الدعم.', 'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة.', 'auth/invalid-email':'صيغة البريد الإلكتروني غير صحيحة.', 'auth/missing-password':'اكتب كلمة المرور.', 'auth/weak-password':'اختر كلمة مرور من 8 أحرف على الأقل.', 'auth/too-many-requests':'تم طلب محاولات كثيرة خلال وقت قصير. انتظر قليلًا ثم أعد المحاولة.', 'auth/network-request-failed':'تعذّر الاتصال بخدمة الحسابات. تحقق من الإنترنت ثم أعد المحاولة.', 'auth/invalid-api-key':'تعذّر إعداد خدمة الحسابات. حدّث التطبيق وحاول مجددًا.', 'auth/unauthorized-domain':'هذا النطاق غير مسموح له بتسجيل الحساب. جرّب من التطبيق أو تواصل مع الدعم.', 'auth/popup-blocked':'تعذّر فتح نافذة Google. اسمح بالنوافذ المنبثقة أو استخدم التطبيق.', 'auth/popup-closed-by-user':'أُغلق تسجيل Google قبل اكتماله.', 'auth/account-exists-with-different-credential':'هذا البريد مرتبط بطريقة دخول أخرى. استخدم طريقة الدخول التي أنشأت بها الحساب أول مرة.'};
       throw new Error(messages[e.code] || 'تعذّر إكمال الطلب. تحقق من البيانات والاتصال ثم أعد المحاولة.');
     }
   }
@@ -267,9 +267,9 @@
   function card(p) {
     const labels=words();
     const action=(a,key,index,selected,count)=>`<button type="button" class="c-reaction ${selected?'selected':''}" data-c-action="${a}" data-id="${esc(p.id)}" ${offlineMode?'disabled aria-disabled="true"':''} ${['like','save'].includes(a)?`aria-pressed="${!!selected}"`:''}>${icon(key,!!selected&&a==='like')}<span>${esc(labels[index])}${count!=null?' · '+count:''}</span></button>`;
-    const full=String(p.content||''), long=full.length>420, expanded=expandedPosts.has(p.id), visible=long&&!expanded?full.slice(0,420).trimEnd()+'…':full;
+    const full=String(p.content||''), expanded=expandedPosts.has(p.id);
     return `<article class="c-post" id="community-post-${esc(p.id)}"><div class="c-row">${avatar(p)}<div class="c-author"><button class="c-link" data-c-action="profile" data-id="${esc(p.uid)}">${esc(p.name)}</button><span class="c-muted">${date(p.createdAt)}</span></div><button class="c-more" data-c-action="more" data-id="${esc(p.id)}" aria-label="المزيد" ${offlineMode?'disabled':''}>${icon('more')}</button></div><div class="c-post-body">
-      ${p.content ? `<p style="white-space:pre-wrap">${esc(visible)}</p>${long?btn('togglePost',expanded?'عرض أقل':'عرض المزيد',p.id,'c-read-more'):''}` : ''}
+      ${p.content ? `<p class="c-post-text${expanded?'':' is-collapsed'}" style="white-space:pre-wrap">${esc(full)}</p>${btn('togglePost',expanded?'عرض أقل':'عرض المزيد',p.id,'c-read-more')}` : ''}
       ${Array.isArray(p.tags)&&p.tags.length?`<div class="c-post-tags">${p.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>`:''}
       ${p.khatma ? `<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(p.khatma.title)}</strong>${btn('joinKhatma','عرض والانضمام',p.khatma.code)}</div>` : ''}
       ${p.sharedPost ? sharedPreview(p.sharedPost) : ''}
@@ -284,31 +284,64 @@
       ${filters}<div class="c-feed-tools"><label for="c-category">التصنيف</label><select id="c-category" aria-label="تصنيف المنشورات"><option value="">كل التصنيفات</option>${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${category===k?'selected':''}>${v}</option>`).join('')}</select>${btn('toggleQuiet',quietReading?'إنهاء القراءة الهادئة':'قراءة هادئة','','c-quiet-toggle')}</div>
       ${me&&!offlineMode&&!khatmaLinked?`<aside class="c-link-prompt"><span>شارك ختماتك العامة بعد ربط حسابك</span>${btn('linkKhatma','ربط الحساب')}</aside>`:''}
       <div class="c-feed-list">${posts.length ? posts.map(card).join('') : '<div class="c-empty"><strong>لا توجد منشورات هنا بعد</strong><p>يمكنك بدء الحوار بمنشور جديد.</p></div>'}</div>${cursor ? btn('moreFeed','تحميل المزيد') : ''}`, 'feed');
+    requestAnimationFrame(()=>{
+      root.querySelectorAll('.c-post').forEach(post=>{
+        const text=post.querySelector('.c-post-text'), button=post.querySelector('.c-read-more');
+        if(!text||!button)return;
+        const expanded=expandedPosts.has(button.dataset.id);
+        text.classList.remove('is-collapsed');
+        const fullHeight=text.getBoundingClientRect().height;
+        text.classList.add('is-collapsed');
+        const collapsedHeight=text.getBoundingClientRect().height;
+        const needsMore=fullHeight>collapsedHeight+1;
+        text.classList.toggle('is-collapsed',!expanded);
+        button.hidden=!needsMore;
+        button.textContent=tx(expanded?'عرض أقل':'عرض المزيد');
+      });
+    });
   }
-  async function feed(reset = true) {
+  async function feed(reset = true, quiet = false) {
     const g = ++generation;
     if(offlineMode&&!navigator.onLine){const cached=readFeedCache(me.uid);if(reset){posts=cached.slice(0,12);}else{const seen=new Set(posts.map(p=>p.id));posts.push(...cached.filter(p=>!seen.has(p.id)).slice(0,12));}const seen=new Set(posts.map(p=>p.id));cursor=cached.some(p=>!seen.has(p.id))?'offline-more':null;renderFeed();return;}
-    if (reset) { offlineMode=false; cursor = null; posts = []; renderFeed(); root.insertAdjacentHTML('beforeend',`<div class="c-feed-status" role="status"><span class="c-feed-spinner" aria-hidden="true"></span><span>${tx('جارٍ تحميل المنشورات…')}</span></div>`); }
+    if (reset && !quiet) { offlineMode=false; cursor = null; posts = []; renderFeed(); root.insertAdjacentHTML('beforeend',`<div class="c-feed-status" role="status"><span class="c-feed-spinner" aria-hidden="true"></span><span>${tx('جارٍ تحميل المنشورات…')}</span></div>`); }
     try {
       const result = await api('feed',{ mode, category, cursor, uid:profileUid || me.uid, sortPreference:'balanced', hiddenCategories:[...hiddenCategories] });
       if (g !== generation) return;
-      offlineMode=false;posts.push(...result.posts); cursor = result.cursor;storeFeedCache(posts);renderFeed();
+      offlineMode=false;if(reset)posts=result.posts;else posts.push(...result.posts); cursor = result.cursor;storeFeedCache(posts);renderFeed();
     } catch (e) { if (g === generation) { const cached=readFeedCache(me.uid);if(cached.length&&(!navigator.onLine||/تعذّر الاتصال|offline|unavailable/i.test(e.message))){offlineMode=true;if(reset)posts=cached.slice(0,12);else{const seen=new Set(posts.map(p=>p.id));posts.push(...cached.filter(p=>!seen.has(p.id)).slice(0,12));}const seen=new Set(posts.map(p=>p.id));cursor=cached.some(p=>!seen.has(p.id))?'offline-more':null;renderFeed();return;}if (reset) renderFeed(); root.insertAdjacentHTML('beforeend',`<div class="c-state"><p>${esc(e.message)}</p>${btn('retryFeed','إعادة تحميل المنشورات','','c-primary')}</div>`); } }
   }
+  let newPostRefreshBusy=false;
+  async function refreshNewPosts(){
+    if(newPostRefreshBusy||!me||offlineMode||!navigator.onLine||document.hidden||!overlay.classList.contains('open')||screen!=='feed'||['saved','profile'].includes(mode)||!posts.length)return;
+    newPostRefreshBusy=true;
+    try{
+      const knownIds=posts.map(p=>p.id),since=Math.max(...posts.map(p=>Number(p.createdAt)||0));
+      const fresh=await api('newPosts',{since,knownIds,mode,category,hiddenCategories:[...hiddenCategories]});
+      if(!fresh.length||screen!=='feed')return;
+      const seen=new Set(posts.map(p=>p.id)),incoming=fresh.filter(p=>!seen.has(p.id));
+      if(!incoming.length)return;
+      const oldScroll=root.scrollTop,oldHeight=root.scrollHeight;
+      posts=[...incoming,...posts]; storeFeedCache(posts); renderFeed();
+      if(oldScroll>0)root.scrollTop=oldScroll+Math.max(0,root.scrollHeight-oldHeight);
+    }catch(_){}finally{newPostRefreshBusy=false;}
+  }
+  setInterval(()=>void refreshNewPosts(),18000);
   function profileForm(p = {}) {
     show(`<h2>ملف المجتمع</h2><p class="c-muted">اختر اسمًا يظهر للآخرين.</p><form id="c-profile-form"><label>الاسم</label><input name="name" maxlength="60" required value="${esc(p.name)}"><label>اسم المستخدم</label><input name="username" dir="ltr" pattern="[a-zA-Z0-9_]{3,24}" required value="${esc(p.username)}"><label>نبذة قصيرة</label><input name="bio" maxlength="200" value="${esc(p.bio)}"><button class="c-primary">حفظ الملف</button></form>${p.uid ? '<label>صورة الحساب</label><input type="file" id="c-avatar-upload" accept="image/jpeg,image/png,image/webp">' : ''}`, 'profileForm');
   }
   async function open() {
-    window.AppBridge.openOverlay('#community-overlay'); loading('loading');
+    window.AppBridge.openOverlay('#community-overlay');
     try {
       await window.CommunityFirebase.ready();
       if (!window.CommunityFirebase.signedIn()) { loginForm(); return; }
       if(window.CommunityFirebase.isEmailVerified && !window.CommunityFirebase.isEmailVerified()){verificationPage();return;}
+      const cachedUid=window.CommunityFirebase.currentUid?.()||'',cached=offlineProfile(cachedUid),cachedPosts=readFeedCache(cachedUid,'recommended','','');
+      const hasCachedFeed=!!(cached&&cachedPosts.length);
+      if(hasCachedFeed){me=cached;isAdmin=false;mode='recommended';category='';profileUid='';offlineMode=!navigator.onLine;posts=cachedPosts.slice(0,12);cursor=cachedPosts.length>12?'offline-more':null;khatmaLinked=true;renderFeed();if(!navigator.onLine){loadCommunityPrefs();return;}}
       try { const r = await api('me'); me = r.profile; isAdmin = r.admin; storeProfile(me); offlineMode=false; }
       catch(e) {
         if (/أنشئ ملف المجتمع/.test(e.message)) { profileForm(); return; }
-        const cached=offlineProfile(window.CommunityFirebase.currentUid?.()||''), savedPosts=readFeedCache(window.CommunityFirebase.currentUid?.()||'','recommended','','');
-        if(cached&&savedPosts.length&&(!navigator.onLine||/تعذّر الاتصال|offline|unavailable/i.test(e.message))){me=cached;isAdmin=false;khatmaLinked=false;loadCommunityPrefs();mode='recommended';category='';profileUid='';offlineMode=true;posts=savedPosts.slice(0,12);cursor=savedPosts.length>12?'offline-more':null;renderFeed();return;}
+        if(hasCachedFeed&&(!navigator.onLine||/تعذّر الاتصال|offline|unavailable/i.test(e.message))){me=cached;isAdmin=false;khatmaLinked=true;loadCommunityPrefs();mode='recommended';category='';profileUid='';offlineMode=true;posts=cachedPosts.slice(0,12);cursor=cachedPosts.length>12?'offline-more':null;renderFeed();return;}
         throw e;
       }
       khatmaLinked=true;
@@ -329,7 +362,7 @@
         if (url.searchParams.has('communityPost')) { url.searchParams.delete('communityPost'); history.replaceState(history.state,'',url); }
         return details(id);
       }
-      loadCommunityPrefs(); mode = 'recommended'; category = ''; profileUid='';offlineMode=false;await feed();
+      loadCommunityPrefs(); mode = 'recommended'; category = ''; profileUid='';offlineMode=false;await feed(true,hasCachedFeed);
     } catch(e) { show(`<div class="c-state"><div class="c-state-icon">↻</div><h2>تعذّر فتح المجتمع</h2><p class="c-muted">${esc(e.message)}</p>${btn('retry','إعادة المحاولة','','c-primary')}${btn('recoverSession','إعادة تسجيل الدخول')}</div>`, 'error'); }
   }
   function compose(p = null) {
@@ -412,7 +445,7 @@
     if (a==='back') { if(!window.CommunityBack()) window.AppBridge.closeOverlay('#community-overlay'); return; }
     if (a==='close') { generation++; window.AppBridge.closeOverlay('#community-overlay'); return; }
     if (a==='closeSheet') return;
-    if (a==='togglePassword') {const field=root.querySelector('#'+id);if(!field)return;const visible=field.type==='password';field.type=visible?'text':'password';const button=overlay.querySelector(`[data-c-action="togglePassword"][data-id="${id}"]`);if(button){button.setAttribute('aria-label',tx(visible?'إخفاء كلمة المرور':'إظهار كلمة المرور'));button.setAttribute('aria-pressed',String(visible));button.innerHTML=icon(visible?'eyeOff':'eye');}return;}
+    if (a==='togglePassword') return;
     if (a==='signIn' || a==='signUp') return authForm(a==='signUp');
     if(a==='googleSignIn'){try{await window.CommunityFirebase.signInGoogle();return open();}catch(e){if(e.code==='auth/credential-already-in-use'||e.code==='auth/account-exists-with-different-credential')throw new Error('حساب Google ده مربوط بحساب مجتمع آخر. سجّل الدخول بالحساب المرتبط أو استخدم Google المطابق للبريد الحالي.');if(e.code==='auth/popup-closed-by-user')return;throw e;}}
     if(a==='checkVerification'){if(!(await syncVerification())) notice('ما زال البريد غير مؤكد. افتح رابط تحقق واحد من رسائلك ثم أعد المحاولة.');return;}
@@ -542,6 +575,20 @@
     const sheet=b.closest('.c-action-sheet');if(sheet&&b.dataset.cAction!=='closeSheet')sheet.close();
     busy=true; try { await handle(b.dataset.cAction,b.dataset.id || ''); } catch(err) { error(err); } finally { busy=false; }
   });
+  overlay.addEventListener('click',e=>{
+    const button=e.target.closest('[data-c-action="togglePassword"]');
+    if(!button)return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const field=overlay.querySelector('#'+button.dataset.id);
+    if(!field)return;
+    const visible=field.type==='password';
+    field.type=visible?'text':'password';
+    button.setAttribute('aria-label',tx(visible?'إخفاء كلمة المرور':'إظهار كلمة المرور'));
+    button.setAttribute('aria-pressed',String(visible));
+    button.innerHTML=icon(visible?'eyeOff':'eye');
+    field.focus({preventScroll:true});
+    const end=field.value.length; try{field.setSelectionRange(end,end);}catch(_){}
+  },true);
   overlay.addEventListener('change', async e => {
     if(e.target.id==='c-community-language') {try{if(e.target.value==='app')localStorage.removeItem(communityLangKey);else localStorage.setItem(communityLangKey,e.target.value);}catch(_){}applyCommunityLocale(overlay);return;}
     if(e.target.closest('#c-post-form') && me && !editing){const f=e.target.form;if(f){const d={content:f.elements.content?.value||'',category:f.elements.category?.value||'advice',reference:f.elements.reference?.value||'',tags:[...f.querySelectorAll('[name="tags"]:checked')].map(x=>x.value),savedAt:Date.now()};try{localStorage.setItem(draftKey(me.uid),JSON.stringify(d));}catch(_){}}}
@@ -565,7 +612,7 @@
     e.preventDefault(); if(busy) return; busy=true;
     try {
       const f=new FormData(e.target);
-      if(e.target.id==='c-login-form') { await authenticate(f.get('email'),f.get('password'),f.get('register')==='yes'); await open(); }
+      if(e.target.id==='c-login-form') { const registering=f.get('register')==='yes';const result=await authenticate(f.get('email'),f.get('password'),registering); await open(); if(registering&&result?.verificationSent===false)notice('تم إنشاء الحساب بنجاح، لكن تعذّر إرسال رسالة التحقق الآن. اضغط «إعادة إرسال رسالة التحقق» بعد قليل.'); }
       else if(e.target.id==='c-profile-form') { me=await api('profileSave',Object.fromEntries(f)); await open(); }
       else if(e.target.id==='c-post-form') {
         const data=Object.fromEntries(f); data.tags=f.getAll('tags');
