@@ -69,7 +69,8 @@ const notifyMentions = async (text,postId='',commentId='') => {
 };
 const recordShare = async (postId,sharePostId='') => {
   if(typeof postId!=='string'||!postId) return false;
-  const post=await read('Posts',postId);
+  let post=await read('Posts',postId);const seen=new Set();
+  while(post?.sharedPost?.id&&seen.size<12&&!seen.has(post.id)){seen.add(post.id);const original=await read('Posts',post.sharedPost.id);if(!original)break;post=original;}
   if(!post||post.uid===uid()) return false;
   try { await setDoc(ref('ShareEvents',pair(uid(),postId)),{uid:uid(),postId,sharePostId,createdAt:stamp()}); }
   catch (_) { return false; }
@@ -159,6 +160,14 @@ async function api(action,b={}) {
     if(action==='postCreate' && b.sharedPostId) {
       originalPost=await read('Posts',b.sharedPostId);
       if(!originalPost) throw new Error('المنشور الأصلي غير متاح');
+      const seen=new Set([originalPost.id]);
+      for(let depth=0;originalPost.sharedPost?.id&&depth<12;depth++){
+        const nextId=originalPost.sharedPost.id;
+        if(seen.has(nextId))throw new Error('تعذّر تحديد المنشور الأصلي للمشاركة');
+        const next=await read('Posts',nextId);
+        if(!next)throw new Error('المنشور الأصلي غير متاح');
+        originalPost=next;seen.add(nextId);
+      }
       sharedPost={id:originalPost.id,name:originalPost.name};
     }
     if(!content && !sharedPost && action!=='postEdit') throw new Error('اكتب نص المنشور');
@@ -245,7 +254,11 @@ async function api(action,b={}) {
     if(enabled&&action==='follow') await notify(target,'follow').catch(()=>{});
     return true;
   }
-  if(action==='comments') {const comments=await list('Comments',where('postId','==',b.id),orderBy('createdAt','asc'),limit(100));return Promise.all(comments.map(async c=>({ ...c, likes:Number(c.likes)||0, liked:!!(await read('CommentLikes',pair(u,c.id)).catch(()=>null)) })));}
+  if(action==='comments') {
+    const comments=await list('Comments',where('postId','==',b.id),orderBy('createdAt','asc'),limit(100));
+    const withAvatars=await hydratePostAvatars(comments,authorUid=>read('Profiles',authorUid));
+    return Promise.all(withAvatars.map(async c=>({ ...c, likes:Number(c.likes)||0, liked:!!(await read('CommentLikes',pair(u,c.id)).catch(()=>null)) })));
+  }
   if(action==='commentLike') {
     const target=b.id,comment=await read('Comments',target);if(!comment)throw new Error('التعليق غير موجود');
     const edge=ref('CommentLikes',pair(u,target)),old=await getDoc(edge),enabled=b.enabled===true;
@@ -271,12 +284,12 @@ async function api(action,b={}) {
     let listItems=await list('Notifications',where('uid','==',u),orderBy('createdAt','desc'),limit(50));
     await Promise.all(listItems.filter(n=>!n.read).map(n=>updateDoc(ref('Notifications',n.id),{read:true}).catch(()=>{})));
     listItems=listItems.map(n=>({...n,read:true}));
-    const actors=[...new Set(listItems.map(n=>n.actor).filter(Boolean))], names=new Map();
+    const actors=[...new Set(listItems.map(n=>n.actor).filter(Boolean))], names=new Map(), avatars=new Map();
     for(let i=0;i<actors.length;i+=12) {
       const batch=actors.slice(i,i+12), profiles=await Promise.all(batch.map(a=>read('Profiles',a).catch(()=>null)));
-      batch.forEach((a,j)=>names.set(a,profiles[j]?.name||'عضو المجتمع'));
+      batch.forEach((a,j)=>{names.set(a,profiles[j]?.name||'عضو المجتمع');avatars.set(a,profiles[j]?.avatar||'');});
     }
-    return listItems.map(n=>({...n,actorName:names.get(n.actor)||'عضو المجتمع'}));
+    return listItems.map(n=>({...n,actorName:names.get(n.actor)||'عضو المجتمع',actorAvatar:avatars.get(n.actor)||''}));
   }
   if(action==='connections') {
     if(b.uid!==u) throw new Error('يمكنك عرض متابعيك ومتابَعيك فقط');

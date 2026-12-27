@@ -225,7 +225,10 @@ service cloud.firestore {
           || (request.resource.data.likes == resource.data.get('likes',0) - 1
             && exists(/databases/$(database)/documents/communityCommentLikes/$(request.auth.uid + '_' + comment))
             && !existsAfter(/databases/$(database)/documents/communityCommentLikes/$(request.auth.uid + '_' + comment)))));
-      allow delete: if own() || communityAdmin();
+      allow delete: if own() || communityAdmin()
+        || (communitySigned()
+          && exists(/databases/$(database)/documents/communityPosts/$(resource.data.postId))
+          && get(/databases/$(database)/documents/communityPosts/$(resource.data.postId)).data.uid == request.auth.uid);
     }
     match /communityCommentLikes/{edge} {
       allow read: if own();
