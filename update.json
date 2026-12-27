@@ -1,42 +1,62 @@
 {
   "enabled": true,
-  "versionName": "5.5.99",
-  "versionCode": 131,
+  "versionName": "5.5.100",
+  "versionCode": 132,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.99",
+  "tagName": "v5.5.100",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "01eb24134b7912a3f29e04a8aa28f87b93ee18905b58475b09f0354007bf3c3e",
+  "sha256": "03c776cf2852b1ab9a5f461812ea0cbca4f2086ff82a25c70fb717fece0bae6d",
   "releaseNotes": [
-    "تحسين إعادة النشر وتصغير زر عرض المزيد."
+    "نقل مجتمع الأشرف إلى الشريط السفلي ووضع الختمة في استكشف الأشرف.",
+    "تحسين عدادات التفاعل وإصلاح حالة إعادة النشر بعد الحذف.",
+    "إظهار المزيد بجانب نص المنشور وتقليل مساحة المنشورات المعاد نشرها."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تحسين إعادة النشر وتصغير زر عرض المزيد."
+      "نقل مجتمع الأشرف إلى الشريط السفلي ووضع الختمة في استكشف الأشرف.",
+      "تحسين عدادات التفاعل وإصلاح حالة إعادة النشر بعد الحذف.",
+      "إظهار المزيد بجانب نص المنشور وتقليل مساحة المنشورات المعاد نشرها."
     ],
     "en": [
-      "Refined repost controls and the read more button."
+      "Moved Al-Ashraf Community to the bottom bar and Khatma to Explore Al-Ashraf.",
+      "Improved interaction counts and fixed repost state after deletion.",
+      "Placed Read more inline and kept repost previews compact."
     ],
     "fa": [
-      "اعلان نوشته‌های تازه و بازنشر با یک لمس."
+      "جامعه الاشرف به نوار پایین منتقل شد و ختم قرآن در بخش کاوش قرار گرفت.",
+      "شمارنده تعامل‌ها بهتر شد و وضعیت بازنشر پس از حذف اصلاح شد.",
+      "نمایش بیشتر کنار متن قرار گرفت و پیش‌نمایش بازنشر جمع‌وجور شد."
     ],
     "fr": [
-      "Alertes des nouvelles publications et republication en un geste."
+      "La communauté Al-Ashraf passe dans la barre du bas et le Khatma dans Explorer Al-Ashraf.",
+      "Les compteurs d’interaction sont améliorés et l’état du repost après suppression est corrigé.",
+      "Voir plus apparaît dans le texte et les aperçus de repost restent compacts."
     ],
     "tr": [
-      "Yeni gönderi bildirimleri ve tek dokunuşla yeniden paylaşım."
+      "Al-Ashraf Topluluğu alt çubuğa, Hatim ise Al-Ashraf’ı Keşfet bölümüne taşındı.",
+      "Etkileşim sayaçları iyileştirildi ve silme sonrası yeniden paylaşım durumu düzeltildi.",
+      "Daha fazlası metnin yanına alındı ve yeniden paylaşım önizlemesi kısaltıldı."
     ],
     "ur": [
-      "نئی پوسٹس کی اطلاعات اور ایک بار ٹچ کرکے دوبارہ پوسٹ۔"
+      "الاشرف کمیونٹی نیچے والے بار میں اور ختم قرآن ایکسپلور میں منتقل کیا گیا۔",
+      "تعامل کے شمار بہتر کیے گئے اور حذف کے بعد دوبارہ پوسٹ کی حالت درست کی گئی۔",
+      "مزید دیکھیں متن کے ساتھ رکھا گیا اور دوبارہ پوسٹ کا پیش منظر مختصر کیا گیا۔"
     ],
     "id": [
-      "Notifikasi postingan baru dan posting ulang sekali sentuh."
+      "Komunitas Al-Ashraf dipindahkan ke bilah bawah dan Khatam ke Jelajahi Al-Ashraf.",
+      "Penghitung interaksi ditingkatkan dan status posting ulang setelah dihapus diperbaiki.",
+      "Lihat selengkapnya diletakkan sejajar dengan teks dan pratinjau repost diringkas."
     ],
     "ru": [
-      "Уведомления о новых публикациях и репост одним нажатием."
+      "Сообщество Аль-Ашраф перемещено в нижнюю панель, а хатм — в раздел «Обзор».",
+      "Счётчики действий улучшены, состояние репоста после удаления исправлено.",
+      "Кнопка продолжения текста размещена в строке, превью репоста стало компактнее."
     ],
     "es": [
-      "Avisos de nuevas publicaciones y republicación con un toque."
+      "La comunidad Al-Ashraf pasa a la barra inferior y Khatma a Explorar Al-Ashraf.",
+      "Se mejoraron los contadores y se corrigió el estado del republicado al borrarlo.",
+      "Ver más aparece junto al texto y la vista previa del republicado es compacta."
     ]
   }
 }
