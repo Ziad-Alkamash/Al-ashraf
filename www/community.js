@@ -107,7 +107,7 @@
   function settingsPage() {
     const row=(action,title,sub,ico)=>`<button class="c-setting-row" type="button" data-c-action="${action}"><span class="c-setting-icon">${icon(ico)}</span><span><strong>${title}</strong><small>${sub}</small></span><b aria-hidden="true">‹</b></button>`;
     show(`<section class="c-settings-intro"><div class="c-setting-icon">${icon('settings')}</div><div><h2>إعدادات المجتمع</h2><p>إدارة حسابك وتفضيلات مجتمع الأشرف</p></div></section>
-      <h3 class="c-group-title">الحساب</h3><section class="c-setting-group">${row('editProfile','الملف الشخصي','الاسم واسم المستخدم والنبذة','me')}${row('linkKhatma',khatmaLinked?'حساب الختمات مرتبط':'ربط حساب الختمات','مشاركة ختماتك مع المجتمع','share')}${row('shareKhatma','مشاركة ختمة','اختر ختمة عامة للنشر','saved')}</section>
+      <h3 class="c-group-title">الحساب</h3><section class="c-setting-group">${row('editProfile','الملف الشخصي','الاسم واسم المستخدم والنبذة','me')}${row('linkKhatma',khatmaLinked?'حساب الختمات مرتبط':'ربط حساب الختمات',khatmaLinked?'عرض تفاصيل الربط':'مشاركة ختماتك مع المجتمع','share')}${row('shareKhatma','مشاركة ختمة','اختر ختمة عامة للنشر','saved')}</section>
       <h3 class="c-group-title">الخصوصية والإدارة</h3><section class="c-setting-group">${row('regionSettings','أولوية الموقع','تحكم في استخدام موقع تقريبي لترتيب المنشورات','settings')}${row('followers','متابعوك ومتابَعوهم','قوائم حسابك الخاصة','me')}${row('blocked','الحسابات المحظورة','إدارة الحسابات التي حظرتها','saved')}${isAdmin?row('admin','لوحة الإدارة','مراجعة البلاغات','settings'):''}${row('logout','تسجيل الخروج','إنهاء جلسة المجتمع على هذا الجهاز','back')}</section>`, 'settings');
   }
   function searchPage() {
@@ -137,7 +137,7 @@
   };
   function card(p) {
     const labels=words();
-    const action=(a,key,index,selected,count)=>`<button type="button" class="c-reaction ${selected?'selected':''}" data-c-action="${a}" data-id="${esc(p.id)}" ${['like','save'].includes(a)?`aria-pressed="${!!selected}"`:''}>${icon(key,!!selected&&a!=='details')}<span>${esc(labels[index])}${count!=null?' · '+count:''}</span></button>`;
+    const action=(a,key,index,selected,count)=>`<button type="button" class="c-reaction ${selected?'selected':''}" data-c-action="${a}" data-id="${esc(p.id)}" ${['like','save'].includes(a)?`aria-pressed="${!!selected}"`:''}>${icon(key,!!selected&&a==='like')}<span>${esc(labels[index])}${count!=null?' · '+count:''}</span></button>`;
     return `<article class="c-post"><div class="c-row">${avatar(p)}<div class="c-author"><button class="c-link" data-c-action="profile" data-id="${esc(p.uid)}">${esc(p.name)}</button><span class="c-muted">${date(p.createdAt)}</span></div><button class="c-more" data-c-action="more" data-id="${esc(p.id)}" aria-label="المزيد">${icon('more')}</button></div><div class="c-post-body">
       <p style="white-space:pre-wrap">${esc(p.content)}</p>
       ${p.khatma ? `<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(p.khatma.title)}</strong>${btn('joinKhatma','عرض والانضمام',p.khatma.code)}</div>` : ''}
@@ -196,10 +196,10 @@
   function compose(p = null) {
     editing = p?.id || '';
     imagePath = '';
-    show(`<h2>${p?'تعديل المنشور':'إنشاء منشور'}</h2><form id="c-post-form"><textarea name="content" maxlength="5000" required placeholder="شارك فائدة أو تذكيرًا…">${esc(p?.content || '')}</textarea>${sharedKhatma?`<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(sharedKhatma.title)}</strong></div>`:''}<select name="category">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${p?.category===k?'selected':''}>${v}</option>`).join('')}</select><input name="reference" maxlength="300" placeholder="المصدر أو المرجع إن وجد" value="${esc(p?.reference || '')}"><button class="c-primary">نشر</button></form>${btn('home','إلغاء')}`, 'compose');
+    show(`<h2>${p?'تعديل المنشور':'إنشاء منشور'}</h2><form id="c-post-form"><textarea name="content" maxlength="5000" required placeholder="شارك فائدة أو تذكيرًا…">${esc(p?.content || '')}</textarea>${sharedKhatma?`<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(sharedKhatma.title)}</strong><label><input type="checkbox" name="pin" checked> تثبيت الختمة على ملفي الشخصي</label></div>`:''}<select name="category">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${p?.category===k?'selected':''}>${v}</option>`).join('')}</select><input name="reference" maxlength="300" placeholder="المصدر أو المرجع إن وجد" value="${esc(p?.reference || '')}"><button class="c-primary">نشر</button></form>${btn('home','إلغاء')}`, 'compose');
   }
   async function upload(file, avatarUpload = false) {
-    if (!file || !['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 2*1024*1024) throw new Error('اختر صورة JPG أو PNG أو WebP أقل من 2 MB');
+    if (!file || !['image/jpeg','image/png','image/webp'].includes(file.type)) throw new Error('اختر صورة JPG أو PNG أو WebP');
     const bitmap = await createImageBitmap(file);
     const canvas = document.createElement('canvas');
     let scale = Math.min(1, (avatarUpload?160:900)/Math.max(bitmap.width,bitmap.height));
@@ -234,10 +234,12 @@
     if(!p) throw new Error('الحساب غير موجود');
     profileUid=uid; const own=uid===me.uid;
     show(`<section class="c-profile-hero"><div class="c-profile-cover"></div><div class="c-profile-info">${avatar(p)}<h2>${esc(p.name)}</h2><span dir="ltr">@${esc(p.username)}</span><p>${esc(p.bio||'لم تُضف نبذة بعد.')}</p>
-      <div class="c-profile-actions">${own?btn('editProfile','تعديل الملف'):btn('follow',p.isFollowing?'إلغاء المتابعة':'متابعة',uid)+btn('block','حظر',uid)}</div><small>انضم في ${date(p.createdAt)}</small></div></section>
+      <div class="c-profile-actions">${own?btn('editProfile','تعديل الملف')+btn('changeAvatar','تغيير الصورة'):btn('follow',p.isFollowing?'إلغاء المتابعة':'متابعة',uid)+btn('block','حظر',uid)}</div><small>انضم في ${date(p.createdAt)}</small></div></section>
       <div class="c-profile-stats"><span><b>${p.posts||0}</b> منشور</span>${own?`<button data-c-action="followers" data-id="${esc(uid)}">${p.followers||0} متابع · ${p.following||0} يتابع</button>`:''}</div>
       <div class="c-section-title"><h3>المنشورات</h3>${btn('profilePosts','عرض الكل',uid)}</div>`, 'profile');
-    const r=await api('feed',{mode:'profile',uid});
+    const [r,pin]=await Promise.all([api('feed',{mode:'profile',uid}),api('pinnedKhatma',{uid}).catch(()=>null)]);
+    if(screen==='profile' && profileUid===uid && pin) root.querySelector('.c-section-title')?.insertAdjacentHTML('beforebegin',
+      `<section class="c-pin-card"><small>ختمة مثبتة</small><strong>${esc(pin.khatma.title)}</strong>${btn('joinKhatma','عرض الختمة والانضمام',pin.khatma.code)}${own?btn('unpinKhatma','إلغاء التثبيت'):''}</section>`);
     if(screen==='profile' && profileUid===uid) root.insertAdjacentHTML('beforeend',r.posts.map(card).join('')||'<div class="c-empty">لا توجد منشورات بعد.</div>');
   }
   async function notifications() {
@@ -268,6 +270,11 @@
     if (a==='compose') { sharedPostId=''; sharedKhatma=null; return compose(); }
     if (a==='me' || a==='profile') return profile(a==='me'?me.uid:id);
     if (a==='editProfile') return profileForm(me);
+    if (a==='changeAvatar') {
+      const input=document.createElement('input'); input.type='file'; input.accept='image/jpeg,image/png,image/webp';
+      input.addEventListener('change',async()=>{if(!input.files[0]) return; try {await upload(input.files[0],true); const r=await api('me'); me=r.profile; await profile(me.uid); notice('تم تحديث صورة الملف الشخصي');} catch(e){error(e);}});
+      input.click(); return;
+    }
     if (a==='notifications') return notifications();
     if (a==='read') { await api('readNotification',{id}); return notifications(); }
     if (a==='settings') return settingsPage();
@@ -285,7 +292,10 @@
     if (a==='disableRegion') { await api('setRegion',{enabled:false}); notice('تم حذف الموقع التقريبي'); return handle('regionSettings',''); }
     if (a==='userSearch') { if(screen==='feed') feedScroll=root.scrollTop; return searchPage(); }
     if (a==='linkKhatma') {
-      if(khatmaLinked) { notice('حساب الختمات مرتبط بالفعل'); return; }
+      if(khatmaLinked) {
+        const link=await api('khatmaLink');
+        show(`<section class="c-settings-intro"><div class="c-setting-icon">${icon('share')}</div><div><h2>حساب الختمات مرتبط</h2><p>معرّف حساب الختمات</p></div></section><div class="c-card"><code dir="ltr">${esc(link?.khatmaUid||'')}</code><p>شارك ختمة عامة ثم ثبّتها لتظهر في ملفك الشخصي.</p>${btn('shareKhatma','اختيار ختمة للمشاركة','','c-primary')}</div>`, 'khatmaLink'); return;
+      }
       if(!await confirmLink()) return;
       const uid=await window.AppBridge.kgEnsureCommunityUid?.();
       if(!uid) throw new Error('افتح الختمات أولًا لتجهيز الحساب');
@@ -310,6 +320,8 @@
       sharedKhatma=g; sharedPostId=''; return compose();
     }
     if (a==='joinKhatma') { window.AppBridge.kgOpenInvite(id); return; }
+    if (a==='pinKhatma') { await api('pinKhatma',{postId:id}); notice('تم تثبيت الختمة على ملفك الشخصي'); return profile(me.uid); }
+    if (a==='unpinKhatma') { await api('pinKhatma',{postId:null}); notice('تم إلغاء التثبيت'); return profile(me.uid); }
     if (a==='enablePush') {
       const plugin=window.Capacitor?.Plugins?.PushNotifications;
       if (!plugin) throw new Error('إشعارات الجهاز متاحة في التطبيق المثبت');
@@ -345,7 +357,7 @@
     if (a==='follow' || a==='block' || a==='unblock') { const pr=await api('profile',{uid:id}); await api(a==='unblock'?'block':a,{id,enabled:a==='block'?true:a==='unblock'?false:!pr.isFollowing}); return a==='block'?feed():profile(id); }
     if (a==='blocked') { const list=await api('blocked'); show(`<h2>الحسابات المحظورة</h2>${list.map(p=>`<article class="c-card">${esc(p.name)} ${btn('unblock','إلغاء الحظر',p.uid)}</article>`).join('') || '<p>لا توجد حسابات محظورة.</p>'}`, 'blocked'); return; }
     if (a==='manageBlocks') return handle('blocked','');
-    if (a==='more' && p) { activePost=p; show(`<h2>خيارات المنشور</h2>${p.uid===me.uid?btn('editPost','تعديل',id)+btn('deletePost','حذف',id):''}${btn('report','إبلاغ',id)}${btn('block','حظر صاحب المنشور',p.uid)}${btn('home','رجوع')}`, 'options'); return; }
+    if (a==='more' && p) { activePost=p; show(`<h2>خيارات المنشور</h2>${p.uid===me.uid?btn('editPost','تعديل',id)+btn('deletePost','حذف',id)+(p.khatma?btn('pinKhatma','تثبيت الختمة على ملفي',id):''):''}${p.uid!==me.uid?btn('report','إبلاغ',id)+btn('block','حظر صاحب المنشور',p.uid):''}${btn('home','رجوع')}`, 'options'); return; }
     if (a==='editPost' && p) return compose(p);
     if (a==='deletePost') { if(confirm('حذف المنشور؟')) { await api('postDelete',{id}); return feed(); } return; }
     if (a==='report' || a==='reportComment') { const reason=prompt('سبب الإبلاغ'); if(reason) { await api('report',{id,kind:a==='report'?'post':'comment',reason}); root.prepend(document.createTextNode('تم إرسال البلاغ')); } return; }
@@ -380,7 +392,11 @@
       const f=new FormData(e.target);
       if(e.target.id==='c-login-form') { await authenticate(f.get('email'),f.get('password'),f.get('register')==='yes'); await open(); }
       else if(e.target.id==='c-profile-form') { me=await api('profileSave',Object.fromEntries(f)); await open(); }
-      else if(e.target.id==='c-post-form') { await api(editing?'postEdit':'postCreate',{...Object.fromEntries(f),id:editing,imagePath,sharedPostId,khatma:sharedKhatma}); sharedPostId=''; sharedKhatma=null; mode='recommended'; await feed(); }
+      else if(e.target.id==='c-post-form') {
+        const result=await api(editing?'postEdit':'postCreate',{...Object.fromEntries(f),id:editing,imagePath,sharedPostId,khatma:sharedKhatma});
+        if(sharedKhatma && f.has('pin') && result.id) {try {await api('pinKhatma',{postId:result.id}); notice('تم نشر الختمة وتثبيتها');} catch(e){notice('تم النشر، تعذّر التثبيت');}}
+        sharedPostId=''; sharedKhatma=null; mode='recommended'; await feed();
+      }
       else if(e.target.id==='c-comment-form') { await api('commentSave',{postId:activePost.id,content:f.get('content'),parentId:reply}); await details(activePost.id); }
       else if(e.target.id==='c-ban-form') { await api('adminBan',{uid:f.get('uid'),enabled:e.submitter.value==='yes'}); await dashboard(); }
     } catch(err) { error(err); } finally { busy=false; }

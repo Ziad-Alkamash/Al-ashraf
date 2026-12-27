@@ -163,6 +163,15 @@ service cloud.firestore {
         && request.resource.data.avatar is string && request.resource.data.avatar.size() <= 180000
         && getAfter(/databases/$(database)/documents/communityNames/$(request.resource.data.username)).data.uid == uid;
     }
+    match /communityPinnedKhatmas/{uid} {
+      allow read: if communitySigned();
+      allow create, update: if communitySigned() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['postId'])
+        && request.resource.data.postId is string
+        && get(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId)).data.uid == uid
+        && get(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId)).data.khatma is map;
+      allow delete: if communitySigned() && request.auth.uid == uid;
+    }
     match /communityNames/{name} {
       allow read: if communitySigned();
       allow create: if mine() && name.matches('^[a-z0-9_]{3,24}$');

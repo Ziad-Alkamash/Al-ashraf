@@ -100,6 +100,18 @@ async function api(action,b={}) {
     return true;
   }
   if(action==='khatmaLink') return read('KhatmaPairs',u);
+  if(action==='pinnedKhatma') {
+    const pin=await read('PinnedKhatmas',b.uid||u);
+    if(!pin) return null;
+    const post=await read('Posts',pin.postId);
+    return post?.uid===(b.uid||u)&&post.khatma ? post : null;
+  }
+  if(action==='pinKhatma') {
+    if(!b.postId) {await deleteDoc(ref('PinnedKhatmas',u)); return true;}
+    const post=await read('Posts',b.postId);
+    if(!post||post.uid!==u||!post.khatma) throw new Error('اختر منشور ختمة من حسابك');
+    await setDoc(ref('PinnedKhatmas',u),{postId:b.postId}); return true;
+  }
   if(action==='region') return read('Regions',u);
   if(action==='setRegion') {
     if(!b.enabled) {await deleteDoc(ref('Regions',u)); return true;}
