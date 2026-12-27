@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.0.6",
-  "versionCode": 139,
+  "versionName": "6.0.7",
+  "versionCode": 140,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v6.0.6",
+  "tagName": "v6.0.7",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "7bc38a9ecf3c68a35985672d91789cb5f1ff8758eaa4b26b775ad8ec0d686f02",
+  "sha256": "023a35beea7c3e7994bc7793d934c676f1ac622152ca20942f03d258dcdf5ece",
   "releaseNotes": [
-    "تطوير إعدادات المجتمع وتفضيلات الخلاصة وإبراز مدخل المجتمع في الرئيسية، مع منع تكرار إشعار الصلاة على النبي."
+    "تصميم أكثر اختصارًا لمدخل مجتمع الأشرف في الرئيسية مع الحفاظ على وضوحه."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تطوير إعدادات المجتمع وتفضيلات الخلاصة وإبراز مدخل المجتمع في الرئيسية، مع منع تكرار إشعار الصلاة على النبي."
+      "تصميم أكثر اختصارًا لمدخل مجتمع الأشرف في الرئيسية مع الحفاظ على وضوحه."
     ],
     "en": [
-      "Refined community settings and feed preferences, added a clear home entry, and removed the duplicate Prophet-prayer reminder notification."
+      "Made the Al-Ashraf Community entry on the home screen more compact while keeping it easy to find."
     ],
     "fa": [
-      "تنظیمات جامعه و ترجیحات خوراک بهبود یافت، دسترسی جامعه در صفحه اصلی برجسته شد و اعلان تکراری صلوات حذف شد."
+      "دسترسی جامعه الأشرف در صفحه اصلی جمع‌وجورتر و همچنان قابل‌مشاهده شد."
     ],
     "fr": [
-      "Réglages de la communauté et préférences du fil améliorés, accès ajouté à l’accueil et notification en double supprimée."
+      "Accès à la communauté Al-Ashraf plus compact sur l’accueil, tout en restant visible."
     ],
     "tr": [
-      "Topluluk ayarları ve akış tercihleri iyileştirildi, ana sayfaya topluluk kısayolu eklendi ve yinelenen salavat bildirimi kaldırıldı."
+      "Ana sayfadaki Al-Ashraf Topluluğu girişi daha kompakt ve görünür hale getirildi."
     ],
     "ur": [
-      "کمیونٹی کی ترتیبات اور فیڈ ترجیحات بہتر کیں، ہوم پر کمیونٹی کا واضح راستہ شامل کیا اور درود کی دہرائی اطلاع ہٹا دی۔"
+      "ہوم اسکرین پر مجتمع الأشرف کا راستہ مختصر اور واضح کیا گیا۔"
     ],
     "id": [
-      "Pengaturan komunitas dan preferensi feed diperbarui, akses komunitas ditambahkan di beranda, dan notifikasi salawat duplikat dihapus."
+      "Akses Komunitas Al-Ashraf di beranda dibuat lebih ringkas namun tetap mudah ditemukan."
     ],
     "ru": [
-      "Улучшены настройки сообщества и ленты, добавлен переход в сообщество с главной, удалено повторное уведомление о салавате."
+      "Ссылка на сообщество Аль-Ашраф на главной стала компактнее и осталась заметной."
     ],
     "es": [
-      "Se mejoraron los ajustes de comunidad y del feed, se añadió un acceso en inicio y se eliminó el aviso duplicado de salawat."
+      "Se compactó el acceso a la comunidad Al-Ashraf en inicio sin perder visibilidad."
     ]
   }
 }
