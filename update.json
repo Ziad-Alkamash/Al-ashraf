@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "5.5.92",
-  "versionCode": 124,
+  "versionName": "5.5.93",
+  "versionCode": 125,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.92",
+  "tagName": "v5.5.93",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "cdb97e5b62ebe9bf0a6777b6b585f3522c8f1433e048e3e0fe40e423e1311ff2",
+  "sha256": "e62c1d7e014da140d0ccd59d54132edc0b323294fe9f1617aa971f857e415be6",
   "releaseNotes": [
-    "إشعارات للمنشورات الجديدة وزر إعادة نشر أوضح."
+    "إشعارات للمنشورات الجديدة وإعادة نشر مباشرة."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "إشعارات للمنشورات الجديدة وزر إعادة نشر أوضح."
+      "إشعارات للمنشورات الجديدة وإعادة نشر مباشرة."
     ],
     "en": [
-      "New post notifications and a clearer repost button."
+      "New post notifications and one-tap reposts."
     ],
     "fa": [
-      "اعلان نوشته‌های تازه و دکمه بازنشر واضح‌تر."
+      "اعلان نوشته‌های تازه و بازنشر با یک لمس."
     ],
     "fr": [
-      "Notifications des nouvelles publications et bouton de republication plus clair."
+      "Alertes des nouvelles publications et republication en un geste."
     ],
     "tr": [
-      "Yeni gönderi bildirimleri ve daha belirgin yeniden paylaşım düğmesi."
+      "Yeni gönderi bildirimleri ve tek dokunuşla yeniden paylaşım."
     ],
     "ur": [
-      "نئی پوسٹس کی اطلاعات اور واضح دوبارہ پوسٹ بٹن۔"
+      "نئی پوسٹس کی اطلاعات اور ایک بار ٹچ کرکے دوبارہ پوسٹ۔"
     ],
     "id": [
-      "Notifikasi postingan baru dan tombol posting ulang yang lebih jelas."
+      "Notifikasi postingan baru dan posting ulang sekali sentuh."
     ],
     "ru": [
-      "Уведомления о новых публикациях и более заметная кнопка репоста."
+      "Уведомления о новых публикациях и репост одним нажатием."
     ],
     "es": [
-      "Avisos de nuevas publicaciones y un botón de republicación más claro."
+      "Avisos de nuevas publicaciones y republicación con un toque."
     ]
   }
 }
