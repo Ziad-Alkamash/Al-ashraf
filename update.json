@@ -1,21 +1,21 @@
 {
   "enabled": true,
-  "versionName": "5.5.78",
-  "versionCode": 110,
+  "versionName": "5.5.79",
+  "versionCode": 111,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.78",
+  "tagName": "v5.5.79",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "90bae6d2068a67889eaccb44155ad0da02c9e301fd0849b6a74a271b837c257b",
+  "sha256": "11aec2f8e6d69102b7c66da9d663dc25adbe078fa460bc179cf8ddae4bd67479",
   "releaseNotes": [
-    "تحسين التحقق من البريد وتبسيط زر إنشاء المنشور."
+    "تنظيم قوائم المنشورات وإضافة نسخ الرابط وإشعارات المشاركة."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تحسين التحقق من البريد وتبسيط زر إنشاء المنشور."
+      "تنظيم قوائم المنشورات وإضافة نسخ الرابط وإشعارات المشاركة."
     ],
     "en": [
-      "Improved email verification refresh and simplified the create-post button."
+      "Organized post menus, added copy links, and enabled share notifications."
     ],
     "fa": [
       "ورود آسان‌تر با Google و بهبودهای انجمن."
