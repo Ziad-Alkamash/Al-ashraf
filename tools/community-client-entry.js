@@ -67,6 +67,15 @@ const notifyMentions = async (text,postId='',commentId='') => {
   const names=[...new Set([...String(text||'').matchAll(/@([a-z0-9_]{3,24})/gi)].map(m=>m[1].toLowerCase()))].slice(0,10);
   for(const name of names){const record=await read('Names',name).catch(()=>null);if(record?.uid&&record.uid!==uid()) await notify(record.uid,'mention',postId,commentId).catch(()=>{});}
 };
+const recordShare = async postId => {
+  if(typeof postId!=='string'||!postId) return false;
+  const post=await read('Posts',postId);
+  if(!post||post.uid===uid()) return false;
+  try { await setDoc(ref('ShareEvents',pair(uid(),postId)),{uid:uid(),postId,createdAt:stamp()}); }
+  catch (_) { return false; }
+  await notify(post.uid,'share',postId).catch(()=>{});
+  return true;
+};
 async function decorate(p) {
   const [like,save,comments]=await Promise.allSettled([read('Likes',pair(uid(),p.id)),read('Bookmarks',pair(uid(),p.id)),count('Comments','postId',p.id)]);
   return {...p,comments:comments.status==='fulfilled'?comments.value:0,liked:like.status==='fulfilled'&&!!like.value,saved:save.status==='fulfilled'&&!!save.value};
@@ -146,11 +155,11 @@ async function api(action,b={}) {
   }
   if(action==='postCreate'||action==='postEdit') {
     const content=String(b.content||'').trim(); if(content.length>5000) throw new Error('نص المنشور طويل جدًا');
-    let sharedPost=null;
+    let sharedPost=null, originalPost=null;
     if(action==='postCreate' && b.sharedPostId) {
-      const original=await read('Posts',b.sharedPostId);
-      if(!original) throw new Error('المنشور الأصلي غير متاح');
-      sharedPost={id:original.id,name:original.name};
+      originalPost=await read('Posts',b.sharedPostId);
+      if(!originalPost) throw new Error('المنشور الأصلي غير متاح');
+      sharedPost={id:originalPost.id,name:originalPost.name};
     }
     if(!content && !sharedPost && action!=='postEdit') throw new Error('اكتب نص المنشور');
     if(!content && action==='postEdit') {
@@ -161,7 +170,7 @@ async function api(action,b={}) {
     const tags=Array.isArray(b.tags)?[...new Set(b.tags.filter(t=>allowedTags.includes(t)))].slice(0,5):[];
     const fields={content,category:categories.includes(b.category)?b.category:'advice',reference:String(b.reference||'').slice(0,300),tags,image:'',imagePath:'',updatedAt:stamp()};
     if(action==='postEdit') { await updateDoc(ref('Posts',b.id),fields); await notifyMentions(content,b.id); return {id:b.id}; }
-    const n=id(); await setDoc(ref('Posts',n),{...fields,audience:'public',uid:u,name:me.name,username:me.username,avatar:me.avatar||'',createdAt:stamp(),likes:0,comments:0,sharedPost,...(b.khatma?{khatma:{id:b.khatma.id,title:String(b.khatma.title).slice(0,79),code:String(b.khatma.inviteCode).slice(0,32)}}:{})}); await notifyMentions(content,n); return {id:n};
+    const n=id(); await setDoc(ref('Posts',n),{...fields,audience:'public',uid:u,name:me.name,username:me.username,avatar:me.avatar||'',createdAt:stamp(),likes:0,comments:0,sharedPost,...(b.khatma?{khatma:{id:b.khatma.id,title:String(b.khatma.title).slice(0,79),code:String(b.khatma.inviteCode).slice(0,32)}}:{})}); await notifyMentions(content,n); if(originalPost) await recordShare(originalPost.id); return {id:n};
   }
   if(action==='postDelete') { await deleteDoc(ref('Posts',b.id)); return true; }
   if(action==='postGet') {const p=await read('Posts',b.id); if(!p) throw new Error('المنشور غير موجود'); return (await decoratePosts([p]))[0];}
@@ -223,6 +232,7 @@ async function api(action,b={}) {
     const last=page.length===12?page[11]:raw[raw.length-1];
     return {posts:await decoratePosts(page),cursor:last&&(raw.length===40||visible.length>12)?last.id:null};
   }
+  if(action==='recordShare') return recordShare(b.postId);
   if(['like','bookmark','follow','block'].includes(action)) {
     const c={like:'Likes',bookmark:'Bookmarks',follow:'Follows',block:'Blocks'}[action], target=b.id, edge=ref(c,pair(u,target));
     const p=await read(action==='like'||action==='bookmark'?'Posts':'Profiles',target); if(!p) throw new Error('المحتوى غير موجود');

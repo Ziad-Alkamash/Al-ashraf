@@ -250,13 +250,18 @@ service cloud.firestore {
     match /communityNotifications/{n} {
       allow read: if own();
       allow create: if communitySigned() && request.resource.data.actor == request.auth.uid
-        && request.resource.data.type in ['like','comment','reply','follow','mention']
+        && request.resource.data.type in ['like','comment','share','reply','follow','mention']
         && request.resource.data.keys().hasOnly(['uid','actor','type','postId','commentId','createdAt','read'])
         && request.resource.data.uid != request.auth.uid && request.resource.data.read == false
         && ((request.resource.data.type == 'follow'
           && existsAfter(/databases/$(database)/documents/communityFollows/$(request.auth.uid + '_' + request.resource.data.uid)))
           || (request.resource.data.type == 'like'
           && exists(/databases/$(database)/documents/communityLikes/$(request.auth.uid + '_' + request.resource.data.postId))
+          && get(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId)).data.uid == request.resource.data.uid)
+          || (request.resource.data.type == 'share'
+          && exists(/databases/$(database)/documents/communityShareEvents/$(request.auth.uid + '_' + request.resource.data.postId))
+          && get(/databases/$(database)/documents/communityShareEvents/$(request.auth.uid + '_' + request.resource.data.postId)).data.uid == request.auth.uid
+          && get(/databases/$(database)/documents/communityShareEvents/$(request.auth.uid + '_' + request.resource.data.postId)).data.postId == request.resource.data.postId
           && get(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId)).data.uid == request.resource.data.uid)
           || (request.resource.data.type in ['comment','reply']
           && get(/databases/$(database)/documents/communityComments/$(request.resource.data.commentId)).data.uid == request.auth.uid
@@ -273,6 +278,17 @@ service cloud.firestore {
               && get(/databases/$(database)/documents/communityComments/$(request.resource.data.commentId)).data.uid == request.auth.uid
               && get(/databases/$(database)/documents/communityComments/$(request.resource.data.commentId)).data.content.matches('.*@' + get(/databases/$(database)/documents/communityProfiles/$(request.resource.data.uid)).data.username + '.*')))));
       allow update: if own() && changedOnly(['read']) && request.resource.data.read == true;
+    }
+    match /communityShareEvents/{event} {
+      allow read, update, delete: if false;
+      allow create: if mine()
+        && event == request.auth.uid + '_' + request.resource.data.postId
+        && request.resource.data.keys().hasOnly(['uid','postId','createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.postId is string
+        && request.resource.data.createdAt is int
+        && exists(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId))
+        && get(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId)).data.uid != request.auth.uid;
     }
     match /communityReports/{report} {
       allow read, update, delete: if communityAdmin();
