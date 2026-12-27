@@ -1,12 +1,12 @@
 {
   "enabled": true,
-  "versionName": "5.5.65",
-  "versionCode": 97,
+  "versionName": "5.5.66",
+  "versionCode": 98,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.65",
+  "tagName": "v5.5.66",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "a612b5681de7981dd7ad3cd4ab4834930b353928675ee2439e337bd1ccba5dea",
+  "sha256": "0b683bd5f3f7f61a82ab7809782db7088b43d8851f30b41efb1ec9461d07183e",
   "releaseNotes": [
     "واجهة جديدة لمجتمع الأشرف بألوان التطبيق وشاشتي دخول وتسجيل مستقلتين.",
     "ربط حساب الختمات بالمجتمع ومشاركة الختمات العامة والانضمام إليها.",
