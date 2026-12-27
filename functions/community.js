@@ -77,6 +77,7 @@ exports.communityApi = onRequest({ region: 'us-central1', timeoutSeconds: 60, me
         result = { id: doc.id, ...doc.data(), liked: like.exists, saved: saved.exists };
       } else if (action === 'connections') {
         const target = id(b.uid);
+        if(target!==uid) fail(403,'يمكنك عرض قوائم حسابك فقط');
         const [followers, following] = await Promise.all([
           col('Follows').where('target', '==', target).limit(100).get(),
           col('Follows').where('uid', '==', target).limit(100).get()

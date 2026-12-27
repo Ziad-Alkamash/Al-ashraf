@@ -3,7 +3,15 @@
   const overlay = document.getElementById('community-overlay'), root = document.getElementById('community-content');
   if (!overlay || !root) return;
   const categories = { quran:'القرآن الكريم', hadith:'الحديث الشريف', azkar:'الأذكار والأدعية', thought:'خواطر إيمانية', story:'قصص إسلامية', benefit:'فوائد دينية', qa:'سؤال وجواب', advice:'تذكير ونصيحة' };
-  const modes = { latest:'أحدث المنشورات', popular:'الأكثر تفاعلًا', following:'أتابعهم' };
+  const modes = { recommended:'لك', latest:'الأحدث', popular:'الأكثر تفاعلًا', following:'أتابعهم' };
+  const actionWords={
+    ar:['إعجاب','تعليق','مشاركة','حفظ'],en:['Like','Comment','Share','Save'],
+    fa:['پسند','نظر','اشتراک','ذخیره'],fr:['J’aime','Commenter','Partager','Enregistrer'],
+    tr:['Beğen','Yorum','Paylaş','Kaydet'],ur:['پسند','تبصرہ','شیئر','محفوظ'],
+    id:['Suka','Komentar','Bagikan','Simpan'],ru:['Нравится','Комментарий','Поделиться','Сохранить'],
+    es:['Me gusta','Comentar','Compartir','Guardar']
+  };
+  const words=()=>actionWords[window.appI18n?.getSavedLang?.()||'ar']||actionWords.ar;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const paths = {
     home:'M3 10l9-7 9 7v10h-6v-6H9v6H3z',
@@ -33,7 +41,7 @@
   const btn = (a, label, id = '', extra = '') => `<button type="button" class="c-chip ${extra}" data-c-action="${a}" data-id="${esc(id)}"${label.includes('<svg') ? ` aria-label="${actionLabels[a]||a}"` : ''}>${label}</button>`;
   const date = t => new Date(Number(t) || Date.now()).toLocaleString('ar', { dateStyle:'medium', timeStyle:'short' });
   const avatar = p => p.avatar ? `<img class="c-avatar" alt="" src="${esc(p.avatar)}">` : `<span class="c-avatar">${esc((p.name || 'م').slice(0,1))}</span>`;
-  let me = null, isAdmin = false, screen = '', mode = 'latest', category = '', cursor = null, posts = [], activePost = null, busy = false, generation = 0, imagePath = '', editing = '', reply = '', profileUid = '', sharedPostId = '', sharedKhatma = null;
+  let me = null, isAdmin = false, screen = '', mode = 'recommended', category = '', cursor = null, posts = [], activePost = null, busy = false, generation = 0, imagePath = '', editing = '', reply = '', profileUid = '', sharedPostId = '', sharedKhatma = null;
   let pendingPost = new URL(location.href).searchParams.get('communityPost') || '';
   let khatmaLinked = false, feedScroll=0, searchGeneration=0, searchTimer, detailHistory=false;
   async function authenticate(email, password, register) {
@@ -100,7 +108,7 @@
     const row=(action,title,sub,ico)=>`<button class="c-setting-row" type="button" data-c-action="${action}"><span class="c-setting-icon">${icon(ico)}</span><span><strong>${title}</strong><small>${sub}</small></span><b aria-hidden="true">‹</b></button>`;
     show(`<section class="c-settings-intro"><div class="c-setting-icon">${icon('settings')}</div><div><h2>إعدادات المجتمع</h2><p>إدارة حسابك وتفضيلات مجتمع الأشرف</p></div></section>
       <h3 class="c-group-title">الحساب</h3><section class="c-setting-group">${row('editProfile','الملف الشخصي','الاسم واسم المستخدم والنبذة','me')}${row('linkKhatma',khatmaLinked?'حساب الختمات مرتبط':'ربط حساب الختمات','مشاركة ختماتك مع المجتمع','share')}${row('shareKhatma','مشاركة ختمة','اختر ختمة عامة للنشر','saved')}</section>
-      <h3 class="c-group-title">الخصوصية والإدارة</h3><section class="c-setting-group">${row('blocked','الحسابات المحظورة','إدارة الحسابات التي حظرتها','saved')}${isAdmin?row('admin','لوحة الإدارة','مراجعة البلاغات','settings'):''}${row('logout','تسجيل الخروج','إنهاء جلسة المجتمع على هذا الجهاز','back')}</section>`, 'settings');
+      <h3 class="c-group-title">الخصوصية والإدارة</h3><section class="c-setting-group">${row('regionSettings','أولوية الموقع','تحكم في استخدام موقع تقريبي لترتيب المنشورات','settings')}${row('followers','متابعوك ومتابَعوهم','قوائم حسابك الخاصة','me')}${row('blocked','الحسابات المحظورة','إدارة الحسابات التي حظرتها','saved')}${isAdmin?row('admin','لوحة الإدارة','مراجعة البلاغات','settings'):''}${row('logout','تسجيل الخروج','إنهاء جلسة المجتمع على هذا الجهاز','back')}</section>`, 'settings');
   }
   function searchPage() {
     show(`<section class="c-search-page"><h2>البحث عن حساب</h2><p>ابحث باسم المستخدم للوصول إلى ملفه.</p><label class="c-search-field">${icon('search')}<input id="c-user-query" type="search" placeholder="اسم المستخدم" autocomplete="off" autocapitalize="none" spellcheck="false" dir="ltr"></label><div id="c-user-results" class="c-search-results"><p class="c-muted">اكتب اسم المستخدم للبحث.</p></div></section>`,'userSearch');
@@ -128,12 +136,14 @@
     return false;
   };
   function card(p) {
+    const labels=words();
+    const action=(a,key,index,selected,count)=>`<button type="button" class="c-reaction ${selected?'selected':''}" data-c-action="${a}" data-id="${esc(p.id)}" ${['like','save'].includes(a)?`aria-pressed="${!!selected}"`:''}>${icon(key,!!selected&&a!=='details')}<span>${esc(labels[index])}${count!=null?' · '+count:''}</span></button>`;
     return `<article class="c-post"><div class="c-row">${avatar(p)}<div class="c-author"><button class="c-link" data-c-action="profile" data-id="${esc(p.uid)}">${esc(p.name)}</button><span class="c-muted">${date(p.createdAt)}</span></div><button class="c-more" data-c-action="more" data-id="${esc(p.id)}" aria-label="المزيد">${icon('more')}</button></div><div class="c-post-body">
       <p style="white-space:pre-wrap">${esc(p.content)}</p>
       ${p.khatma ? `<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(p.khatma.title)}</strong>${btn('joinKhatma','عرض والانضمام',p.khatma.code)}</div>` : ''}
       ${p.sharedPost ? btn('sharedPost',`منشور ${esc(p.sharedPost.name)}`,p.sharedPost.id) : ''}
       ${p.reference ? `<p class="c-muted">المصدر المذكور: ${esc(p.reference)}</p>` : ''}
-      <div class="c-actions">${btn('like',icon('like',p.liked)+' <span>'+p.likes+'</span>',p.id)}${btn('details',icon('details')+' <span>'+p.comments+'</span>',p.id)}${btn('share',icon('share'),p.id)}${btn('save',icon('save',p.saved),p.id)}</div></div></article>`;
+      <div class="c-actions c-reactions">${action('like','like',0,p.liked,p.likes||0)}${action('details','details',1,false,p.comments||0)}${action('share','share',2,false,null)}${action('save','save',3,p.saved,null)}</div></div></article>`;
   }
   function renderFeed() {
     const filters = ['saved','profile'].includes(mode) ? '' : `<div class="c-filters">${Object.entries(modes).map(([k,v]) => btn('mode',v,k,k===mode?'active':'')).join('')}</div>`;
@@ -180,7 +190,7 @@
         if (url.searchParams.has('communityPost')) { url.searchParams.delete('communityPost'); history.replaceState(history.state,'',url); }
         return details(id);
       }
-      mode = 'latest'; category = ''; await feed();
+      mode = 'recommended'; category = ''; await feed();
     } catch(e) { show(`<div class="c-state"><div class="c-state-icon">↻</div><h2>تعذّر فتح المجتمع</h2><p class="c-muted">${esc(e.message)}</p>${btn('retry','إعادة المحاولة','','c-primary')}${btn('recoverSession','إعادة تسجيل الدخول')}</div>`, 'error'); }
   }
   function compose(p = null) {
@@ -220,15 +230,21 @@
     root._comments = comments;
   }
   async function profile(uid) {
-    loading('profile'); const p = await api('profile',{uid});
-    profileUid = uid;
-    show(`<section class="c-card"><div class="c-row">${avatar(p)}<h2>${esc(p.name)}</h2></div><p dir="ltr">@${esc(p.username)}</p><p>${esc(p.bio)}</p><p class="c-muted">منذ ${date(p.createdAt)} · ${p.posts} منشور · ${p.followers} متابع · ${p.following} يتابع</p>
-      ${uid===me.uid?btn('editProfile','تعديل الملف'):btn('follow',p.isFollowing?'إلغاء المتابعة':'متابعة',uid)+btn('block','حظر المستخدم',uid)}</section>${btn('profilePosts','عرض المنشورات',uid)}${btn('followers','المتابعون والمتابَعون',uid)}`, 'profile');
+    loading('profile'); const p=await api('profile',{uid});
+    if(!p) throw new Error('الحساب غير موجود');
+    profileUid=uid; const own=uid===me.uid;
+    show(`<section class="c-profile-hero"><div class="c-profile-cover"></div><div class="c-profile-info">${avatar(p)}<h2>${esc(p.name)}</h2><span dir="ltr">@${esc(p.username)}</span><p>${esc(p.bio||'لم تُضف نبذة بعد.')}</p>
+      <div class="c-profile-actions">${own?btn('editProfile','تعديل الملف'):btn('follow',p.isFollowing?'إلغاء المتابعة':'متابعة',uid)+btn('block','حظر',uid)}</div><small>انضم في ${date(p.createdAt)}</small></div></section>
+      <div class="c-profile-stats"><span><b>${p.posts||0}</b> منشور</span>${own?`<button data-c-action="followers" data-id="${esc(uid)}">${p.followers||0} متابع · ${p.following||0} يتابع</button>`:''}</div>
+      <div class="c-section-title"><h3>المنشورات</h3>${btn('profilePosts','عرض الكل',uid)}</div>`, 'profile');
+    const r=await api('feed',{mode:'profile',uid});
+    if(screen==='profile' && profileUid===uid) root.insertAdjacentHTML('beforeend',r.posts.map(card).join('')||'<div class="c-empty">لا توجد منشورات بعد.</div>');
   }
   async function notifications() {
-    loading('notifications'); const list = await api('notifications');
-    const labels = {like:'أعجب بمنشورك',comment:'علّق على منشورك',reply:'رد على تعليقك',follow:'بدأ متابعتك'};
-    show(`<h2>الإشعارات</h2>${list.map(n=>`<article class="c-card"><p>${labels[n.type] || ''} ${n.read?'':'●'}</p><p class="c-muted">${date(n.createdAt)}</p>${n.postId?btn('sharedPost','فتح المنشور',n.postId):''}${btn('read','تحديد كمقروء',n.id)}</article>`).join('') || '<p>لا توجد إشعارات.</p>'}`, 'notifications');
+    loading('notifications'); const list=await api('notifications');
+    const labels={like:'أعجب بمنشورك',comment:'علّق على منشورك',reply:'رد على تعليقك',follow:'بدأ متابعتك'};
+    const symbols={like:'like',comment:'details',reply:'details',follow:'me'};
+    show(`<section class="c-notify-head"><h2>الإشعارات</h2><p>آخر التفاعلات مع حسابك</p></section><div class="c-notify-list">${list.map(n=>`<article class="c-notify-item ${n.read?'':'unread'}"><span class="c-setting-icon">${icon(symbols[n.type]||'notifications')}</span><div><strong>${labels[n.type]||'تفاعل جديد'}</strong><small>${date(n.createdAt)}</small><div>${n.postId?btn('sharedPost','فتح المنشور',n.postId):''}${n.read?'':btn('read','تحديد كمقروء',n.id)}</div></div></article>`).join('')||'<div class="c-empty"><strong>لا توجد إشعارات بعد</strong><p>ستظهر تفاعلات المجتمع هنا.</p></div>'}</div>`, 'notifications');
   }
   async function dashboard() {
     loading('admin'); const d = await api('adminDashboard');
@@ -245,7 +261,7 @@
     if (a==='recoverSession') { await window.CommunityFirebase.signOut(); me=null; return loginForm(); }
     if (!me) return open();
     if (a==='home' || a==='saved' || a==='mode' || a==='profilePosts') {
-      mode = a==='saved'?'saved':a==='mode'?id:a==='profilePosts'?'profile':'latest';
+      mode = a==='saved'?'saved':a==='mode'?id:a==='profilePosts'?'profile':'recommended';
       if (a==='profilePosts') profileUid=id; else profileUid=''; category=''; return feed();
     }
     if (a==='moreFeed') return feed(false);
@@ -255,6 +271,18 @@
     if (a==='notifications') return notifications();
     if (a==='read') { await api('readNotification',{id}); return notifications(); }
     if (a==='settings') return settingsPage();
+    if (a==='regionSettings') {
+      const region=await api('region');
+      show(`<section class="c-settings-intro"><div class="c-setting-icon">${icon('settings')}</div><div><h2>أولوية الموقع</h2><p>اختيار اختياري لترتيب المنشورات القريبة.</p></div></section>
+        <div class="c-card"><p>يُحفظ نطاق تقريبي بدقة درجة جغرافية، نحو 111 كم لخط العرض. النطاق التقريبي متاح لأعضاء المجتمع لترتيب المنشورات. يمكنك حذفه في أي وقت.</p>
+        ${btn(region?'disableRegion':'enableRegion',region?'إيقاف وحذف الموقع':'تفعيل الموقع التقريبي','','c-primary')}</div>${btn('settings','رجوع')}`, 'regionSettings'); return;
+    }
+    if (a==='enableRegion') {
+      if(!navigator.geolocation) throw new Error('الموقع غير متاح على هذا الجهاز');
+      const pos=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,()=>reject(new Error('تعذّر الحصول على إذن الموقع')), {enableHighAccuracy:false,timeout:15000,maximumAge:300000}));
+      await api('setRegion',{enabled:true,lat:pos.coords.latitude,lng:pos.coords.longitude}); notice('تم تفعيل الموقع التقريبي'); return handle('regionSettings','');
+    }
+    if (a==='disableRegion') { await api('setRegion',{enabled:false}); notice('تم حذف الموقع التقريبي'); return handle('regionSettings',''); }
     if (a==='userSearch') { if(screen==='feed') feedScroll=root.scrollTop; return searchPage(); }
     if (a==='linkKhatma') {
       if(khatmaLinked) { notice('حساب الختمات مرتبط بالفعل'); return; }
@@ -271,8 +299,11 @@
       const link=await api('khatmaLink');
       if(!link || link.khatmaUid!==uid) throw new Error('اربط حساب الختمات من إعدادات المجتمع أولًا');
       const groups=await window.AppBridge.kgCommunityGroups();
-      show(`<h2>مشاركة ختمة</h2><p>اختر ختمة من ختماتك النشطة.</p>${groups.map(g=>btn('publishKhatma',esc(g.title),g.inviteCode)).join('')||'<p>لا توجد ختمات نشطة أنشأتها.</p>'}`,'khatmas'); return;
+      show(`<section class="c-settings-intro"><div class="c-setting-icon">${icon('share')}</div><div><h2>مشاركة ختمة</h2><p>اختر ختمة عامة نشطة أنشأتها لدعوة المجتمع.</p></div></section>
+        ${groups.map(g=>`<article class="c-khatma-card"><strong>${esc(g.title)}</strong>${btn('publishKhatma','إنشاء دعوة للمنشور',g.inviteCode,'c-primary')}</article>`).join('')||'<div class="c-empty"><strong>لا توجد ختمات عامة نشطة</strong><p>أنشئ ختمة جماعية عامة لتتمكن من نشر دعوتها.</p></div>'}
+        ${btn('openKhatmaHub','فتح الختمات الجماعية')}`,'khatmas'); return;
     }
+    if(a==='openKhatmaHub') { window.AppBridge.closeOverlay('#community-overlay'); window.AppBridge.kgOpenHub?.(); return; }
     if (a==='publishKhatma') {
       const groups=await window.AppBridge.kgCommunityGroups(), g=groups.find(x=>x.inviteCode===id);
       if(!g) throw new Error('الختمة غير متاحة');
@@ -324,7 +355,7 @@
     if (a==='shareInternal' && activePost) { sharedPostId=activePost.id; sharedKhatma=null; compose(); return; }
     if (a==='shareExternal' && activePost) { const url=new URL('https://almushaf-alashraf-b284b.web.app/'); url.searchParams.set('communityPost',activePost.id); const data={title:'مجتمع الأشرف',text:`${activePost.name}\n${activePost.content.slice(0,300)}`,url:String(url)}; if(navigator.share) await navigator.share(data); else await navigator.clipboard.writeText(data.text+'\n'+url); return; }
     if (a==='sharedPost') { activePost=await api('postGet',{id}); return details(id); }
-    if (a==='followers') { const r=await api('connections',{uid:id}); show(`<h2>المتابعون</h2>${r.followers.map(x=>btn('profile',esc(x.name),x.uid)).join('')}<h2>يتابع</h2>${r.following.map(x=>btn('profile',esc(x.name),x.uid)).join('')}`, 'connections'); }
+    if (a==='followers') { const r=await api('connections',{uid:me.uid}); show(`<h2>متابعوك</h2>${r.followers.map(x=>btn('profile',esc(x.name),x.uid)).join('')||'<p>لا يوجد متابعون بعد.</p>'}<h2>تتابعهم</h2>${r.following.map(x=>btn('profile',esc(x.name),x.uid)).join('')||'<p>لا تتابع حسابات بعد.</p>'}`, 'connections'); }
   }
   overlay.addEventListener('click', async e => {
     const b=e.target.closest('[data-c-action]'); if(!b || busy) return;
@@ -349,7 +380,7 @@
       const f=new FormData(e.target);
       if(e.target.id==='c-login-form') { await authenticate(f.get('email'),f.get('password'),f.get('register')==='yes'); await open(); }
       else if(e.target.id==='c-profile-form') { me=await api('profileSave',Object.fromEntries(f)); await open(); }
-      else if(e.target.id==='c-post-form') { await api(editing?'postEdit':'postCreate',{...Object.fromEntries(f),id:editing,imagePath,sharedPostId,khatma:sharedKhatma}); sharedPostId=''; sharedKhatma=null; mode='latest'; await feed(); }
+      else if(e.target.id==='c-post-form') { await api(editing?'postEdit':'postCreate',{...Object.fromEntries(f),id:editing,imagePath,sharedPostId,khatma:sharedKhatma}); sharedPostId=''; sharedKhatma=null; mode='recommended'; await feed(); }
       else if(e.target.id==='c-comment-form') { await api('commentSave',{postId:activePost.id,content:f.get('content'),parentId:reply}); await details(activePost.id); }
       else if(e.target.id==='c-ban-form') { await api('adminBan',{uid:f.get('uid'),enabled:e.submitter.value==='yes'}); await dashboard(); }
     } catch(err) { error(err); } finally { busy=false; }

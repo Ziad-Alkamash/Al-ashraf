@@ -138,9 +138,13 @@ service cloud.firestore {
     }
     match /communityKhatmaLinks/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null && request.auth.uid == uid
+      allow create: if request.auth != null && request.auth.uid == uid
         && request.resource.data.khatmaUid == uid
         && get(/databases/$(database)/documents/communityKhatmaPairs/$(request.resource.data.communityUid)).data.khatmaUid == uid
+        && get(/databases/$(database)/documents/communityKhatmaPairs/$(request.resource.data.communityUid)).data.proof == request.resource.data.proof;
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.khatmaUid == uid
+        && request.resource.data.communityUid == resource.data.communityUid
         && get(/databases/$(database)/documents/communityKhatmaPairs/$(request.resource.data.communityUid)).data.proof == request.resource.data.proof;
     }
     match /communityProfiles/{uid} {
@@ -167,7 +171,8 @@ service cloud.firestore {
     }
     match /communityPosts/{post} {
       allow read: if communitySigned();
-      allow create: if mine() && request.resource.data.keys().hasOnly(['uid','name','username','avatar','content','category','reference','image','imagePath','sharedPost','createdAt','updatedAt','likes','comments','khatma'])
+      allow create: if mine() && request.resource.data.keys().hasOnly(['uid','name','username','avatar','content','category','reference','image','imagePath','sharedPost','createdAt','updatedAt','likes','comments','khatma','audience'])
+        && request.resource.data.get('audience','public') == 'public'
         && (!('khatma' in request.resource.data) || (
           request.resource.data.khatma.keys().hasOnly(['id','title','code'])
           && textField(request.resource.data.khatma.title,79)
@@ -210,9 +215,18 @@ service cloud.firestore {
       allow delete: if own();
     }
     match /communityFollows/{edge} {
-      allow read: if communitySigned();
+      allow get: if communitySigned() && (edge.matches('^' + request.auth.uid + '_.*') || resource.data.target == request.auth.uid);
+      allow list: if communitySigned() && (resource.data.uid == request.auth.uid || resource.data.target == request.auth.uid);
       allow create: if mine() && edge == request.auth.uid + '_' + request.resource.data.target && request.resource.data.target != request.auth.uid;
       allow delete: if own();
+    }
+    match /communityRegions/{uid} {
+      allow read: if communitySigned();
+      allow create, update: if communitySigned() && uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['lat','lng'])
+        && request.resource.data.lat is int && request.resource.data.lat >= -900 && request.resource.data.lat <= 900
+        && request.resource.data.lng is int && request.resource.data.lng >= -1800 && request.resource.data.lng <= 1800;
+      allow delete: if communitySigned() && uid == request.auth.uid;
     }
     match /communityBlocks/{edge} {
       allow read: if own() || (communitySigned() && !exists(/databases/$(database)/documents/communityBlocks/$(edge)));

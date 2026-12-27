@@ -52,7 +52,9 @@ const stamp = () => Date.now();
 const count = async (c,field,value) => (await getCountFromServer(query(coll(c),where(field,'==',value)))).data().count;
 const profile = async u => {
   const p=await read('Profiles',u); if(!p) return null;
-  const [posts,followers,following,edge]=await Promise.all([count('Posts','uid',u),count('Follows','target',u),count('Follows','uid',u),read('Follows',pair(uid(),u))]);
+  const [posts,edge]=await Promise.all([count('Posts','uid',u),u===uid()?Promise.resolve(null):read('Follows',pair(uid(),u))]);
+  let followers,following;
+  if(u===uid()) [followers,following]=await Promise.all([count('Follows','target',u),count('Follows','uid',u)]);
   return {...p,uid:u,posts,followers,following,isFollowing:!!edge};
 };
 const notify = async (target,type,postId='',commentId='') => {
@@ -98,6 +100,12 @@ async function api(action,b={}) {
     return true;
   }
   if(action==='khatmaLink') return read('KhatmaPairs',u);
+  if(action==='region') return read('Regions',u);
+  if(action==='setRegion') {
+    if(!b.enabled) {await deleteDoc(ref('Regions',u)); return true;}
+    if(!Number.isFinite(b.lat)||!Number.isFinite(b.lng)||Math.abs(b.lat)>90||Math.abs(b.lng)>180) throw new Error('الموقع غير متاح');
+    await setDoc(ref('Regions',u),{lat:Math.round(b.lat),lng:Math.round(b.lng)}); return true;
+  }
   if(action==='profile') return profile(b.uid);
   if(action==='upload') {
     if(typeof b.image!=='string'||!/^data:image\/(jpeg|webp);base64,/.test(b.image)||b.image.length>180000) throw new Error('الصورة كبيرة');
@@ -109,11 +117,42 @@ async function api(action,b={}) {
     const fields={content,category:categories.includes(b.category)?b.category:'advice',reference:String(b.reference||'').slice(0,300),image:'',imagePath:'',updatedAt:stamp()};
     if(action==='postEdit') { await updateDoc(ref('Posts',b.id),fields); return {id:b.id}; }
     let sharedPost=null; if(b.sharedPostId) {const p=await read('Posts',b.sharedPostId); if(p) sharedPost={id:p.id,name:p.name};}
-    const n=id(); await setDoc(ref('Posts',n),{...fields,uid:u,name:me.name,username:me.username,avatar:me.avatar||'',createdAt:stamp(),likes:0,comments:0,sharedPost,...(b.khatma?{khatma:{id:b.khatma.id,title:String(b.khatma.title).slice(0,79),code:String(b.khatma.inviteCode).slice(0,32)}}:{})}); return {id:n};
+    const n=id(); await setDoc(ref('Posts',n),{...fields,audience:'public',uid:u,name:me.name,username:me.username,avatar:me.avatar||'',createdAt:stamp(),likes:0,comments:0,sharedPost,...(b.khatma?{khatma:{id:b.khatma.id,title:String(b.khatma.title).slice(0,79),code:String(b.khatma.inviteCode).slice(0,32)}}:{})}); return {id:n};
   }
   if(action==='postDelete') { await deleteDoc(ref('Posts',b.id)); return true; }
   if(action==='postGet') {const p=await read('Posts',b.id); if(!p) throw new Error('المنشور غير موجود'); return decorate(p);}
   if(action==='feed') {
+    if(b.mode==='recommended') {
+      const [following,blocks,region,raw]=await Promise.all([
+        list('Follows',where('uid','==',u)),list('Blocks',where('uid','==',u)).catch(()=>null),
+        read('Regions',u).catch(()=>null),list('Posts',orderBy('createdAt','desc'),limit(80))
+      ]);
+      const followed=new Set(following.map(x=>x.target));
+      const blocked=blocks?new Set(blocks.map(x=>x.target)):new Set();
+      if(!blocks) {
+        const authors=[...new Set(raw.map(p=>p.uid).filter(a=>a!==u))];
+        for(let i=0;i<authors.length;i+=12) {
+          const batch=authors.slice(i,i+12), edges=await Promise.all(batch.map(a=>read('Blocks',pair(u,a))));
+          batch.forEach((a,j)=>{if(edges[j]) blocked.add(a);});
+        }
+      }
+      const authors=region?[...new Set(raw.map(p=>p.uid))]:[], regions=new Map();
+      for(let i=0;i<authors.length;i+=12) {
+        const batch=authors.slice(i,i+12);
+        const docs=await Promise.all(batch.map(a=>read('Regions',a).catch(()=>null)));
+        batch.forEach((a,j)=>regions.set(a,docs[j]));
+      }
+      const distance=(a,z)=>{
+        if(!a||!z) return Infinity;
+        const rad=x=>x*Math.PI/180, h=Math.sin(rad(z.lat-a.lat)/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(z.lat))*Math.sin(rad(z.lng-a.lng)/2)**2;
+        return Math.asin(Math.sqrt(Math.min(1,h)));
+      };
+      const rows=raw.filter(p=>!blocked.has(p.uid)&&(!b.category||p.category===b.category))
+        .sort((a,z)=>Number(followed.has(z.uid))-Number(followed.has(a.uid)) ||
+          (distance(region,regions.get(a.uid))-distance(region,regions.get(z.uid))) || z.createdAt-a.createdAt);
+      const offset=Number(b.cursor)||0, page=rows.slice(offset,offset+12);
+      return {posts:await Promise.all(page.map(decorate)),cursor:offset+12<rows.length?String(offset+12):null};
+    }
     let edges, ids;
     if(b.mode==='saved') {edges=await list('Bookmarks',where('uid','==',u),orderBy('createdAt','desc')); const all=await Promise.all(edges.map(e=>read('Posts',e.target))); const filtered=all.filter(p=>p&&(!b.category||p.category===b.category)); const offset=Number(b.cursor)||0; return {posts:await Promise.all(filtered.slice(offset,offset+12).map(decorate)),cursor:offset+12<filtered.length?String(offset+12):null};}
     if(b.mode==='following') { edges=await list('Follows',where('uid','==',u)); ids=new Set(edges.map(e=>e.target)); }
@@ -162,8 +201,12 @@ async function api(action,b={}) {
   }
   if(action==='commentDelete') { await deleteDoc(ref('Comments',b.id)); return true; }
   if(action==='notifications') return list('Notifications',where('uid','==',u),orderBy('createdAt','desc'),limit(50));
+  if(action==='connections') {
+    if(b.uid!==u) throw new Error('يمكنك عرض متابعيك ومتابَعيك فقط');
+    const [a,z]=await Promise.all([list('Follows',where('target','==',u),limit(100)),list('Follows',where('uid','==',u),limit(100))]);
+    return {followers:(await Promise.all(a.map(e=>read('Profiles',e.uid)))).filter(Boolean),following:(await Promise.all(z.map(e=>read('Profiles',e.target)))).filter(Boolean)};
+  }
   if(action==='readNotification') {await updateDoc(ref('Notifications',b.id),{read:true}); return true;}
-  if(action==='connections') {const [a,z]=await Promise.all([list('Follows',where('target','==',b.uid),limit(100)),list('Follows',where('uid','==',b.uid),limit(100))]); return {followers:(await Promise.all(a.map(e=>profile(e.uid)))).filter(Boolean),following:(await Promise.all(z.map(e=>profile(e.target)))).filter(Boolean)};}
   if(action==='blocked') {const a=await list('Blocks',where('uid','==',u),limit(100)); return (await Promise.all(a.map(e=>profile(e.target)))).filter(Boolean);}
   if(action==='report') {await setDoc(ref('Reports',u+'_'+b.kind+'_'+b.id),{uid:u,kind:b.kind==='comment'?'comment':'post',target:b.id,reason:String(b.reason||'').slice(0,300),status:'pending',createdAt:stamp()}); return true;}
   if(action==='pushRemove') return true;
