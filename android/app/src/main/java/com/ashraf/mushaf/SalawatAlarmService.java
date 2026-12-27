@@ -203,9 +203,9 @@ public class SalawatAlarmService extends Service {
             } catch (Exception e) { /* تجاهل */ }
             wakeLock = null;
         }
-        // STOP_FOREGROUND_DETACH (false) بيسيب الإشعار ظاهر في اللوحة بعد ما
-        // نطلع من وضع Foreground، بدل ما يختفي فورًا مع وقف الصوت
-        stopForeground(STOP_FOREGROUND_DETACH);
+        // إشعار الخدمة نفسه هو إشعار التذكير الوحيد. إزالته عند انتهاء الصوت
+        // تمنع Android من ترك نسخة صامتة إضافية بعد انتهاء التنبيه المسموع.
+        stopForeground(STOP_FOREGROUND_REMOVE);
         stopSelf();
     }
 

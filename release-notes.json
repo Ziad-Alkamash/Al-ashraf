@@ -1,11 +1,11 @@
 {
-  "ar": ["تحسين التنقل بين الخلاصات والعودة للمنشورات، مع منشورات نصية وزر إنشاء بسيط أثناء التمرير."],
-  "en": ["Improved feed switching and return to posts, with text-only posts and a simple create button while scrolling."],
-  "fa": ["بهبود جابه‌جایی میان خوراک‌ها و بازگشت به پست‌ها، با پست‌های متنی و دکمه ساده ایجاد هنگام پیمایش."],
-  "fr": ["Navigation améliorée entre les fils et retour aux publications, avec des publications textuelles et un bouton discret."],
-  "tr": ["Akışlar arasında geçiş ve gönderilere dönüş iyileştirildi; gönderiler metin tabanlı ve oluşturma düğmesi sade."],
-  "ur": ["فیڈز کے درمیان تبدیلی اور پوسٹس پر واپسی بہتر؛ پوسٹس صرف متن پر مشتمل اور پوسٹ بٹن سادہ۔"],
-  "id": ["Peralihan feed dan kembali ke postingan diperbaiki; postingan hanya teks dengan tombol buat yang sederhana."],
-  "ru": ["Улучшено переключение лент и возврат к публикациям; публикации только текстовые, кнопка создания простая."],
-  "es": ["Mejor cambio entre feeds y regreso a publicaciones; publicaciones solo de texto y botón sencillo para crear."]
+  "ar": ["تطوير إعدادات المجتمع وتفضيلات الخلاصة وإبراز مدخل المجتمع في الرئيسية، مع منع تكرار إشعار الصلاة على النبي."],
+  "en": ["Refined community settings and feed preferences, added a clear home entry, and removed the duplicate Prophet-prayer reminder notification."],
+  "fa": ["تنظیمات جامعه و ترجیحات خوراک بهبود یافت، دسترسی جامعه در صفحه اصلی برجسته شد و اعلان تکراری صلوات حذف شد."],
+  "fr": ["Réglages de la communauté et préférences du fil améliorés, accès ajouté à l’accueil et notification en double supprimée."],
+  "tr": ["Topluluk ayarları ve akış tercihleri iyileştirildi, ana sayfaya topluluk kısayolu eklendi ve yinelenen salavat bildirimi kaldırıldı."],
+  "ur": ["کمیونٹی کی ترتیبات اور فیڈ ترجیحات بہتر کیں، ہوم پر کمیونٹی کا واضح راستہ شامل کیا اور درود کی دہرائی اطلاع ہٹا دی۔"],
+  "id": ["Pengaturan komunitas dan preferensi feed diperbarui, akses komunitas ditambahkan di beranda, dan notifikasi salawat duplikat dihapus."],
+  "ru": ["Улучшены настройки сообщества и ленты, добавлен переход в сообщество с главной, удалено повторное уведомление о салавате."],
+  "es": ["Se mejoraron los ajustes de comunidad y del feed, se añadió un acceso en inicio y se eliminó el aviso duplicado de salawat."]
 }
