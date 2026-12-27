@@ -329,7 +329,7 @@
   let nextFeedMotion='';
   function renderFeed() {
     const feedLabels={ar:{recommended:'لك',following:'أتابعهم'},en:{recommended:'For you',following:'Following'},fa:{recommended:'برای شما',following:'دنبال‌شده‌ها'},fr:{recommended:'Pour vous',following:'Abonnements'},tr:{recommended:'Sana özel',following:'Takip ettiklerim'},ur:{recommended:'آپ کے لیے',following:'فالو کر رہے ہیں'},id:{recommended:'Untuk Anda',following:'Mengikuti'},ru:{recommended:'Для вас',following:'Подписки'},es:{recommended:'Para ti',following:'Siguiendo'}}[communityLanguage()]||modes;
-    const tabs = ['saved','profile'].includes(mode) ? '' : `<nav class="c-feed-tabs" aria-label="خلاصات المجتمع" role="tablist">${Object.keys(modes).map(k=>`<button type="button" class="c-feed-tab${k===mode?' active':''}" data-c-action="mode" data-id="${k}" role="tab" aria-selected="${k===mode}">${feedLabels[k]}</button>`).join('')}<span class="c-feed-tab-indicator ${mode==='following'?'following':''}" aria-hidden="true"></span></nav>`;
+    const tabs = ['saved','profile'].includes(mode) ? '' : `<nav class="c-feed-tabs" dir="${communityIsRTL()?'rtl':'ltr'}" aria-label="خلاصات المجتمع" role="tablist">${Object.keys(modes).map(k=>`<button type="button" class="c-feed-tab${k===mode?' active':''}" data-c-action="mode" data-id="${k}" role="tab" aria-selected="${k===mode}">${feedLabels[k]}</button>`).join('')}<span class="c-feed-tab-indicator ${mode==='following'?'following':''}" aria-hidden="true"></span></nav>`;
     const motion=nextFeedMotion;nextFeedMotion='';
     show(`<div class="c-feed-panel${motion?` c-feed-panel-enter ${motion}`:''}">${offlineMode?'<aside class="c-offline-banner"><span>◌</span> أنت غير متصل. هذه منشورات محفوظة من زيارتك السابقة.</aside>':`<section class="c-compose-row">${me?avatar(me):''}<div class="c-compose-text">${btn('compose','شارك ما تود قوله…','', 'c-compose-link')}</div>${btn('compose',icon('compose'),'','c-compose-add')}</section>`}
       ${tabs}
@@ -566,7 +566,7 @@
       const previousMode=mode;
       mode = a==='saved'?'saved':a==='mode'?id:a==='profilePosts'?'profile':'recommended';
       if (a==='profilePosts') profileUid=id; else profileUid=''; category='';
-      if(a==='mode'){if(previousMode===mode)return;nextFeedMotion=previousMode==='following'?'from-right':'from-left';const cached=cachedModeFeed(mode),hasCache=!!cached.posts.length;if(hasCache){posts=cached.posts.slice();cursor=cached.cursor;offlineMode=!navigator.onLine;renderFeed();}else{cursor=null;renderFeed();}const cacheFresh=hasCache&&cached.at>0&&Date.now()-cached.at<45000;if(!cacheFresh)void feed(true,true);void preloadFeedMode(mode==='recommended'?'following':'recommended');return;}
+      if(a==='mode'){if(previousMode===mode)return;nextFeedMotion=(mode==='recommended')===communityIsRTL()?'from-right':'from-left';const cached=cachedModeFeed(mode),hasCache=!!cached.posts.length;if(hasCache){posts=cached.posts.slice();cursor=cached.cursor;offlineMode=!navigator.onLine;renderFeed();}else{cursor=null;renderFeed();}const cacheFresh=hasCache&&cached.at>0&&Date.now()-cached.at<45000;if(!cacheFresh)void feed(true,true);void preloadFeedMode(mode==='recommended'?'following':'recommended');return;}
       return feed();
     }
     if (a==='moreFeed') return feed(false);
@@ -777,7 +777,21 @@
       else if(e.target.id==='c-ban-form') { await api('adminBan',{uid:f.get('uid'),enabled:e.submitter.value==='yes'}); await dashboard(); }
     } catch(err) { error(err); } finally { busy=false; }
   });
-  let touchStart=null,refreshStartY=null,swipeLocked=false,swipeFrame=0,swipeDx=0,swipeWidth=1;
+  let touchStart=null,refreshStartY=null,swipeLocked=false,swipeFrame=0,swipeDx=0,swipeWidth=1,swipeUnderlay=null;
+  function swipeTarget(dx){const rtl=communityIsRTL();return dx>0?(rtl?'following':'recommended'):(rtl?'recommended':'following');}
+  function clearSwipeUnderlay(){swipeUnderlay?.remove();swipeUnderlay=null;root.querySelector('.c-feed-panel')?.classList.remove('is-swipe-foreground');}
+  function prepareSwipeUnderlay(targetMode){
+    if(targetMode===mode){clearSwipeUnderlay();return;}
+    if(swipeUnderlay?.dataset.feedMode===targetMode)return;
+    clearSwipeUnderlay();
+    const snapshot=cachedModeFeed(targetMode),panel=root.querySelector('.c-feed-panel');
+    if(!panel||!snapshot.posts.length)return;
+    const layer=panel.cloneNode(true);layer.className='c-feed-swipe-underlay';layer.removeAttribute('id');layer.setAttribute('aria-hidden','true');layer.dataset.feedMode=targetMode;layer.style.top=`${root.scrollTop}px`;layer.style.height=`${root.clientHeight}px`;layer.style.transform='';layer.style.opacity='';layer.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
+    const list=layer.querySelector('.c-feed-list');if(list)list.innerHTML=snapshot.posts.map(card).join('');
+    layer.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===targetMode;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});
+    layer.querySelector('.c-feed-tab-indicator')?.classList.toggle('following',targetMode==='following');
+    root.appendChild(layer);swipeUnderlay=layer;panel.classList.add('is-swipe-foreground');
+  }
   root.addEventListener('touchstart',e=>{
     const t=e.changedTouches[0],target=e.target;
     refreshStartY=root.scrollTop===0?t.clientY:null;
@@ -790,26 +804,27 @@
     const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;
     if(!swipeLocked){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dx)<=Math.abs(dy)*1.12){touchStart=null;return;}swipeLocked=true;}
     e.preventDefault();swipeDx=dx;
+    prepareSwipeUnderlay(swipeTarget(dx));
     if(swipeFrame)return;
     swipeFrame=requestAnimationFrame(()=>{
       swipeFrame=0;if(!swipeLocked||screen!=='feed')return;
-      const progress=Math.max(0,Math.min(1,(mode==='following'?1:0)-swipeDx/swipeWidth));
-      const indicator=root.querySelector('.c-feed-tab-indicator');if(indicator){indicator.style.transition='none';indicator.style.transform=`translateX(${-progress*100}%)`;const preview=progress>.5?'following':'recommended';root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===preview;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});}
+      const rtl=communityIsRTL(),progress=Math.max(0,Math.min(1,(mode==='following'?1:0)+swipeDx/swipeWidth*(rtl?1:-1)));
+      const indicator=root.querySelector('.c-feed-tab-indicator');if(indicator){indicator.style.transition='none';indicator.style.transform=`translateX(${(rtl?-1:1)*progress*(indicator.parentElement.clientWidth/2)}px)`;const preview=progress>.5?'following':'recommended';root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===preview;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});}
       const panel=root.querySelector('.c-feed-panel');if(panel){const bounded=Math.max(-swipeWidth*.28,Math.min(swipeWidth*.28,swipeDx));panel.classList.add('is-dragging');panel.style.transform=`translate3d(${bounded}px,0,0)`;panel.style.opacity=String(1-Math.abs(bounded)/swipeWidth*.35);}
     });
   },{passive:false});
   root.addEventListener('touchend',e=>{
     const t=e.changedTouches[0],dx=touchStart?t.clientX-touchStart.x:0,dy=touchStart?t.clientY-touchStart.y:0;
     if(swipeFrame){cancelAnimationFrame(swipeFrame);swipeFrame=0;}
+    let switched=false;
     if(swipeLocked&&Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.15&&!busy){
-      const next=dx>0?'recommended':'following';
-      if(next!==mode){const panel=root.querySelector('.c-feed-panel');if(panel){panel.style.transform=`translate3d(${dx>0?'+':'-'}${Math.round(root.clientWidth*.32)}px,0,0)`;panel.style.opacity='.65';}root.querySelector(`.c-feed-tab[data-id="${next}"]`)?.click();}
-      else{const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');if(panel){panel.style.transform='';panel.style.opacity='';}if(indicator){indicator.style.transition='';indicator.style.transform='';}root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===mode;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});}
+      const next=swipeTarget(dx);
+      if(next!==mode){const previous=mode,panel=root.querySelector('.c-feed-panel'),button=root.querySelector(`.c-feed-tab[data-id="${next}"]`),indicator=root.querySelector('.c-feed-tab-indicator'),rtl=communityIsRTL();if(panel){panel.classList.remove('is-dragging');panel.classList.add('is-turning');panel.style.transform=`translate3d(${dx>0?'':'-'}100%,0,0)`;panel.style.opacity='.68';}if(indicator){const progress=next==='following'?1:0;indicator.style.transition='';indicator.style.transform=`translateX(${(rtl?-1:1)*progress*(indicator.parentElement.clientWidth/2)}px)`;}root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===next;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});setTimeout(()=>{if(screen==='feed'&&mode===previous)button?.click();clearSwipeUnderlay();},175);switched=true;}
     }else if(!swipeLocked&&screen==='feed'&&refreshStartY!==null&&t.clientY-refreshStartY>64&&!busy)pullToRefreshFeed();
-    if(swipeLocked){const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');if(panel){panel.classList.remove('is-dragging');if(!panel.classList.contains('c-feed-panel-enter')){panel.style.transform='';panel.style.opacity='';}}if(indicator){indicator.style.transition='';if(nextFeedMotion)indicator.style.transform='';}}
+    if(swipeLocked){const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');if(panel&&!switched){panel.classList.remove('is-dragging');panel.classList.add('is-snapback');panel.style.transform='';panel.style.opacity='';setTimeout(()=>panel.classList.remove('is-snapback'),220);}if(indicator&&!switched){indicator.style.transition='';indicator.style.transform='';}if(!switched&&swipeUnderlay)setTimeout(clearSwipeUnderlay,220);}
     touchStart=null;refreshStartY=null;swipeLocked=false;
   },{passive:true});
-  root.addEventListener('touchcancel',()=>{if(swipeFrame){cancelAnimationFrame(swipeFrame);swipeFrame=0;}const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');panel?.classList.remove('is-dragging');if(panel){panel.style.transform='';panel.style.opacity='';}if(indicator){indicator.style.transition='';indicator.style.transform='';}root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===mode;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});touchStart=null;refreshStartY=null;swipeLocked=false;},{passive:true});
+  root.addEventListener('touchcancel',()=>{if(swipeFrame){cancelAnimationFrame(swipeFrame);swipeFrame=0;}const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');panel?.classList.remove('is-dragging');if(panel){panel.classList.add('is-snapback');panel.style.transform='';panel.style.opacity='';setTimeout(()=>panel.classList.remove('is-snapback'),220);}if(indicator){indicator.style.transition='';indicator.style.transform='';}clearSwipeUnderlay();root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===mode;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});touchStart=null;refreshStartY=null;swipeLocked=false;},{passive:true});
   window.openIslamicCommunity = open;
   if (pendingPost && /^[A-Za-z0-9_-]{1,128}$/.test(pendingPost)) window.addEventListener('load', () => setTimeout(open, 2500));
   const push = window.Capacitor?.Plugins?.PushNotifications;

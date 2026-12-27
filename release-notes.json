@@ -1,11 +1,11 @@
 {
-  "ar": ["سحب سلس باتجاه التبويب، مع تقليل التحديثات في الخلفية."],
-  "en": ["Smoother swipes toward each tab, with fewer background refreshes."],
-  "fa": ["حرکت روان به سوی هر زبانه، همراه با کاهش تازه‌سازی‌های پس‌زمینه."],
-  "fr": ["Glissement plus fluide vers chaque onglet et moins d’actualisations en arrière-plan."],
-  "tr": ["Sekmeye doğru daha akıcı kaydırma ve daha az arka plan yenilemesi."],
-  "ur": ["ہر ٹیب کی سمت ہموار سوائپ، پس منظر کی کم اپ ڈیٹس کے ساتھ۔"],
-  "id": ["Geser ke tab lebih mulus dengan lebih sedikit penyegaran latar belakang."],
-  "ru": ["Более плавное переключение свайпом и меньше фоновых обновлений."],
-  "es": ["Deslizamiento más fluido hacia cada pestaña y menos actualizaciones en segundo plano."]
+  "ar": ["تحسين سحب الخلاصات وإظهار المنشور التالي أثناء السحب."],
+  "en": ["Smoother feed swipes with the next feed revealed during the gesture."],
+  "fa": ["حرکت روان‌تر میان خوراک‌ها با نمایش خوراک بعدی هنگام کشیدن."],
+  "fr": ["Glissement plus fluide entre les fils, avec aperçu du fil suivant."],
+  "tr": ["Kaydırma sırasında sonraki akışı gösteren daha akıcı geçiş."],
+  "ur": ["سوائپ کے دوران اگلی فیڈ دکھانے کے ساتھ مزید ہموار تبدیلی۔"],
+  "id": ["Geser antar-feed lebih mulus dengan feed berikutnya terlihat saat digeser."],
+  "ru": ["Плавное переключение лент с показом следующей ленты во время свайпа."],
+  "es": ["Deslizamiento más fluido entre feeds con vista del siguiente durante el gesto."]
 }
