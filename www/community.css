@@ -306,7 +306,7 @@ body.theme-night #community-overlay { --c-gold:var(--gold-soft,#eac96c); }
 #community-overlay .c-replying-to { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 4px 7px; color:var(--c-muted); font-size:11px; }
 #community-overlay .c-replying-to b { color:var(--c-accent); }
 #community-overlay .c-replying-to .c-chip { padding:3px 8px; font-size:10px; }
-#community-overlay .c-read-more { display:inline-flex; margin:2px 0 8px; padding:2px 0; color:var(--c-accent); font-weight:700; border:0; background:none; }
+#community-overlay .c-read-more { display:inline-flex; margin:2px 0 8px; padding:4px 2px; color:var(--c-accent); font-size:.88em; font-weight:600; border:0; background:none; }
 #community-overlay .c-post-tags { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 9px; }
 #community-overlay .c-post-tags span, #community-overlay .c-tag-picker span { border-radius:999px; padding:4px 9px; color:var(--c-accent); background:var(--c-soft); font-size:11px; }
 #community-overlay .c-feed-tools { flex-wrap:wrap; }
