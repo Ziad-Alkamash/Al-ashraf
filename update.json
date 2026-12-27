@@ -1,21 +1,21 @@
 {
   "enabled": true,
-  "versionName": "5.5.70",
-  "versionCode": 102,
+  "versionName": "5.5.71",
+  "versionCode": 103,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.70",
+  "tagName": "v5.5.71",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "6daa3303131c7ba54ba7dbf397e58309d03ec12a5543f0eb1de785781c78fc7b",
+  "sha256": "eabd4a25d45b455fb219cd3d5915683fa634ba7db1b9c1222d2166045673fd36",
   "releaseNotes": [
-    "تحسين تجربة مجتمع الأشرف وربط الختمات."
+    "تحسينات عامة في مجتمع الأشرف والإشعارات."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تحسين تجربة مجتمع الأشرف وربط الختمات."
+      "تحسينات عامة في مجتمع الأشرف والإشعارات."
     ],
     "en": [
-      "Community and Khatma improvements."
+      "Community and notification improvements."
     ],
     "fa": [
       "طراحی تازه جامعه و اتصال ختمه‌ها."
