@@ -1,21 +1,21 @@
 {
   "enabled": true,
-  "versionName": "5.5.84",
-  "versionCode": 116,
+  "versionName": "5.5.85",
+  "versionCode": 117,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.84",
+  "tagName": "v5.5.85",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "c24e61c8e6df1ba02f970ed08e17613cb073404f753dc55b84f14e17c3ce1e3d",
+  "sha256": "092f27ae3c84931ca6e610c742d84f9888809ef8fa2b2ffc44a57993ba601a4b",
   "releaseNotes": [
-    "إصلاح تسجيل Google، وتحسين صور التعليقات ومشاركة المنشور الأصلي."
+    "إصلاح تسجيل Google، وإظهار كلمة المرور، وتحسين صور التعليقات وإعادة النشر."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "إصلاح تسجيل Google، وتحسين صور التعليقات ومشاركة المنشور الأصلي."
+      "إصلاح تسجيل Google، وإظهار كلمة المرور، وتحسين صور التعليقات وإعادة النشر."
     ],
     "en": [
-      "Fixed Google sign-in, improved comment photos, and kept reshares linked to the original post."
+      "Fixed Google sign-in, added password visibility, improved comment photos, and linked reshares to original posts."
     ],
     "fa": [
       "ورود آسان‌تر با Google و بهبودهای انجمن."
