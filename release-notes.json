@@ -1,11 +1,11 @@
 {
-  "ar": ["سحب مباشر وانسيابي بين الخلاصات مع إظهار زر إنشاء المنشور أثناء التمرير."],
-  "en": ["Direct, smooth feed swipes and a floating create post button while scrolling."],
-  "fa": ["کشیدن مستقیم و روان میان خوراک‌ها و نمایش دکمه شناور ایجاد پست هنگام پیمایش."],
-  "fr": ["Glissement direct et fluide entre les fils, avec un bouton de publication flottant au défilement."],
-  "tr": ["Akışlar arasında doğrudan ve akıcı kaydırma; gezinirken yüzen gönderi oluşturma düğmesi."],
-  "ur": ["فیڈز کے درمیان براہِ راست ہموار سوائپ، اور اسکرول کے دوران تیرتا ہوا پوسٹ بٹن۔"],
-  "id": ["Geser feed langsung dan mulus, dengan tombol posting mengambang saat menggulir."],
-  "ru": ["Плавное перелистывание лент и плавающая кнопка создания публикации при прокрутке."],
-  "es": ["Deslizamiento directo y fluido entre feeds, con botón flotante para publicar al desplazarse."]
+  "ar": ["تحسين التنقل بين الخلاصات والعودة للمنشورات، مع منشورات نصية وزر إنشاء بسيط أثناء التمرير."],
+  "en": ["Improved feed switching and return to posts, with text-only posts and a simple create button while scrolling."],
+  "fa": ["بهبود جابه‌جایی میان خوراک‌ها و بازگشت به پست‌ها، با پست‌های متنی و دکمه ساده ایجاد هنگام پیمایش."],
+  "fr": ["Navigation améliorée entre les fils et retour aux publications, avec des publications textuelles et un bouton discret."],
+  "tr": ["Akışlar arasında geçiş ve gönderilere dönüş iyileştirildi; gönderiler metin tabanlı ve oluşturma düğmesi sade."],
+  "ur": ["فیڈز کے درمیان تبدیلی اور پوسٹس پر واپسی بہتر؛ پوسٹس صرف متن پر مشتمل اور پوسٹ بٹن سادہ۔"],
+  "id": ["Peralihan feed dan kembali ke postingan diperbaiki; postingan hanya teks dengan tombol buat yang sederhana."],
+  "ru": ["Улучшено переключение лент и возврат к публикациям; публикации только текстовые, кнопка создания простая."],
+  "es": ["Mejor cambio entre feeds y regreso a publicaciones; publicaciones solo de texto y botón sencillo para crear."]
 }
