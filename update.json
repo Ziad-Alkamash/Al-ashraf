@@ -1,18 +1,18 @@
 {
   "enabled": true,
-  "versionName": "5.5.87",
-  "versionCode": 119,
+  "versionName": "5.5.88",
+  "versionCode": 120,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.87",
+  "tagName": "v5.5.88",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "639a51f62f01ee4cc100ac0effdae52b40c30e8477f0be6b0ebd697826b86807",
+  "sha256": "51e7909eaf3d19f8ba4d21825c3f43ae71b9abd4887ff0dbae3492862c5ad8f5",
   "releaseNotes": [
-    "تحسين تسجيل Google وإنشاء الحساب، وتحديث الخلاصة تلقائيًا، وتسهيل التفاعل والقراءة في المجتمع."
+    "تحديثات لمجتمع الأشرف: دخول أسهل، تفاعل أسرع، وتصفح أكثر سلاسة."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تحسين تسجيل Google وإنشاء الحساب، وتحديث الخلاصة تلقائيًا، وتسهيل التفاعل والقراءة في المجتمع."
+      "تحديثات لمجتمع الأشرف: دخول أسهل، تفاعل أسرع، وتصفح أكثر سلاسة."
     ],
     "en": [
       "Fixed Google sign-in, added password visibility, improved comment photos, and linked reshares to original posts."
