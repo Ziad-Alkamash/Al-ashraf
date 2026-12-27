@@ -54,6 +54,15 @@ const pair = (a,b) => a+'_'+b;
 const id = () => doc(coll('Posts')).id;
 const stamp = () => Date.now();
 const count = async (c,field,value) => (await getCountFromServer(query(coll(c),where(field,'==',value)))).data().count;
+const storageBase = () => `https://firebasestorage.googleapis.com/v0/b/${encodeURIComponent(window.FIREBASE_KHATMA_CONFIG.storageBucket)}/o`;
+async function communityStorageRequest(path,method,blob) {
+  const token=await sessionAuth.currentUser?.getIdToken();if(!token)throw new Error('سجّل الدخول أولًا');
+  const url=method==='POST'?`${storageBase()}?uploadType=media&name=${encodeURIComponent(path)}`:`${storageBase()}/${encodeURIComponent(path)}`;
+  const response=await fetch(url,{method,headers:{Authorization:`Bearer ${token}`,...(blob?{'Content-Type':blob.type}:{})},body:blob});
+  const data=await response.json().catch(()=>null);
+  if(!response.ok)throw new Error(data?.error?.message||'تعذّر رفع الملف إلى المجتمع');
+  return data;
+}
 const profile = async u => {
   const p=await read('Profiles',u); if(!p) return null;
   const [posts,edge]=await Promise.all([count('Posts','uid',u),u===uid()?Promise.resolve(null):read('Follows',pair(uid(),u))]);
@@ -165,8 +174,25 @@ async function api(action,b={}) {
     if(b.avatar) await updateDoc(ref('Profiles',u),{avatar:b.image});
     return {path:b.image,url:b.image};
   }
+  if(action==='mediaUpload') {
+    const blob=b.blob,type=String(b.type||blob?.type||''),name=String(b.name||'ملف').replace(/[\\/\0-\x1f]/g,'_').slice(0,100);
+    const allowed=type.startsWith('image/')?['image/jpeg','image/png','image/webp'].includes(type):['audio/mpeg','audio/mp4','audio/aac','audio/ogg','audio/webm','audio/wav','audio/x-wav'].includes(type);
+    const max=type.startsWith('audio/')?12*1024*1024:8*1024*1024;
+    if(!(blob instanceof Blob)||!allowed||blob.size<1||blob.size>max)throw new Error(type.startsWith('audio/')?'اختر مقطعًا صوتيًا مدعومًا أقل من 12 ميغابايت':'اختر صورة JPG أو PNG أو WebP أقل من 8 ميغابايت');
+    const kind=type.startsWith('audio/')?'audio':'image',ext={ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','audio/mpeg':'mp3','audio/mp4':'m4a','audio/aac':'aac','audio/ogg':'ogg','audio/webm':'webm','audio/wav':'wav','audio/x-wav':'wav' }[type];
+    const path=`community/${u}/${id()}.${ext}`,metadata=await communityStorageRequest(path,'POST',blob),token=metadata.downloadTokens?.split(',')[0];
+    if(!token)throw new Error('تم رفع الملف لكن تعذّر تجهيز رابطه');
+    return {path,url:`${storageBase()}/${encodeURIComponent(path)}?alt=media&token=${encodeURIComponent(token)}`,kind,name,type,size:blob.size};
+  }
+  if(action==='mediaDelete') {
+    const path=String(b.path||'');if(!path.startsWith(`community/${u}/`))return false;
+    try{await communityStorageRequest(path,'DELETE');}catch(error){if(!/not found|object does not exist/i.test(error.message))throw error;}return true;
+  }
   if(action==='postCreate'||action==='postEdit') {
     const content=String(b.content||'').trim(); if(content.length>5000) throw new Error('نص المنشور طويل جدًا');
+    const media=Array.isArray(b.media)?b.media.slice(0,4).map(item=>({kind:item?.kind==='audio'?'audio':'image',path:String(item?.path||'').slice(0,300),url:String(item?.url||'').slice(0,1500),name:String(item?.name||'ملف').slice(0,100),type:String(item?.type||'').slice(0,80),size:Math.max(0,Number(item?.size)||0)})):[];
+    if(media.some(item=>!item.path.startsWith(`community/${u}/`)||!item.url.startsWith('https://firebasestorage.googleapis.com/')))throw new Error('ملف الوسائط غير صالح');
+    if(media.filter(item=>item.kind==='image').length>3||media.filter(item=>item.kind==='audio').length>1)throw new Error('الحد الأقصى 3 صور ومقطع صوتي واحد في المنشور');
     let sharedPost=null, originalPost=null;
     if(action==='postCreate' && b.sharedPostId) {
       originalPost=await read('Posts',b.sharedPostId);
@@ -181,18 +207,18 @@ async function api(action,b={}) {
       }
       sharedPost={id:originalPost.id,name:originalPost.name};
     }
-    if(!content && !sharedPost && action!=='postEdit') throw new Error('اكتب نص المنشور');
+    if(!content && !sharedPost && !media.length && action!=='postEdit') throw new Error('اكتب نص المنشور أو أرفق صورة أو مقطعًا صوتيًا');
     if(!content && action==='postEdit') {
       const existing=await read('Posts',b.id);
       if(!existing?.sharedPost?.id) throw new Error('اكتب نص المنشور');
     }
     const allowedTags=['تدبر','حديث','سؤال','ختمة','ذكر','فائدة','تذكير'];
     const tags=Array.isArray(b.tags)?[...new Set(b.tags.filter(t=>allowedTags.includes(t)))].slice(0,5):[];
-    const fields={content,category:categories.includes(b.category)?b.category:'advice',reference:String(b.reference||'').slice(0,300),tags,image:'',imagePath:'',updatedAt:stamp()};
+    const fields={content,category:categories.includes(b.category)?b.category:'advice',reference:String(b.reference||'').slice(0,300),tags,image:'',imagePath:'',media,updatedAt:stamp()};
     if(action==='postEdit') { await updateDoc(ref('Posts',b.id),fields); await notifyMentions(content,b.id); return {id:b.id}; }
     const n=id(),batch=writeBatch(db),postRef=ref('Posts',n);let firstShare=false;batch.set(postRef,{...fields,audience:'public',uid:u,name:me.name,username:me.username,avatar:me.avatar||'',createdAt:stamp(),likes:0,comments:0,shares:0,saves:0,sharedPost,...(b.khatma?{khatma:{id:b.khatma.id,title:String(b.khatma.title).slice(0,79),code:String(b.khatma.inviteCode).slice(0,32)}}:{})}); if(originalPost){const eventId=pair(u,originalPost.id);if(!await read('ShareEvents',eventId)){firstShare=true;batch.update(ref('Posts',originalPost.id),{shares:increment(1)});batch.set(ref('ShareEvents',eventId),{uid:u,postId:originalPost.id,sharePostId:n,createdAt:stamp()});}} await batch.commit(); await notifyFollowersAboutPost(n); await notifyMentions(content,n); if(firstShare)await notify(originalPost.uid,'share',originalPost.id,n).catch(()=>{}); return {id:n};
   }
-  if(action==='postDelete') { const post=await read('Posts',b.id); if(!post)throw new Error('المنشور غير موجود');if(post.uid!==u)throw new Error('لا يمكنك حذف هذا المنشور');const batch=writeBatch(db);batch.delete(ref('Posts',b.id));let stillShared=false;if(post.sharedPost?.id){const others=await list('Posts',where('uid','==',u),where('sharedPost.id','==',post.sharedPost.id),limit(100));stillShared=others.some(row=>row.id!==b.id);if(!stillShared){const eventId=pair(u,post.sharedPost.id),event=await read('ShareEvents',eventId),original=await read('Posts',post.sharedPost.id);if(event){if(Number(original?.shares)>0)batch.update(ref('Posts',post.sharedPost.id),{shares:increment(-1)});batch.delete(ref('ShareEvents',eventId));}}}await batch.commit();return {id:b.id,sharedPostId:post.sharedPost?.id||'',stillShared}; }
+  if(action==='postDelete') { const post=await read('Posts',b.id); if(!post)throw new Error('المنشور غير موجود');if(post.uid!==u)throw new Error('لا يمكنك حذف هذا المنشور');const batch=writeBatch(db);batch.delete(ref('Posts',b.id));let stillShared=false;if(post.sharedPost?.id){const others=await list('Posts',where('uid','==',u),where('sharedPost.id','==',post.sharedPost.id),limit(100));stillShared=others.some(row=>row.id!==b.id);if(!stillShared){const eventId=pair(u,post.sharedPost.id),event=await read('ShareEvents',eventId),original=await read('Posts',post.sharedPost.id);if(event){if(Number(original?.shares)>0)batch.update(ref('Posts',post.sharedPost.id),{shares:increment(-1)});batch.delete(ref('ShareEvents',eventId));}}}await batch.commit();await Promise.all((post.media||[]).map(item=>communityStorageRequest(item.path,'DELETE').catch(()=>{})));return {id:b.id,sharedPostId:post.sharedPost?.id||'',stillShared}; }
   if(action==='postGet') {const p=await read('Posts',b.id); if(!p) throw new Error('المنشور غير موجود'); return (await decoratePosts([p]))[0];}
   if(action==='feed') {
     if(b.mode==='recommended') {

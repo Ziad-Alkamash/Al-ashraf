@@ -1,47 +1,47 @@
 {
   "ar": [
-    "نقل مجتمع الأشرف إلى الشريط السفلي ووضع الختمة في استكشف الأشرف.",
-    "تحسين عدادات التفاعل وإصلاح حالة إعادة النشر بعد الحذف.",
-    "إظهار المزيد بجانب نص المنشور وتقليل مساحة المنشورات المعاد نشرها."
+    "تطوير المجتمع: تبويب سلس بين «لك» و«أتابعهم» بالسحب أو اللمس.",
+    "إضافة الصور والمقاطع الصوتية للمنشورات مع تحسين العرض والأداء.",
+    "إصلاح إعادة النشر وتحسين تحديث الخلاصة وحفظ المنشورات."
   ],
   "en": [
-    "Moved Al-Ashraf Community to the bottom bar and Khatma to Explore Al-Ashraf.",
-    "Improved interaction counts and fixed repost state after deletion.",
-    "Placed Read more inline and kept repost previews compact."
+    "Community feed now switches smoothly between For you and Following with swipe or tap.",
+    "Posts support images and audio with improved presentation and performance.",
+    "Fixed reposting and improved feed refresh and saved posts."
   ],
   "fa": [
-    "جامعه الاشرف به نوار پایین منتقل شد و ختم قرآن در بخش کاوش قرار گرفت.",
-    "شمارنده تعامل‌ها بهتر شد و وضعیت بازنشر پس از حذف اصلاح شد.",
-    "نمایش بیشتر کنار متن قرار گرفت و پیش‌نمایش بازنشر جمع‌وجور شد."
+    "جابجایی روان میان «برای شما» و «دنبال‌شده‌ها» با کشیدن یا لمس.",
+    "افزودن تصویر و فایل صوتی به پست‌ها با نمایش و عملکرد بهتر.",
+    "رفع مشکل بازنشر و بهبود تازه‌سازی خوراک و پست‌های ذخیره‌شده."
   ],
   "fr": [
-    "La communauté Al-Ashraf passe dans la barre du bas et le Khatma dans Explorer Al-Ashraf.",
-    "Les compteurs d’interaction sont améliorés et l’état du repost après suppression est corrigé.",
-    "Voir plus apparaît dans le texte et les aperçus de repost restent compacts."
+    "La communauté passe facilement de « Pour vous » à « Abonnements » par glissement ou toucher.",
+    "Les publications acceptent images et audio avec un affichage amélioré.",
+    "Correction du repost et amélioration du fil et des enregistrements."
   ],
   "tr": [
-    "Al-Ashraf Topluluğu alt çubuğa, Hatim ise Al-Ashraf’ı Keşfet bölümüne taşındı.",
-    "Etkileşim sayaçları iyileştirildi ve silme sonrası yeniden paylaşım durumu düzeltildi.",
-    "Daha fazlası metnin yanına alındı ve yeniden paylaşım önizlemesi kısaltıldı."
+    "Topluluk akışı kaydırma veya dokunmayla Sana özel ve Takip ettiklerim arasında geçer.",
+    "Gönderilere görsel ve ses ekleme, daha iyi görüntüleme ve performans.",
+    "Yeniden paylaşım düzeltildi; akış yenileme ve kayıtlar iyileştirildi."
   ],
   "ur": [
-    "الاشرف کمیونٹی نیچے والے بار میں اور ختم قرآن ایکسپلور میں منتقل کیا گیا۔",
-    "تعامل کے شمار بہتر کیے گئے اور حذف کے بعد دوبارہ پوسٹ کی حالت درست کی گئی۔",
-    "مزید دیکھیں متن کے ساتھ رکھا گیا اور دوبارہ پوسٹ کا پیش منظر مختصر کیا گیا۔"
+    "سوائپ یا ٹچ سے آپ کے لیے اور فالو کیے گئے فیڈ کے درمیان آسان تبدیلی۔",
+    "پوسٹس میں تصاویر اور آڈیو، بہتر ڈسپلے اور کارکردگی کے ساتھ۔",
+    "ری شیئر کی خرابی درست اور فیڈ ریفریش بہتر کی گئی۔"
   ],
   "id": [
-    "Komunitas Al-Ashraf dipindahkan ke bilah bawah dan Khatam ke Jelajahi Al-Ashraf.",
-    "Penghitung interaksi ditingkatkan dan status posting ulang setelah dihapus diperbaiki.",
-    "Lihat selengkapnya diletakkan sejajar dengan teks dan pratinjau repost diringkas."
+    "Beralih lancar antara Untuk Anda dan Mengikuti dengan geser atau ketuk.",
+    "Postingan mendukung gambar dan audio dengan tampilan lebih baik.",
+    "Memperbaiki repost serta meningkatkan penyegaran dan simpanan."
   ],
   "ru": [
-    "Сообщество Аль-Ашраф перемещено в нижнюю панель, а хатм — в раздел «Обзор».",
-    "Счётчики действий улучшены, состояние репоста после удаления исправлено.",
-    "Кнопка продолжения текста размещена в строке, превью репоста стало компактнее."
+    "Плавное переключение между «Для вас» и «Подписки» свайпом или нажатием.",
+    "Публикации поддерживают изображения и аудио с улучшенным отображением.",
+    "Исправлен репост и улучшено обновление ленты и сохранений."
   ],
   "es": [
-    "La comunidad Al-Ashraf pasa a la barra inferior y Khatma a Explorar Al-Ashraf.",
-    "Se mejoraron los contadores y se corrigió el estado del republicado al borrarlo.",
-    "Ver más aparece junto al texto y la vista previa del republicado es compacta."
+    "Cambio fluido entre Para ti y Siguiendo con gesto o toque.",
+    "Las publicaciones admiten imágenes y audio con mejor presentación.",
+    "Se corrigió el repost y se mejoraron la actualización y los guardados."
   ]
 }

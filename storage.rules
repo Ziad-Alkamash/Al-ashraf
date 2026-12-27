@@ -1,8 +1,15 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
-    // Community uploads are validated and written by the server.
-    match /community/{path=**} { allow read, write: if false; }
+    // Public community media; uploads are scoped to the signed-in author's folder.
+    match /community/{uid}/{fileName} {
+      allow read: if true;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.size > 0 && request.resource.size <= 12 * 1024 * 1024
+        && request.resource.contentType.matches('^(image/(jpeg|png|webp)|audio/(mpeg|mp4|aac|ogg|webm|wav|x-wav))$');
+      allow update: if false;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
     // Other paths are denied until explicitly configured by the project owner.
     match /{path=**} { allow read, write: if false; }
   }

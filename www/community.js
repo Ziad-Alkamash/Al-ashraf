@@ -3,7 +3,7 @@
   const overlay = document.getElementById('community-overlay'), root = document.getElementById('community-content');
   if (!overlay || !root) return;
   const categories = { quran:'القرآن الكريم', hadith:'الحديث الشريف', azkar:'الأذكار والأدعية', thought:'خواطر إيمانية', story:'قصص إسلامية', benefit:'فوائد دينية', qa:'سؤال وجواب', advice:'تذكير ونصيحة' };
-  const modes = { recommended:'لك', latest:'الأحدث', popular:'الأكثر تفاعلًا', following:'أتابعهم' };
+  const modes = { recommended:'لك', following:'أتابعهم' };
   const tagOptions=['تدبر','حديث','سؤال','ختمة','ذكر','فائدة','تذكير'];
   const hiddenPrefKey=uid=>'ashraf:community-hidden:'+uid, draftKey=uid=>'ashraf:community-draft:'+uid;
   const expandedPosts=new Set(), expandedSharedPosts=new Set(), expandedReplyThreads=new Set(); let hiddenCategories=new Set(), quietReading=false;
@@ -97,6 +97,7 @@
     like:'M20 8c0 5-8 11-8 11S4 13 4 8a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2z',
     details:'M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.7-4.2A8.5 8.5 0 1 1 21 11.5z',
     share:'M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6',
+    audio:'M9 18V5l12-2v13M9 10l12-2M6 18.5a3.5 2.5 0 1 1-7 0 3.5 2.5 0 0 1 7 0zm12-2a3.5 2.5 0 1 1-7 0 3.5 2.5 0 0 1 7 0z',
     reshare:'M7 2 3 6l4 4M21 11V9a3 3 0 0 0-3-3H3M17 22l4-4-4-4M3 13v2a3 3 0 0 0 3 3h15',
     send:'M4 12h15m-6-6 6 6-6 6',
     save:'M6 3h12v18l-6-4-6 4z',
@@ -157,7 +158,7 @@
   const date = t => new Date(Number(t) || Date.now()).toLocaleString(({ar:'ar',fa:'fa',en:'en',fr:'fr',tr:'tr',ur:'ur',id:'id',ru:'ru',es:'es'})[communityLanguage()]||'ar', { dateStyle:'medium', timeStyle:'short' });
   const avatar = p => {const uid=p.uid?` data-avatar-uid="${esc(p.uid)}" role="button" tabindex="0" aria-label="${esc(p.name||'الملف الشخصي')}"`:'';return p.avatar ? `<img class="c-avatar" alt="" src="${esc(p.avatar)}"${uid}>` : `<span class="c-avatar"${uid}>${esc((p.name || 'م').slice(0,1))}</span>`;};
   const avatarPicker = p => `<div class="c-avatar-picker">${avatar(p)}<button type="button" class="c-avatar-camera" data-c-action="changeAvatar" aria-label="${tx('تغيير الصورة')}">${icon('camera')}</button></div>`;
-  let me = null, isAdmin = false, screen = '', mode = 'recommended', category = '', cursor = null, posts = [], activePost = null, activeProfile=null, busy = false, generation = 0, imagePath = '', editing = '', reply = '', profileUid = '', sharedPostId = '', sharedKhatma = null, offlineMode=false;
+  let me = null, isAdmin = false, screen = '', mode = 'recommended', category = '', cursor = null, posts = [], activePost = null, activeProfile=null, busy = false, generation = 0, imagePath = '', editing = '', reply = '', profileUid = '', sharedPostId = '', sharedKhatma = null, offlineMode=false, composeMedia=[];
   const notificationCache=new Map();
   let pendingPost = new URL(location.href).searchParams.get('communityPost') || '';
   let pendingNotification = new URL(location.href).searchParams.get('communityNotification') || '';
@@ -273,19 +274,21 @@
     if(screen!=='feed' && !['login','signup','loading','error','profileForm'].includes(screen) && me) {
       searchGeneration++; renderFeed(); root.scrollTop=feedScroll; return true;
     }
-    if(screen==='feed' && ['saved','profile'].includes(mode)) { mode='latest'; profileUid=''; feed(); return true; }
+    if(screen==='feed' && ['saved','profile'].includes(mode)) { mode='recommended'; profileUid=''; feed(); return true; }
     return false;
   };
   function sharedPreview(p, depth=0, ownerId='') {
     if (!p) return '';
     if (p.unavailable) return '<div class="c-shared-preview c-muted">المنشور الأصلي غير متاح</div>';
     const expanded=ownerId&&expandedSharedPosts.has(ownerId);
-    return `<div class="c-shared-preview"><span class="c-share-label">منشور تمت مشاركته</span><button type="button" class="c-shared-author" data-c-action="sharedPost" data-id="${esc(p.id)}" aria-label="فتح المنشور الأصلي">${avatar(p)}<span><strong>${esc(p.name || 'عضو المجتمع')}</strong><small>${date(p.createdAt)}</small></span></button><div class="c-shared-copy${expanded?' is-expanded':''}"><span class="c-shared-content${expanded?'':' is-collapsed'}">${esc(p.content)}</span>${ownerId?btn('toggleSharedPost',expanded?'عرض أقل':'عرض المزيد',ownerId,'c-read-more c-shared-read-more'):''}</div>${p.khatma?`<span class="c-shared-khatma">ختمة جماعية · ${esc(p.khatma.title)}</span>`:''}${p.sharedPost && depth<2 ? `<span class="c-shared-nested">${sharedPreviewText(p.sharedPost,depth+1)}</span>`:''}</div>`;
+    return `<div class="c-shared-preview"><span class="c-share-label">منشور تمت مشاركته</span><button type="button" class="c-shared-author" data-c-action="sharedPost" data-id="${esc(p.id)}" aria-label="فتح المنشور الأصلي">${avatar(p)}<span><strong>${esc(p.name || 'عضو المجتمع')}</strong><small>${date(p.createdAt)}</small></span></button><div class="c-shared-copy${expanded?' is-expanded':''}"><span class="c-shared-content${expanded?'':' is-collapsed'}">${esc(p.content)}</span>${ownerId?btn('toggleSharedPost',expanded?'عرض أقل':'عرض المزيد',ownerId,'c-read-more c-shared-read-more'):''}</div>${mediaMarkup(p.media,true)}${p.khatma?`<span class="c-shared-khatma">ختمة جماعية · ${esc(p.khatma.title)}</span>`:''}${p.sharedPost && depth<2 ? `<span class="c-shared-nested">${sharedPreviewText(p.sharedPost,depth+1)}</span>`:''}</div>`;
   }
   function sharedPreviewText(p, depth) {
     if (!p || p.unavailable) return '<span>المنشور الأصلي غير متاح</span>';
     return `<span><strong>${esc(p.name || 'عضو المجتمع')}</strong><span class="c-shared-content">${esc(p.content)}</span></span>${p.sharedPost && depth<2 ? sharedPreviewText(p.sharedPost,depth+1) : ''}`;
   }
+  function mediaMarkup(items=[],compact=false){if(!Array.isArray(items)||!items.length)return '';return `<div class="c-media-grid${compact?' compact':''}">${items.map((item,index)=>item?.kind==='audio'?`<audio class="c-audio-post" controls preload="none" aria-label="مقطع صوتي في المنشور" src="${esc(item.url)}"></audio>`:`<button class="c-media-image" type="button" data-c-action="openMedia" data-url="${esc(item?.url||'')}" aria-label="عرض الصورة ${index+1}"><img src="${esc(item?.url||'')}" alt="صورة من المنشور" loading="lazy" decoding="async"></button>`).join('')}</div>`;}
+  function composeMediaPicker(){return `<section class="c-media-picker"><label class="c-media-pick"><span>${icon('camera')}<b>إضافة صور</b><small>حتى 3 صور · JPG أو PNG أو WebP</small><input type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple></span></label><label class="c-media-pick"><span>${icon('audio')}<b>إضافة صوت</b><small>مقطع واحد حتى 12 ميغابايت</small><input type="file" name="audio" accept="audio/mpeg,audio/mp4,audio/aac,audio/ogg,audio/webm,audio/wav"></span></label><div class="c-compose-media-list" id="c-compose-media-list">${composeMedia.map((item,index)=>`<div class="c-compose-media-item">${item.kind==='audio'?icon('audio'):'▧'}<span>${esc(item.name||'ملف مرفق')}</span><button type="button" data-c-action="removeComposeMedia" data-id="${index}" aria-label="إزالة المرفق">×</button></div>`).join('')}</div><p class="c-media-hint" id="c-media-hint">الصور تُعرض داخل المنشور، والصوت يُشغّل مباشرة من الخلاصة.</p></section>`;}
   function card(p) {
     const labels=words();
     const number=value=>new Intl.NumberFormat(communityLanguage(),{useGrouping:false}).format(Math.max(0,Number(value)||0));
@@ -294,17 +297,22 @@
     return `<article class="c-post" id="community-post-${esc(p.id)}"><div class="c-row">${avatar(p)}<div class="c-author"><button class="c-link" data-c-action="profile" data-id="${esc(p.uid)}">${esc(p.name)}</button>${follow}<span class="c-muted">${date(p.createdAt)}</span></div><button class="c-more" data-c-action="more" data-id="${esc(p.id)}" aria-label="المزيد" ${offlineMode?'disabled':''}>${icon('more')}</button></div><div class="c-post-body">
       ${p.content ? `<div class="c-post-copy${expanded?' is-expanded':''}"><p class="c-post-text${expanded?'':' is-collapsed'}" style="white-space:pre-wrap">${esc(full)}</p>${btn('togglePost',expanded?'عرض أقل':'عرض المزيد',p.id,'c-read-more')}</div>` : ''}
       ${Array.isArray(p.tags)&&p.tags.length?`<div class="c-post-tags">${p.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>`:''}
+      ${mediaMarkup(p.media)}
       ${p.khatma ? `<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(p.khatma.title)}</strong>${btn('joinKhatma','عرض والانضمام',p.khatma.code)}</div>` : ''}
       ${p.sharedPost ? sharedPreview(p.sharedPost,0,p.id) : ''}
       ${p.reference ? `<p class="c-muted">المصدر المذكور: ${esc(p.reference)}</p>` : ''}
       <div class="c-actions c-reactions">${action('like','like',0,p.liked,p.likes||0)}${action('details','details',1,false,p.comments||0)}${action('reshare','reshare',2,resharedPosts.has(p.id),p.shares||0)}${action('save','save',3,p.saved,p.saves||0)}</div></div></article>`;
   }
+  let nextFeedMotion='';
   function renderFeed() {
-    const filters = ['saved','profile'].includes(mode) ? '' : `<div class="c-filters">${Object.entries(modes).map(([k,v]) => btn('mode',v,k,k===mode?'active':'')).join('')}</div>`;
-    show(`${offlineMode?'<aside class="c-offline-banner"><span>◌</span> أنت غير متصل. هذه منشورات محفوظة من زيارتك السابقة.</aside>':`<section class="c-compose-row">${me?avatar(me):''}<div class="c-compose-text">${btn('compose','شارك ما تود قوله…','', 'c-compose-link')}</div>${btn('compose',icon('compose'),'','c-compose-add')}</section>`}
-      ${filters}${!['saved','profile'].includes(mode)?`<div class="c-feed-toolbar"><button type="button" class="c-quiet-toggle${quietReading?' active':''}" data-c-action="toggleQuiet" aria-pressed="${quietReading}">${icon('quiet')}<span>${tx(quietReading?'إنهاء القراءة الهادئة':'قراءة هادئة')}</span></button></div>`:''}
+    const feedLabels={ar:{recommended:'لك',following:'أتابعهم'},en:{recommended:'For you',following:'Following'},fa:{recommended:'برای شما',following:'دنبال‌شده‌ها'},fr:{recommended:'Pour vous',following:'Abonnements'},tr:{recommended:'Sana özel',following:'Takip ettiklerim'},ur:{recommended:'آپ کے لیے',following:'فالو کر رہے ہیں'},id:{recommended:'Untuk Anda',following:'Mengikuti'},ru:{recommended:'Для вас',following:'Подписки'},es:{recommended:'Para ti',following:'Siguiendo'}}[communityLanguage()]||modes;
+    const tabs = ['saved','profile'].includes(mode) ? '' : `<nav class="c-feed-tabs" aria-label="خلاصات المجتمع" role="tablist">${Object.keys(modes).map(k=>`<button type="button" class="c-feed-tab${k===mode?' active':''}" data-c-action="mode" data-id="${k}" role="tab" aria-selected="${k===mode}">${feedLabels[k]}</button>`).join('')}<span class="c-feed-tab-indicator ${mode==='following'?'following':''}" aria-hidden="true"></span></nav>`;
+    const motion=nextFeedMotion;nextFeedMotion='';
+    show(`<div class="c-feed-panel${motion?` c-feed-panel-enter ${motion}`:''}">${offlineMode?'<aside class="c-offline-banner"><span>◌</span> أنت غير متصل. هذه منشورات محفوظة من زيارتك السابقة.</aside>':`<section class="c-compose-row">${me?avatar(me):''}<div class="c-compose-text">${btn('compose','شارك ما تود قوله…','', 'c-compose-link')}</div>${btn('compose',icon('compose'),'','c-compose-add')}</section>`}
+      ${tabs}${!['saved','profile'].includes(mode)?`<div class="c-feed-toolbar"><button type="button" class="c-quiet-toggle${quietReading?' active':''}" data-c-action="toggleQuiet" aria-pressed="${quietReading}">${icon('quiet')}<span>${tx(quietReading?'إنهاء القراءة الهادئة':'قراءة هادئة')}</span></button></div>`:''}
       ${me&&!offlineMode&&!khatmaLinked?`<aside class="c-link-prompt"><span>شارك ختماتك العامة بعد ربط حسابك</span>${btn('linkKhatma','ربط الحساب')}</aside>`:''}
-      <div class="c-feed-list">${posts.length ? posts.map(card).join('') : '<div class="c-empty"><strong>لا توجد منشورات هنا بعد</strong><p>يمكنك بدء الحوار بمنشور جديد.</p></div>'}</div>${cursor ? btn('moreFeed','تحميل المزيد') : ''}`, 'feed');
+      <div class="c-feed-list">${posts.length ? posts.map(card).join('') : '<div class="c-empty"><strong>لا توجد منشورات هنا بعد</strong><p>يمكنك بدء الحوار بمنشور جديد.</p></div>'}</div>${cursor ? btn('moreFeed','تحميل المزيد') : ''}</div>`, 'feed');
+    if(motion)requestAnimationFrame(()=>root.querySelector('.c-feed-panel-enter')?.classList.add('settled'));
     requestAnimationFrame(()=>{
       root.querySelectorAll('.c-post').forEach(post=>{
         const text=post.querySelector('.c-post-text'), button=post.querySelector('.c-read-more');
@@ -415,9 +423,10 @@
       loadCommunityPrefs(); mode = 'recommended'; category = ''; profileUid='';offlineMode=false;await feed(true,hasCachedFeed);
     } catch(e) { show(`<div class="c-state"><div class="c-state-icon">↻</div><h2>تعذّر فتح المجتمع</h2><p class="c-muted">${esc(e.message)}</p>${btn('retry','إعادة المحاولة','','c-primary')}${btn('recoverSession','إعادة تسجيل الدخول')}</div>`, 'error'); }
   }
-  function compose(p = null) {
+  function compose(p = null,preserveMedia=false) {
     editing = p?.id || '';
     imagePath = '';
+    if(!preserveMedia)composeMedia=Array.isArray(p?.media)?p.media.map(item=>({...item})):[];
     const shared=p?.sharedPost || (sharedPostId && activePost?.id===sharedPostId ? activePost : null);
     if(shared){
       overlay.querySelector('.c-share-compose-sheet')?.remove();
@@ -428,7 +437,11 @@
     }
     let draft={}; if(!p&&!shared&&!sharedKhatma){try{draft=JSON.parse(localStorage.getItem(draftKey(me.uid))||'{}')||{};}catch(_){draft={};}}
     const val=p?.content??draft.content??'', cat=p?.category??draft.category??'advice', ref=p?.reference??draft.reference??'', tags=p?.tags??draft.tags??[];
-    show(`<h2>${p?'تعديل المنشور':'إنشاء منشور'}</h2>${!p&&!sharedKhatma&&draft.content?`<aside class="c-draft-banner"><span>وجدت مسودة محفوظة على هذا الجهاز</span>${btn('clearDraft','حذف المسودة')}</aside>`:''}<form id="c-post-form"><textarea name="content" maxlength="5000" required placeholder="شارك فائدة أو تذكيرًا… استخدم @اسم_المستخدم للإشارة إلى شخص">${esc(val)}</textarea><div class="c-draft-status" aria-live="polite">المسودة تحفظ تلقائيًا على هذا الجهاز</div>${sharedKhatma?`<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(sharedKhatma.title)}</strong><label><input type="checkbox" name="pin" checked> تثبيت الختمة على ملفي الشخصي</label></div>`:''}<label class="c-form-label">التصنيف</label><select name="category">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${cat===k?'selected':''}>${v}</option>`).join('')}</select><label class="c-form-label">وسوم اختيارية</label><div class="c-tag-picker">${tagOptions.map(t=>`<label><input type="checkbox" name="tags" value="${esc(t)}" ${tags.includes(t)?'checked':''}><span>#${esc(t)}</span></label>`).join('')}</div><input name="reference" maxlength="300" placeholder="المصدر أو المرجع إن وجد" value="${esc(ref)}"><div class="c-form-actions"><button class="c-primary">نشر</button>${btn('home','إلغاء')}</div></form>`, 'compose');
+    show(`<h2>${p?'تعديل المنشور':'إنشاء منشور'}</h2>${!p&&!sharedKhatma&&draft.content?`<aside class="c-draft-banner"><span>وجدت مسودة محفوظة على هذا الجهاز</span>${btn('clearDraft','حذف المسودة')}</aside>`:''}<form id="c-post-form"><textarea name="content" maxlength="5000" placeholder="شارك فائدة أو تذكيرًا… استخدم @اسم_المستخدم للإشارة إلى شخص">${esc(val)}</textarea>${composeMediaPicker()}<div class="c-draft-status" aria-live="polite">المسودة تحفظ تلقائيًا على هذا الجهاز</div>${sharedKhatma?`<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(sharedKhatma.title)}</strong><label><input type="checkbox" name="pin" checked> تثبيت الختمة على ملفي الشخصي</label></div>`:''}<label class="c-form-label">التصنيف</label><select name="category">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${cat===k?'selected':''}>${v}</option>`).join('')}</select><label class="c-form-label">وسوم اختيارية</label><div class="c-tag-picker">${tagOptions.map(t=>`<label><input type="checkbox" name="tags" value="${esc(t)}" ${tags.includes(t)?'checked':''}><span>#${esc(t)}</span></label>`).join('')}</div><input name="reference" maxlength="300" placeholder="المصدر أو المرجع إن وجد" value="${esc(ref)}"><div class="c-form-actions"><button class="c-primary">نشر</button>${btn('home','إلغاء')}</div></form>`, 'compose');
+  }
+  async function compressPostImage(file){
+    let bitmap;try{bitmap=await createImageBitmap(file);}catch(_){if(file.size<=8*1024*1024)return file;throw new Error('تعذّر تجهيز هذه الصورة');}
+    try{let scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));for(let attempt=0;attempt<7;attempt++){const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d',{alpha:false}).drawImage(bitmap,0,0,canvas.width,canvas.height);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',Math.max(.52,.86-attempt*.05)));if(blob&&blob.size<=8*1024*1024)return blob;scale*=.8;}throw new Error('تعذّر تصغير الصورة');}finally{bitmap.close?.();}
   }
   async function upload(file, avatarUpload = false) {
     if (!file || !['image/jpeg','image/png','image/webp'].includes(file.type)) throw new Error('اختر صورة JPG أو PNG أو WebP');
@@ -542,8 +555,8 @@
     if (a==='home' || a==='saved' || a==='mode' || a==='profilePosts') {
       mode = a==='saved'?'saved':a==='mode'?id:a==='profilePosts'?'profile':'recommended';
       if (a==='profilePosts') profileUid=id; else profileUid=''; category='';
-      if(a==='mode')overlay.querySelectorAll('.c-filters [data-c-action="mode"]').forEach(button=>button.classList.toggle('active',button.dataset.id===mode));
-      return a==='mode'?feed(true,true):feed();
+      if(a==='mode'){nextFeedMotion=mode==='following'?'from-left':'from-right';cursor=null;return feed(true,true);}
+      return feed();
     }
     if (a==='moreFeed') return feed(false);
     if (a==='togglePost') { if(expandedPosts.has(id)) expandedPosts.delete(id); else expandedPosts.add(id); if(screen==='details') return details(id); if(screen==='profile') return profile(profileUid); if(screen==='activity') return activityPage(); return renderFeed(); }
@@ -660,6 +673,8 @@
       return;
     }
     const b=e.target.closest('[data-c-action]'); if(!b || busy) return;
+    if(b.dataset.cAction==='openMedia'){const dialog=document.createElement('dialog');dialog.className='c-media-viewer';dialog.innerHTML=`<button type="button" class="c-media-viewer-close" aria-label="إغلاق">×</button><img src="${esc(b.dataset.url)}" alt="صورة من المنشور">`;dialog.addEventListener('click',event=>{if(event.target===dialog||event.target.closest('.c-media-viewer-close'))dialog.close();});dialog.addEventListener('close',()=>dialog.remove(),{once:true});overlay.append(dialog);dialog.showModal();return;}
+    if(b.dataset.cAction==='removeComposeMedia'){const index=Number(b.dataset.id);if(Number.isInteger(index)&&index>=0&&composeMedia[index]){composeMedia.splice(index,1);compose(editing?posts.find(p=>p.id===editing)||null:null,true);}return;}
     if(b.dataset.cAction==='reshare'){
       const postId=b.dataset.id,p=posts.find(x=>x.id===postId)||activePost;
       if(!p||resharedPosts.has(postId)||offlineMode)return;
@@ -706,6 +721,7 @@
   },true);
   overlay.addEventListener('change', async e => {
     if(e.target.id==='c-community-language') {try{if(e.target.value==='app')localStorage.removeItem(communityLangKey);else localStorage.setItem(communityLangKey,e.target.value);}catch(_){}applyCommunityLocale(overlay);return;}
+    if(e.target.matches('#c-post-form [name="images"],#c-post-form [name="audio"]')){const form=e.target.form,images=[...(form?.elements.images?.files||[])],audio=[...(form?.elements.audio?.files||[])],hint=form?.querySelector('#c-media-hint');if(images.length+composeMedia.filter(x=>x.kind==='image').length>3){e.target.value='';if(hint)hint.textContent='الحد الأقصى 3 صور للمنشور.';return;}if(audio.length+composeMedia.filter(x=>x.kind==='audio').length>1){e.target.value='';if(hint)hint.textContent='يمكن إرفاق مقطع صوتي واحد فقط.';return;}if(audio.some(file=>file.size>12*1024*1024)){e.target.value='';if(hint)hint.textContent='حجم المقطع الصوتي يجب ألا يتجاوز 12 ميغابايت.';return;}if(hint){const names=[...images,...audio].map(file=>file.name);hint.textContent=names.length?`مرفقات جاهزة: ${names.join('، ')}`:'الصور تُعرض داخل المنشور، والصوت يُشغّل مباشرة من الخلاصة.';}return;}
     if(e.target.closest('#c-post-form') && me && !editing){const f=e.target.form;if(f){const d={content:f.elements.content?.value||'',category:f.elements.category?.value||'advice',reference:f.elements.reference?.value||'',tags:[...f.querySelectorAll('[name="tags"]:checked')].map(x=>x.value),savedAt:Date.now()};try{localStorage.setItem(draftKey(me.uid),JSON.stringify(d));}catch(_){}}}
     if(e.target.id==='c-category') { category=e.target.value; await feed(); }
     if(e.target.matches('[data-hidden-category]')) { const k=e.target.dataset.hiddenCategory; e.target.checked?hiddenCategories.add(k):hiddenCategories.delete(k); localStorage.setItem(hiddenPrefKey(me.uid),JSON.stringify([...hiddenCategories])); if(screen==='feed') await feed(); }
@@ -731,18 +747,50 @@
       else if(e.target.id==='c-profile-form') { me=await api('profileSave',Object.fromEntries(f)); await open(); }
       else if(e.target.id==='c-post-form') {
         const data=Object.fromEntries(f); data.tags=f.getAll('tags');
-        const result=await api(editing?'postEdit':'postCreate',{...data,id:editing,imagePath,sharedPostId,khatma:sharedKhatma});
+        const images=[...(e.target.elements.images?.files||[])],audio=[...(e.target.elements.audio?.files||[])];
+        if(images.length+composeMedia.filter(item=>item.kind==='image').length>3||audio.length+composeMedia.filter(item=>item.kind==='audio').length>1)throw new Error('الحد الأقصى 3 صور ومقطع صوتي واحد في المنشور');
+        if(!String(data.content||'').trim()&&!composeMedia.length&&!images.length&&!audio.length&&!sharedPostId)throw new Error('اكتب نص المنشور أو أرفق صورة أو مقطعًا صوتيًا');
+        delete data.images;delete data.audio;delete data.pin;
+        const uploaded=[],previousMedia=[...composeMedia];let media=[...composeMedia],result;
+        try{
+          for(const file of images){const blob=await compressPostImage(file),item=await api('mediaUpload',{blob,type:blob.type||'image/webp',name:file.name});uploaded.push(item);media.push(item);}
+          for(const file of audio){const item=await api('mediaUpload',{blob:file,type:file.type,name:file.name});uploaded.push(item);media.push(item);}
+          result=await api(editing?'postEdit':'postCreate',{...data,media,id:editing,imagePath,sharedPostId,khatma:sharedKhatma});
+        }catch(err){await Promise.all(uploaded.map(item=>api('mediaDelete',{path:item.path}).catch(()=>{})));throw err;}
+        if(editing){const retained=new Set(media.map(item=>item.path));await Promise.all(previousMedia.filter(item=>item.path&&!retained.has(item.path)).map(item=>api('mediaDelete',{path:item.path}).catch(()=>{})));}
         if(!editing) localStorage.removeItem(draftKey(me.uid));
-        if(sharedKhatma && f.has('pin') && result.id) {try {await api('pinKhatma',{postId:result.id}); notice('تم نشر الختمة وتثبيتها');} catch(e){notice('تم النشر، تعذّر التثبيت');}}
-        sharedPostId=''; sharedKhatma=null; mode='recommended'; await feed();
+        if(sharedKhatma && f.has('pin') && result?.id) {try {await api('pinKhatma',{postId:result.id}); notice('تم نشر الختمة وتثبيتها');} catch(e){notice('تم النشر، تعذّر التثبيت');}}
+        sharedPostId=''; sharedKhatma=null; composeMedia=[]; mode='recommended'; await feed();
       }
       else if(e.target.id==='c-comment-form') {const parentId=reply;if(parentId)expandReplyPath(parentId,root._comments||[]);await api('commentSave',{postId:activePost.id,content:f.get('content'),parentId});if(parentId)expandedReplyThreads.add(parentId);reply='';await details(activePost.id);}
       else if(e.target.id==='c-ban-form') { await api('adminBan',{uid:f.get('uid'),enabled:e.submitter.value==='yes'}); await dashboard(); }
     } catch(err) { error(err); } finally { busy=false; }
   });
-  let startY = null;
-  root.addEventListener('touchstart', e => { startY = root.scrollTop===0 ? e.touches[0].clientY : null; }, {passive:true});
-  root.addEventListener('touchend', e => { if(screen==='feed' && startY!==null && e.changedTouches[0].clientY-startY>64 && !busy) pullToRefreshFeed(); startY=null; }, {passive:true});
+  let touchStart=null,refreshStartY=null,swipeLocked=false;
+  root.addEventListener('touchstart',e=>{
+    const t=e.changedTouches[0],target=e.target;
+    refreshStartY=root.scrollTop===0?t.clientY:null;
+    touchStart=screen==='feed'&&!['saved','profile'].includes(mode)&&!target.closest('button,input,textarea,select,audio,video,[contenteditable="true"]')?{x:t.clientX,y:t.clientY}:null;
+    swipeLocked=false;
+  },{passive:true});
+  root.addEventListener('touchmove',e=>{
+    if(!touchStart||screen!=='feed')return;
+    const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;
+    if(!swipeLocked){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dx)<=Math.abs(dy)*1.12){touchStart=null;return;}swipeLocked=true;}
+    e.preventDefault();
+    const panel=root.querySelector('.c-feed-panel');if(panel){const width=Math.max(1,root.clientWidth),bounded=Math.max(-width*.3,Math.min(width*.3,dx));panel.classList.add('is-dragging');panel.style.transform=`translate3d(${bounded}px,0,0)`;panel.style.opacity=String(1-Math.abs(bounded)/width*.5);}
+  },{passive:false});
+  root.addEventListener('touchend',e=>{
+    const t=e.changedTouches[0],dx=touchStart?t.clientX-touchStart.x:0,dy=touchStart?t.clientY-touchStart.y:0;
+    if(swipeLocked&&Math.abs(dx)>68&&Math.abs(dx)>Math.abs(dy)*1.25&&!busy){
+      const next=dx>0?'following':'recommended';
+      if(next!==mode){const panel=root.querySelector('.c-feed-panel');if(panel){panel.style.transform=`translate3d(${dx>0?'':'-'}${Math.round(root.clientWidth*.32)}px,0,0)`;panel.style.opacity='.65';}const tab=root.querySelector(`.c-feed-tab[data-id="${next}"]`);setTimeout(()=>tab?.click(),65);}
+      else{const panel=root.querySelector('.c-feed-panel');if(panel){panel.style.transform='';panel.style.opacity='';}}
+    }else if(!swipeLocked&&screen==='feed'&&refreshStartY!==null&&t.clientY-refreshStartY>64&&!busy)pullToRefreshFeed();
+    if(swipeLocked){const panel=root.querySelector('.c-feed-panel');if(panel){panel.classList.remove('is-dragging');if(!panel.classList.contains('c-feed-panel-enter')){panel.style.transform='';panel.style.opacity='';}}}
+    touchStart=null;refreshStartY=null;swipeLocked=false;
+  },{passive:true});
+  root.addEventListener('touchcancel',()=>{const panel=root.querySelector('.c-feed-panel');panel?.classList.remove('is-dragging');if(panel){panel.style.transform='';panel.style.opacity='';}touchStart=null;refreshStartY=null;swipeLocked=false;},{passive:true});
   window.openIslamicCommunity = open;
   if (pendingPost && /^[A-Za-z0-9_-]{1,128}$/.test(pendingPost)) window.addEventListener('load', () => setTimeout(open, 2500));
   const push = window.Capacitor?.Plugins?.PushNotifications;

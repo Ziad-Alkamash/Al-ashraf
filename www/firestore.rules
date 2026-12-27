@@ -180,7 +180,7 @@ service cloud.firestore {
     }
     match /communityPosts/{post} {
       allow read: if communitySigned();
-      allow create: if mine() && request.resource.data.keys().hasOnly(['uid','name','username','avatar','content','category','reference','tags','image','imagePath','sharedPost','createdAt','updatedAt','likes','comments','shares','saves','khatma','audience'])
+      allow create: if mine() && request.resource.data.keys().hasOnly(['uid','name','username','avatar','content','category','reference','tags','image','imagePath','media','sharedPost','createdAt','updatedAt','likes','comments','shares','saves','khatma','audience'])
         && (!('tags' in request.resource.data) || (request.resource.data.tags is list && request.resource.data.tags.size() <= 5))
         && request.resource.data.get('audience','public') == 'public'
         && (!('khatma' in request.resource.data) || (
@@ -194,14 +194,17 @@ service cloud.firestore {
         && (textField(request.resource.data.content,5000) || (
           request.resource.data.content == '' && request.resource.data.get('sharedPost',null) is map
           && request.resource.data.sharedPost.id is string
-          && exists(/databases/$(database)/documents/communityPosts/$(request.resource.data.sharedPost.id))))
+          && exists(/databases/$(database)/documents/communityPosts/$(request.resource.data.sharedPost.id))) || (
+          request.resource.data.content == '' && request.resource.data.get('media',[]) is list && request.resource.data.media.size() > 0))
         && request.resource.data.image == '' && request.resource.data.imagePath == ''
         && request.resource.data.likes == 0 && request.resource.data.comments == 0
         && request.resource.data.get('shares',0) == 0 && request.resource.data.get('saves',0) == 0
+        && (!('media' in request.resource.data) || (request.resource.data.media is list && request.resource.data.media.size() <= 4))
         && request.resource.data.name == get(/databases/$(database)/documents/communityProfiles/$(request.auth.uid)).data.name;
-      allow update: if (own() && changedOnly(['content','category','reference','tags','image','imagePath','updatedAt'])
+      allow update: if (own() && changedOnly(['content','category','reference','tags','image','imagePath','media','updatedAt'])
         && (!('tags' in request.resource.data) || (request.resource.data.tags is list && request.resource.data.tags.size() <= 5))
-        && (textField(request.resource.data.content,5000) || (request.resource.data.content == '' && resource.data.get('sharedPost',null) is map)) && request.resource.data.image == '' && request.resource.data.imagePath == '')
+        && (!('media' in request.resource.data) || (request.resource.data.media is list && request.resource.data.media.size() <= 4))
+        && (textField(request.resource.data.content,5000) || (request.resource.data.content == '' && resource.data.get('sharedPost',null) is map) || (request.resource.data.content == '' && request.resource.data.get('media',[]) is list && request.resource.data.media.size() > 0)) && request.resource.data.image == '' && request.resource.data.imagePath == '')
         || (communitySigned() && changedOnly(['likes']) && (
           (request.resource.data.likes == resource.data.likes + 1
             && !exists(/databases/$(database)/documents/communityLikes/$(request.auth.uid + '_' + post))
@@ -327,7 +330,10 @@ service cloud.firestore {
       allow update: if own() && changedOnly(['read']) && request.resource.data.read == true;
     }
     match /communityShareEvents/{event} {
-      allow read: if own();
+      // A client must be able to read its own deterministic share edge even
+      // before it exists; otherwise the first repost fails with permission-denied.
+      allow get: if communitySigned() && event.matches('^' + request.auth.uid + '_.*');
+      allow list: if false;
       allow update: if false;
       allow delete: if own();
       allow create: if mine()
