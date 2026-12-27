@@ -50,15 +50,6 @@ const coll = c => collection(db, 'community'+c);
 const read = async (c,id) => { const s=await getDoc(ref(c,id)); return s.exists()?{id:s.id,...s.data()}:null; };
 const list = async (c,...q) => (await getDocs(query(coll(c),...q))).docs.map(s=>({id:s.id,...s.data()}));
 const uid = () => { if (!sessionAuth.currentUser) throw new Error('سجّل الدخول أولًا'); return sessionAuth.currentUser.uid; };
-async function callCommunityFunction(action,data={}) {
-  const user=sessionAuth.currentUser;if(!user)throw new Error('سجّل الدخول أولًا');
-  const token=await user.getIdToken();
-  const endpoint=`https://us-central1-${window.FIREBASE_KHATMA_CONFIG.projectId}.cloudfunctions.net/communityApi`;
-  const response=await fetch(endpoint,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({action,...data}),signal:AbortSignal.timeout(20000)});
-  let payload;try{payload=await response.json();}catch(_){payload={};}
-  if(!response.ok)throw new Error(payload.error||'تعذّر تفعيل إشعارات المجتمع');
-  return payload.result;
-}
 const pair = (a,b) => a+'_'+b;
 const id = () => doc(coll('Posts')).id;
 const stamp = () => Date.now();
@@ -73,6 +64,14 @@ const profile = async u => {
 const notify = async (target,type,postId='',commentId='') => {
   if(target===uid()) return;
   await setDoc(ref('Notifications',id()),{uid:target,actor:uid(),type,postId,commentId,createdAt:stamp(),read:false});
+};
+const notifyFollowersAboutPost = async postId => {
+  try {
+    const followers=await list('Follows',where('target','==',uid()));
+    for(let i=0;i<followers.length;i+=8){
+      await Promise.all(followers.slice(i,i+8).map(edge=>notify(edge.uid,'newPost',postId).catch(()=>{})));
+    }
+  } catch (error) { console.warn('Could not notify post followers',error?.code||error?.message||'unknown'); }
 };
 const notifyMentions = async (text,postId='',commentId='') => {
   const names=[...new Set([...String(text||'').matchAll(/@([a-z0-9_]{3,24})/gi)].map(m=>m[1].toLowerCase()))].slice(0,10);
@@ -190,7 +189,7 @@ async function api(action,b={}) {
     const tags=Array.isArray(b.tags)?[...new Set(b.tags.filter(t=>allowedTags.includes(t)))].slice(0,5):[];
     const fields={content,category:categories.includes(b.category)?b.category:'advice',reference:String(b.reference||'').slice(0,300),tags,image:'',imagePath:'',updatedAt:stamp()};
     if(action==='postEdit') { await updateDoc(ref('Posts',b.id),fields); await notifyMentions(content,b.id); return {id:b.id}; }
-    const n=id(); await setDoc(ref('Posts',n),{...fields,audience:'public',uid:u,name:me.name,username:me.username,avatar:me.avatar||'',createdAt:stamp(),likes:0,comments:0,sharedPost,...(b.khatma?{khatma:{id:b.khatma.id,title:String(b.khatma.title).slice(0,79),code:String(b.khatma.inviteCode).slice(0,32)}}:{})}); await notifyMentions(content,n); if(originalPost) await recordShare(originalPost.id,n); return {id:n};
+    const n=id(); await setDoc(ref('Posts',n),{...fields,audience:'public',uid:u,name:me.name,username:me.username,avatar:me.avatar||'',createdAt:stamp(),likes:0,comments:0,sharedPost,...(b.khatma?{khatma:{id:b.khatma.id,title:String(b.khatma.title).slice(0,79),code:String(b.khatma.inviteCode).slice(0,32)}}:{})}); await notifyFollowersAboutPost(n); await notifyMentions(content,n); if(originalPost) await recordShare(originalPost.id,n); return {id:n};
   }
   if(action==='postDelete') { await deleteDoc(ref('Posts',b.id)); return true; }
   if(action==='postGet') {const p=await read('Posts',b.id); if(!p) throw new Error('المنشور غير موجود'); return (await decoratePosts([p]))[0];}
@@ -335,8 +334,6 @@ async function api(action,b={}) {
   if(action==='readNotification') {await updateDoc(ref('Notifications',b.id),{read:true}); return true;}
   if(action==='blocked') {const a=await list('Blocks',where('uid','==',u),limit(100)); return (await Promise.all(a.map(e=>profile(e.target)))).filter(Boolean);}
   if(action==='report') {await setDoc(ref('Reports',u+'_'+b.kind+'_'+b.id),{uid:u,kind:b.kind==='comment'?'comment':'post',target:b.id,reason:String(b.reason||'').slice(0,300),status:'pending',createdAt:stamp()}); return true;}
-  if(action==='pushRemove') return callCommunityFunction('pushRemove');
-  if(action==='pushRegister') return callCommunityFunction('pushRegister',{token:String(b.token||'')});
   if(action.startsWith('admin')) {
     if(!(await sessionAuth.currentUser.getIdTokenResult()).claims.admin) throw new Error('للمشرفين فقط');
     if(action==='adminDashboard') {const [users,posts,comments,reports,items]=await Promise.all([getCountFromServer(coll('Profiles')),getCountFromServer(coll('Posts')),getCountFromServer(coll('Comments')),getCountFromServer(coll('Reports')),list('Reports',where('status','==','pending'),limit(50))]); return {users:users.data().count,posts:posts.data().count,comments:comments.data().count,reports:reports.data().count,pending:items.length,reportedPosts:items.filter(x=>x.kind==='post').length,reportedComments:items.filter(x=>x.kind==='comment').length,items};}

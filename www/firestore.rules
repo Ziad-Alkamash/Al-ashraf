@@ -270,11 +270,16 @@ service cloud.firestore {
     match /communityNotifications/{n} {
       allow read: if own();
       allow create: if communitySigned() && request.resource.data.actor == request.auth.uid
-        && request.resource.data.type in ['like','comment','commentLike','share','reply','follow','mention']
+        && request.resource.data.type in ['like','comment','commentLike','share','reply','follow','mention','newPost']
         && request.resource.data.keys().hasOnly(['uid','actor','type','postId','commentId','createdAt','read'])
         && request.resource.data.uid != request.auth.uid && request.resource.data.read == false
         && ((request.resource.data.type == 'follow'
           && existsAfter(/databases/$(database)/documents/communityFollows/$(request.auth.uid + '_' + request.resource.data.uid)))
+          || (request.resource.data.type == 'newPost'
+          && exists(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId))
+          && get(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId)).data.uid == request.auth.uid
+          && get(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId)).data.audience == 'public'
+          && exists(/databases/$(database)/documents/communityFollows/$(request.resource.data.uid + '_' + request.auth.uid)))
           || (request.resource.data.type == 'like'
           && exists(/databases/$(database)/documents/communityLikes/$(request.auth.uid + '_' + request.resource.data.postId))
           && get(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId)).data.uid == request.resource.data.uid)
