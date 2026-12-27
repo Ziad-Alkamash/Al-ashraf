@@ -1,11 +1,11 @@
 {
-  "ar": ["تصميم أكثر اختصارًا لمدخل مجتمع الأشرف في الرئيسية مع الحفاظ على وضوحه."],
-  "en": ["Made the Al-Ashraf Community entry on the home screen more compact while keeping it easy to find."],
-  "fa": ["دسترسی جامعه الأشرف در صفحه اصلی جمع‌وجورتر و همچنان قابل‌مشاهده شد."],
-  "fr": ["Accès à la communauté Al-Ashraf plus compact sur l’accueil, tout en restant visible."],
-  "tr": ["Ana sayfadaki Al-Ashraf Topluluğu girişi daha kompakt ve görünür hale getirildi."],
-  "ur": ["ہوم اسکرین پر مجتمع الأشرف کا راستہ مختصر اور واضح کیا گیا۔"],
-  "id": ["Akses Komunitas Al-Ashraf di beranda dibuat lebih ringkas namun tetap mudah ditemukan."],
-  "ru": ["Ссылка на сообщество Аль-Ашраф на главной стала компактнее и осталась заметной."],
-  "es": ["Se compactó el acceso a la comunidad Al-Ashraf en inicio sin perder visibilidad."]
+  "ar": ["نقل مجتمع الأشرف إلى استكشف الأشرف وتمييزه كزر عادي، مع تحسين زر إنشاء المنشور العائم."],
+  "en": ["Moved Al-Ashraf Community into Explore as a regular highlighted button and refined the floating create-post button."],
+  "fa": ["جامعه الأشرف به‌صورت دکمه‌ای برجسته به بخش کاوش منتقل شد و دکمه شناور ایجاد پست بهبود یافت."],
+  "fr": ["La communauté Al-Ashraf rejoint Explorer comme bouton discret mis en valeur, et le bouton flottant de publication est amélioré."],
+  "tr": ["Al-Ashraf Topluluğu, Keşfet bölümüne vurgulu normal bir düğme olarak taşındı; kayan gönderi düğmesi düzenlendi."],
+  "ur": ["مجتمع الأشرف کو دریافت کریں میں نمایاں عام بٹن کے طور پر منتقل کیا، اور پوسٹ بنانے کے تیرتے بٹن کو بہتر کیا۔"],
+  "id": ["Komunitas Al-Ashraf dipindahkan ke Jelajahi sebagai tombol biasa yang ditonjolkan; tombol buat posting melayang diperbarui."],
+  "ru": ["Сообщество Аль-Ашраф перенесено в раздел «Обзор» как обычная выделенная кнопка; плавающая кнопка публикации улучшена."],
+  "es": ["La comunidad Al-Ashraf ahora aparece en Explorar como botón normal destacado; se mejoró el botón flotante para publicar."]
 }
