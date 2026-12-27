@@ -75,11 +75,11 @@
   function readFeedCache(uid,feedMode=mode,feedCategory=category,owner=profileUid){try{const rows=JSON.parse(localStorage.getItem(feedCacheKey(uid,feedMode,feedCategory,owner))||'[]');return Array.isArray(rows)?rows:[];}catch(_){return[];}}
   function storeFeedCache(items){try{const key=feedCacheKey(me.uid,mode,category,profileUid),merged=new Map(readFeedCache(me.uid,mode,category,profileUid).map(p=>[p.id,p]));for(const p of items)merged.set(p.id,safeCachedPost(p));const rows=[...merged.values()].sort((a,b)=>Number(b.createdAt)-Number(a.createdAt)).slice(0,48);localStorage.setItem(key,JSON.stringify(rows));}catch(_){}}
   const actionWords={
-    ar:['إعجاب','تعليق','مشاركة','حفظ'],en:['Like','Comment','Share','Save'],
-    fa:['پسند','نظر','اشتراک','ذخیره'],fr:['J’aime','Commenter','Partager','Enregistrer'],
-    tr:['Beğen','Yorum','Paylaş','Kaydet'],ur:['پسند','تبصرہ','شیئر','محفوظ'],
-    id:['Suka','Komentar','Bagikan','Simpan'],ru:['Нравится','Комментарий','Поделиться','Сохранить'],
-    es:['Me gusta','Comentar','Compartir','Guardar']
+    ar:['إعجاب','تعليق','إعادة النشر','حفظ'],en:['Like','Comment','Repost','Save'],
+    fa:['پسند','نظر','بازنشر','ذخیره'],fr:['J’aime','Commenter','Republier','Enregistrer'],
+    tr:['Beğen','Yorum','Yeniden paylaş','Kaydet'],ur:['پسند','تبصرہ','دوبارہ پوسٹ کریں','محفوظ'],
+    id:['Suka','Komentar','Posting ulang','Simpan'],ru:['Нравится','Комментарий','Репост','Сохранить'],
+    es:['Me gusta','Comentar','Republicar','Guardar']
   };
   const words=()=>actionWords[communityLanguage()]||actionWords.ar;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -91,6 +91,7 @@
     like:'M20 8c0 5-8 11-8 11S4 13 4 8a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2z',
     details:'M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.7-4.2A8.5 8.5 0 1 1 21 11.5z',
     share:'M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6',
+    reshare:'M20 7H7a4 4 0 0 0-4 4v1m0 0 4-4m-4 4-4-4M4 17h13a4 4 0 0 0 4-4v-1m0 0-4 4m4-4 4 4',
     send:'M4 12h15m-6-6 6 6-6 6',
     save:'M6 3h12v18l-6-4-6 4z',
     more:'M5 12h.1M12 12h.1M19 12h.1',
@@ -134,7 +135,7 @@
   overlay.querySelector('.community-header [data-c-action="userSearch"]').innerHTML=icon('search');
   const headerSettings=overlay.querySelector('.community-header [data-c-action="settings"]');
   if(headerSettings){headerSettings.innerHTML=icon('settings');headerSettings.setAttribute('aria-label','الإعدادات');headerSettings.title='الإعدادات';}
-  const actionLabels = {like:'إعجاب',details:'التعليقات',share:'مشاركة',save:'حفظ',compose:'إنشاء منشور'};
+  const actionLabels = {like:'إعجاب',details:'التعليقات',share:'إعادة النشر',save:'حفظ',compose:'إنشاء منشور'};
   const btn = (a, label, id = '', extra = '') => `<button type="button" class="c-chip ${extra}" data-c-action="${a}" data-id="${esc(id)}"${label.includes('<svg') ? ` aria-label="${tx(actionLabels[a]||a)}"` : ''}>${label.includes('<svg')?label:tx(label)}</button>`;
   const menuItem=(a,label,key,id='',danger=false)=>`<button type="button" class="c-menu-item${danger?' danger':''}" data-c-action="${a}" data-id="${esc(id)}"><span class="c-menu-icon">${icon(key)}</span><span>${esc(tx(label))}</span></button>`;
   function openPostSheet(post,kind){
@@ -288,7 +289,7 @@
       ${p.khatma ? `<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(p.khatma.title)}</strong>${btn('joinKhatma','عرض والانضمام',p.khatma.code)}</div>` : ''}
       ${p.sharedPost ? sharedPreview(p.sharedPost) : ''}
       ${p.reference ? `<p class="c-muted">المصدر المذكور: ${esc(p.reference)}</p>` : ''}
-      <div class="c-actions c-reactions">${action('like','like',0,p.liked,p.likes||0)}${action('details','details',1,false,p.comments||0)}${action('share','share',2,false,null)}${action('save','save',3,p.saved,null)}</div></div></article>`;
+      <div class="c-actions c-reactions">${action('like','like',0,p.liked,p.likes||0)}${action('details','details',1,false,p.comments||0)}${action('share','reshare',2,false,null)}${action('save','save',3,p.saved,null)}</div></div></article>`;
   }
   function renderFeed() {
     const filters = ['saved','profile'].includes(mode) ? '' : `<div class="c-filters">${Object.entries(modes).map(([k,v]) => btn('mode',v,k,k===mode?'active':'')).join('')}</div>`;
