@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "5.5.75",
-  "versionCode": 107,
+  "versionName": "5.5.76",
+  "versionCode": 108,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.75",
+  "tagName": "v5.5.76",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "74bacf3972c87358a76594d08f493dd75804c5691adf7589a9ffa15da3486359",
+  "sha256": "fd51efc53ba5ffa6a0fb01c6b46ecad5aeb5a8ed48e9248a85d2a327a24ee09c",
   "releaseNotes": [
-    "تحسينات للمجتمع تشمل الوسوم والمسودات والإشعارات."
+    "إضافة تسجيل دخول أسهل باستخدام Google وتحسينات للمجتمع."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تحسينات للمجتمع تشمل الوسوم والمسودات والإشعارات."
+      "إضافة تسجيل دخول أسهل باستخدام Google وتحسينات للمجتمع."
     ],
     "en": [
-      "Community improvements for tags, drafts, and notifications."
+      "Added easier Google sign-in and community improvements."
     ],
     "fa": [
-      "بهبود برچسب‌ها، پیش‌نویس‌ها و اعلان‌های انجمن."
+      "ورود آسان‌تر با Google و بهبودهای انجمن."
     ],
     "fr": [
-      "Améliorations des tags, brouillons et notifications de communauté."
+      "Connexion Google simplifiée et améliorations de la communauté."
     ],
     "tr": [
-      "Topluluk etiketleri, taslakları ve bildirimleri iyileştirildi."
+      "Daha kolay Google ile giriş ve topluluk iyileştirmeleri."
     ],
     "ur": [
-      "کمیونٹی ٹیگز، ڈرافٹس اور اطلاعات میں بہتری۔"
+      "آسان Google سائن اِن اور کمیونٹی میں بہتری۔"
     ],
     "id": [
-      "Peningkatan tag, draf, dan notifikasi komunitas."
+      "Login Google yang lebih mudah dan peningkatan komunitas."
     ],
     "ru": [
-      "Улучшены теги, черновики и уведомления сообщества."
+      "Упрощён вход через Google и улучшено сообщество."
     ],
     "es": [
-      "Mejoras en etiquetas, borradores y notificaciones de la comunidad."
+      "Inicio de sesión con Google más sencillo y mejoras de la comunidad."
     ]
   }
 }
