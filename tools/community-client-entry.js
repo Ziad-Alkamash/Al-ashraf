@@ -1,6 +1,7 @@
 import { initializeApp } from 'firebase/app';
 import { initializeAuth, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'firebase/auth';
 import { createCommunityStore } from './community-firestore-rest.js';
+import { hydratePostAvatars } from './community-author-avatars.mjs';
 
 const categories = ['quran','hadith','azkar','thought','story','benefit','qa','advice'];
 const app = initializeApp(window.FIREBASE_KHATMA_CONFIG, 'ashraf-community');
@@ -64,6 +65,10 @@ const notify = async (target,type,postId='',commentId='') => {
 async function decorate(p) {
   const [like,save,comments]=await Promise.allSettled([read('Likes',pair(uid(),p.id)),read('Bookmarks',pair(uid(),p.id)),count('Comments','postId',p.id)]);
   return {...p,comments:comments.status==='fulfilled'?comments.value:0,liked:like.status==='fulfilled'&&!!like.value,saved:save.status==='fulfilled'&&!!save.value};
+}
+async function decoratePosts(posts) {
+  const hydrated=await hydratePostAvatars(posts,uid=>read('Profiles',uid));
+  return Promise.all(hydrated.map(decorate));
 }
 async function api(action,b={}) {
   const u=uid();
@@ -132,7 +137,7 @@ async function api(action,b={}) {
     const n=id(); await setDoc(ref('Posts',n),{...fields,audience:'public',uid:u,name:me.name,username:me.username,avatar:me.avatar||'',createdAt:stamp(),likes:0,comments:0,sharedPost,...(b.khatma?{khatma:{id:b.khatma.id,title:String(b.khatma.title).slice(0,79),code:String(b.khatma.inviteCode).slice(0,32)}}:{})}); return {id:n};
   }
   if(action==='postDelete') { await deleteDoc(ref('Posts',b.id)); return true; }
-  if(action==='postGet') {const p=await read('Posts',b.id); if(!p) throw new Error('المنشور غير موجود'); return decorate(p);}
+  if(action==='postGet') {const p=await read('Posts',b.id); if(!p) throw new Error('المنشور غير موجود'); return (await decoratePosts([p]))[0];}
   if(action==='feed') {
     if(b.mode==='recommended') {
       const [following,blocks,region,raw]=await Promise.all([
@@ -163,10 +168,10 @@ async function api(action,b={}) {
         .sort((a,z)=>Number(followed.has(z.uid))-Number(followed.has(a.uid)) ||
           (distance(region,regions.get(a.uid))-distance(region,regions.get(z.uid))) || z.createdAt-a.createdAt);
       const offset=Number(b.cursor)||0, page=rows.slice(offset,offset+12);
-      return {posts:await Promise.all(page.map(decorate)),cursor:offset+12<rows.length?String(offset+12):null};
+      return {posts:await decoratePosts(page),cursor:offset+12<rows.length?String(offset+12):null};
     }
     let edges, ids;
-    if(b.mode==='saved') {edges=await list('Bookmarks',where('uid','==',u),orderBy('createdAt','desc')); const all=await Promise.all(edges.map(e=>read('Posts',e.target))); const filtered=all.filter(p=>p&&(!b.category||p.category===b.category)); const offset=Number(b.cursor)||0; return {posts:await Promise.all(filtered.slice(offset,offset+12).map(decorate)),cursor:offset+12<filtered.length?String(offset+12):null};}
+    if(b.mode==='saved') {edges=await list('Bookmarks',where('uid','==',u),orderBy('createdAt','desc')); const all=await Promise.all(edges.map(e=>read('Posts',e.target))); const filtered=all.filter(p=>p&&(!b.category||p.category===b.category)); const offset=Number(b.cursor)||0; return {posts:await decoratePosts(filtered.slice(offset,offset+12)),cursor:offset+12<filtered.length?String(offset+12):null};}
     if(b.mode==='following') { edges=await list('Follows',where('uid','==',u)); ids=new Set(edges.map(e=>e.target)); }
     let blocked;
     try { blocked=new Set((await list('Blocks',where('uid','==',u))).map(e=>e.target)); }
@@ -187,7 +192,7 @@ async function api(action,b={}) {
     }
     const visible=raw.filter(p=>!blocked.has(p.uid)&&(!ids||ids.has(p.uid))); const page=visible.slice(0,12);
     const last=page.length===12?page[11]:raw[raw.length-1];
-    return {posts:await Promise.all(page.map(decorate)),cursor:last&&(raw.length===40||visible.length>12)?last.id:null};
+    return {posts:await decoratePosts(page),cursor:last&&(raw.length===40||visible.length>12)?last.id:null};
   }
   if(['like','bookmark','follow','block'].includes(action)) {
     const c={like:'Likes',bookmark:'Bookmarks',follow:'Follows',block:'Blocks'}[action], target=b.id, edge=ref(c,pair(u,target));

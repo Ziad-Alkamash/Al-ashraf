@@ -1,29 +1,29 @@
 {
   "ar": [
-    "تحسينات عامة في مجتمع الأشرف والإشعارات."
+    "إصلاح عرض صور الحسابات في المنشورات."
   ],
   "en": [
-    "Community and notification improvements."
+    "Fixed profile photos on community posts."
   ],
   "fa": [
-    "طراحی تازه جامعه و اتصال ختمه‌ها."
+    "رفع مشکل نمایش تصویر حساب در پست‌ها."
   ],
   "fr": [
-    "Nouvelle interface et partage des khatmas publiques."
+    "Correction des photos de profil dans les publications."
   ],
   "tr": [
-    "Yeni topluluk tasarımı ve hatim paylaşımı."
+    "Gönderilerde profil fotoğrafları düzeltildi."
   ],
   "ur": [
-    "نیا کمیونٹی ڈیزائن اور ختمہ شیئرنگ۔"
+    "پوسٹس میں پروفائل تصویر کی نمائش درست کی گئی۔"
   ],
   "id": [
-    "Desain komunitas baru dan berbagi khatma."
+    "Perbaikan foto profil pada postingan."
   ],
   "ru": [
-    "Новый дизайн сообщества и обмен хатмами."
+    "Исправлено отображение фото профиля в публикациях."
   ],
   "es": [
-    "Nuevo diseño y publicaciones de khatmas públicas."
+    "Se corrigieron las fotos de perfil en las publicaciones."
   ]
 }
