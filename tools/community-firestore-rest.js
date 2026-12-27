@@ -14,7 +14,7 @@ export function createCommunityStore(auth, projectId) {
     try {
       const r=await fetch(url,{method,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal});
       const data=await r.json().catch(()=>null);
-      if(!r.ok) {const e=new Error(data?.error?.message||'تعذّر الاتصال بالمجتمع'); e.code=data?.error?.status||'network'; if(r.status===404) return null; throw e;}
+      if(!r.ok) {const e=new Error(data?.error?.message||'تعذّر الاتصال بالمجتمع'); e.code=data?.error?.status||'network'; e.status=r.status; if(r.status===404) return null; throw e;}
       return data;
     } finally {clearTimeout(timer);}
   }
@@ -24,7 +24,7 @@ export function createCommunityStore(auth, projectId) {
   const orderBy=(f,d='asc')=>({type:'order',f,d});
   const limit=n=>({type:'limit',n});
   const startAfter=s=>({type:'cursor',s});
-  const query=(c,...constraints)=>({c,constraints});
+  const query=(c,...constraints)=>({c:typeof c==='string'?c:c.c,constraints});
   async function getDocs(q) {
     const sq={from:[{collectionId:q.c}]}, filters=[], orders=[];
     for(const x of q.constraints) {
@@ -66,6 +66,6 @@ export function createCommunityStore(auth, projectId) {
     const rows=await request(base+':runAggregationQuery','POST',{structuredAggregationQuery:{structuredQuery:sq,aggregations:[{alias:'count',count:{}}]}});
     return {data:()=>({count:Number(rows?.[0]?.result?.aggregateFields?.count?.integerValue||0)})};
   }
-  const doc=(c,id)=>typeof c==='string'?ref(c,id):ref(c.c,crypto.randomUUID().replace(/-/g,''));
-  return {db:{},doc,collection:c=>({c}),getDoc,getDocs,setDoc,updateDoc,deleteDoc,query,where,orderBy,limit,startAfter,runTransaction,writeBatch,increment,getCountFromServer,initializeFirestore:()=>({}),memoryLocalCache:()=>({}),getFirestore:()=>({})};
+  const doc=(db,c,id)=>typeof c==='string'?ref(c,id):ref(db.c,crypto.randomUUID().replace(/-/g,''));
+  return {db:{},doc,collection:(db,c)=>({c:typeof db==='string'?db:c}),getDoc,getDocs,setDoc,updateDoc,deleteDoc,query,where,orderBy,limit,startAfter,runTransaction,writeBatch,increment,getCountFromServer,initializeFirestore:()=>({}),memoryLocalCache:()=>({}),getFirestore:()=>({})};
 }
