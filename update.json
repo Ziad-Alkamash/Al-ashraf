@@ -1,21 +1,21 @@
 {
   "enabled": true,
-  "versionName": "5.5.98",
-  "versionCode": 130,
+  "versionName": "5.5.99",
+  "versionCode": 131,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.98",
+  "tagName": "v5.5.99",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "19fc01cba049e9dce4220aa5558d3289b4221bf8a965e39868cab387366856db",
+  "sha256": "01eb24134b7912a3f29e04a8aa28f87b93ee18905b58475b09f0354007bf3c3e",
   "releaseNotes": [
-    "تحسين إعادة النشر وتحديث لونها عند حذفها."
+    "تحسين إعادة النشر وتصغير زر عرض المزيد."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تحسين إعادة النشر وتحديث لونها عند حذفها."
+      "تحسين إعادة النشر وتصغير زر عرض المزيد."
     ],
     "en": [
-      "Improved repost controls and deletion feedback."
+      "Refined repost controls and the read more button."
     ],
     "fa": [
       "اعلان نوشته‌های تازه و بازنشر با یک لمس."
