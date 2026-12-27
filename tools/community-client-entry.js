@@ -1,12 +1,12 @@
 import { initializeApp } from 'firebase/app';
-import { initializeAuth, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, GoogleAuthProvider, signInWithPopup, linkWithPopup, reload, signOut } from 'firebase/auth';
+import { initializeAuth, browserLocalPersistence, browserPopupRedirectResolver, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, GoogleAuthProvider, signInWithPopup, linkWithPopup, reload, signOut } from 'firebase/auth';
 import { createCommunityStore } from './community-firestore-rest.js';
 import { hydratePostAvatars } from './community-author-avatars.mjs';
 import { hydratePostShares } from './community-shared-previews.mjs';
 
 const categories = ['quran','hadith','azkar','thought','story','benefit','qa','advice'];
 const app = initializeApp(window.FIREBASE_KHATMA_CONFIG, 'ashraf-community');
-const auth = initializeAuth(app, { persistence: browserLocalPersistence });
+const auth = initializeAuth(app, { persistence: browserLocalPersistence, popupRedirectResolver: browserPopupRedirectResolver });
 // Earlier community versions stored REST credentials before the SDK was introduced.
 // Keep those sessions usable until the user signs in through the current client.
 const legacyKey='almus-hraf:communityAuth';
