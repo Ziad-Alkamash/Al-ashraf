@@ -1,24 +1,21 @@
 {
   "enabled": true,
-  "versionName": "5.5.69",
-  "versionCode": 101,
+  "versionName": "5.5.70",
+  "versionCode": 102,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.69",
+  "tagName": "v5.5.70",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "7652a834ef93d4336596cbc4875d09b81cab5331e406e643161344442b625377",
+  "sha256": "6daa3303131c7ba54ba7dbf397e58309d03ec12a5543f0eb1de785781c78fc7b",
   "releaseNotes": [
-    "تفاعلات واضحة بألوان زيتونية وواجهات محسّنة للملف الشخصي والإشعارات.",
-    "ترتيب اختياري حسب الموقع التقريبي، وخصوصية قوائم المتابعة، وتحسين مشاركة الختمات."
+    "تحسين تجربة مجتمع الأشرف وربط الختمات."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تفاعلات واضحة بألوان زيتونية وواجهات محسّنة للملف الشخصي والإشعارات.",
-      "ترتيب اختياري حسب الموقع التقريبي، وخصوصية قوائم المتابعة، وتحسين مشاركة الختمات."
+      "تحسين تجربة مجتمع الأشرف وربط الختمات."
     ],
     "en": [
-      "Olive reactions and refreshed profiles and notifications.",
-      "Private follow lists, optional approximate-location ranking and improved Khatma sharing."
+      "Community and Khatma improvements."
     ],
     "fa": [
       "طراحی تازه جامعه و اتصال ختمه‌ها."
