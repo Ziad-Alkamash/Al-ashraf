@@ -1,45 +1,47 @@
 {
   "enabled": true,
-  "versionName": "5.5.63",
-  "versionCode": 95,
+  "versionName": "5.5.64",
+  "versionCode": 96,
   "minimumVersionCode": 13,
-  "releaseDate": "2026-12-26",
-  "tagName": "v5.5.63",
+  "releaseDate": "2026-12-27",
+  "tagName": "v5.5.64",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "a10dfacec4b30b1510c07a79bf3e9ac82e68fb709d0814517bab2473faff9ad4",
+  "sha256": "4b4611f7a0469bef4069b410afda3fb97d1ae0c66d0544c0114847589d109fb6",
   "releaseNotes": [
-    "إطلاق المجتمع الإسلامي للمنشورات والتعليقات والمتابعة والمشاركة.",
-    "ملفات شخصية وإشعارات وحفظ المنشورات مع أدوات الإبلاغ والإدارة."
+    "تصميم جديد لمجتمع الأشرف بأسلوب قريب من Threads.",
+    "إصلاح تسجيل الحسابات وربط المجتمع بـFirebase دون الحاجة إلى Cloud Functions.",
+    "المنشورات نصية فقط مع بقاء صور الحسابات."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "إطلاق المجتمع الإسلامي للمنشورات والتعليقات والمتابعة والمشاركة.",
-      "ملفات شخصية وإشعارات وحفظ المنشورات مع أدوات الإبلاغ والإدارة."
+      "تصميم جديد لمجتمع الأشرف بأسلوب قريب من Threads.",
+      "إصلاح تسجيل الحسابات وربط المجتمع بـFirebase دون الحاجة إلى Cloud Functions.",
+      "المنشورات نصية فقط مع بقاء صور الحسابات."
     ],
     "en": [
-      "New Islamic Community with posts, comments, following and sharing.",
-      "Profiles, notifications, bookmarks and moderation tools."
+      "Redesigned Ashraf Community with a Threads-inspired layout.",
+      "Fixed account registration. Posts are now text-only."
     ],
     "fa": [
-      "جامعه اسلامی با پست، دیدگاه و دنبال کردن."
+      "طراحی تازه جامعه اشرف و رفع مشکل ثبت‌نام؛ پست‌ها فقط متنی هستند."
     ],
     "fr": [
-      "Nouvelle communauté islamique avec publications, commentaires et suivi."
+      "Nouvelle interface de la communauté Ashraf, inscription corrigée et publications textuelles."
     ],
     "tr": [
-      "Gönderi, yorum ve takip özellikleriyle yeni İslami topluluk."
+      "Eşref topluluğu yenilendi, kayıt düzeltildi ve gönderiler metinle sınırlandı."
     ],
     "ur": [
-      "پوسٹس، تبصروں اور فالو کے ساتھ نئی اسلامی کمیونٹی۔"
+      "اشرف کمیونٹی کا نیا ڈیزائن، رجسٹریشن کی اصلاح اور صرف متنی پوسٹس۔"
     ],
     "id": [
-      "Komunitas Islam baru dengan postingan, komentar dan mengikuti akun."
+      "Desain baru Komunitas Ashraf, perbaikan pendaftaran dan posting teks saja."
     ],
     "ru": [
-      "Новое исламское сообщество с публикациями, комментариями и подписками."
+      "Новый дизайн сообщества Ашраф, исправлена регистрация, публикации только текстовые."
     ],
     "es": [
-      "Nueva comunidad islámica con publicaciones, comentarios y seguimiento."
+      "Nuevo diseño de Comunidad Ashraf, registro corregido y publicaciones solo de texto."
     ]
   }
 }
