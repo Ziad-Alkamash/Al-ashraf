@@ -168,6 +168,21 @@ body.theme-night #community-overlay { --c-gold:var(--gold-soft,#eac96c); }
 #community-overlay .c-reaction span { font-size:10px; line-height:1.4; }
 #community-overlay .c-reaction.selected { color:var(--c-accent); }
 #community-overlay .c-reaction.selected .c-icon { fill:var(--c-accent); stroke:var(--c-accent); }
+#community-overlay .c-reaction.selected[data-c-action="save"] .c-icon { fill:var(--c-accent)!important; stroke:var(--c-accent); }
+#community-overlay .c-follow-inline { flex:none; padding:2px 7px; border:0; border-radius:999px; color:var(--c-accent); background:color-mix(in srgb,var(--c-accent) 11%,var(--c-bg)); font-size:10px; font-weight:700; line-height:1.4; }
+#community-overlay .c-follow-inline.following { color:var(--c-muted); background:var(--c-soft); }
+#community-overlay .c-profile-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+#community-overlay .c-profile-actions .c-profile-follow { color:var(--c-bg); background:var(--c-accent); }
+#community-overlay .c-profile-actions .c-profile-follow.following { color:var(--c-accent); background:var(--c-soft); }
+#community-overlay .c-profile-actions .c-profile-block { min-height:30px; padding:4px 9px; border:1px solid color-mix(in srgb,#c74444 28%,var(--c-line)); border-radius:999px; color:#c74444; background:transparent; font-size:11px; }
+#community-overlay .c-avatar-picker { position:relative; width:68px; height:68px; margin-top:-34px; }
+#community-overlay .c-avatar-picker .c-avatar { display:grid; width:68px; height:68px; margin:0; border:4px solid var(--c-bg); font-size:26px; }
+#community-overlay .c-avatar-camera { position:absolute; inset-inline-end:-3px; bottom:-2px; z-index:1; display:grid; place-items:center; width:27px; height:27px; padding:0; border:2px solid var(--c-bg); border-radius:50%; color:var(--c-ink); background:var(--c-soft); }
+#community-overlay .c-avatar-camera .c-icon { width:15px; height:15px; }
+#community-overlay .c-profile-edit { margin:16px; }
+#community-overlay .c-profile-edit .c-avatar-picker { margin:16px auto 22px; }
+#community-overlay .c-refresh-indicator { display:grid; place-items:center; height:36px; margin:0 auto; color:var(--c-accent); }
+#community-overlay .c-refresh-indicator span { display:block; width:21px; height:21px; border:2px solid color-mix(in srgb,var(--c-accent) 24%,transparent); border-top-color:var(--c-accent); border-radius:50%; animation:c-feed-spin .52s linear infinite; }
 #community-overlay .c-profile-hero { margin:12px 16px; border:1px solid var(--c-line); border-radius:22px; overflow:hidden; }
 #community-overlay .c-profile-cover { height:96px; background:var(--geo-pattern),linear-gradient(120deg,#34451e,#758343); background-size:34px,auto; }
 #community-overlay .c-profile-info { padding:0 16px 16px; }

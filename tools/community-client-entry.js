@@ -80,8 +80,8 @@ const recordShare = async (postId,sharePostId='') => {
   return true;
 };
 async function decorate(p) {
-  const [like,save,comments]=await Promise.allSettled([read('Likes',pair(uid(),p.id)),read('Bookmarks',pair(uid(),p.id)),count('Comments','postId',p.id)]);
-  return {...p,comments:comments.status==='fulfilled'?comments.value:0,liked:like.status==='fulfilled'&&!!like.value,saved:save.status==='fulfilled'&&!!save.value};
+  const [like,save,comments,following]=await Promise.allSettled([read('Likes',pair(uid(),p.id)),read('Bookmarks',pair(uid(),p.id)),count('Comments','postId',p.id),p.uid===uid()?Promise.resolve(null):read('Follows',pair(uid(),p.uid))]);
+  return {...p,comments:comments.status==='fulfilled'?comments.value:0,liked:like.status==='fulfilled'&&!!like.value,saved:save.status==='fulfilled'&&!!save.value,isFollowing:following.status==='fulfilled'&&!!following.value};
 }
 async function decoratePosts(posts) {
   const expanded=await hydratePostShares(posts,id=>read('Posts',id));

@@ -40,6 +40,8 @@
     fa:{'إظهار كلمة المرور':'نمایش گذرواژه','إخفاء كلمة المرور':'پنهان‌کردن گذرواژه'},ur:{'إظهار كلمة المرور':'پاس ورڈ دکھائیں','إخفاء كلمة المرور':'پاس ورڈ چھپائیں'}
   };
   for(const [lang,phrases] of Object.entries(passwordLabels))Object.assign(communityCopy[lang]||= {},phrases);
+  const followLabels={en:{'متابعة':'Follow','متابع':'Following','حظر':'Block'},fr:{'متابعة':'Suivre','متابع':'Suivi','حظر':'Bloquer'},tr:{'متابعة':'Takip et','متابع':'Takip ediliyor','حظر':'Engelle'},es:{'متابعة':'Seguir','متابع':'Siguiendo','حظر':'Bloquear'},id:{'متابعة':'Ikuti','متابع':'Mengikuti','حظر':'Blokir'},ru:{'متابعة':'Подписаться','متابع':'Подписан','حظر':'Заблокировать'},fa:{'متابعة':'دنبال کردن','متابع':'دنبال‌شده','حظر':'مسدود کردن'},ur:{'متابعة':'فالو کریں','متابع':'فالو ہے','حظر':'بلاک کریں'}};
+  for(const [lang,phrases] of Object.entries(followLabels))Object.assign(communityCopy[lang]||= {},phrases);
   function tx(text){const lang=communityLanguage();return lang==='ar'?text:(communityCopy[lang]?.[text]||text);}
   function applyCommunityLocale(scope=root){
     const lang=communityLanguage();
@@ -100,6 +102,7 @@
     eye:'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
     eyeOff:'M3 3l18 18M10.6 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a14 14 0 0 1-3.1 3.8M6.2 6.3C3.5 8.1 2 12 2 12s3.5 7 10 7c1.5 0 2.8-.4 4-1M9.9 9.9a3 3 0 0 0 4.2 4.2',
     quiet:'M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13z',
+    camera:'M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm8 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
     back:'M4 12h15m-6-6 6 6-6 6'
   };
   const icon = (key, filled=false) => '<svg class="c-icon" viewBox="0 0 24 24" width="22" height="22" fill="'+(filled?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(paths[key]||'')+'"/></svg>';
@@ -142,7 +145,8 @@
   async function copyPostLink(id){const url=postURL(id);let copied=false;try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);copied=true;}}catch(_){}if(!copied){const field=document.createElement('textarea');field.value=url;field.style.cssText='position:fixed;inset:-1000px auto auto -1000px;opacity:0';document.body.append(field);field.select();copied=document.execCommand('copy');field.remove();}if(!copied)throw new Error('تعذّر نسخ الرابط');await api('recordShare',{postId:id});notice('تم نسخ رابط المنشور');}
   const date = t => new Date(Number(t) || Date.now()).toLocaleString(({ar:'ar',fa:'fa',en:'en',fr:'fr',tr:'tr',ur:'ur',id:'id',ru:'ru',es:'es'})[communityLanguage()]||'ar', { dateStyle:'medium', timeStyle:'short' });
   const avatar = p => {const uid=p.uid?` data-avatar-uid="${esc(p.uid)}" role="button" tabindex="0" aria-label="${esc(p.name||'الملف الشخصي')}"`:'';return p.avatar ? `<img class="c-avatar" alt="" src="${esc(p.avatar)}"${uid}>` : `<span class="c-avatar"${uid}>${esc((p.name || 'م').slice(0,1))}</span>`;};
-  let me = null, isAdmin = false, screen = '', mode = 'recommended', category = '', cursor = null, posts = [], activePost = null, busy = false, generation = 0, imagePath = '', editing = '', reply = '', profileUid = '', sharedPostId = '', sharedKhatma = null, offlineMode=false;
+  const avatarPicker = p => `<div class="c-avatar-picker">${avatar(p)}<button type="button" class="c-avatar-camera" data-c-action="changeAvatar" aria-label="${tx('تغيير الصورة')}">${icon('camera')}</button></div>`;
+  let me = null, isAdmin = false, screen = '', mode = 'recommended', category = '', cursor = null, posts = [], activePost = null, activeProfile=null, busy = false, generation = 0, imagePath = '', editing = '', reply = '', profileUid = '', sharedPostId = '', sharedKhatma = null, offlineMode=false;
   let pendingPost = new URL(location.href).searchParams.get('communityPost') || '';
   let khatmaLinked = false, feedScroll=0, searchGeneration=0, searchTimer, detailHistory=false;
   async function authenticate(email, password, register) {
@@ -268,8 +272,8 @@
   function card(p) {
     const labels=words();
     const action=(a,key,index,selected,count)=>`<button type="button" class="c-reaction ${selected?'selected':''}" data-c-action="${a}" data-id="${esc(p.id)}" ${offlineMode?'disabled aria-disabled="true"':''} ${['like','save'].includes(a)?`aria-pressed="${!!selected}"`:''}>${icon(key,!!selected&&a==='like')}<span>${esc(labels[index])}${count!=null?' · '+count:''}</span></button>`;
-    const full=String(p.content||''), expanded=expandedPosts.has(p.id);
-    return `<article class="c-post" id="community-post-${esc(p.id)}"><div class="c-row">${avatar(p)}<div class="c-author"><button class="c-link" data-c-action="profile" data-id="${esc(p.uid)}">${esc(p.name)}</button><span class="c-muted">${date(p.createdAt)}</span></div><button class="c-more" data-c-action="more" data-id="${esc(p.id)}" aria-label="المزيد" ${offlineMode?'disabled':''}>${icon('more')}</button></div><div class="c-post-body">
+    const full=String(p.content||''), expanded=expandedPosts.has(p.id),follow=p.uid!==me?.uid?`<button type="button" class="c-follow-inline${p.isFollowing?' following':''}" data-c-action="follow" data-id="${esc(p.uid)}" aria-pressed="${!!p.isFollowing}">${tx(p.isFollowing?'متابع':'متابعة')}</button>`:'';
+    return `<article class="c-post" id="community-post-${esc(p.id)}"><div class="c-row">${avatar(p)}<div class="c-author"><button class="c-link" data-c-action="profile" data-id="${esc(p.uid)}">${esc(p.name)}</button>${follow}<span class="c-muted">${date(p.createdAt)}</span></div><button class="c-more" data-c-action="more" data-id="${esc(p.id)}" aria-label="المزيد" ${offlineMode?'disabled':''}>${icon('more')}</button></div><div class="c-post-body">
       ${p.content ? `<p class="c-post-text${expanded?'':' is-collapsed'}" style="white-space:pre-wrap">${esc(full)}</p>${btn('togglePost',expanded?'عرض أقل':'عرض المزيد',p.id,'c-read-more')}` : ''}
       ${Array.isArray(p.tags)&&p.tags.length?`<div class="c-post-tags">${p.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>`:''}
       ${p.khatma ? `<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(p.khatma.title)}</strong>${btn('joinKhatma','عرض والانضمام',p.khatma.code)}</div>` : ''}
@@ -279,9 +283,7 @@
   }
   function renderFeed() {
     const filters = ['saved','profile'].includes(mode) ? '' : `<div class="c-filters">${Object.entries(modes).map(([k,v]) => btn('mode',v,k,k===mode?'active':'')).join('')}</div>`;
-    const title=mode==='saved'?'المحفوظات':mode==='profile'?'منشورات الحساب':'مساحة المجتمع';
-    show(`<section class="c-feed-heading"><div class="c-feed-kicker"><span></span> مجتمع الأشرف</div><h2>${title}</h2><p>تواصل وشارك الفوائد والختمات.</p></section>
-      ${offlineMode?'<aside class="c-offline-banner"><span>◌</span> أنت غير متصل. هذه منشورات محفوظة من زيارتك السابقة.</aside>':`<section class="c-compose-row">${me?avatar(me):''}<div class="c-compose-text">${btn('compose','شارك ما تود قوله…','', 'c-compose-link')}</div>${btn('compose',icon('compose'),'','c-compose-add')}</section>`}
+    show(`${offlineMode?'<aside class="c-offline-banner"><span>◌</span> أنت غير متصل. هذه منشورات محفوظة من زيارتك السابقة.</aside>':`<section class="c-compose-row">${me?avatar(me):''}<div class="c-compose-text">${btn('compose','شارك ما تود قوله…','', 'c-compose-link')}</div>${btn('compose',icon('compose'),'','c-compose-add')}</section>`}
       ${filters}${!['saved','profile'].includes(mode)?`<div class="c-feed-toolbar"><button type="button" class="c-quiet-toggle${quietReading?' active':''}" data-c-action="toggleQuiet" aria-pressed="${quietReading}">${icon('quiet')}<span>${tx(quietReading?'إنهاء القراءة الهادئة':'قراءة هادئة')}</span></button></div>`:''}
       ${me&&!offlineMode&&!khatmaLinked?`<aside class="c-link-prompt"><span>شارك ختماتك العامة بعد ربط حسابك</span>${btn('linkKhatma','ربط الحساب')}</aside>`:''}
       <div class="c-feed-list">${posts.length ? posts.map(card).join('') : '<div class="c-empty"><strong>لا توجد منشورات هنا بعد</strong><p>يمكنك بدء الحوار بمنشور جديد.</p></div>'}</div>${cursor ? btn('moreFeed','تحميل المزيد') : ''}`, 'feed');
@@ -326,9 +328,22 @@
       if(oldScroll>0)root.scrollTop=oldScroll+Math.max(0,root.scrollHeight-oldHeight);
     }catch(_){}finally{newPostRefreshBusy=false;}
   }
+  let manualRefreshBusy=false;
+  async function pullToRefreshFeed(){
+    if(manualRefreshBusy||!me||!navigator.onLine||screen!=='feed'||['saved','profile'].includes(mode))return;
+    manualRefreshBusy=true;
+    const indicator=document.createElement('div');indicator.className='c-refresh-indicator';indicator.setAttribute('role','status');indicator.setAttribute('aria-label',tx('جارٍ تحديث المنشورات'));indicator.innerHTML='<span></span>';root.prepend(indicator);
+    try{
+      const knownIds=posts.map(p=>p.id),since=posts.length?Math.max(...posts.map(p=>Number(p.createdAt)||0)):0;
+      const fresh=await api('newPosts',{since,knownIds,mode,category,hiddenCategories:[...hiddenCategories]});
+      if(fresh.length&&screen==='feed'){
+        const seen=new Set(posts.map(p=>p.id));posts=[...fresh.filter(p=>!seen.has(p.id)),...posts];storeFeedCache(posts);renderFeed();root.scrollTop=0;
+      }
+    }catch(_){}finally{indicator.remove();manualRefreshBusy=false;}
+  }
   setInterval(()=>void refreshNewPosts(),18000);
   function profileForm(p = {}) {
-    show(`<h2>ملف المجتمع</h2><p class="c-muted">اختر اسمًا يظهر للآخرين.</p><form id="c-profile-form"><label>الاسم</label><input name="name" maxlength="60" required value="${esc(p.name)}"><label>اسم المستخدم</label><input name="username" dir="ltr" pattern="[a-zA-Z0-9_]{3,24}" required value="${esc(p.username)}"><label>نبذة قصيرة</label><input name="bio" maxlength="200" value="${esc(p.bio)}"><button class="c-primary">حفظ الملف</button></form>${p.uid ? '<label>صورة الحساب</label><input type="file" id="c-avatar-upload" accept="image/jpeg,image/png,image/webp">' : ''}`, 'profileForm');
+    show(`<section class="c-profile-edit"><h2>تعديل الملف الشخصي</h2><p class="c-muted">حدّث صورتك ومعلومات حسابك.</p>${p.uid?avatarPicker(p):''}<form id="c-profile-form"><label>الاسم</label><input name="name" maxlength="60" required value="${esc(p.name)}"><label>اسم المستخدم</label><input name="username" dir="ltr" pattern="[a-zA-Z0-9_]{3,24}" required value="${esc(p.username)}"><label>نبذة قصيرة</label><input name="bio" maxlength="200" value="${esc(p.bio)}"><button class="c-primary">حفظ الملف</button></form></section>`, 'profileForm');
   }
   async function open() {
     window.AppBridge.openOverlay('#community-overlay');
@@ -423,9 +438,9 @@
   async function profile(uid) {
     loading('profile'); const p=await api('profile',{uid});
     if(!p) throw new Error('الحساب غير موجود');
-    profileUid=uid; const own=uid===me.uid;
-    show(`<section class="c-profile-hero"><div class="c-profile-cover"></div><div class="c-profile-info">${avatar(p)}<h2>${esc(p.name)}</h2><span dir="ltr">@${esc(p.username)}</span><p>${esc(p.bio||'لم تُضف نبذة بعد.')}</p>
-      <div class="c-profile-actions">${own?btn('editProfile','تعديل الملف')+btn('changeAvatar','تغيير الصورة')+btn('myActivity','نشاطي'):btn('follow',p.isFollowing?'إلغاء المتابعة':'متابعة',uid)+btn('block','حظر',uid)}</div><small>انضم في ${date(p.createdAt)}</small></div></section>
+    profileUid=uid; activeProfile=p; const own=uid===me.uid;
+    show(`<section class="c-profile-hero"><div class="c-profile-cover"></div><div class="c-profile-info">${own?avatarPicker(p):avatar(p)}<h2>${esc(p.name)}</h2><span dir="ltr">@${esc(p.username)}</span><p>${esc(p.bio||'لم تُضف نبذة بعد.')}</p>
+      <div class="c-profile-actions">${own?btn('editProfile','تعديل الملف')+btn('myActivity','نشاطي'):btn('follow',tx(p.isFollowing?'متابع':'متابعة'),uid,`c-profile-follow${p.isFollowing?' following':''}`)+btn('block','حظر',uid,'c-profile-block')}</div><small>انضم في ${date(p.createdAt)}</small></div></section>
       <div class="c-profile-stats"><span><b>${p.posts||0}</b> منشور</span>${own?`<button data-c-action="followers" data-id="${esc(uid)}">${p.followers||0} متابع · ${p.following||0} يتابع</button>`:''}</div>
       <div class="c-section-title"><h3>المنشورات</h3>${btn('profilePosts','عرض الكل',uid)}</div>`, 'profile');
     const [r,pin]=await Promise.all([api('feed',{mode:'profile',uid}),api('pinnedKhatma',{uid}).catch(()=>null)]);
@@ -561,8 +576,14 @@
     if (a==='toggleReplies') {if(expandedReplyThreads.has(id))expandedReplyThreads.delete(id);else expandedReplyThreads.add(id);return details(activePost.id);}
     if (a==='commentLike') {const comment=root._comments?.find(c=>c.id===id);if(!comment)return;const result=await api('commentLike',{id,enabled:!comment.liked});comment.liked=result.liked;comment.likes=result.likes;return details(activePost.id);}
     const p = posts.find(x=>x.id===id) || (activePost?.id===id?activePost:null);
-    if (a==='save' && p) { p.saved=!p.saved; const enabled=p.saved; await api('bookmark',{id,enabled}); return renderFeed(); }
-    if (a==='follow' || a==='block' || a==='unblock') { const pr=await api('profile',{uid:id}); await api(a==='unblock'?'block':a,{id,enabled:a==='block'?true:a==='unblock'?false:!pr.isFollowing}); return a==='block'?feed():profile(id); }
+    if (a==='save' && p) return;
+    if (a==='follow') {
+      const buttons=[...overlay.querySelectorAll(`[data-c-action="follow"][data-id="${CSS.escape(id)}"]`)],was=buttons.length?buttons[0].getAttribute('aria-pressed')==='true':activeProfile?.uid===id&&!!activeProfile.isFollowing,enabled=!was;
+      buttons.forEach(button=>{button.setAttribute('aria-pressed',String(enabled));button.classList.toggle('following',enabled);button.textContent=tx(enabled?'متابع':'متابعة');});
+      if(activeProfile?.uid===id)activeProfile.isFollowing=enabled;
+      try{await api('follow',{id,enabled});}catch(err){buttons.forEach(button=>{button.setAttribute('aria-pressed',String(was));button.classList.toggle('following',was);button.textContent=tx(was?'متابع':'متابعة');});if(activeProfile?.uid===id)activeProfile.isFollowing=was;throw err;}return;
+    }
+    if (a==='block' || a==='unblock') { await api(a==='unblock'?'block':a,{id,enabled:a==='block'}); return a==='block'?feed():profile(id); }
     if (a==='blocked') { const list=await api('blocked'); show(`<h2>الحسابات المحظورة</h2>${list.map(p=>`<article class="c-card">${esc(p.name)} ${btn('unblock','إلغاء الحظر',p.uid)}</article>`).join('') || '<p>لا توجد حسابات محظورة.</p>'}`, 'blocked'); return; }
     if (a==='manageBlocks') return handle('blocked','');
     if (a==='more' && p) { activePost=p;openPostSheet(p,'post');return; }
@@ -581,22 +602,23 @@
   }
   overlay.addEventListener('click', async e => {
     const photo=e.target.closest('.c-avatar[data-avatar-uid]');
-    if(photo&&!photo.closest('.c-notify-item')){
+    if(photo&&!photo.closest('.c-notify-item')&&!e.target.closest('[data-c-action="changeAvatar"]')){
       if(busy)return;e.preventDefault();e.stopPropagation();busy=true;
       try{await handle('profile',photo.dataset.avatarUid);}catch(err){error(err);}finally{busy=false;}
       return;
     }
     const b=e.target.closest('[data-c-action]'); if(!b || busy) return;
-    if(b.dataset.cAction==='like'){
+    if(['like','save'].includes(b.dataset.cAction)){
+      const action=b.dataset.cAction,key=action==='like'?'liked':'saved';
       const postId=b.dataset.id,p=posts.find(x=>x.id===postId)||activePost;
       if(!p)return;
-      const previousLiked=!!p.liked,previousLikes=Number(p.likes)||0;
-      p.liked=!previousLiked;p.likes=Math.max(0,previousLikes+(p.liked?1:-1));
-      b.classList.toggle('selected',p.liked);b.setAttribute('aria-pressed',String(p.liked));
-      const label=b.querySelector('span');if(label)label.textContent=`${words()[0]} · ${p.likes}`;
+      const previous=!!p[key],previousLikes=Number(p.likes)||0;
+      p[key]=!previous;if(action==='like')p.likes=Math.max(0,previousLikes+(p.liked?1:-1));
+      b.classList.toggle('selected',p[key]);b.setAttribute('aria-pressed',String(p[key]));
+      const label=b.querySelector('span');if(action==='like'&&label)label.textContent=`${words()[0]} · ${p.likes}`;
       b.disabled=true;
-      try{await api('like',{id:postId,enabled:p.liked});}
-      catch(err){p.liked=previousLiked;p.likes=previousLikes;b.classList.toggle('selected',p.liked);b.setAttribute('aria-pressed',String(p.liked));if(label)label.textContent=`${words()[0]} · ${p.likes}`;error(err);}
+      try{await api(action==='like'?'like':'bookmark',{id:postId,enabled:p[key]});}
+      catch(err){p[key]=previous;if(action==='like')p.likes=previousLikes;b.classList.toggle('selected',p[key]);b.setAttribute('aria-pressed',String(p[key]));if(action==='like'&&label)label.textContent=`${words()[0]} · ${p.likes}`;error(err);}
       finally{b.disabled=false;}
       return;
     }
@@ -659,7 +681,7 @@
   });
   let startY = null;
   root.addEventListener('touchstart', e => { startY = root.scrollTop===0 ? e.touches[0].clientY : null; }, {passive:true});
-  root.addEventListener('touchend', e => { if(screen==='feed' && startY!==null && e.changedTouches[0].clientY-startY>90 && !busy) feed(); startY=null; }, {passive:true});
+  root.addEventListener('touchend', e => { if(screen==='feed' && startY!==null && e.changedTouches[0].clientY-startY>64 && !busy) pullToRefreshFeed(); startY=null; }, {passive:true});
   window.openIslamicCommunity = open;
   if (pendingPost && /^[A-Za-z0-9_-]{1,128}$/.test(pendingPost)) window.addEventListener('load', () => setTimeout(open, 2500));
   const push = window.Capacitor?.Plugins?.PushNotifications;
