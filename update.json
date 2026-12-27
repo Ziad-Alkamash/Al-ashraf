@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "5.5.72",
-  "versionCode": 104,
+  "versionName": "5.5.73",
+  "versionCode": 105,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.72",
+  "tagName": "v5.5.73",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "faa1b98d350e323aebf5fbebef213622992a703726c8c947c4baccfafcaab93a",
+  "sha256": "a1387e4789947d690f774295408f1249eb3275fb806eb9e751014a6c9cccb996",
   "releaseNotes": [
-    "إصلاح عرض صور الحسابات في المنشورات."
+    "تحسين انتقال شاشة البداية وإصلاح عرض صور الحسابات في المجتمع."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "إصلاح عرض صور الحسابات في المنشورات."
+      "تحسين انتقال شاشة البداية وإصلاح عرض صور الحسابات في المجتمع."
     ],
     "en": [
-      "Fixed profile photos on community posts."
+      "Improved startup transitions and community profile photos."
     ],
     "fa": [
-      "رفع مشکل نمایش تصویر حساب در پست‌ها."
+      "بهبود شروع برنامه و تصاویر حساب‌ها."
     ],
     "fr": [
-      "Correction des photos de profil dans les publications."
+      "Amélioration du démarrage et des photos de profil."
     ],
     "tr": [
-      "Gönderilerde profil fotoğrafları düzeltildi."
+      "Açılış geçişi ve profil fotoğrafları iyileştirildi."
     ],
     "ur": [
-      "پوسٹس میں پروفائل تصویر کی نمائش درست کی گئی۔"
+      "ابتدائی اسکرین اور پروفائل تصاویر میں بہتری۔"
     ],
     "id": [
-      "Perbaikan foto profil pada postingan."
+      "Peningkatan layar awal dan foto profil."
     ],
     "ru": [
-      "Исправлено отображение фото профиля в публикациях."
+      "Улучшен запуск и отображение фото профиля."
     ],
     "es": [
-      "Se corrigieron las fotos de perfil en las publicaciones."
+      "Mejoras en el inicio y las fotos de perfil."
     ]
   }
 }
