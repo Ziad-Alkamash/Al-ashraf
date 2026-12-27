@@ -45,6 +45,11 @@ body.theme-night #community-overlay { --c-bg:var(--paper,#121212); --c-ink:var(-
 #community-overlay .c-verify-email { display:block; margin:10px 0 16px; padding:12px; border:1px solid var(--c-line); border-radius:13px; background:var(--c-soft); color:var(--c-ink); overflow-wrap:anywhere; text-align:center; }
 #community-overlay .c-verify p bdi { overflow-wrap:anywhere; }
 #community-overlay .c-auth form { margin:20px 0 12px; display:grid; gap:8px; }
+#community-overlay .c-password-field { position:relative; }
+#community-overlay .c-password-field input { padding-inline-end:48px; }
+#community-overlay .c-password-field button { position:absolute; inset-inline-end:5px; top:50%; display:grid; place-items:center; width:38px; height:38px; padding:0; transform:translateY(-50%); border:0; border-radius:50%; color:var(--c-muted); background:transparent; }
+#community-overlay .c-password-field button:active { color:var(--c-accent); background:var(--c-soft); }
+#community-overlay .c-password-field .c-icon { width:20px; height:20px; }
 #community-overlay .c-auth .c-primary { min-height:44px; margin-top:8px; }
 #community-overlay .c-brand-mark { width:48px; height:48px; display:grid; place-items:center; font-size:32px; border-radius:16px; color:var(--c-accent); background:linear-gradient(140deg,var(--c-soft),var(--c-bg)); border:1px solid var(--c-line); }
 #community-overlay .c-khatma-card { display:grid; gap:5px; padding:14px; margin:10px 0; border:1px solid var(--c-line); border-radius:16px; background:linear-gradient(120deg,var(--c-soft),var(--c-bg)); }

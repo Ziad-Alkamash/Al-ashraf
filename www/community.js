@@ -33,6 +33,13 @@
     ur:{'تواصل وشارك الفوائد والختمات.':'فائدہ مند باتیں اور ختمے شیئر کریں۔','اللغة':'زبان','لغة المجتمع':'کمیونٹی کی زبان','اتبع لغة التطبيق أو اختر لغة مستقلة لهذا القسم.':'ایپ کی زبان اپنائیں یا اس حصے کے لیے الگ زبان منتخب کریں۔','لغة التطبيق تلقائيًا':'ایپ کی زبان','الحساب':'اکاؤنٹ','الملف الشخصي':'پروفائل','إنشاء منشور':'پوسٹ بنائیں','إنشاء حساب':'اکاؤنٹ بنائیں','تسجيل الدخول':'سائن اِن','البريد الإلكتروني':'ای میل','كلمة المرور':'پاس ورڈ','جارٍ تحميل المنشورات…':'پوسٹس لوڈ ہو رہی ہیں…','لا توجد منشورات هنا بعد':'ابھی کوئی پوسٹ نہیں','يمكنك بدء الحوار بمنشور جديد.':'نئی پوسٹ سے گفتگو شروع کریں۔','اكتب تعليقًا…':'تبصرہ لکھیں…','نشر التعليق':'تبصرہ پوسٹ کریں','رد':'جواب','عرض الردود':'جوابات دکھائیں','إخفاء الردود':'جوابات چھپائیں','تحميل المزيد':'مزید لوڈ کریں','البحث عن حساب':'اکاؤنٹ تلاش کریں','اسم المستخدم':'صارف نام','إلغاء':'منسوخ','حذف':'حذف','تعديل':'ترمیم'}
   };
   for(const [lang,phrases] of Object.entries(sharedCommunityPhrases))Object.assign(communityCopy[lang]||= {},phrases);
+  const passwordLabels={
+    en:{'إظهار كلمة المرور':'Show password','إخفاء كلمة المرور':'Hide password'},fr:{'إظهار كلمة المرور':'Afficher le mot de passe','إخفاء كلمة المرور':'Masquer le mot de passe'},
+    tr:{'إظهار كلمة المرور':'Parolayı göster','إخفاء كلمة المرور':'Parolayı gizle'},es:{'إظهار كلمة المرور':'Mostrar contraseña','إخفاء كلمة المرور':'Ocultar contraseña'},
+    id:{'إظهار كلمة المرور':'Tampilkan kata sandi','إخفاء كلمة المرور':'Sembunyikan kata sandi'},ru:{'إظهار كلمة المرور':'Показать пароль','إخفاء كلمة المرور':'Скрыть пароль'},
+    fa:{'إظهار كلمة المرور':'نمایش گذرواژه','إخفاء كلمة المرور':'پنهان‌کردن گذرواژه'},ur:{'إظهار كلمة المرور':'پاس ورڈ دکھائیں','إخفاء كلمة المرور':'پاس ورڈ چھپائیں'}
+  };
+  for(const [lang,phrases] of Object.entries(passwordLabels))Object.assign(communityCopy[lang]||= {},phrases);
   function tx(text){const lang=communityLanguage();return lang==='ar'?text:(communityCopy[lang]?.[text]||text);}
   function applyCommunityLocale(scope=root){
     const lang=communityLanguage();
@@ -90,6 +97,8 @@
     close:'M5 5l14 14M19 5 5 19',
     settings:'M4 6h16M4 12h16M4 18h16',
     search:'M10.5 3.5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5',
+    eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+    eyeOff:'M3 3l18 18M10.6 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a14 14 0 0 1-3.1 3.8M6.2 6.3C3.5 8.1 2 12 2 12s3.5 7 10 7c1.5 0 2.8-.4 4-1',
     back:'M4 12h15m-6-6 6 6-6 6'
   };
   const icon = (key, filled=false) => '<svg class="c-icon" viewBox="0 0 24 24" width="22" height="22" fill="'+(filled?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(paths[key]||'')+'"/></svg>';
@@ -147,7 +156,7 @@
   }
   function authForm(register) {
     show(`<section class="c-auth"><div class="c-brand-mark">✳</div><h2>${register?'إنشاء حساب':'تسجيل الدخول'}</h2><p>${register?'انضم إلى مجتمع الأشرف وشارك القراءة والختمات.':'مرحبًا بعودتك إلى مجتمع الأشرف.'}</p>
-      <form id="c-login-form"><input type="hidden" name="register" value="${register?'yes':'no'}"><label>البريد الإلكتروني</label><input name="email" type="email" required autocomplete="email"><label>كلمة المرور</label><input name="password" type="password" ${register?'minlength="8"':''} required autocomplete="${register?'new-password':'current-password'}"><button class="c-primary" type="submit">${register?'إنشاء الحساب':'تسجيل الدخول'}</button></form>
+      <form id="c-login-form"><input type="hidden" name="register" value="${register?'yes':'no'}"><label>البريد الإلكتروني</label><input name="email" type="email" required autocomplete="email"><label>كلمة المرور</label><div class="c-password-field"><input id="c-login-password" name="password" type="password" ${register?'minlength="8"':''} required autocomplete="${register?'new-password':'current-password'}"><button type="button" data-c-action="togglePassword" data-id="c-login-password" aria-label="إظهار كلمة المرور">${icon('eye')}</button></div><button class="c-primary" type="submit">${register?'إنشاء الحساب':'تسجيل الدخول'}</button></form>
       <button type="button" class="c-google-auth" data-c-action="googleSignIn"><span aria-hidden="true">G</span>المتابعة باستخدام Google</button>${btn(register?'signIn':'signUp',register?'لديك حساب؟ سجّل الدخول':'ليس لديك حساب؟ أنشئ حسابًا')}</section>`,register?'signup':'login');
   }
   function verificationPage(){const email=esc(window.CommunityFirebase.currentEmail?.()||'البريد الذي سجلت به');show(`<section class="c-auth c-verify"><div class="c-brand-mark">✉</div><h2>تحقق من بريدك الإلكتروني</h2><p>افتح رابط تحقق واحد من الرسائل التي وصلتك، ثم ارجع للتطبيق. مش محتاج تفتح كل الرسائل.</p><strong class="c-verify-email" dir="ltr">${email}</strong><p>لو فتحت الرابط ولسه التطبيق ما حدّثش الحالة، اضغط الزر بالأسفل. في Gmail راجع الوارد وSpam والعروض الترويجية.</p>${btn('checkVerification','تحديث حالة التحقق','','c-primary')}${btn('resendVerification','إعادة إرسال رسالة التحقق')}${btn('googleSignIn','المتابعة باستخدام Google')}${btn('logout','تسجيل الخروج')}</section>`,'verifyEmail');}
@@ -403,6 +412,7 @@
     if (a==='back') { if(!window.CommunityBack()) window.AppBridge.closeOverlay('#community-overlay'); return; }
     if (a==='close') { generation++; window.AppBridge.closeOverlay('#community-overlay'); return; }
     if (a==='closeSheet') return;
+    if (a==='togglePassword') {const field=root.querySelector('#'+id);if(!field)return;const visible=field.type==='password';field.type=visible?'text':'password';const button=overlay.querySelector(`[data-c-action="togglePassword"][data-id="${id}"]`);if(button){button.setAttribute('aria-label',tx(visible?'إخفاء كلمة المرور':'إظهار كلمة المرور'));button.setAttribute('aria-pressed',String(visible));button.innerHTML=icon(visible?'eyeOff':'eye');}return;}
     if (a==='signIn' || a==='signUp') return authForm(a==='signUp');
     if(a==='googleSignIn'){try{await window.CommunityFirebase.signInGoogle();return open();}catch(e){if(e.code==='auth/credential-already-in-use'||e.code==='auth/account-exists-with-different-credential')throw new Error('حساب Google ده مربوط بحساب مجتمع آخر. سجّل الدخول بالحساب المرتبط أو استخدم Google المطابق للبريد الحالي.');if(e.code==='auth/popup-closed-by-user')return;throw e;}}
     if(a==='checkVerification'){if(!(await syncVerification())) notice('ما زال البريد غير مؤكد. افتح رابط تحقق واحد من رسائلك ثم أعد المحاولة.');return;}
