@@ -6,7 +6,7 @@
   const modes = { recommended:'لك', following:'أتابعهم' };
   const tagOptions=['تدبر','حديث','سؤال','ختمة','ذكر','فائدة','تذكير'];
   const hiddenPrefKey=uid=>'ashraf:community-hidden:'+uid, draftKey=uid=>'ashraf:community-draft:'+uid;
-  const expandedPosts=new Set(), expandedSharedPosts=new Set(), expandedReplyThreads=new Set(); let hiddenCategories=new Set(), quietReading=false;
+  const expandedPosts=new Set(), expandedSharedPosts=new Set(), expandedReplyThreads=new Set(); let hiddenCategories=new Set();
   function loadCommunityPrefs(){try{hiddenCategories=new Set(JSON.parse(localStorage.getItem(hiddenPrefKey(me.uid))||'[]'));}catch(_){hiddenCategories=new Set();}}
   const communityLangKey='ashraf:community-language';
   const languageNames={ar:'العربية',fa:'فارسی',en:'English',fr:'Français',tr:'Türkçe',ur:'اردو',id:'Bahasa Indonesia',ru:'Русский',es:'Español'};
@@ -91,11 +91,11 @@
   function markPostDeleted(uid,id){try{const ids=deletedPostIds(uid);ids.add(id);while(ids.size>500)ids.delete(ids.values().next().value);localStorage.setItem(deletedPostsKey(uid),JSON.stringify([...ids]));}catch(_){}}
   function readFeedCache(uid,feedMode=mode,feedCategory=category,owner=profileUid){try{const rows=JSON.parse(localStorage.getItem(feedCacheKey(uid,feedMode,feedCategory,owner))||'[]');const deleted=deletedPostIds(uid);return Array.isArray(rows)?rows.filter(p=>!deleted.has(p.id)):[];}catch(_){return[];}}
   function storeFeedCache(items){try{const deleted=deletedPostIds(me.uid),key=feedCacheKey(me.uid,mode,category,profileUid),merged=new Map(readFeedCache(me.uid,mode,category,profileUid).map(p=>[p.id,p]));for(const p of items)if(!deleted.has(p.id))merged.set(p.id,safeCachedPost(p));const rows=[...merged.values()].filter(p=>!deleted.has(p.id)).sort((a,b)=>Number(b.createdAt)-Number(a.createdAt)).slice(0,48);localStorage.setItem(key,JSON.stringify(rows));}catch(_){}}
-  const feedModeCache=new Map(),feedPrefetchBusy=new Set();
+  const feedModeCache=new Map(),feedPrefetchBusy=new Set(),feedPrefetchQueued=new Set(),feedRequestBusy=new Set();
   function cachedModeFeed(feedMode){const cached=feedModeCache.get(feedMode);if(cached)return cached;const rows=readFeedCache(me.uid,feedMode,'','').slice(0,12),snapshot={posts:rows,cursor:readFeedCache(me.uid,feedMode,'','').length>12?'offline-more':null,at:0};if(rows.length)feedModeCache.set(feedMode,snapshot);return snapshot;}
   function storeModeFeed(feedMode,items,nextCursor){const safe=items.map(safeCachedPost);feedModeCache.set(feedMode,{posts:safe,cursor:nextCursor,at:Date.now()});try{const key=feedCacheKey(me.uid,feedMode,'',''),merged=new Map(readFeedCache(me.uid,feedMode,'','').map(p=>[p.id,p]));for(const p of safe)merged.set(p.id,p);localStorage.setItem(key,JSON.stringify([...merged.values()].sort((a,b)=>Number(b.createdAt)-Number(a.createdAt)).slice(0,48)));}catch(_){}}
   function clearCachedReshare(uid,originalId){for(const feedMode of ['recommended','following']){const cached=readFeedCache(uid,feedMode,'','').map(p=>p.id===originalId?{...p,resharedByMe:false,shares:Math.max(0,(Number(p.shares)||0)-1)}:p);try{localStorage.setItem(feedCacheKey(uid,feedMode,'',''),JSON.stringify(cached));}catch(_){}const snapshot=feedModeCache.get(feedMode);if(snapshot)snapshot.posts=snapshot.posts.map(p=>p.id===originalId?{...p,resharedByMe:false,shares:Math.max(0,(Number(p.shares)||0)-1)}:p);}}
-  async function preloadFeedMode(feedMode){if(!me||!navigator.onLine||feedPrefetchBusy.has(feedMode)||['saved','profile'].includes(feedMode))return;feedPrefetchBusy.add(feedMode);try{const result=await api('feed',{mode:feedMode,category:'',cursor:null,uid:me.uid,sortPreference:'balanced',hiddenCategories:[...hiddenCategories]});if(me&&screen==='feed')storeModeFeed(feedMode,result.posts,result.cursor);}catch(_){}finally{feedPrefetchBusy.delete(feedMode);}}
+  function preloadFeedMode(feedMode){const cached=feedModeCache.get(feedMode);if(!me||!navigator.onLine||feedRequestBusy.has(feedMode)||feedPrefetchBusy.has(feedMode)||feedPrefetchQueued.has(feedMode)||['saved','profile'].includes(feedMode)||(cached?.posts?.length&&Date.now()-cached.at<45000))return;feedPrefetchQueued.add(feedMode);const run=async()=>{feedPrefetchQueued.delete(feedMode);if(!me||!navigator.onLine||document.hidden||!overlay.classList.contains('open')||screen!=='feed'||feedRequestBusy.has(feedMode)||feedPrefetchBusy.has(feedMode))return;feedPrefetchBusy.add(feedMode);try{const result=await api('feed',{mode:feedMode,category:'',cursor:null,uid:me.uid,sortPreference:'balanced',hiddenCategories:[...hiddenCategories]});if(me&&screen==='feed')storeModeFeed(feedMode,result.posts,result.cursor);}catch(_){}finally{feedPrefetchBusy.delete(feedMode);}};if('requestIdleCallback'in window)window.requestIdleCallback(run,{timeout:3500});else setTimeout(run,1000);}
   const actionWords={
     ar:['إعجاب','تعليق','إعادة النشر','حفظ'],en:['Like','Comment','Repost','Save'],
     fa:['پسند','نظر','بازنشر','ذخیره'],fr:['J’aime','Commenter','Republier','Enregistrer'],
@@ -227,7 +227,7 @@
     if(screen==='feed' && page!=='feed') feedScroll=root.scrollTop;
     const pageChanged=screen!==page;
     root.classList.remove('c-page-enter');
-    screen = page; root.innerHTML = html; root.scrollTop = 0; overlay.classList.toggle('quiet-reading',quietReading);applyCommunityLocale(overlay);
+    screen = page; root.innerHTML = html; root.scrollTop = 0;applyCommunityLocale(overlay);
     if(pageChanged){requestAnimationFrame(()=>root.classList.add('c-page-enter'));}
     overlay.querySelectorAll('.community-nav button').forEach(el=>{
       const key=el.dataset.cAction;
@@ -332,7 +332,7 @@
     const tabs = ['saved','profile'].includes(mode) ? '' : `<nav class="c-feed-tabs" aria-label="خلاصات المجتمع" role="tablist">${Object.keys(modes).map(k=>`<button type="button" class="c-feed-tab${k===mode?' active':''}" data-c-action="mode" data-id="${k}" role="tab" aria-selected="${k===mode}">${feedLabels[k]}</button>`).join('')}<span class="c-feed-tab-indicator ${mode==='following'?'following':''}" aria-hidden="true"></span></nav>`;
     const motion=nextFeedMotion;nextFeedMotion='';
     show(`<div class="c-feed-panel${motion?` c-feed-panel-enter ${motion}`:''}">${offlineMode?'<aside class="c-offline-banner"><span>◌</span> أنت غير متصل. هذه منشورات محفوظة من زيارتك السابقة.</aside>':`<section class="c-compose-row">${me?avatar(me):''}<div class="c-compose-text">${btn('compose','شارك ما تود قوله…','', 'c-compose-link')}</div>${btn('compose',icon('compose'),'','c-compose-add')}</section>`}
-      ${tabs}${!['saved','profile'].includes(mode)?`<div class="c-feed-toolbar"><button type="button" class="c-quiet-toggle${quietReading?' active':''}" data-c-action="toggleQuiet" aria-pressed="${quietReading}">${icon('quiet')}<span>${tx(quietReading?'إنهاء القراءة الهادئة':'قراءة هادئة')}</span></button></div>`:''}
+      ${tabs}
       ${me&&!offlineMode&&!khatmaLinked?`<aside class="c-link-prompt"><span>شارك ختماتك العامة بعد ربط حسابك</span>${btn('linkKhatma','ربط الحساب')}</aside>`:''}
       <div class="c-feed-list">${posts.length ? posts.map(card).join('') : '<div class="c-empty"><strong>لا توجد منشورات هنا بعد</strong><p>يمكنك بدء الحوار بمنشور جديد.</p></div>'}</div>${cursor ? btn('moreFeed','تحميل المزيد') : ''}</div>`, 'feed');
     if(motion)requestAnimationFrame(()=>root.querySelector('.c-feed-panel-enter')?.classList.add('settled'));
@@ -363,30 +363,16 @@
   async function feed(reset = true, quiet = false) {
     const g = ++generation;
     if(offlineMode&&!navigator.onLine){const cached=readFeedCache(me.uid);if(reset){posts=cached.slice(0,12);}else{const seen=new Set(posts.map(p=>p.id));posts.push(...cached.filter(p=>!seen.has(p.id)).slice(0,12));}const seen=new Set(posts.map(p=>p.id));cursor=cached.some(p=>!seen.has(p.id))?'offline-more':null;renderFeed();return;}
+    const requestMode=mode;feedRequestBusy.add(requestMode);
     let refreshIndicator=null;
     if (reset && !quiet) { offlineMode=false; cursor = null; posts = []; renderFeed(); root.insertAdjacentHTML('beforeend',`<div class="c-feed-status" role="status"><span class="c-feed-spinner" aria-hidden="true"></span><span>${tx('جارٍ تحميل المنشورات…')}</span></div>`); }
     else if(reset&&quiet){offlineMode=false;cursor=null;}
     try {
       const result = await api('feed',{ mode, category, cursor, uid:profileUid || me.uid, sortPreference:'balanced', hiddenCategories:[...hiddenCategories] });
       if (g !== generation) return;
-      offlineMode=false;if(reset)posts=result.posts;else posts.push(...result.posts); cursor = result.cursor;storeFeedCache(posts);if(['recommended','following'].includes(mode))storeModeFeed(mode,posts,cursor);renderFeed();if(['recommended','following'].includes(mode))void preloadFeedMode(mode==='recommended'?'following':'recommended');
+      offlineMode=false;if(reset)posts=result.posts;else posts.push(...result.posts); cursor = result.cursor;storeFeedCache(posts);if(['recommended','following'].includes(mode))storeModeFeed(mode,posts,cursor);renderFeed();
     } catch (e) { if (g === generation) { const cached=readFeedCache(me.uid);if(cached.length&&(!navigator.onLine||/تعذّر الاتصال|offline|unavailable/i.test(e.message))){offlineMode=true;if(reset&&!quiet)posts=cached.slice(0,12);else if(!reset){const seen=new Set(posts.map(p=>p.id));posts.push(...cached.filter(p=>!seen.has(p.id)).slice(0,12));}const seen=new Set(posts.map(p=>p.id));cursor=cached.some(p=>!seen.has(p.id))?'offline-more':null;renderFeed();return;}if(reset&&!quiet)renderFeed();if(quiet)notice('تعذّر تحديث هذا الفلتر، ما زالت المنشورات السابقة ظاهرة.');else root.insertAdjacentHTML('beforeend',`<div class="c-state"><p>${esc(e.message)}</p>${btn('retryFeed','إعادة تحميل المنشورات','','c-primary')}</div>`); } }
-    finally {refreshIndicator?.remove();}
-  }
-  let newPostRefreshBusy=false;
-  async function refreshNewPosts(){
-    if(newPostRefreshBusy||!me||offlineMode||!navigator.onLine||document.hidden||!overlay.classList.contains('open')||screen!=='feed'||['saved','profile'].includes(mode)||!posts.length)return;
-    newPostRefreshBusy=true;
-    try{
-      const knownIds=posts.map(p=>p.id),since=Math.max(...posts.map(p=>Number(p.createdAt)||0));
-      const fresh=await api('newPosts',{since,knownIds,mode,category,hiddenCategories:[...hiddenCategories]});
-      if(!fresh.length||screen!=='feed')return;
-      const seen=new Set(posts.map(p=>p.id)),incoming=fresh.filter(p=>!seen.has(p.id));
-      if(!incoming.length)return;
-      const oldScroll=root.scrollTop,oldHeight=root.scrollHeight;
-      posts=[...incoming,...posts]; storeFeedCache(posts);if(['recommended','following'].includes(mode))storeModeFeed(mode,posts,cursor);renderFeed();
-      if(oldScroll>0)root.scrollTop=oldScroll+Math.max(0,root.scrollHeight-oldHeight);
-    }catch(_){}finally{newPostRefreshBusy=false;}
+    finally {refreshIndicator?.remove();feedRequestBusy.delete(requestMode);}
   }
   let manualRefreshBusy=false;
   async function pullToRefreshFeed(){
@@ -401,7 +387,6 @@
       }
     }catch(_){}finally{indicator.remove();manualRefreshBusy=false;}
   }
-  setInterval(()=>void refreshNewPosts(),18000);
   function profileForm(p = {}) {
     show(`<section class="c-profile-edit"><h2>تعديل الملف الشخصي</h2><p class="c-muted">حدّث صورتك ومعلومات حسابك.</p>${p.uid?avatarPicker(p):''}<form id="c-profile-form"><label>الاسم</label><input name="name" maxlength="60" required value="${esc(p.name)}"><label>اسم المستخدم</label><input name="username" dir="ltr" pattern="[a-zA-Z0-9_]{3,24}" required value="${esc(p.username)}"><label>نبذة قصيرة</label><input name="bio" maxlength="200" value="${esc(p.bio)}"><button class="c-primary">حفظ الملف</button></form></section>`, 'profileForm');
   }
@@ -578,15 +563,15 @@
     if (a==='recoverSession') { await window.CommunityFirebase.signOut(); me=null; return loginForm(); }
     if (!me) return open();
     if (a==='home' || a==='saved' || a==='mode' || a==='profilePosts') {
+      const previousMode=mode;
       mode = a==='saved'?'saved':a==='mode'?id:a==='profilePosts'?'profile':'recommended';
       if (a==='profilePosts') profileUid=id; else profileUid=''; category='';
-      if(a==='mode'){nextFeedMotion=mode==='following'?'from-left':'from-right';const cached=cachedModeFeed(mode);if(cached.posts.length){posts=cached.posts.slice();cursor=cached.cursor;offlineMode=!navigator.onLine;renderFeed();}else{cursor=null;}void feed(true,true);void preloadFeedMode(mode==='recommended'?'following':'recommended');return;}
+      if(a==='mode'){if(previousMode===mode)return;nextFeedMotion=previousMode==='following'?'from-right':'from-left';const cached=cachedModeFeed(mode),hasCache=!!cached.posts.length;if(hasCache){posts=cached.posts.slice();cursor=cached.cursor;offlineMode=!navigator.onLine;renderFeed();}else{cursor=null;renderFeed();}const cacheFresh=hasCache&&cached.at>0&&Date.now()-cached.at<45000;if(!cacheFresh)void feed(true,true);void preloadFeedMode(mode==='recommended'?'following':'recommended');return;}
       return feed();
     }
     if (a==='moreFeed') return feed(false);
     if (a==='togglePost') { if(expandedPosts.has(id)) expandedPosts.delete(id); else expandedPosts.add(id); if(screen==='details') return details(id); if(screen==='profile') return profile(profileUid); if(screen==='activity') return activityPage(); return renderFeed(); }
     if (a==='toggleSharedPost') { if(expandedSharedPosts.has(id))expandedSharedPosts.delete(id);else expandedSharedPosts.add(id);const scroll=root.scrollTop;renderFeed();root.scrollTop=scroll;return; }
-    if (a==='toggleQuiet') { quietReading=!quietReading; renderFeed(); return; }
     if (a==='myActivity') return activityPage();
     if (a==='clearDraft') { localStorage.removeItem(draftKey(me.uid)); return compose(); }
     if (a==='openNotificationPost') { const n=notificationCache.get(id)||await api('notificationGet',{id});notificationCache.set(id,n);return openNotification(n); }
@@ -792,32 +777,39 @@
       else if(e.target.id==='c-ban-form') { await api('adminBan',{uid:f.get('uid'),enabled:e.submitter.value==='yes'}); await dashboard(); }
     } catch(err) { error(err); } finally { busy=false; }
   });
-  let touchStart=null,refreshStartY=null,swipeLocked=false;
+  let touchStart=null,refreshStartY=null,swipeLocked=false,swipeFrame=0,swipeDx=0,swipeWidth=1;
   root.addEventListener('touchstart',e=>{
     const t=e.changedTouches[0],target=e.target;
     refreshStartY=root.scrollTop===0?t.clientY:null;
     touchStart=screen==='feed'&&!['saved','profile'].includes(mode)&&!target.closest('button,input,textarea,select,audio,video,[contenteditable="true"]')?{x:t.clientX,y:t.clientY}:null;
+    swipeWidth=Math.max(1,root.clientWidth);
     swipeLocked=false;
   },{passive:true});
   root.addEventListener('touchmove',e=>{
     if(!touchStart||screen!=='feed')return;
     const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;
     if(!swipeLocked){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dx)<=Math.abs(dy)*1.12){touchStart=null;return;}swipeLocked=true;}
-    e.preventDefault();
-    const indicator=root.querySelector('.c-feed-tab-indicator');if(indicator){const ratio=Math.max(-.5,Math.min(.5,dx/Math.max(1,root.clientWidth))),progress=mode==='following'?1+ratio:ratio;indicator.style.transition='none';indicator.style.transform=`translateX(${progress*100}%)`;const preview=progress>=.5?'following':'recommended';root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===preview;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});}
-    const panel=root.querySelector('.c-feed-panel');if(panel){const width=Math.max(1,root.clientWidth),bounded=Math.max(-width*.3,Math.min(width*.3,dx));panel.classList.add('is-dragging');panel.style.transform=`translate3d(${bounded}px,0,0)`;panel.style.opacity=String(1-Math.abs(bounded)/width*.5);}
+    e.preventDefault();swipeDx=dx;
+    if(swipeFrame)return;
+    swipeFrame=requestAnimationFrame(()=>{
+      swipeFrame=0;if(!swipeLocked||screen!=='feed')return;
+      const progress=Math.max(0,Math.min(1,(mode==='following'?1:0)-swipeDx/swipeWidth));
+      const indicator=root.querySelector('.c-feed-tab-indicator');if(indicator){indicator.style.transition='none';indicator.style.transform=`translateX(${-progress*100}%)`;const preview=progress>.5?'following':'recommended';root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===preview;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});}
+      const panel=root.querySelector('.c-feed-panel');if(panel){const bounded=Math.max(-swipeWidth*.28,Math.min(swipeWidth*.28,swipeDx));panel.classList.add('is-dragging');panel.style.transform=`translate3d(${bounded}px,0,0)`;panel.style.opacity=String(1-Math.abs(bounded)/swipeWidth*.35);}
+    });
   },{passive:false});
   root.addEventListener('touchend',e=>{
     const t=e.changedTouches[0],dx=touchStart?t.clientX-touchStart.x:0,dy=touchStart?t.clientY-touchStart.y:0;
-    if(swipeLocked&&Math.abs(dx)>68&&Math.abs(dx)>Math.abs(dy)*1.25&&!busy){
-      const next=dx>0?'following':'recommended';
+    if(swipeFrame){cancelAnimationFrame(swipeFrame);swipeFrame=0;}
+    if(swipeLocked&&Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.15&&!busy){
+      const next=dx>0?'recommended':'following';
       if(next!==mode){const panel=root.querySelector('.c-feed-panel');if(panel){panel.style.transform=`translate3d(${dx>0?'+':'-'}${Math.round(root.clientWidth*.32)}px,0,0)`;panel.style.opacity='.65';}root.querySelector(`.c-feed-tab[data-id="${next}"]`)?.click();}
       else{const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');if(panel){panel.style.transform='';panel.style.opacity='';}if(indicator){indicator.style.transition='';indicator.style.transform='';}root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===mode;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});}
     }else if(!swipeLocked&&screen==='feed'&&refreshStartY!==null&&t.clientY-refreshStartY>64&&!busy)pullToRefreshFeed();
     if(swipeLocked){const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');if(panel){panel.classList.remove('is-dragging');if(!panel.classList.contains('c-feed-panel-enter')){panel.style.transform='';panel.style.opacity='';}}if(indicator){indicator.style.transition='';if(nextFeedMotion)indicator.style.transform='';}}
     touchStart=null;refreshStartY=null;swipeLocked=false;
   },{passive:true});
-  root.addEventListener('touchcancel',()=>{const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');panel?.classList.remove('is-dragging');if(panel){panel.style.transform='';panel.style.opacity='';}if(indicator){indicator.style.transition='';indicator.style.transform='';}root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===mode;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});touchStart=null;refreshStartY=null;swipeLocked=false;},{passive:true});
+  root.addEventListener('touchcancel',()=>{if(swipeFrame){cancelAnimationFrame(swipeFrame);swipeFrame=0;}const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');panel?.classList.remove('is-dragging');if(panel){panel.style.transform='';panel.style.opacity='';}if(indicator){indicator.style.transition='';indicator.style.transform='';}root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===mode;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});touchStart=null;refreshStartY=null;swipeLocked=false;},{passive:true});
   window.openIslamicCommunity = open;
   if (pendingPost && /^[A-Za-z0-9_-]{1,128}$/.test(pendingPost)) window.addEventListener('load', () => setTimeout(open, 2500));
   const push = window.Capacitor?.Plugins?.PushNotifications;

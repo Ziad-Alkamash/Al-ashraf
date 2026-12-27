@@ -1,47 +1,11 @@
 {
-  "ar": [
-    "بحث جديد عن حسابات المجتمع وعن نصوص المنشورات.",
-    "ترتيب الإشعارات المتشابهة في مجموعات واضحة.",
-    "تحسينات إضافية لسهولة التصفح والخصوصية والأداء."
-  ],
-  "en": [
-    "Search community accounts and post text from one place.",
-    "Similar notifications are grouped into clearer activity items.",
-    "Additional improvements to navigation, privacy, and performance."
-  ],
-  "fa": [
-    "جستجوی حساب‌های جامعه و متن پست‌ها از یک بخش.",
-    "اعلان‌های مشابه در گروه‌های روشن‌تر نمایش داده می‌شوند.",
-    "بهبودهای بیشتر در گشت‌وگذار، حریم خصوصی و عملکرد."
-  ],
-  "fr": [
-    "Recherche des comptes et du texte des publications au même endroit.",
-    "Les notifications similaires sont regroupées plus clairement.",
-    "Améliorations de navigation, de confidentialité et de performance."
-  ],
-  "tr": [
-    "Topluluk hesaplarını ve gönderi metinlerini tek yerden arayın.",
-    "Benzer bildirimler daha anlaşılır gruplar halinde gösterilir.",
-    "Gezinme, gizlilik ve performans iyileştirmeleri."
-  ],
-  "ur": [
-    "کمیونٹی اکاؤنٹس اور پوسٹ کے متن کو ایک جگہ تلاش کریں۔",
-    "ملتے جلتے نوٹیفکیشن واضح گروپس میں دکھائے جاتے ہیں۔",
-    "نیویگیشن، پرائیویسی اور کارکردگی میں مزید بہتری۔"
-  ],
-  "id": [
-    "Cari akun komunitas dan teks postingan dari satu tempat.",
-    "Notifikasi serupa dikelompokkan agar aktivitas lebih jelas.",
-    "Peningkatan navigasi, privasi, dan performa."
-  ],
-  "ru": [
-    "Поиск аккаунтов сообщества и текста публикаций в одном месте.",
-    "Похожие уведомления собраны в более понятные группы.",
-    "Дополнительные улучшения навигации, приватности и производительности."
-  ],
-  "es": [
-    "Busca cuentas y texto de publicaciones desde un solo lugar.",
-    "Las notificaciones similares se agrupan para ver la actividad con claridad.",
-    "Mejoras de navegación, privacidad y rendimiento."
-  ]
+  "ar": ["سحب سلس باتجاه التبويب، مع تقليل التحديثات في الخلفية."],
+  "en": ["Smoother swipes toward each tab, with fewer background refreshes."],
+  "fa": ["حرکت روان به سوی هر زبانه، همراه با کاهش تازه‌سازی‌های پس‌زمینه."],
+  "fr": ["Glissement plus fluide vers chaque onglet et moins d’actualisations en arrière-plan."],
+  "tr": ["Sekmeye doğru daha akıcı kaydırma ve daha az arka plan yenilemesi."],
+  "ur": ["ہر ٹیب کی سمت ہموار سوائپ، پس منظر کی کم اپ ڈیٹس کے ساتھ۔"],
+  "id": ["Geser ke tab lebih mulus dengan lebih sedikit penyegaran latar belakang."],
+  "ru": ["Более плавное переключение свайпом и меньше фоновых обновлений."],
+  "es": ["Deslizamiento más fluido hacia cada pestaña y menos actualizaciones en segundo plano."]
 }
