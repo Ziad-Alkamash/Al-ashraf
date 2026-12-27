@@ -180,7 +180,7 @@ service cloud.firestore {
     }
     match /communityPosts/{post} {
       allow read: if communitySigned();
-      allow create: if mine() && request.resource.data.keys().hasOnly(['uid','name','username','avatar','content','category','reference','tags','image','imagePath','sharedPost','createdAt','updatedAt','likes','comments','khatma','audience'])
+      allow create: if mine() && request.resource.data.keys().hasOnly(['uid','name','username','avatar','content','category','reference','tags','image','imagePath','sharedPost','createdAt','updatedAt','likes','comments','shares','saves','khatma','audience'])
         && (!('tags' in request.resource.data) || (request.resource.data.tags is list && request.resource.data.tags.size() <= 5))
         && request.resource.data.get('audience','public') == 'public'
         && (!('khatma' in request.resource.data) || (
@@ -197,6 +197,7 @@ service cloud.firestore {
           && exists(/databases/$(database)/documents/communityPosts/$(request.resource.data.sharedPost.id))))
         && request.resource.data.image == '' && request.resource.data.imagePath == ''
         && request.resource.data.likes == 0 && request.resource.data.comments == 0
+        && request.resource.data.get('shares',0) == 0 && request.resource.data.get('saves',0) == 0
         && request.resource.data.name == get(/databases/$(database)/documents/communityProfiles/$(request.auth.uid)).data.name;
       allow update: if (own() && changedOnly(['content','category','reference','tags','image','imagePath','updatedAt'])
         && (!('tags' in request.resource.data) || (request.resource.data.tags is list && request.resource.data.tags.size() <= 5))
@@ -208,6 +209,21 @@ service cloud.firestore {
           || (request.resource.data.likes == resource.data.likes - 1
             && exists(/databases/$(database)/documents/communityLikes/$(request.auth.uid + '_' + post))
             && !existsAfter(/databases/$(database)/documents/communityLikes/$(request.auth.uid + '_' + post)))))
+        || (communitySigned() && changedOnly(['saves']) && request.resource.data.get('saves',0) is int && request.resource.data.get('saves',0) >= 0 && (
+          (request.resource.data.get('saves',0) == resource.data.get('saves',0) + 1
+            && !exists(/databases/$(database)/documents/communityBookmarks/$(request.auth.uid + '_' + post))
+            && existsAfter(/databases/$(database)/documents/communityBookmarks/$(request.auth.uid + '_' + post)))
+          || (request.resource.data.get('saves',0) == resource.data.get('saves',0) - 1
+            && exists(/databases/$(database)/documents/communityBookmarks/$(request.auth.uid + '_' + post))
+            && !existsAfter(/databases/$(database)/documents/communityBookmarks/$(request.auth.uid + '_' + post)))))
+        || (communitySigned() && changedOnly(['shares']) && request.resource.data.get('shares',0) is int && request.resource.data.get('shares',0) >= 0 && (
+          (request.resource.data.get('shares',0) == resource.data.get('shares',0) + 1
+            && !exists(/databases/$(database)/documents/communityShareEvents/$(request.auth.uid + '_' + post))
+            && existsAfter(/databases/$(database)/documents/communityShareEvents/$(request.auth.uid + '_' + post))
+            && getAfter(/databases/$(database)/documents/communityShareEvents/$(request.auth.uid + '_' + post)).data.postId == post)
+          || (request.resource.data.get('shares',0) == resource.data.get('shares',0) - 1
+            && exists(/databases/$(database)/documents/communityShareEvents/$(request.auth.uid + '_' + post))
+            && !existsAfter(/databases/$(database)/documents/communityShareEvents/$(request.auth.uid + '_' + post)))))
         ;
       allow delete: if own() || communityAdmin();
     }
@@ -311,7 +327,9 @@ service cloud.firestore {
       allow update: if own() && changedOnly(['read']) && request.resource.data.read == true;
     }
     match /communityShareEvents/{event} {
-      allow read, update, delete: if false;
+      allow read: if own();
+      allow update: if false;
+      allow delete: if own();
       allow create: if mine()
         && event == request.auth.uid + '_' + request.resource.data.postId
         && request.resource.data.keys().hasOnly(['uid','postId','sharePostId','createdAt'])
@@ -322,9 +340,9 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId))
         && get(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId)).data.uid != request.auth.uid
         && (request.resource.data.sharePostId == ''
-          || (exists(/databases/$(database)/documents/communityPosts/$(request.resource.data.sharePostId))
-            && get(/databases/$(database)/documents/communityPosts/$(request.resource.data.sharePostId)).data.uid == request.auth.uid
-            && get(/databases/$(database)/documents/communityPosts/$(request.resource.data.sharePostId)).data.sharedPost.id == request.resource.data.postId));
+          || (existsAfter(/databases/$(database)/documents/communityPosts/$(request.resource.data.sharePostId))
+            && getAfter(/databases/$(database)/documents/communityPosts/$(request.resource.data.sharePostId)).data.uid == request.auth.uid
+            && getAfter(/databases/$(database)/documents/communityPosts/$(request.resource.data.sharePostId)).data.sharedPost.id == request.resource.data.postId));
     }
     match /communityReports/{report} {
       allow read, update, delete: if communityAdmin();

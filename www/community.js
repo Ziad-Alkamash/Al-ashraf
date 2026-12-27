@@ -6,7 +6,7 @@
   const modes = { recommended:'لك', latest:'الأحدث', popular:'الأكثر تفاعلًا', following:'أتابعهم' };
   const tagOptions=['تدبر','حديث','سؤال','ختمة','ذكر','فائدة','تذكير'];
   const hiddenPrefKey=uid=>'ashraf:community-hidden:'+uid, draftKey=uid=>'ashraf:community-draft:'+uid;
-  const expandedPosts=new Set(), expandedReplyThreads=new Set(); let hiddenCategories=new Set(), quietReading=false;
+  const expandedPosts=new Set(), expandedSharedPosts=new Set(), expandedReplyThreads=new Set(); let hiddenCategories=new Set(), quietReading=false;
   function loadCommunityPrefs(){try{hiddenCategories=new Set(JSON.parse(localStorage.getItem(hiddenPrefKey(me.uid))||'[]'));}catch(_){hiddenCategories=new Set();}}
   const communityLangKey='ashraf:community-language';
   const languageNames={ar:'العربية',fa:'فارسی',en:'English',fr:'Français',tr:'Türkçe',ur:'اردو',id:'Bahasa Indonesia',ru:'Русский',es:'Español'};
@@ -68,6 +68,7 @@
     });
   }
   const feedCacheKey=(uid,feedMode,feedCategory,owner='')=>`ashraf:community-feed:${uid}:${feedMode}:${feedCategory||'all'}:${owner||''}`;
+  const deletedPostsKey=uid=>`ashraf:community-deleted-posts:${uid}`;
   const profileCacheKey=uid=>`ashraf:community-profile:${uid}`;
   const reshareKey=uid=>`ashraf:community-reshared:${uid}`;
   function loadReshares(uid){try{const value=JSON.parse(localStorage.getItem(reshareKey(uid))||'[]');return new Set(Array.isArray(value)?value.filter(x=>typeof x==='string'):[]);}catch(_){return new Set();}}
@@ -75,8 +76,10 @@
   function offlineProfile(uid){try{const p=JSON.parse(localStorage.getItem(profileCacheKey(uid))||'null');return p?.uid===uid?p:null;}catch(_){return null;}}
   function storeProfile(p){try{const safe={uid:p.uid,name:p.name,username:p.username,bio:p.bio||'',avatar:typeof p.avatar==='string'&&p.avatar.length<30000?p.avatar:''};localStorage.setItem(profileCacheKey(p.uid),JSON.stringify(safe));}catch(_){}}
   function safeCachedPost(p){const safe={...p,avatar:typeof p.avatar==='string'&&p.avatar.length<30000?p.avatar:''};if(p.sharedPost)safe.sharedPost=safeCachedPost(p.sharedPost);return safe;}
-  function readFeedCache(uid,feedMode=mode,feedCategory=category,owner=profileUid){try{const rows=JSON.parse(localStorage.getItem(feedCacheKey(uid,feedMode,feedCategory,owner))||'[]');return Array.isArray(rows)?rows:[];}catch(_){return[];}}
-  function storeFeedCache(items){try{const key=feedCacheKey(me.uid,mode,category,profileUid),merged=new Map(readFeedCache(me.uid,mode,category,profileUid).map(p=>[p.id,p]));for(const p of items)merged.set(p.id,safeCachedPost(p));const rows=[...merged.values()].sort((a,b)=>Number(b.createdAt)-Number(a.createdAt)).slice(0,48);localStorage.setItem(key,JSON.stringify(rows));}catch(_){}}
+  function deletedPostIds(uid){try{const ids=JSON.parse(localStorage.getItem(deletedPostsKey(uid))||'[]');return new Set(Array.isArray(ids)?ids.filter(x=>typeof x==='string'):[]);}catch(_){return new Set();}}
+  function markPostDeleted(uid,id){try{const ids=deletedPostIds(uid);ids.add(id);while(ids.size>500)ids.delete(ids.values().next().value);localStorage.setItem(deletedPostsKey(uid),JSON.stringify([...ids]));}catch(_){}}
+  function readFeedCache(uid,feedMode=mode,feedCategory=category,owner=profileUid){try{const rows=JSON.parse(localStorage.getItem(feedCacheKey(uid,feedMode,feedCategory,owner))||'[]');const deleted=deletedPostIds(uid);return Array.isArray(rows)?rows.filter(p=>!deleted.has(p.id)):[];}catch(_){return[];}}
+  function storeFeedCache(items){try{const deleted=deletedPostIds(me.uid),key=feedCacheKey(me.uid,mode,category,profileUid),merged=new Map(readFeedCache(me.uid,mode,category,profileUid).map(p=>[p.id,p]));for(const p of items)if(!deleted.has(p.id))merged.set(p.id,safeCachedPost(p));const rows=[...merged.values()].filter(p=>!deleted.has(p.id)).sort((a,b)=>Number(b.createdAt)-Number(a.createdAt)).slice(0,48);localStorage.setItem(key,JSON.stringify(rows));}catch(_){}}
   const actionWords={
     ar:['إعجاب','تعليق','إعادة النشر','حفظ'],en:['Like','Comment','Repost','Save'],
     fa:['پسند','نظر','بازنشر','ذخیره'],fr:['J’aime','Commenter','Republier','Enregistrer'],
@@ -113,7 +116,7 @@
     camera:'M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm8 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
     back:'M4 12h15m-6-6 6 6-6 6'
   };
-  const icon = (key, filled=false) => '<svg class="c-icon'+(key==='reshare'?' c-reshare-icon':'')+'" viewBox="0 0 24 24" width="22" height="22" fill="'+(filled?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(key==='reshare'?'2.8':'1.8')+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(paths[key]||'')+'"/></svg>';
+  const icon = (key, filled=false) => '<svg class="c-icon'+(key==='reshare'?' c-reshare-icon':'')+'" viewBox="0 0 24 24" width="22" height="22" fill="'+(filled?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(key==='reshare'?'2.1':'1.8')+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(paths[key]||'')+'"/></svg>';
   const navKeys = ['home','saved','compose','notifications','me'];
   overlay.querySelectorAll('.community-nav button').forEach((el,i)=>{
     if(i>=navKeys.length){el.remove();return;}
@@ -273,10 +276,11 @@
     if(screen==='feed' && ['saved','profile'].includes(mode)) { mode='latest'; profileUid=''; feed(); return true; }
     return false;
   };
-  function sharedPreview(p, depth=0) {
+  function sharedPreview(p, depth=0, ownerId='') {
     if (!p) return '';
     if (p.unavailable) return '<div class="c-shared-preview c-muted">المنشور الأصلي غير متاح</div>';
-    return `<button type="button" class="c-shared-preview" data-c-action="sharedPost" data-id="${esc(p.id)}" aria-label="فتح المنشور الأصلي"><span class="c-share-label">منشور تمت مشاركته</span><span class="c-shared-author">${avatar(p)}<span><strong>${esc(p.name || 'عضو المجتمع')}</strong><small>${date(p.createdAt)}</small></span></span><span class="c-shared-content">${esc(p.content)}</span>${p.khatma?`<span class="c-shared-khatma">ختمة جماعية · ${esc(p.khatma.title)}</span>`:''}${p.sharedPost && depth<2 ? `<span class="c-shared-nested">${sharedPreviewText(p.sharedPost,depth+1)}</span>`:''}</button>`;
+    const expanded=ownerId&&expandedSharedPosts.has(ownerId);
+    return `<div class="c-shared-preview"><span class="c-share-label">منشور تمت مشاركته</span><button type="button" class="c-shared-author" data-c-action="sharedPost" data-id="${esc(p.id)}" aria-label="فتح المنشور الأصلي">${avatar(p)}<span><strong>${esc(p.name || 'عضو المجتمع')}</strong><small>${date(p.createdAt)}</small></span></button><div class="c-shared-copy${expanded?' is-expanded':''}"><span class="c-shared-content${expanded?'':' is-collapsed'}">${esc(p.content)}</span>${ownerId?btn('toggleSharedPost',expanded?'عرض أقل':'عرض المزيد',ownerId,'c-read-more c-shared-read-more'):''}</div>${p.khatma?`<span class="c-shared-khatma">ختمة جماعية · ${esc(p.khatma.title)}</span>`:''}${p.sharedPost && depth<2 ? `<span class="c-shared-nested">${sharedPreviewText(p.sharedPost,depth+1)}</span>`:''}</div>`;
   }
   function sharedPreviewText(p, depth) {
     if (!p || p.unavailable) return '<span>المنشور الأصلي غير متاح</span>';
@@ -284,15 +288,16 @@
   }
   function card(p) {
     const labels=words();
-    const action=(a,key,index,selected,count)=>`<button type="button" class="c-reaction ${selected?'selected':''}" data-c-action="${a}" data-id="${esc(p.id)}" ${offlineMode?'disabled aria-disabled="true"':''} ${['like','save'].includes(a)?`aria-pressed="${!!selected}"`:''}>${icon(key,!!selected&&a==='like')}<span>${esc(labels[index])}${count!=null?' · '+count:''}</span></button>`;
+    const number=value=>new Intl.NumberFormat(communityLanguage(),{useGrouping:false}).format(Math.max(0,Number(value)||0));
+    const action=(a,key,index,selected,count)=>{const amount=count==null?0:number(count);return `<button type="button" class="c-reaction ${selected?'selected':''}" data-c-action="${a}" data-id="${esc(p.id)}" aria-label="${esc(labels[index])}: ${amount}" ${offlineMode?'disabled aria-disabled="true"':''} ${['like','save'].includes(a)?`aria-pressed="${!!selected}"`:''}>${icon(key,!!selected&&a==='like')}<span class="c-reaction-count">${amount}</span></button>`;};
     const full=String(p.content||''), expanded=expandedPosts.has(p.id),follow=p.uid!==me?.uid?`<button type="button" class="c-follow-inline${p.isFollowing?' following':''}" data-c-action="follow" data-id="${esc(p.uid)}" aria-pressed="${!!p.isFollowing}">${tx(p.isFollowing?'متابع':'متابعة')}</button>`:'';
     return `<article class="c-post" id="community-post-${esc(p.id)}"><div class="c-row">${avatar(p)}<div class="c-author"><button class="c-link" data-c-action="profile" data-id="${esc(p.uid)}">${esc(p.name)}</button>${follow}<span class="c-muted">${date(p.createdAt)}</span></div><button class="c-more" data-c-action="more" data-id="${esc(p.id)}" aria-label="المزيد" ${offlineMode?'disabled':''}>${icon('more')}</button></div><div class="c-post-body">
-      ${p.content ? `<p class="c-post-text${expanded?'':' is-collapsed'}" style="white-space:pre-wrap">${esc(full)}</p>${btn('togglePost',expanded?'عرض أقل':'عرض المزيد',p.id,'c-read-more')}` : ''}
+      ${p.content ? `<div class="c-post-copy${expanded?' is-expanded':''}"><p class="c-post-text${expanded?'':' is-collapsed'}" style="white-space:pre-wrap">${esc(full)}</p>${btn('togglePost',expanded?'عرض أقل':'عرض المزيد',p.id,'c-read-more')}</div>` : ''}
       ${Array.isArray(p.tags)&&p.tags.length?`<div class="c-post-tags">${p.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>`:''}
       ${p.khatma ? `<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(p.khatma.title)}</strong>${btn('joinKhatma','عرض والانضمام',p.khatma.code)}</div>` : ''}
-      ${p.sharedPost ? sharedPreview(p.sharedPost) : ''}
+      ${p.sharedPost ? sharedPreview(p.sharedPost,0,p.id) : ''}
       ${p.reference ? `<p class="c-muted">المصدر المذكور: ${esc(p.reference)}</p>` : ''}
-      <div class="c-actions c-reactions">${action('like','like',0,p.liked,p.likes||0)}${action('details','details',1,false,p.comments||0)}${action('reshare','reshare',2,resharedPosts.has(p.id),null)}${action('save','save',3,p.saved,null)}</div></div></article>`;
+      <div class="c-actions c-reactions">${action('like','like',0,p.liked,p.likes||0)}${action('details','details',1,false,p.comments||0)}${action('reshare','reshare',2,resharedPosts.has(p.id),p.shares||0)}${action('save','save',3,p.saved,p.saves||0)}</div></div></article>`;
   }
   function renderFeed() {
     const filters = ['saved','profile'].includes(mode) ? '' : `<div class="c-filters">${Object.entries(modes).map(([k,v]) => btn('mode',v,k,k===mode?'active':'')).join('')}</div>`;
@@ -313,6 +318,14 @@
         text.classList.toggle('is-collapsed',!expanded);
         button.hidden=!needsMore;
         button.textContent=tx(expanded?'عرض أقل':'عرض المزيد');
+      });
+      root.querySelectorAll('.c-shared-copy').forEach(copy=>{
+        const text=copy.querySelector('.c-shared-content'),button=copy.querySelector('.c-shared-read-more');
+        if(!text||!button)return;
+        const expanded=expandedSharedPosts.has(button.dataset.id);
+        text.classList.remove('is-collapsed');const fullHeight=text.getBoundingClientRect().height;text.classList.add('is-collapsed');
+        const needsMore=fullHeight>text.getBoundingClientRect().height+1;
+        text.classList.toggle('is-collapsed',!expanded);copy.classList.toggle('is-expanded',expanded);button.hidden=!needsMore;button.textContent=tx(expanded?'عرض أقل':'عرض المزيد');
       });
     });
   }
@@ -534,6 +547,7 @@
     }
     if (a==='moreFeed') return feed(false);
     if (a==='togglePost') { if(expandedPosts.has(id)) expandedPosts.delete(id); else expandedPosts.add(id); if(screen==='details') return details(id); if(screen==='profile') return profile(profileUid); if(screen==='activity') return activityPage(); return renderFeed(); }
+    if (a==='toggleSharedPost') { if(expandedSharedPosts.has(id))expandedSharedPosts.delete(id);else expandedSharedPosts.add(id);const scroll=root.scrollTop;renderFeed();root.scrollTop=scroll;return; }
     if (a==='toggleQuiet') { quietReading=!quietReading; renderFeed(); return; }
     if (a==='myActivity') return activityPage();
     if (a==='clearDraft') { localStorage.removeItem(draftKey(me.uid)); return compose(); }
@@ -625,7 +639,7 @@
     if (a==='manageBlocks') return handle('blocked','');
     if (a==='more' && p) { activePost=p;openPostSheet(p,'post');return; }
     if (a==='editPost' && p) return compose(p);
-    if (a==='deletePost') { if(confirm('حذف المنشور؟')) { const deleted=posts.find(x=>x.id===id)||activePost, originalId=deleted?.uid===me?.uid?deleted?.sharedPost?.id:''; await api('postDelete',{id}); if(originalId){const another=posts.some(x=>x.id!==id&&x.uid===me?.uid&&x.sharedPost?.id===originalId);if(!another){resharedPosts.delete(originalId);try{localStorage.setItem(reshareKey(me.uid),JSON.stringify([...resharedPosts]));}catch(_){}}} return feed(); } return; }
+    if (a==='deletePost') { if(confirm('حذف المنشور؟')) { const deleted=posts.find(x=>x.id===id)||activePost,result=await api('postDelete',{id});markPostDeleted(me.uid,id);const originalId=result?.sharedPostId||(deleted?.uid===me?.uid?deleted?.sharedPost?.id:'');if(originalId&&!result?.stillShared){resharedPosts.delete(originalId);try{localStorage.setItem(reshareKey(me.uid),JSON.stringify([...resharedPosts]));}catch(_){}} return feed(); } return; }
     if (a==='report' || a==='reportComment') { const reason=prompt('سبب الإبلاغ'); if(reason) { await api('report',{id,kind:a==='report'?'post':'comment',reason}); root.prepend(document.createTextNode('تم إرسال البلاغ')); } return; }
     if (a==='reply') { reply=id; expandReplyPath(id,root._comments||[]);root.querySelector('#c-comment-content')?.focus();return; }
     if (a==='cancelReply') {reply='';return details(activePost.id);}
@@ -650,7 +664,7 @@
       const postId=b.dataset.id,p=posts.find(x=>x.id===postId)||activePost;
       if(!p||resharedPosts.has(postId)||offlineMode)return;
       b.classList.add('selected');b.setAttribute('aria-pressed','true');b.disabled=true;
-      try{await handle('reshare',postId);}
+      try{await handle('reshare',postId);p.shares=(Number(p.shares)||0)+1;const count=b.querySelector('.c-reaction-count');if(count)count.textContent=new Intl.NumberFormat(communityLanguage(),{useGrouping:false}).format(p.shares);b.setAttribute('aria-label',`${words()[2]}: ${p.shares}`);}
       catch(err){b.classList.remove('selected');b.setAttribute('aria-pressed','false');error(err);}
       finally{b.disabled=false;}
       return;
@@ -659,13 +673,13 @@
       const action=b.dataset.cAction,key=action==='like'?'liked':'saved';
       const postId=b.dataset.id,p=posts.find(x=>x.id===postId)||activePost;
       if(!p)return;
-      const previous=!!p[key],previousLikes=Number(p.likes)||0;
-      p[key]=!previous;if(action==='like')p.likes=Math.max(0,previousLikes+(p.liked?1:-1));
+      const previous=!!p[key],previousCount=Number(action==='like'?p.likes:p.saves)||0;
+      p[key]=!previous;if(action==='like')p.likes=Math.max(0,previousCount+(p.liked?1:-1));else p.saves=Math.max(0,previousCount+(p.saved?1:-1));
       b.classList.toggle('selected',p[key]);b.setAttribute('aria-pressed',String(p[key]));
-      const label=b.querySelector('span');if(action==='like'&&label)label.textContent=`${words()[0]} · ${p.likes}`;
+      const label=b.querySelector('.c-reaction-count'),count=action==='like'?p.likes:p.saves;if(label)label.textContent=new Intl.NumberFormat(communityLanguage(),{useGrouping:false}).format(count);b.setAttribute('aria-label',`${words()[action==='like'?0:3]}: ${count}`);
       b.disabled=true;
       try{await api(action==='like'?'like':'bookmark',{id:postId,enabled:p[key]});}
-      catch(err){p[key]=previous;if(action==='like')p.likes=previousLikes;b.classList.toggle('selected',p[key]);b.setAttribute('aria-pressed',String(p[key]));if(action==='like'&&label)label.textContent=`${words()[0]} · ${p.likes}`;error(err);}
+      catch(err){p[key]=previous;if(action==='like')p.likes=previousCount;else p.saves=previousCount;b.classList.toggle('selected',p[key]);b.setAttribute('aria-pressed',String(p[key]));if(label)label.textContent=new Intl.NumberFormat(communityLanguage(),{useGrouping:false}).format(previousCount);b.setAttribute('aria-label',`${words()[action==='like'?0:3]}: ${previousCount}`);error(err);}
       finally{b.disabled=false;}
       return;
     }
