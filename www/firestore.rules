@@ -190,12 +190,15 @@ service cloud.firestore {
           && get(/databases/$(database)/documents/khatmaGroups/$(request.resource.data.khatma.id)).data.creatorId == get(/databases/$(database)/documents/communityKhatmaPairs/$(request.auth.uid)).data.khatmaUid
           && get(/databases/$(database)/documents/khatmaGroups/$(request.resource.data.khatma.id)).data.inviteCode == request.resource.data.khatma.code
           && get(/databases/$(database)/documents/khatmaGroups/$(request.resource.data.khatma.id)).data.type == 'public'))
-        && textField(request.resource.data.content,5000)
+        && (textField(request.resource.data.content,5000) || (
+          request.resource.data.content == '' && request.resource.data.get('sharedPost',null) is map
+          && request.resource.data.sharedPost.id is string
+          && exists(/databases/$(database)/documents/communityPosts/$(request.resource.data.sharedPost.id))))
         && request.resource.data.image == '' && request.resource.data.imagePath == ''
         && request.resource.data.likes == 0 && request.resource.data.comments == 0
         && request.resource.data.name == get(/databases/$(database)/documents/communityProfiles/$(request.auth.uid)).data.name;
       allow update: if (own() && changedOnly(['content','category','reference','image','imagePath','updatedAt'])
-        && textField(request.resource.data.content,5000) && request.resource.data.image == '' && request.resource.data.imagePath == '')
+        && (textField(request.resource.data.content,5000) || (request.resource.data.content == '' && resource.data.get('sharedPost',null) is map)) && request.resource.data.image == '' && request.resource.data.imagePath == '')
         || (communitySigned() && changedOnly(['likes']) && (
           (request.resource.data.likes == resource.data.likes + 1
             && !exists(/databases/$(database)/documents/communityLikes/$(request.auth.uid + '_' + post))

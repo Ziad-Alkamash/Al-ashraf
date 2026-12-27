@@ -143,13 +143,22 @@
     if(screen==='feed' && ['saved','profile'].includes(mode)) { mode='latest'; profileUid=''; feed(); return true; }
     return false;
   };
+  function sharedPreview(p, depth=0) {
+    if (!p) return '';
+    if (p.unavailable) return '<div class="c-shared-preview c-muted">المنشور الأصلي غير متاح</div>';
+    return `<button type="button" class="c-shared-preview" data-c-action="sharedPost" data-id="${esc(p.id)}" aria-label="فتح المنشور الأصلي"><span class="c-share-label">منشور تمت مشاركته</span><span class="c-shared-author">${avatar(p)}<span><strong>${esc(p.name || 'عضو المجتمع')}</strong><small>${date(p.createdAt)}</small></span></span><span class="c-shared-content">${esc(p.content)}</span>${p.khatma?`<span class="c-shared-khatma">ختمة جماعية · ${esc(p.khatma.title)}</span>`:''}${p.sharedPost && depth<2 ? `<span class="c-shared-nested">${sharedPreviewText(p.sharedPost,depth+1)}</span>`:''}</button>`;
+  }
+  function sharedPreviewText(p, depth) {
+    if (!p || p.unavailable) return '<span>المنشور الأصلي غير متاح</span>';
+    return `<span><strong>${esc(p.name || 'عضو المجتمع')}</strong><span class="c-shared-content">${esc(p.content)}</span></span>${p.sharedPost && depth<2 ? sharedPreviewText(p.sharedPost,depth+1) : ''}`;
+  }
   function card(p) {
     const labels=words();
     const action=(a,key,index,selected,count)=>`<button type="button" class="c-reaction ${selected?'selected':''}" data-c-action="${a}" data-id="${esc(p.id)}" ${['like','save'].includes(a)?`aria-pressed="${!!selected}"`:''}>${icon(key,!!selected&&a==='like')}<span>${esc(labels[index])}${count!=null?' · '+count:''}</span></button>`;
     return `<article class="c-post"><div class="c-row">${avatar(p)}<div class="c-author"><button class="c-link" data-c-action="profile" data-id="${esc(p.uid)}">${esc(p.name)}</button><span class="c-muted">${date(p.createdAt)}</span></div><button class="c-more" data-c-action="more" data-id="${esc(p.id)}" aria-label="المزيد">${icon('more')}</button></div><div class="c-post-body">
-      <p style="white-space:pre-wrap">${esc(p.content)}</p>
+      ${p.content ? `<p style="white-space:pre-wrap">${esc(p.content)}</p>` : ''}
       ${p.khatma ? `<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(p.khatma.title)}</strong>${btn('joinKhatma','عرض والانضمام',p.khatma.code)}</div>` : ''}
-      ${p.sharedPost ? btn('sharedPost',`منشور ${esc(p.sharedPost.name)}`,p.sharedPost.id) : ''}
+      ${p.sharedPost ? sharedPreview(p.sharedPost) : ''}
       ${p.reference ? `<p class="c-muted">المصدر المذكور: ${esc(p.reference)}</p>` : ''}
       <div class="c-actions c-reactions">${action('like','like',0,p.liked,p.likes||0)}${action('details','details',1,false,p.comments||0)}${action('share','share',2,false,null)}${action('save','save',3,p.saved,null)}</div></div></article>`;
   }
@@ -205,7 +214,8 @@
   function compose(p = null) {
     editing = p?.id || '';
     imagePath = '';
-    show(`<h2>${p?'تعديل المنشور':'إنشاء منشور'}</h2><form id="c-post-form"><textarea name="content" maxlength="5000" required placeholder="شارك فائدة أو تذكيرًا…">${esc(p?.content || '')}</textarea>${sharedKhatma?`<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(sharedKhatma.title)}</strong><label><input type="checkbox" name="pin" checked> تثبيت الختمة على ملفي الشخصي</label></div>`:''}<select name="category">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${p?.category===k?'selected':''}>${v}</option>`).join('')}</select><input name="reference" maxlength="300" placeholder="المصدر أو المرجع إن وجد" value="${esc(p?.reference || '')}"><button class="c-primary">نشر</button></form>${btn('home','إلغاء')}`, 'compose');
+    const shared=p?.sharedPost || (sharedPostId && activePost?.id===sharedPostId ? activePost : null);
+    show(`<h2>${p?'تعديل المنشور':shared?'مشاركة المنشور':'إنشاء منشور'}</h2><form id="c-post-form"><textarea name="content" maxlength="5000" ${shared?'':'required'} placeholder="${shared?'أضف تعليقًا على المشاركة…':'شارك فائدة أو تذكيرًا…'}">${esc(p?.content || '')}</textarea>${shared?sharedPreview(shared):''}${sharedKhatma?`<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(sharedKhatma.title)}</strong><label><input type="checkbox" name="pin" checked> تثبيت الختمة على ملفي الشخصي</label></div>`:''}<select name="category">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${p?.category===k?'selected':''}>${v}</option>`).join('')}</select><input name="reference" maxlength="300" placeholder="المصدر أو المرجع إن وجد" value="${esc(p?.reference || '')}"><button class="c-primary">نشر</button></form>${btn('home','إلغاء')}`, 'compose');
   }
   async function upload(file, avatarUpload = false) {
     if (!file || !['image/jpeg','image/png','image/webp'].includes(file.type)) throw new Error('اختر صورة JPG أو PNG أو WebP');

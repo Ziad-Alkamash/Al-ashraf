@@ -2,6 +2,7 @@ import { initializeApp } from 'firebase/app';
 import { initializeAuth, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'firebase/auth';
 import { createCommunityStore } from './community-firestore-rest.js';
 import { hydratePostAvatars } from './community-author-avatars.mjs';
+import { hydratePostShares } from './community-shared-previews.mjs';
 
 const categories = ['quran','hadith','azkar','thought','story','benefit','qa','advice'];
 const app = initializeApp(window.FIREBASE_KHATMA_CONFIG, 'ashraf-community');
@@ -67,8 +68,18 @@ async function decorate(p) {
   return {...p,comments:comments.status==='fulfilled'?comments.value:0,liked:like.status==='fulfilled'&&!!like.value,saved:save.status==='fulfilled'&&!!save.value};
 }
 async function decoratePosts(posts) {
-  const hydrated=await hydratePostAvatars(posts,uid=>read('Profiles',uid));
-  return Promise.all(hydrated.map(decorate));
+  const expanded=await hydratePostShares(posts,id=>read('Posts',id));
+  const nodes=[];
+  function collect(p) { nodes.push(p); if(p.sharedPost?.content!==undefined) collect(p.sharedPost); }
+  expanded.forEach(collect);
+  const hydrated=await hydratePostAvatars(nodes,uid=>read('Profiles',uid));
+  let index=0;
+  function restore(p) {
+    const result=hydrated[index++];
+    if(p.sharedPost?.content!==undefined) result.sharedPost=restore(p.sharedPost);
+    return result;
+  }
+  return Promise.all(expanded.map(restore).map(decorate));
 }
 async function api(action,b={}) {
   const u=uid();
@@ -130,10 +141,20 @@ async function api(action,b={}) {
     return {path:b.image,url:b.image};
   }
   if(action==='postCreate'||action==='postEdit') {
-    const content=String(b.content||'').trim(); if(!content||content.length>5000) throw new Error('اكتب نص المنشور');
+    const content=String(b.content||'').trim(); if(content.length>5000) throw new Error('نص المنشور طويل جدًا');
+    let sharedPost=null;
+    if(action==='postCreate' && b.sharedPostId) {
+      const original=await read('Posts',b.sharedPostId);
+      if(!original) throw new Error('المنشور الأصلي غير متاح');
+      sharedPost={id:original.id,name:original.name};
+    }
+    if(!content && !sharedPost && action!=='postEdit') throw new Error('اكتب نص المنشور');
+    if(!content && action==='postEdit') {
+      const existing=await read('Posts',b.id);
+      if(!existing?.sharedPost?.id) throw new Error('اكتب نص المنشور');
+    }
     const fields={content,category:categories.includes(b.category)?b.category:'advice',reference:String(b.reference||'').slice(0,300),image:'',imagePath:'',updatedAt:stamp()};
     if(action==='postEdit') { await updateDoc(ref('Posts',b.id),fields); return {id:b.id}; }
-    let sharedPost=null; if(b.sharedPostId) {const p=await read('Posts',b.sharedPostId); if(p) sharedPost={id:p.id,name:p.name};}
     const n=id(); await setDoc(ref('Posts',n),{...fields,audience:'public',uid:u,name:me.name,username:me.username,avatar:me.avatar||'',createdAt:stamp(),likes:0,comments:0,sharedPost,...(b.khatma?{khatma:{id:b.khatma.id,title:String(b.khatma.title).slice(0,79),code:String(b.khatma.inviteCode).slice(0,32)}}:{})}); return {id:n};
   }
   if(action==='postDelete') { await deleteDoc(ref('Posts',b.id)); return true; }
