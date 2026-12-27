@@ -48,8 +48,9 @@
     }
     scope.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{
       for(const attr of ['placeholder','aria-label','title'])if(el.hasAttribute(attr)){
-        const key='communitySource'+attr;if(!el.dataset[key])el.dataset[key]=el.getAttribute(attr);
-        el.setAttribute(attr,tx(el.dataset[key]));
+        const sourceAttr='data-community-source-'+attr;
+        if(!el.hasAttribute(sourceAttr))el.setAttribute(sourceAttr,el.getAttribute(attr));
+        el.setAttribute(attr,tx(el.getAttribute(sourceAttr)||''));
       }
     });
   }
