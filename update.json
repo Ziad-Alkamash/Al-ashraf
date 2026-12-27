@@ -1,62 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.0.1",
-  "versionCode": 134,
+  "versionName": "6.0.2",
+  "versionCode": 135,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v6.0.1",
+  "tagName": "v6.0.2",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "9a605baf5f1b3d6baf3afee47ddc7f936200909d6a9b345c49cf5511c7043427",
+  "sha256": "f26869a74a30561bc07a7f4a8d02ab0c3a7166be98b8420087711b1acb50ad1f",
   "releaseNotes": [
-    "بحث جديد عن حسابات المجتمع وعن نصوص المنشورات.",
-    "ترتيب الإشعارات المتشابهة في مجموعات واضحة.",
-    "تحسينات إضافية لسهولة التصفح والخصوصية والأداء."
+    "سحب سلس باتجاه التبويب، مع تقليل التحديثات في الخلفية."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "بحث جديد عن حسابات المجتمع وعن نصوص المنشورات.",
-      "ترتيب الإشعارات المتشابهة في مجموعات واضحة.",
-      "تحسينات إضافية لسهولة التصفح والخصوصية والأداء."
+      "سحب سلس باتجاه التبويب، مع تقليل التحديثات في الخلفية."
     ],
     "en": [
-      "Search community accounts and post text from one place.",
-      "Similar notifications are grouped into clearer activity items.",
-      "Additional improvements to navigation, privacy, and performance."
+      "Smoother swipes toward each tab, with fewer background refreshes."
     ],
     "fa": [
-      "جستجوی حساب‌های جامعه و متن پست‌ها از یک بخش.",
-      "اعلان‌های مشابه در گروه‌های روشن‌تر نمایش داده می‌شوند.",
-      "بهبودهای بیشتر در گشت‌وگذار، حریم خصوصی و عملکرد."
+      "حرکت روان به سوی هر زبانه، همراه با کاهش تازه‌سازی‌های پس‌زمینه."
     ],
     "fr": [
-      "Recherche des comptes et du texte des publications au même endroit.",
-      "Les notifications similaires sont regroupées plus clairement.",
-      "Améliorations de navigation, de confidentialité et de performance."
+      "Glissement plus fluide vers chaque onglet et moins d’actualisations en arrière-plan."
     ],
     "tr": [
-      "Topluluk hesaplarını ve gönderi metinlerini tek yerden arayın.",
-      "Benzer bildirimler daha anlaşılır gruplar halinde gösterilir.",
-      "Gezinme, gizlilik ve performans iyileştirmeleri."
+      "Sekmeye doğru daha akıcı kaydırma ve daha az arka plan yenilemesi."
     ],
     "ur": [
-      "کمیونٹی اکاؤنٹس اور پوسٹ کے متن کو ایک جگہ تلاش کریں۔",
-      "ملتے جلتے نوٹیفکیشن واضح گروپس میں دکھائے جاتے ہیں۔",
-      "نیویگیشن، پرائیویسی اور کارکردگی میں مزید بہتری۔"
+      "ہر ٹیب کی سمت ہموار سوائپ، پس منظر کی کم اپ ڈیٹس کے ساتھ۔"
     ],
     "id": [
-      "Cari akun komunitas dan teks postingan dari satu tempat.",
-      "Notifikasi serupa dikelompokkan agar aktivitas lebih jelas.",
-      "Peningkatan navigasi, privasi, dan performa."
+      "Geser ke tab lebih mulus dengan lebih sedikit penyegaran latar belakang."
     ],
     "ru": [
-      "Поиск аккаунтов сообщества и текста публикаций в одном месте.",
-      "Похожие уведомления собраны в более понятные группы.",
-      "Дополнительные улучшения навигации, приватности и производительности."
+      "Более плавное переключение свайпом и меньше фоновых обновлений."
     ],
     "es": [
-      "Busca cuentas y texto de publicaciones desde un solo lugar.",
-      "Las notificaciones similares se agrupan para ver la actividad con claridad.",
-      "Mejoras de navegación, privacidad y rendimiento."
+      "Deslizamiento más fluido hacia cada pestaña y menos actualizaciones en segundo plano."
     ]
   }
 }
