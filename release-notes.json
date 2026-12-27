@@ -1,47 +1,47 @@
 {
   "ar": [
-    "تطوير المجتمع: تبويب سلس بين «لك» و«أتابعهم» بالسحب أو اللمس.",
-    "إضافة الصور والمقاطع الصوتية للمنشورات مع تحسين العرض والأداء.",
-    "إصلاح إعادة النشر وتحسين تحديث الخلاصة وحفظ المنشورات."
+    "بحث جديد عن حسابات المجتمع وعن نصوص المنشورات.",
+    "ترتيب الإشعارات المتشابهة في مجموعات واضحة.",
+    "تحسينات إضافية لسهولة التصفح والخصوصية والأداء."
   ],
   "en": [
-    "Community feed now switches smoothly between For you and Following with swipe or tap.",
-    "Posts support images and audio with improved presentation and performance.",
-    "Fixed reposting and improved feed refresh and saved posts."
+    "Search community accounts and post text from one place.",
+    "Similar notifications are grouped into clearer activity items.",
+    "Additional improvements to navigation, privacy, and performance."
   ],
   "fa": [
-    "جابجایی روان میان «برای شما» و «دنبال‌شده‌ها» با کشیدن یا لمس.",
-    "افزودن تصویر و فایل صوتی به پست‌ها با نمایش و عملکرد بهتر.",
-    "رفع مشکل بازنشر و بهبود تازه‌سازی خوراک و پست‌های ذخیره‌شده."
+    "جستجوی حساب‌های جامعه و متن پست‌ها از یک بخش.",
+    "اعلان‌های مشابه در گروه‌های روشن‌تر نمایش داده می‌شوند.",
+    "بهبودهای بیشتر در گشت‌وگذار، حریم خصوصی و عملکرد."
   ],
   "fr": [
-    "La communauté passe facilement de « Pour vous » à « Abonnements » par glissement ou toucher.",
-    "Les publications acceptent images et audio avec un affichage amélioré.",
-    "Correction du repost et amélioration du fil et des enregistrements."
+    "Recherche des comptes et du texte des publications au même endroit.",
+    "Les notifications similaires sont regroupées plus clairement.",
+    "Améliorations de navigation, de confidentialité et de performance."
   ],
   "tr": [
-    "Topluluk akışı kaydırma veya dokunmayla Sana özel ve Takip ettiklerim arasında geçer.",
-    "Gönderilere görsel ve ses ekleme, daha iyi görüntüleme ve performans.",
-    "Yeniden paylaşım düzeltildi; akış yenileme ve kayıtlar iyileştirildi."
+    "Topluluk hesaplarını ve gönderi metinlerini tek yerden arayın.",
+    "Benzer bildirimler daha anlaşılır gruplar halinde gösterilir.",
+    "Gezinme, gizlilik ve performans iyileştirmeleri."
   ],
   "ur": [
-    "سوائپ یا ٹچ سے آپ کے لیے اور فالو کیے گئے فیڈ کے درمیان آسان تبدیلی۔",
-    "پوسٹس میں تصاویر اور آڈیو، بہتر ڈسپلے اور کارکردگی کے ساتھ۔",
-    "ری شیئر کی خرابی درست اور فیڈ ریفریش بہتر کی گئی۔"
+    "کمیونٹی اکاؤنٹس اور پوسٹ کے متن کو ایک جگہ تلاش کریں۔",
+    "ملتے جلتے نوٹیفکیشن واضح گروپس میں دکھائے جاتے ہیں۔",
+    "نیویگیشن، پرائیویسی اور کارکردگی میں مزید بہتری۔"
   ],
   "id": [
-    "Beralih lancar antara Untuk Anda dan Mengikuti dengan geser atau ketuk.",
-    "Postingan mendukung gambar dan audio dengan tampilan lebih baik.",
-    "Memperbaiki repost serta meningkatkan penyegaran dan simpanan."
+    "Cari akun komunitas dan teks postingan dari satu tempat.",
+    "Notifikasi serupa dikelompokkan agar aktivitas lebih jelas.",
+    "Peningkatan navigasi, privasi, dan performa."
   ],
   "ru": [
-    "Плавное переключение между «Для вас» и «Подписки» свайпом или нажатием.",
-    "Публикации поддерживают изображения и аудио с улучшенным отображением.",
-    "Исправлен репост и улучшено обновление ленты и сохранений."
+    "Поиск аккаунтов сообщества и текста публикаций в одном месте.",
+    "Похожие уведомления собраны в более понятные группы.",
+    "Дополнительные улучшения навигации, приватности и производительности."
   ],
   "es": [
-    "Cambio fluido entre Para ti y Siguiendo con gesto o toque.",
-    "Las publicaciones admiten imágenes y audio con mejor presentación.",
-    "Se corrigió el repost y se mejoraron la actualización y los guardados."
+    "Busca cuentas y texto de publicaciones desde un solo lugar.",
+    "Las notificaciones similares se agrupan para ver la actividad con claridad.",
+    "Mejoras de navegación, privacidad y rendimiento."
   ]
 }

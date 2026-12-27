@@ -98,8 +98,9 @@ const recordShare = async (postId,sharePostId='') => {
   return true;
 };
 async function decorate(p) {
-  const [like,save,comments,following]=await Promise.allSettled([read('Likes',pair(uid(),p.id)),read('Bookmarks',pair(uid(),p.id)),count('Comments','postId',p.id),p.uid===uid()?Promise.resolve(null):read('Follows',pair(uid(),p.uid))]);
-  return {...p,likes:Number(p.likes)||0,shares:Number(p.shares)||0,saves:Number(p.saves)||0,comments:comments.status==='fulfilled'?comments.value:0,liked:like.status==='fulfilled'&&!!like.value,saved:save.status==='fulfilled'&&!!save.value,isFollowing:following.status==='fulfilled'&&!!following.value};
+  const [like,save,comments,following,reshare]=await Promise.allSettled([read('Likes',pair(uid(),p.id)),read('Bookmarks',pair(uid(),p.id)),count('Comments','postId',p.id),p.uid===uid()?Promise.resolve(null):read('Follows',pair(uid(),p.uid)),read('ShareEvents',pair(uid(),p.id))]);
+  const originalId=p.sharedPost?.id||p.id,ownReshare=originalId!==p.id?await read('ShareEvents',pair(uid(),originalId)).catch(()=>null):null;
+  return {...p,likes:Number(p.likes)||0,shares:Number(p.shares)||0,saves:Number(p.saves)||0,comments:comments.status==='fulfilled'?comments.value:0,liked:like.status==='fulfilled'&&!!like.value,saved:save.status==='fulfilled'&&!!save.value,isFollowing:following.status==='fulfilled'&&!!following.value,resharedByMe:originalId!==p.id?!!ownReshare:reshare.status==='fulfilled'&&!!reshare.value};
 }
 async function decoratePosts(posts) {
   const expanded=await hydratePostShares(posts,id=>read('Posts',id));
@@ -140,6 +141,14 @@ async function api(action,b={}) {
     const term=String(b.term||'').trim().replace(/^@/,'').toLowerCase();
     if(!/^[a-z0-9_]{1,24}$/.test(term)) return [];
     return list('Profiles',where('username','>=',term),where('username','<=',term+'\uf8ff'),orderBy('username'),limit(20));
+  }
+  if(action==='searchPosts') {
+    const term=String(b.term||'').trim().toLocaleLowerCase();
+    if(term.length<2||term.length>100)return [];
+    const [raw,edges]=await Promise.all([list('Posts',orderBy('createdAt','desc'),limit(100)),list('Blocks',where('uid','==',u)).catch(()=>[])]);
+    const blocked=new Set(edges.map(edge=>edge.target));
+    const matches=raw.filter(post=>!blocked.has(post.uid)&&`${post.content||''} ${post.name||''} ${post.username||''} ${(post.tags||[]).join(' ')}`.toLocaleLowerCase().includes(term));
+    return decoratePosts(matches.slice(0,30));
   }
   if(action==='linkKhatma') {
     const bytes=new Uint8Array(32); crypto.getRandomValues(bytes);
@@ -216,9 +225,9 @@ async function api(action,b={}) {
     const tags=Array.isArray(b.tags)?[...new Set(b.tags.filter(t=>allowedTags.includes(t)))].slice(0,5):[];
     const fields={content,category:categories.includes(b.category)?b.category:'advice',reference:String(b.reference||'').slice(0,300),tags,image:'',imagePath:'',media,updatedAt:stamp()};
     if(action==='postEdit') { await updateDoc(ref('Posts',b.id),fields); await notifyMentions(content,b.id); return {id:b.id}; }
-    const n=id(),batch=writeBatch(db),postRef=ref('Posts',n);let firstShare=false;batch.set(postRef,{...fields,audience:'public',uid:u,name:me.name,username:me.username,avatar:me.avatar||'',createdAt:stamp(),likes:0,comments:0,shares:0,saves:0,sharedPost,...(b.khatma?{khatma:{id:b.khatma.id,title:String(b.khatma.title).slice(0,79),code:String(b.khatma.inviteCode).slice(0,32)}}:{})}); if(originalPost){const eventId=pair(u,originalPost.id);if(!await read('ShareEvents',eventId)){firstShare=true;batch.update(ref('Posts',originalPost.id),{shares:increment(1)});batch.set(ref('ShareEvents',eventId),{uid:u,postId:originalPost.id,sharePostId:n,createdAt:stamp()});}} await batch.commit(); await notifyFollowersAboutPost(n); await notifyMentions(content,n); if(firstShare)await notify(originalPost.uid,'share',originalPost.id,n).catch(()=>{}); return {id:n};
+    const n=id(),batch=writeBatch(db),postRef=ref('Posts',n);let firstShare=false;batch.set(postRef,{...fields,audience:'public',uid:u,name:me.name,username:me.username,avatar:me.avatar||'',createdAt:stamp(),likes:0,comments:0,shares:0,saves:0,sharedPost,...(b.khatma?{khatma:{id:b.khatma.id,title:String(b.khatma.title).slice(0,79),code:String(b.khatma.inviteCode).slice(0,32)}}:{})}); if(originalPost){const eventId=pair(u,originalPost.id);if(!await read('ShareEvents',eventId)){firstShare=true;batch.update(ref('Posts',originalPost.id),{shares:increment(1)});batch.set(ref('ShareEvents',eventId),{uid:u,postId:originalPost.id,sharePostId:n,createdAt:stamp()});}} await batch.commit(); await notifyFollowersAboutPost(n); await notifyMentions(content,n); if(firstShare)await notify(originalPost.uid,'share',originalPost.id,n).catch(()=>{}); return {id:n,sharedPostId:originalPost?.id||''};
   }
-  if(action==='postDelete') { const post=await read('Posts',b.id); if(!post)throw new Error('المنشور غير موجود');if(post.uid!==u)throw new Error('لا يمكنك حذف هذا المنشور');const batch=writeBatch(db);batch.delete(ref('Posts',b.id));let stillShared=false;if(post.sharedPost?.id){const others=await list('Posts',where('uid','==',u),where('sharedPost.id','==',post.sharedPost.id),limit(100));stillShared=others.some(row=>row.id!==b.id);if(!stillShared){const eventId=pair(u,post.sharedPost.id),event=await read('ShareEvents',eventId),original=await read('Posts',post.sharedPost.id);if(event){if(Number(original?.shares)>0)batch.update(ref('Posts',post.sharedPost.id),{shares:increment(-1)});batch.delete(ref('ShareEvents',eventId));}}}await batch.commit();await Promise.all((post.media||[]).map(item=>communityStorageRequest(item.path,'DELETE').catch(()=>{})));return {id:b.id,sharedPostId:post.sharedPost?.id||'',stillShared}; }
+  if(action==='postDelete') { const post=await read('Posts',b.id); if(!post)throw new Error('المنشور غير موجود');if(post.uid!==u)throw new Error('لا يمكنك حذف هذا المنشور');const batch=writeBatch(db);batch.delete(ref('Posts',b.id));let stillShared=false,sharedPostId='',shareChain=[];if(post.sharedPost?.id){let original=await read('Posts',post.sharedPost.id),seen=new Set([b.id]);shareChain.push(post.sharedPost.id);while(original?.sharedPost?.id&&shareChain.length<12&&!seen.has(original.id)){seen.add(original.id);shareChain.push(original.sharedPost.id);original=await read('Posts',original.sharedPost.id);}sharedPostId=original?.id||post.sharedPost.id;const ownPosts=await list('Posts',where('uid','==',u),limit(200));for(const candidate of ownPosts){if(candidate.id===b.id||!candidate.sharedPost?.id)continue;let linked=candidate,checked=new Set([candidate.id]);for(let depth=0;linked?.sharedPost?.id&&depth<12&&!checked.has(linked.sharedPost.id);depth++){const nextId=linked.sharedPost.id;if(nextId===sharedPostId){stillShared=true;break;}checked.add(nextId);linked=await read('Posts',nextId);}if(stillShared)break;}if(!stillShared){for(const targetId of new Set([...shareChain,sharedPostId])){const eventId=pair(u,targetId),event=await read('ShareEvents',eventId),target=await read('Posts',targetId);if(event){if(Number(target?.shares)>0)batch.update(ref('Posts',targetId),{shares:increment(-1)});batch.delete(ref('ShareEvents',eventId));}}}}await batch.commit();await Promise.all((post.media||[]).map(item=>communityStorageRequest(item.path,'DELETE').catch(()=>{})));return {id:b.id,sharedPostId,stillShared}; }
   if(action==='postGet') {const p=await read('Posts',b.id); if(!p) throw new Error('المنشور غير موجود'); return (await decoratePosts([p]))[0];}
   if(action==='feed') {
     if(b.mode==='recommended') {

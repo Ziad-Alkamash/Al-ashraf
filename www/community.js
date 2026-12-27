@@ -46,6 +46,17 @@
   for(const [lang,phrases] of Object.entries(passwordLabels))Object.assign(communityCopy[lang]||= {},phrases);
   const followLabels={en:{'متابعة':'Follow','متابع':'Following','حظر':'Block'},fr:{'متابعة':'Suivre','متابع':'Suivi','حظر':'Bloquer'},tr:{'متابعة':'Takip et','متابع':'Takip ediliyor','حظر':'Engelle'},es:{'متابعة':'Seguir','متابع':'Siguiendo','حظر':'Bloquear'},id:{'متابعة':'Ikuti','متابع':'Mengikuti','حظر':'Blokir'},ru:{'متابعة':'Подписаться','متابع':'Подписан','حظر':'Заблокировать'},fa:{'متابعة':'دنبال کردن','متابع':'دنبال‌شده','حظر':'مسدود کردن'},ur:{'متابعة':'فالو کریں','متابع':'فالو ہے','حظر':'بلاک کریں'}};
   for(const [lang,phrases] of Object.entries(followLabels))Object.assign(communityCopy[lang]||= {},phrases);
+  const searchLabels={
+    en:{'اكتشف المجتمع':'Explore community','ابحث عن حساب باسم المستخدم أو عن منشور بكلمة من محتواه.':'Find people by username or posts by a word in the text.','الأشخاص':'People','المنشورات':'Posts','ابحث باسم المستخدم':'Search usernames','ابحث في نص المنشورات':'Search post text','اكتب اسم المستخدم للبحث.':'Enter a username to search.','اكتب كلمة للبحث في المنشورات.':'Enter a word to search posts.','اكتب كلمتين على الأقل للبحث في المنشورات.':'Enter at least two characters to search posts.','لم نجد منشورات مطابقة ضمن آخر المنشورات.':'No matching posts found in recent posts.'},
+    fr:{'اكتشف المجتمع':'Explorer la communauté','ابحث عن حساب باسم المستخدم أو عن منشور بكلمة من محتواه.':'Recherchez des personnes par nom ou des publications par texte.','الأشخاص':'Personnes','المنشورات':'Publications','ابحث باسم المستخدم':'Rechercher un nom','ابحث في نص المنشورات':'Rechercher dans les publications','اكتب اسم المستخدم للبحث.':'Saisissez un nom d’utilisateur.','اكتب كلمة للبحث في المنشورات.':'Saisissez un mot à rechercher.','اكتب كلمتين على الأقل للبحث في المنشورات.':'Saisissez au moins deux caractères.','لم نجد منشورات مطابقة ضمن آخر المنشورات.':'Aucune publication récente correspondante.'},
+    tr:{'اكتشف المجتمع':'Topluluğu keşfet','ابحث عن حساب باسم المستخدم أو عن منشور بكلمة من محتواه.':'Kullanıcı adıyla kişileri, metinle gönderileri arayın.','الأشخاص':'Kişiler','المنشورات':'Gönderiler','ابحث باسم المستخدم':'Kullanıcı adı ara','ابحث في نص المنشورات':'Gönderi metninde ara','اكتب اسم المستخدم للبحث.':'Aramak için kullanıcı adı yazın.','اكتب كلمة للبحث في المنشورات.':'Gönderilerde aramak için bir kelime yazın.','اكتب كلمتين على الأقل للبحث في المنشورات.':'En az iki karakter yazın.','لم نجد منشورات مطابقة ضمن آخر المنشورات.':'Son gönderilerde eşleşme bulunamadı.'},
+    es:{'اكتشف المجتمع':'Explorar comunidad','ابحث عن حساب باسم المستخدم أو عن منشور بكلمة من محتواه.':'Busca personas por usuario o publicaciones por texto.','الأشخاص':'Personas','المنشورات':'Publicaciones','ابحث باسم المستخدم':'Buscar usuario','ابحث في نص المنشورات':'Buscar publicaciones','اكتب اسم المستخدم للبحث.':'Escribe un nombre de usuario.','اكتب كلمة للبحث في المنشورات.':'Escribe una palabra para buscar publicaciones.','اكتب كلمتين على الأقل للبحث في المنشورات.':'Escribe al menos dos caracteres.','لم نجد منشورات مطابقة ضمن آخر المنشورات.':'No hay publicaciones recientes que coincidan.'},
+    id:{'اكتشف المجتمع':'Jelajahi komunitas','ابحث عن حساب باسم المستخدم أو عن منشور بكلمة من محتواه.':'Cari orang lewat nama pengguna atau postingan lewat teks.','الأشخاص':'Orang','المنشورات':'Postingan','ابحث باسم المستخدم':'Cari nama pengguna','ابحث في نص المنشورات':'Cari teks postingan','اكتب اسم المستخدم للبحث.':'Masukkan nama pengguna.','اكتب كلمة للبحث في المنشورات.':'Masukkan kata untuk mencari postingan.','اكتب كلمتين على الأقل للبحث في المنشورات.':'Masukkan minimal dua karakter.','لم نجد منشورات مطابقة ضمن آخر المنشورات.':'Postingan terbaru yang cocok tidak ditemukan.'},
+    ru:{'اكتشف المجتمع':'Поиск в сообществе','ابحث عن حساب باسم المستخدم أو عن منشور بكلمة من محتواه.':'Ищите людей по имени, а публикации по тексту.','الأشخاص':'Люди','المنشورات':'Публикации','ابحث باسم المستخدم':'Имя пользователя','ابحث في نص المنشورات':'Текст публикации','اكتب اسم المستخدم للبحث.':'Введите имя пользователя.','اكتب كلمة للبحث في المنشورات.':'Введите слово для поиска публикаций.','اكتب كلمتين على الأقل للبحث في المنشورات.':'Введите минимум два символа.','لم نجد منشورات مطابقة ضمن آخر المنشورات.':'Совпадений среди новых публикаций нет.'},
+    fa:{'اكتشف المجتمع':'جستجو در جامعه','ابحث عن حساب باسم المستخدم أو عن منشور بكلمة من محتواه.':'افراد را با نام کاربری و پست‌ها را با متن جستجو کنید.','الأشخاص':'افراد','المنشورات':'پست‌ها','ابحث باسم المستخدم':'جستجوی نام کاربری','ابحث في نص المنشورات':'جستجو در متن پست‌ها','اكتب اسم المستخدم للبحث.':'نام کاربری را وارد کنید.','اكتب كلمة للبحث في المنشورات.':'واژه‌ای برای جستجو وارد کنید.','اكتب كلمتين على الأقل للبحث في المنشورات.':'حداقل دو نویسه وارد کنید.','لم نجد منشورات مطابقة ضمن آخر المنشورات.':'پست تازه‌ای پیدا نشد.'},
+    ur:{'اكتشف المجتمع':'کمیونٹی دریافت کریں','ابحث عن حساب باسم المستخدم أو عن منشور بكلمة من محتواه.':'لوگوں کو صارف نام اور پوسٹس کو متن سے تلاش کریں۔','الأشخاص':'لوگ','المنشورات':'پوسٹس','ابحث باسم المستخدم':'صارف نام تلاش کریں','ابحث في نص المنشورات':'پوسٹ کا متن تلاش کریں','اكتب اسم المستخدم للبحث.':'صارف نام درج کریں۔','اكتب كلمة للبحث في المنشورات.':'پوسٹس تلاش کرنے کے لیے لفظ لکھیں۔','اكتب كلمتين على الأقل للبحث في المنشورات.':'کم از کم دو حروف لکھیں۔','لم نجد منشورات مطابقة ضمن آخر المنشورات.':'حالیہ پوسٹس میں نتیجہ نہیں ملا۔'}
+  };
+  for(const [lang,phrases] of Object.entries(searchLabels))Object.assign(communityCopy[lang]||= {},phrases);
   function tx(text){const lang=communityLanguage();return lang==='ar'?text:(communityCopy[lang]?.[text]||text);}
   function applyCommunityLocale(scope=root){
     const lang=communityLanguage();
@@ -80,6 +91,11 @@
   function markPostDeleted(uid,id){try{const ids=deletedPostIds(uid);ids.add(id);while(ids.size>500)ids.delete(ids.values().next().value);localStorage.setItem(deletedPostsKey(uid),JSON.stringify([...ids]));}catch(_){}}
   function readFeedCache(uid,feedMode=mode,feedCategory=category,owner=profileUid){try{const rows=JSON.parse(localStorage.getItem(feedCacheKey(uid,feedMode,feedCategory,owner))||'[]');const deleted=deletedPostIds(uid);return Array.isArray(rows)?rows.filter(p=>!deleted.has(p.id)):[];}catch(_){return[];}}
   function storeFeedCache(items){try{const deleted=deletedPostIds(me.uid),key=feedCacheKey(me.uid,mode,category,profileUid),merged=new Map(readFeedCache(me.uid,mode,category,profileUid).map(p=>[p.id,p]));for(const p of items)if(!deleted.has(p.id))merged.set(p.id,safeCachedPost(p));const rows=[...merged.values()].filter(p=>!deleted.has(p.id)).sort((a,b)=>Number(b.createdAt)-Number(a.createdAt)).slice(0,48);localStorage.setItem(key,JSON.stringify(rows));}catch(_){}}
+  const feedModeCache=new Map(),feedPrefetchBusy=new Set();
+  function cachedModeFeed(feedMode){const cached=feedModeCache.get(feedMode);if(cached)return cached;const rows=readFeedCache(me.uid,feedMode,'','').slice(0,12),snapshot={posts:rows,cursor:readFeedCache(me.uid,feedMode,'','').length>12?'offline-more':null,at:0};if(rows.length)feedModeCache.set(feedMode,snapshot);return snapshot;}
+  function storeModeFeed(feedMode,items,nextCursor){const safe=items.map(safeCachedPost);feedModeCache.set(feedMode,{posts:safe,cursor:nextCursor,at:Date.now()});try{const key=feedCacheKey(me.uid,feedMode,'',''),merged=new Map(readFeedCache(me.uid,feedMode,'','').map(p=>[p.id,p]));for(const p of safe)merged.set(p.id,p);localStorage.setItem(key,JSON.stringify([...merged.values()].sort((a,b)=>Number(b.createdAt)-Number(a.createdAt)).slice(0,48)));}catch(_){}}
+  function clearCachedReshare(uid,originalId){for(const feedMode of ['recommended','following']){const cached=readFeedCache(uid,feedMode,'','').map(p=>p.id===originalId?{...p,resharedByMe:false,shares:Math.max(0,(Number(p.shares)||0)-1)}:p);try{localStorage.setItem(feedCacheKey(uid,feedMode,'',''),JSON.stringify(cached));}catch(_){}const snapshot=feedModeCache.get(feedMode);if(snapshot)snapshot.posts=snapshot.posts.map(p=>p.id===originalId?{...p,resharedByMe:false,shares:Math.max(0,(Number(p.shares)||0)-1)}:p);}}
+  async function preloadFeedMode(feedMode){if(!me||!navigator.onLine||feedPrefetchBusy.has(feedMode)||['saved','profile'].includes(feedMode))return;feedPrefetchBusy.add(feedMode);try{const result=await api('feed',{mode:feedMode,category:'',cursor:null,uid:me.uid,sortPreference:'balanced',hiddenCategories:[...hiddenCategories]});if(me&&screen==='feed')storeModeFeed(feedMode,result.posts,result.cursor);}catch(_){}finally{feedPrefetchBusy.delete(feedMode);}}
   const actionWords={
     ar:['إعجاب','تعليق','إعادة النشر','حفظ'],en:['Like','Comment','Repost','Save'],
     fa:['پسند','نظر','بازنشر','ذخیره'],fr:['J’aime','Commenter','Republier','Enregistrer'],
@@ -158,11 +174,11 @@
   const date = t => new Date(Number(t) || Date.now()).toLocaleString(({ar:'ar',fa:'fa',en:'en',fr:'fr',tr:'tr',ur:'ur',id:'id',ru:'ru',es:'es'})[communityLanguage()]||'ar', { dateStyle:'medium', timeStyle:'short' });
   const avatar = p => {const uid=p.uid?` data-avatar-uid="${esc(p.uid)}" role="button" tabindex="0" aria-label="${esc(p.name||'الملف الشخصي')}"`:'';return p.avatar ? `<img class="c-avatar" alt="" src="${esc(p.avatar)}"${uid}>` : `<span class="c-avatar"${uid}>${esc((p.name || 'م').slice(0,1))}</span>`;};
   const avatarPicker = p => `<div class="c-avatar-picker">${avatar(p)}<button type="button" class="c-avatar-camera" data-c-action="changeAvatar" aria-label="${tx('تغيير الصورة')}">${icon('camera')}</button></div>`;
-  let me = null, isAdmin = false, screen = '', mode = 'recommended', category = '', cursor = null, posts = [], activePost = null, activeProfile=null, busy = false, generation = 0, imagePath = '', editing = '', reply = '', profileUid = '', sharedPostId = '', sharedKhatma = null, offlineMode=false, composeMedia=[];
+  let me = null, isAdmin = false, screen = '', mode = 'recommended', category = '', cursor = null, posts = [], searchPostsCache=[], activePost = null, activeProfile=null, busy = false, generation = 0, imagePath = '', editing = '', reply = '', profileUid = '', sharedPostId = '', sharedKhatma = null, offlineMode=false, composeMedia=[];
   const notificationCache=new Map();
   let pendingPost = new URL(location.href).searchParams.get('communityPost') || '';
   let pendingNotification = new URL(location.href).searchParams.get('communityNotification') || '';
-  let khatmaLinked = false, feedScroll=0, searchGeneration=0, searchTimer, detailHistory=false;
+  let khatmaLinked = false, feedScroll=0, searchGeneration=0, searchTimer, searchKind='users', detailHistory=false;
   async function authenticate(email, password, register) {
     try { return await window.CommunityFirebase.authenticate(email,password,register); }
     catch (e) {
@@ -252,16 +268,23 @@
       <h3 class="c-group-title">الخصوصية والإدارة</h3><section class="c-setting-group">${row('regionSettings','أولوية الموقع','تحكم في استخدام موقع تقريبي لترتيب المنشورات','settings')}${row('followers','متابعوك ومتابَعوهم','قوائم حسابك الخاصة','me')}${row('blocked','الحسابات المحظورة','إدارة الحسابات التي حظرتها','saved')}${isAdmin?row('admin','لوحة الإدارة','مراجعة البلاغات','settings'):''}${row('logout','تسجيل الخروج','إنهاء جلسة المجتمع على هذا الجهاز','back')}</section>`, 'settings');
   }
   function searchPage() {
-    show(`<section class="c-search-page"><h2>البحث عن حساب</h2><p>ابحث باسم المستخدم للوصول إلى ملفه.</p><label class="c-search-field">${icon('search')}<input id="c-user-query" type="search" placeholder="اسم المستخدم" autocomplete="off" autocapitalize="none" spellcheck="false" dir="ltr"></label><div id="c-user-results" class="c-search-results"><p class="c-muted">اكتب اسم المستخدم للبحث.</p></div></section>`,'userSearch');
-    root.querySelector('#c-user-query').focus();
+    show(`<section class="c-search-page"><h2>${tx('اكتشف المجتمع')}</h2><p>${tx('ابحث عن حساب باسم المستخدم أو عن منشور بكلمة من محتواه.')}</p><label class="c-search-field">${icon('search')}<input id="c-user-query" type="search" placeholder="${tx('ابحث باسم المستخدم')}" autocomplete="off" autocapitalize="none" spellcheck="false" dir="auto"></label><div class="c-search-tabs" role="tablist"><button type="button" data-c-action="searchKind" data-id="users" class="${searchKind==='users'?'active':''}" role="tab" aria-selected="${searchKind==='users'}">${tx('الأشخاص')}</button><button type="button" data-c-action="searchKind" data-id="posts" class="${searchKind==='posts'?'active':''}" role="tab" aria-selected="${searchKind==='posts'}">${tx('المنشورات')}</button></div><div id="c-user-results" class="c-search-results"><p class="c-muted">${tx('اكتب اسم المستخدم للبحث.')}</p></div></section>`,'userSearch');
+    const input=root.querySelector('#c-user-query');input.placeholder=tx(searchKind==='users'?'ابحث باسم المستخدم':'ابحث في نص المنشورات');input.focus();
   }
   async function searchUsers(term,gen) {
     const target=root.querySelector('#c-user-results'); if(!target) return;
-    if(!/^[a-z0-9_]{1,24}$/i.test(term.replace(/^@/,''))) { target.innerHTML='<p class="c-muted">اكتب اسم مستخدم صالحًا للبحث.</p>'; return; }
+    if(searchKind==='users'&&!/^[a-z0-9_]{1,24}$/i.test(term.replace(/^@/,''))) { target.innerHTML='<p class="c-muted">اكتب اسم مستخدم صالحًا للبحث.</p>'; return; }
+    if(searchKind==='posts'&&term.trim().length<2){target.innerHTML=`<p class="c-muted">${tx('اكتب كلمتين على الأقل للبحث في المنشورات.')}</p>`;return;}
     target.innerHTML='<div class="c-inline-loader" role="status" aria-label="جارٍ البحث"></div>';
     try {
-      const users=await api('searchUsers',{term}); if(gen!==searchGeneration || !target.isConnected) return;
-      target.innerHTML=users.map(p=>`<button class="c-user-result" data-c-action="profile" data-id="${esc(p.uid)}">${avatar(p)}<span><strong>${esc(p.name)}</strong><small dir="ltr">@${esc(p.username)}</small></span></button>`).join('')||'<p class="c-muted">لم نجد حسابات مطابقة.</p>';applyCommunityLocale(target);
+      if(searchKind==='users'){
+        const users=await api('searchUsers',{term}); if(gen!==searchGeneration || !target.isConnected) return;
+        target.innerHTML=users.map(p=>`<button class="c-user-result" data-c-action="profile" data-id="${esc(p.uid)}">${avatar(p)}<span><strong>${esc(p.name)}</strong><small dir="ltr">@${esc(p.username)}</small></span></button>`).join('')||'<p class="c-muted">لم نجد حسابات مطابقة.</p>';
+      }else{
+        const found=await api('searchPosts',{term});if(gen!==searchGeneration||!target.isConnected)return;
+        searchPostsCache=found;target.innerHTML=found.map(card).join('')||`<p class="c-muted">${tx('لم نجد منشورات مطابقة ضمن آخر المنشورات.')}</p>`;
+      }
+      applyCommunityLocale(target);
     } catch(e) { if(gen===searchGeneration && target.isConnected) target.textContent=e.message; }
   }
   window.CommunityBack=(fromPop=false)=>{
@@ -301,7 +324,7 @@
       ${p.khatma ? `<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(p.khatma.title)}</strong>${btn('joinKhatma','عرض والانضمام',p.khatma.code)}</div>` : ''}
       ${p.sharedPost ? sharedPreview(p.sharedPost,0,p.id) : ''}
       ${p.reference ? `<p class="c-muted">المصدر المذكور: ${esc(p.reference)}</p>` : ''}
-      <div class="c-actions c-reactions">${action('like','like',0,p.liked,p.likes||0)}${action('details','details',1,false,p.comments||0)}${action('reshare','reshare',2,resharedPosts.has(p.id),p.shares||0)}${action('save','save',3,p.saved,p.saves||0)}</div></div></article>`;
+      <div class="c-actions c-reactions">${action('like','like',0,p.liked,p.likes||0)}${action('details','details',1,false,p.comments||0)}${action('reshare','reshare',2,p.resharedByMe===undefined?offlineMode&&resharedPosts.has(p.id):!!p.resharedByMe,p.shares||0)}${action('save','save',3,p.saved,p.saves||0)}</div></div></article>`;
   }
   let nextFeedMotion='';
   function renderFeed() {
@@ -342,11 +365,11 @@
     if(offlineMode&&!navigator.onLine){const cached=readFeedCache(me.uid);if(reset){posts=cached.slice(0,12);}else{const seen=new Set(posts.map(p=>p.id));posts.push(...cached.filter(p=>!seen.has(p.id)).slice(0,12));}const seen=new Set(posts.map(p=>p.id));cursor=cached.some(p=>!seen.has(p.id))?'offline-more':null;renderFeed();return;}
     let refreshIndicator=null;
     if (reset && !quiet) { offlineMode=false; cursor = null; posts = []; renderFeed(); root.insertAdjacentHTML('beforeend',`<div class="c-feed-status" role="status"><span class="c-feed-spinner" aria-hidden="true"></span><span>${tx('جارٍ تحميل المنشورات…')}</span></div>`); }
-    else if(reset&&quiet){offlineMode=false;cursor=null;refreshIndicator=document.createElement('div');refreshIndicator.className='c-refresh-indicator';refreshIndicator.setAttribute('role','status');refreshIndicator.innerHTML='<span></span>';root.prepend(refreshIndicator);}
+    else if(reset&&quiet){offlineMode=false;cursor=null;}
     try {
       const result = await api('feed',{ mode, category, cursor, uid:profileUid || me.uid, sortPreference:'balanced', hiddenCategories:[...hiddenCategories] });
       if (g !== generation) return;
-      offlineMode=false;if(reset)posts=result.posts;else posts.push(...result.posts); cursor = result.cursor;storeFeedCache(posts);renderFeed();
+      offlineMode=false;if(reset)posts=result.posts;else posts.push(...result.posts); cursor = result.cursor;storeFeedCache(posts);if(['recommended','following'].includes(mode))storeModeFeed(mode,posts,cursor);renderFeed();if(['recommended','following'].includes(mode))void preloadFeedMode(mode==='recommended'?'following':'recommended');
     } catch (e) { if (g === generation) { const cached=readFeedCache(me.uid);if(cached.length&&(!navigator.onLine||/تعذّر الاتصال|offline|unavailable/i.test(e.message))){offlineMode=true;if(reset&&!quiet)posts=cached.slice(0,12);else if(!reset){const seen=new Set(posts.map(p=>p.id));posts.push(...cached.filter(p=>!seen.has(p.id)).slice(0,12));}const seen=new Set(posts.map(p=>p.id));cursor=cached.some(p=>!seen.has(p.id))?'offline-more':null;renderFeed();return;}if(reset&&!quiet)renderFeed();if(quiet)notice('تعذّر تحديث هذا الفلتر، ما زالت المنشورات السابقة ظاهرة.');else root.insertAdjacentHTML('beforeend',`<div class="c-state"><p>${esc(e.message)}</p>${btn('retryFeed','إعادة تحميل المنشورات','','c-primary')}</div>`); } }
     finally {refreshIndicator?.remove();}
   }
@@ -361,7 +384,7 @@
       const seen=new Set(posts.map(p=>p.id)),incoming=fresh.filter(p=>!seen.has(p.id));
       if(!incoming.length)return;
       const oldScroll=root.scrollTop,oldHeight=root.scrollHeight;
-      posts=[...incoming,...posts]; storeFeedCache(posts); renderFeed();
+      posts=[...incoming,...posts]; storeFeedCache(posts);if(['recommended','following'].includes(mode))storeModeFeed(mode,posts,cursor);renderFeed();
       if(oldScroll>0)root.scrollTop=oldScroll+Math.max(0,root.scrollHeight-oldHeight);
     }catch(_){}finally{newPostRefreshBusy=false;}
   }
@@ -420,7 +443,7 @@
         if (url.searchParams.has('communityPost')) { url.searchParams.delete('communityPost'); history.replaceState(history.state,'',url); }
         return details(id);
       }
-      loadCommunityPrefs(); mode = 'recommended'; category = ''; profileUid='';offlineMode=false;await feed(true,hasCachedFeed);
+      loadCommunityPrefs(); mode = 'recommended'; category = ''; profileUid='';offlineMode=false;await feed(true,hasCachedFeed);void preloadFeedMode('following');
     } catch(e) { show(`<div class="c-state"><div class="c-state-icon">↻</div><h2>تعذّر فتح المجتمع</h2><p class="c-muted">${esc(e.message)}</p>${btn('retry','إعادة المحاولة','','c-primary')}${btn('recoverSession','إعادة تسجيل الدخول')}</div>`, 'error'); }
   }
   function compose(p = null,preserveMedia=false) {
@@ -468,7 +491,7 @@
   }
   function expandReplyPath(commentId,comments){const byId=new Map(comments.map(c=>[c.id,c]));let current=byId.get(commentId);while(current?.parentId){expandedReplyThreads.add(current.parentId);current=byId.get(current.parentId);}}
   async function details(id, options={}) {
-    activePost = posts.find(p=>p.id===id) || activePost;
+    activePost = posts.find(p=>p.id===id) || searchPostsCache.find(p=>p.id===id) || activePost;
     if (!activePost || activePost.id !== id) throw new Error('افتح المنشور من القائمة');
     if(screen!=='details' && !detailHistory) {
       feedScroll=root.scrollTop;
@@ -520,7 +543,9 @@
     loading('notifications'); const list=await api('notifications');
     notificationCache.clear();for(const n of list)notificationCache.set(n.id,n);
     const labels={like:'أعجب بمنشورك',comment:'علّق على منشورك',commentLike:'أعجب بتعليقك',share:'شارك منشورك',reply:'رد على تعليقك',follow:'بدأ متابعتك',mention:'أشار إليك في منشور أو تعليق',newPost:'نشر منشورًا جديدًا'};
-    show(`<section class="c-notify-head"><h2>الإشعارات</h2><p>آخر التفاعلات مع حسابك</p></section><div class="c-notify-list">${list.map(n=>`<button type="button" class="c-notify-item" data-c-action="openNotificationPost" data-id="${esc(n.id)}">${avatar({uid:n.actor,name:n.actorName,avatar:n.actorAvatar})}<span class="c-notify-copy"><strong>${esc(n.actorName||'عضو المجتمع')}</strong> <span>${labels[n.type]||'تفاعل مع حسابك'}</span><small>${date(n.createdAt)}</small></span></button>`).join('')||'<div class="c-empty"><strong>لا توجد إشعارات بعد</strong><p>ستظهر تفاعلات المجتمع هنا.</p></div>'}</div>`, 'notifications');
+    const grouped=[],index=new Map();
+    for(const n of list){const canGroup=['like','comment','commentLike','share'].includes(n.type)&&n.postId,key=canGroup?`${n.type}:${n.postId}`:'';const previous=key?index.get(key):null;if(previous&&previous.items.length<8&&previous.items.at(-1).createdAt-Number(n.createdAt)<15*60*1000)previous.items.push(n);else{const group={latest:n,items:[n]};grouped.push(group);if(key)index.set(key,group);}}
+    show(`<section class="c-notify-head"><h2>الإشعارات</h2><p>آخر التفاعلات مع حسابك</p></section><div class="c-notify-list">${grouped.map(group=>{const n=group.latest,others=group.items.length-1;return `<button type="button" class="c-notify-item" data-c-action="openNotificationPost" data-id="${esc(n.id)}">${avatar({uid:n.actor,name:n.actorName,avatar:n.actorAvatar})}<span class="c-notify-copy"><strong>${esc(n.actorName||'عضو المجتمع')}</strong> <span>${labels[n.type]||'تفاعل مع حسابك'}</span>${others?`<b class="c-notify-group-count">+${others}</b>`:''}<small>${date(n.createdAt)}</small></span></button>`;}).join('')||'<div class="c-empty"><strong>لا توجد إشعارات بعد</strong><p>ستظهر تفاعلات المجتمع هنا.</p></div>'}</div>`, 'notifications');
     setUnread(false);
   }
   async function openNotification(n){
@@ -555,7 +580,7 @@
     if (a==='home' || a==='saved' || a==='mode' || a==='profilePosts') {
       mode = a==='saved'?'saved':a==='mode'?id:a==='profilePosts'?'profile':'recommended';
       if (a==='profilePosts') profileUid=id; else profileUid=''; category='';
-      if(a==='mode'){nextFeedMotion=mode==='following'?'from-left':'from-right';cursor=null;return feed(true,true);}
+      if(a==='mode'){nextFeedMotion=mode==='following'?'from-left':'from-right';const cached=cachedModeFeed(mode);if(cached.posts.length){posts=cached.posts.slice();cursor=cached.cursor;offlineMode=!navigator.onLine;renderFeed();}else{cursor=null;}void feed(true,true);void preloadFeedMode(mode==='recommended'?'following':'recommended');return;}
       return feed();
     }
     if (a==='moreFeed') return feed(false);
@@ -636,10 +661,10 @@
       show(`<h2>مراجعة المحتوى</h2><article class="c-card"><p>${esc(item?.name || '')}</p><p>${esc(item?.content || 'المحتوى غير متاح')}</p></article>${btn('admin','رجوع')}`, 'inspect'); return;
     }
     if (a==='resolve' || a==='removeReport') { if (a==='removeReport' && !confirm('حذف المحتوى؟')) return; await api('adminResolve',{id,remove:a==='removeReport'}); return dashboard(); }
-    if (a==='details') return details(id);
+    const p = posts.find(x=>x.id===id) || searchPostsCache.find(x=>x.id===id) || (activePost?.id===id?activePost:null);
+    if (a==='details'&&p) {activePost=p;return details(id);}
     if (a==='toggleReplies') {if(expandedReplyThreads.has(id))expandedReplyThreads.delete(id);else expandedReplyThreads.add(id);return details(activePost.id);}
     if (a==='commentLike') {const comment=root._comments?.find(c=>c.id===id);if(!comment)return;const result=await api('commentLike',{id,enabled:!comment.liked});comment.liked=result.liked;comment.likes=result.likes;return details(activePost.id);}
-    const p = posts.find(x=>x.id===id) || (activePost?.id===id?activePost:null);
     if (a==='save' && p) return;
     if (a==='follow') {
       const buttons=[...overlay.querySelectorAll(`[data-c-action="follow"][data-id="${CSS.escape(id)}"]`)],was=buttons.length?buttons[0].getAttribute('aria-pressed')==='true':activeProfile?.uid===id&&!!activeProfile.isFollowing,enabled=!was;
@@ -652,13 +677,13 @@
     if (a==='manageBlocks') return handle('blocked','');
     if (a==='more' && p) { activePost=p;openPostSheet(p,'post');return; }
     if (a==='editPost' && p) return compose(p);
-    if (a==='deletePost') { if(confirm('حذف المنشور؟')) { const deleted=posts.find(x=>x.id===id)||activePost,result=await api('postDelete',{id});markPostDeleted(me.uid,id);const originalId=result?.sharedPostId||(deleted?.uid===me?.uid?deleted?.sharedPost?.id:'');if(originalId&&!result?.stillShared){resharedPosts.delete(originalId);try{localStorage.setItem(reshareKey(me.uid),JSON.stringify([...resharedPosts]));}catch(_){}} return feed(); } return; }
+    if (a==='deletePost') { if(confirm('حذف المنشور؟')) { const deleted=posts.find(x=>x.id===id)||searchPostsCache.find(x=>x.id===id)||activePost,result=await api('postDelete',{id});markPostDeleted(me.uid,id);const originalId=result?.sharedPostId||(deleted?.uid===me?.uid?deleted?.sharedPost?.id:'');if(originalId&&!result?.stillShared){resharedPosts.delete(originalId);for(const item of [...posts,...searchPostsCache,...[...feedModeCache.values()].flatMap(snapshot=>snapshot.posts)])if(item.id===originalId){item.resharedByMe=false;item.shares=Math.max(0,(Number(item.shares)||0)-1);}clearCachedReshare(me.uid,originalId);try{localStorage.setItem(reshareKey(me.uid),JSON.stringify([...resharedPosts]));}catch(_){}}posts=posts.filter(p=>p.id!==id);for(const [feedMode,snapshot] of feedModeCache){snapshot.posts=snapshot.posts.filter(p=>p.id!==id);storeModeFeed(feedMode,snapshot.posts,snapshot.cursor);}searchPostsCache=searchPostsCache.filter(p=>p.id!==id);storeFeedCache(posts);renderFeed();void feed(true,true);return; } return; }
     if (a==='report' || a==='reportComment') { const reason=prompt('سبب الإبلاغ'); if(reason) { await api('report',{id,kind:a==='report'?'post':'comment',reason}); root.prepend(document.createTextNode('تم إرسال البلاغ')); } return; }
     if (a==='reply') { reply=id; expandReplyPath(id,root._comments||[]);root.querySelector('#c-comment-content')?.focus();return; }
     if (a==='cancelReply') {reply='';return details(activePost.id);}
     if (a==='editComment' || a==='deleteComment') { const c=root._comments.find(x=>x.id===id); if (!c) return; if(a==='deleteComment') { if(!confirm('حذف التعليق؟')) return; await api('commentDelete',{id,postId:activePost.id}); } else { const content=prompt('تعديل التعليق',c.content); if(!content) return; await api('commentSave',{id,postId:activePost.id,content}); } return details(activePost.id); }
     if (a==='copyPostLink') return copyPostLink(id);
-    if (a==='reshare' && p) { await api('postCreate',{content:'',sharedPostId:p.id});resharedPosts.add(p.id);try{localStorage.setItem(reshareKey(me.uid),JSON.stringify([...resharedPosts]));}catch(_){}return; }
+    if (a==='reshare' && p) { const result=await api('postCreate',{content:'',sharedPostId:p.id});const originalId=result?.sharedPostId||p.sharedPost?.id||p.id;resharedPosts.add(originalId);p.resharedByMe=true;try{localStorage.setItem(reshareKey(me.uid),JSON.stringify([...resharedPosts]));}catch(_){}return result; }
     if (a==='share' && p) { activePost=p;openPostSheet(p,'share');return; }
     if (a==='shareInternal' && activePost) { sharedPostId=activePost.id; sharedKhatma=null; compose(); return; }
     if (a==='shareExternal' && activePost) { const post=activePost;const url=postURL(post.id);const data={title:'مجتمع الأشرف',text:`${post.name}\n${post.content.slice(0,300)}`,url};if(navigator.share){try{await navigator.share(data);await api('recordShare',{postId:post.id});notice('تمت مشاركة المنشور');}catch(e){if(e.name!=='AbortError')throw e;}}else return copyPostLink(post.id);return; }
@@ -673,20 +698,21 @@
       return;
     }
     const b=e.target.closest('[data-c-action]'); if(!b || busy) return;
+    if(b.dataset.cAction==='searchKind'){searchKind=b.dataset.id==='posts'?'posts':'users';overlay.querySelectorAll('.c-search-tabs [data-c-action="searchKind"]').forEach(tab=>{const selected=tab.dataset.id===searchKind;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});const input=root.querySelector('#c-user-query');if(input){input.value='';input.placeholder=tx(searchKind==='users'?'ابحث باسم المستخدم':'ابحث في نص المنشورات');input.focus();}const target=root.querySelector('#c-user-results');if(target)target.innerHTML=`<p class="c-muted">${tx(searchKind==='users'?'اكتب اسم المستخدم للبحث.':'اكتب كلمة للبحث في المنشورات.')}</p>`;return;}
     if(b.dataset.cAction==='openMedia'){const dialog=document.createElement('dialog');dialog.className='c-media-viewer';dialog.innerHTML=`<button type="button" class="c-media-viewer-close" aria-label="إغلاق">×</button><img src="${esc(b.dataset.url)}" alt="صورة من المنشور">`;dialog.addEventListener('click',event=>{if(event.target===dialog||event.target.closest('.c-media-viewer-close'))dialog.close();});dialog.addEventListener('close',()=>dialog.remove(),{once:true});overlay.append(dialog);dialog.showModal();return;}
     if(b.dataset.cAction==='removeComposeMedia'){const index=Number(b.dataset.id);if(Number.isInteger(index)&&index>=0&&composeMedia[index]){composeMedia.splice(index,1);compose(editing?posts.find(p=>p.id===editing)||null:null,true);}return;}
     if(b.dataset.cAction==='reshare'){
-      const postId=b.dataset.id,p=posts.find(x=>x.id===postId)||activePost;
-      if(!p||resharedPosts.has(postId)||offlineMode)return;
+      const postId=b.dataset.id,p=posts.find(x=>x.id===postId)||searchPostsCache.find(x=>x.id===postId)||activePost;
+      if(!p||p.resharedByMe||offlineMode)return;
       b.classList.add('selected');b.setAttribute('aria-pressed','true');b.disabled=true;
-      try{await handle('reshare',postId);p.shares=(Number(p.shares)||0)+1;const count=b.querySelector('.c-reaction-count');if(count)count.textContent=new Intl.NumberFormat(communityLanguage(),{useGrouping:false}).format(p.shares);b.setAttribute('aria-label',`${words()[2]}: ${p.shares}`);}
+      try{await handle('reshare',postId);p.shares=(Number(p.shares)||0)+1;if(['recommended','following'].includes(mode))storeModeFeed(mode,posts,cursor);const count=b.querySelector('.c-reaction-count');if(count)count.textContent=new Intl.NumberFormat(communityLanguage(),{useGrouping:false}).format(p.shares);b.setAttribute('aria-label',`${words()[2]}: ${p.shares}`);}
       catch(err){b.classList.remove('selected');b.setAttribute('aria-pressed','false');error(err);}
       finally{b.disabled=false;}
       return;
     }
     if(['like','save'].includes(b.dataset.cAction)){
       const action=b.dataset.cAction,key=action==='like'?'liked':'saved';
-      const postId=b.dataset.id,p=posts.find(x=>x.id===postId)||activePost;
+      const postId=b.dataset.id,p=posts.find(x=>x.id===postId)||searchPostsCache.find(x=>x.id===postId)||activePost;
       if(!p)return;
       const previous=!!p[key],previousCount=Number(action==='like'?p.likes:p.saves)||0;
       p[key]=!previous;if(action==='like')p.likes=Math.max(0,previousCount+(p.liked?1:-1));else p.saves=Math.max(0,previousCount+(p.saved?1:-1));
@@ -778,19 +804,20 @@
     const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;
     if(!swipeLocked){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dx)<=Math.abs(dy)*1.12){touchStart=null;return;}swipeLocked=true;}
     e.preventDefault();
+    const indicator=root.querySelector('.c-feed-tab-indicator');if(indicator){const ratio=Math.max(-.5,Math.min(.5,dx/Math.max(1,root.clientWidth))),progress=mode==='following'?1+ratio:ratio;indicator.style.transition='none';indicator.style.transform=`translateX(${progress*100}%)`;const preview=progress>=.5?'following':'recommended';root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===preview;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});}
     const panel=root.querySelector('.c-feed-panel');if(panel){const width=Math.max(1,root.clientWidth),bounded=Math.max(-width*.3,Math.min(width*.3,dx));panel.classList.add('is-dragging');panel.style.transform=`translate3d(${bounded}px,0,0)`;panel.style.opacity=String(1-Math.abs(bounded)/width*.5);}
   },{passive:false});
   root.addEventListener('touchend',e=>{
     const t=e.changedTouches[0],dx=touchStart?t.clientX-touchStart.x:0,dy=touchStart?t.clientY-touchStart.y:0;
     if(swipeLocked&&Math.abs(dx)>68&&Math.abs(dx)>Math.abs(dy)*1.25&&!busy){
       const next=dx>0?'following':'recommended';
-      if(next!==mode){const panel=root.querySelector('.c-feed-panel');if(panel){panel.style.transform=`translate3d(${dx>0?'':'-'}${Math.round(root.clientWidth*.32)}px,0,0)`;panel.style.opacity='.65';}const tab=root.querySelector(`.c-feed-tab[data-id="${next}"]`);setTimeout(()=>tab?.click(),65);}
-      else{const panel=root.querySelector('.c-feed-panel');if(panel){panel.style.transform='';panel.style.opacity='';}}
+      if(next!==mode){const panel=root.querySelector('.c-feed-panel');if(panel){panel.style.transform=`translate3d(${dx>0?'+':'-'}${Math.round(root.clientWidth*.32)}px,0,0)`;panel.style.opacity='.65';}root.querySelector(`.c-feed-tab[data-id="${next}"]`)?.click();}
+      else{const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');if(panel){panel.style.transform='';panel.style.opacity='';}if(indicator){indicator.style.transition='';indicator.style.transform='';}root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===mode;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});}
     }else if(!swipeLocked&&screen==='feed'&&refreshStartY!==null&&t.clientY-refreshStartY>64&&!busy)pullToRefreshFeed();
-    if(swipeLocked){const panel=root.querySelector('.c-feed-panel');if(panel){panel.classList.remove('is-dragging');if(!panel.classList.contains('c-feed-panel-enter')){panel.style.transform='';panel.style.opacity='';}}}
+    if(swipeLocked){const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');if(panel){panel.classList.remove('is-dragging');if(!panel.classList.contains('c-feed-panel-enter')){panel.style.transform='';panel.style.opacity='';}}if(indicator){indicator.style.transition='';if(nextFeedMotion)indicator.style.transform='';}}
     touchStart=null;refreshStartY=null;swipeLocked=false;
   },{passive:true});
-  root.addEventListener('touchcancel',()=>{const panel=root.querySelector('.c-feed-panel');panel?.classList.remove('is-dragging');if(panel){panel.style.transform='';panel.style.opacity='';}touchStart=null;refreshStartY=null;swipeLocked=false;},{passive:true});
+  root.addEventListener('touchcancel',()=>{const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');panel?.classList.remove('is-dragging');if(panel){panel.style.transform='';panel.style.opacity='';}if(indicator){indicator.style.transition='';indicator.style.transform='';}root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===mode;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});touchStart=null;refreshStartY=null;swipeLocked=false;},{passive:true});
   window.openIslamicCommunity = open;
   if (pendingPost && /^[A-Za-z0-9_-]{1,128}$/.test(pendingPost)) window.addEventListener('load', () => setTimeout(open, 2500));
   const push = window.Capacitor?.Plugins?.PushNotifications;
