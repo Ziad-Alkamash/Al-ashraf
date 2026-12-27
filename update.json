@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.0.7",
-  "versionCode": 140,
+  "versionName": "6.0.8",
+  "versionCode": 141,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v6.0.7",
+  "tagName": "v6.0.8",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "023a35beea7c3e7994bc7793d934c676f1ac622152ca20942f03d258dcdf5ece",
+  "sha256": "1a3b8f60d987194b05d7aa172a4039fc85a7b7bde63c1b058b0b0ca30fb8b492",
   "releaseNotes": [
-    "تصميم أكثر اختصارًا لمدخل مجتمع الأشرف في الرئيسية مع الحفاظ على وضوحه."
+    "نقل مجتمع الأشرف إلى استكشف الأشرف وتمييزه كزر عادي، مع تحسين زر إنشاء المنشور العائم."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تصميم أكثر اختصارًا لمدخل مجتمع الأشرف في الرئيسية مع الحفاظ على وضوحه."
+      "نقل مجتمع الأشرف إلى استكشف الأشرف وتمييزه كزر عادي، مع تحسين زر إنشاء المنشور العائم."
     ],
     "en": [
-      "Made the Al-Ashraf Community entry on the home screen more compact while keeping it easy to find."
+      "Moved Al-Ashraf Community into Explore as a regular highlighted button and refined the floating create-post button."
     ],
     "fa": [
-      "دسترسی جامعه الأشرف در صفحه اصلی جمع‌وجورتر و همچنان قابل‌مشاهده شد."
+      "جامعه الأشرف به‌صورت دکمه‌ای برجسته به بخش کاوش منتقل شد و دکمه شناور ایجاد پست بهبود یافت."
     ],
     "fr": [
-      "Accès à la communauté Al-Ashraf plus compact sur l’accueil, tout en restant visible."
+      "La communauté Al-Ashraf rejoint Explorer comme bouton discret mis en valeur, et le bouton flottant de publication est amélioré."
     ],
     "tr": [
-      "Ana sayfadaki Al-Ashraf Topluluğu girişi daha kompakt ve görünür hale getirildi."
+      "Al-Ashraf Topluluğu, Keşfet bölümüne vurgulu normal bir düğme olarak taşındı; kayan gönderi düğmesi düzenlendi."
     ],
     "ur": [
-      "ہوم اسکرین پر مجتمع الأشرف کا راستہ مختصر اور واضح کیا گیا۔"
+      "مجتمع الأشرف کو دریافت کریں میں نمایاں عام بٹن کے طور پر منتقل کیا، اور پوسٹ بنانے کے تیرتے بٹن کو بہتر کیا۔"
     ],
     "id": [
-      "Akses Komunitas Al-Ashraf di beranda dibuat lebih ringkas namun tetap mudah ditemukan."
+      "Komunitas Al-Ashraf dipindahkan ke Jelajahi sebagai tombol biasa yang ditonjolkan; tombol buat posting melayang diperbarui."
     ],
     "ru": [
-      "Ссылка на сообщество Аль-Ашраф на главной стала компактнее и осталась заметной."
+      "Сообщество Аль-Ашраф перенесено в раздел «Обзор» как обычная выделенная кнопка; плавающая кнопка публикации улучшена."
     ],
     "es": [
-      "Se compactó el acceso a la comunidad Al-Ashraf en inicio sin perder visibilidad."
+      "La comunidad Al-Ashraf ahora aparece en Explorar como botón normal destacado; se mejoró el botón flotante para publicar."
     ]
   }
 }
