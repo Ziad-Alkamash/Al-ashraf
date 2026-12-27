@@ -84,6 +84,11 @@ async function api(action,b={}) {
     return {profile:{...p,uid:u},admin};
   }
   const me=await read('Profiles',u); if(!me) throw new Error('أنشئ ملف المجتمع أولًا');
+  if(action==='searchUsers') {
+    const term=String(b.term||'').trim().replace(/^@/,'').toLowerCase();
+    if(!/^[a-z0-9_]{1,24}$/.test(term)) return [];
+    return list('Profiles',where('username','>=',term),where('username','<=',term+'\uf8ff'),orderBy('username'),limit(20));
+  }
   if(action==='linkKhatma') {
     const bytes=new Uint8Array(32); crypto.getRandomValues(bytes);
     const proof=Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');

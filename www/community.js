@@ -11,28 +11,31 @@
     notifications:'M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4',
     me:'M20 21v-2a7 7 0 0 0-14 0v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
     like:'M20 8c0 5-8 11-8 11S4 13 4 8a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2z',
-    details:'M21 11a9 9 0 0 1-9 9H5l1-4a9 9 0 1 1 15-5z',
+    details:'M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.7-4.2A8.5 8.5 0 1 1 21 11.5z',
     share:'M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6',
     save:'M6 3h12v18l-6-4-6 4z',
     more:'M5 12h.1M12 12h.1M19 12h.1',
     compose:'M12 5v14M5 12h14',
     close:'M5 5l14 14M19 5 5 19',
-    settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2'
+    settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2',
+    search:'M10.5 3.5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5',
+    back:'M4 12h15m-6-6 6 6-6 6'
   };
   const icon = (key, filled=false) => '<svg class="c-icon" viewBox="0 0 24 24" width="22" height="22" fill="'+(filled?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(paths[key]||'')+'"/></svg>';
-  const navKeys = ['home','saved','compose','notifications','me'];
+  const navKeys = ['home','saved','compose','notifications','me','settings'];
   overlay.querySelectorAll('.community-nav button').forEach((el,i)=>{
-    const label=el.textContent.trim(); el.innerHTML=icon(navKeys[i]); el.setAttribute('aria-label',label); el.title=label;
+    const label=el.textContent.trim(); el.innerHTML=icon(navKeys[i])+'<span>'+esc(label)+'</span>'; el.setAttribute('aria-label',label); el.title=label;
   });
-  overlay.querySelector('[data-c-action="close"]').innerHTML=icon('close');
-  overlay.querySelector('[data-c-action="settings"]').innerHTML=icon('settings');
+  const backButton=overlay.querySelector('.community-header [data-c-action="back"]');
+  backButton.innerHTML=icon('close');
+  overlay.querySelector('.community-header [data-c-action="userSearch"]').innerHTML=icon('search');
   const actionLabels = {like:'إعجاب',details:'التعليقات',share:'مشاركة',save:'حفظ',compose:'إنشاء منشور'};
   const btn = (a, label, id = '', extra = '') => `<button type="button" class="c-chip ${extra}" data-c-action="${a}" data-id="${esc(id)}"${label.includes('<svg') ? ` aria-label="${actionLabels[a]||a}"` : ''}>${label}</button>`;
   const date = t => new Date(Number(t) || Date.now()).toLocaleString('ar', { dateStyle:'medium', timeStyle:'short' });
   const avatar = p => p.avatar ? `<img class="c-avatar" alt="" src="${esc(p.avatar)}">` : `<span class="c-avatar">${esc((p.name || 'م').slice(0,1))}</span>`;
   let me = null, isAdmin = false, screen = '', mode = 'latest', category = '', cursor = null, posts = [], activePost = null, busy = false, generation = 0, imagePath = '', editing = '', reply = '', profileUid = '', sharedPostId = '', sharedKhatma = null;
   let pendingPost = new URL(location.href).searchParams.get('communityPost') || '';
-  let khatmaLinked = false;
+  let khatmaLinked = false, feedScroll=0, searchGeneration=0, searchTimer, detailHistory=false;
   async function authenticate(email, password, register) {
     try { await window.CommunityFirebase.authenticate(email,password,register); }
     catch (e) {
@@ -62,15 +65,68 @@
     }
   }
   function show(html, page) {
+    if(screen==='feed' && page!=='feed') feedScroll=root.scrollTop;
     screen = page; root.innerHTML = html; root.scrollTop = 0;
     overlay.querySelectorAll('.community-nav button').forEach(el=>{
       const key=el.dataset.cAction;
-      const active=key==='home'?page==='feed'&&!['saved','profile'].includes(mode):key==='saved'?page==='feed'&&mode==='saved':key==='notifications'?page==='notifications':key==='me'&&page==='profile'&&profileUid===me?.uid;
+      const active=key==='home'?page==='feed'&&!['saved','profile'].includes(mode):key==='saved'?page==='feed'&&mode==='saved':key==='notifications'?page==='notifications':key==='settings'?page==='settings':key==='me'&&page==='profile'&&profileUid===me?.uid;
       el.classList.toggle('active',active); if(active) el.setAttribute('aria-current','page'); else el.removeAttribute('aria-current');
     });
+    const atHome=page==='feed' && !['saved','profile'].includes(mode);
+    const exit=atHome||['login','signup','loading','error'].includes(page);
+    backButton.innerHTML=icon(exit?'close':'back');
+    backButton.setAttribute('aria-label',exit?'إغلاق المجتمع':'رجوع');
   }
   function error(e) { const el = document.createElement('p'); el.className = 'c-error'; el.textContent = e.message || 'تعذّر الاتصال، حاول مجددًا'; root.prepend(el); }
-  function loading(page) { show('<p class="c-muted">جارٍ التحميل…</p>', page); }
+  function loading(page) { show('<div class="c-skeleton" role="status" aria-label="جارٍ التحميل"><div class="c-skeleton-head"></div><div class="c-skeleton-row"><i></i><div><b></b><b></b></div></div><div class="c-skeleton-row"><i></i><div><b></b><b></b></div></div></div>', page); }
+  function notice(message) {
+    overlay.querySelector('.c-toast')?.remove();
+    const el=document.createElement('div'); el.className='c-toast'; el.setAttribute('role','status');
+    el.innerHTML='<span>✓</span>'; el.append(document.createTextNode(message)); overlay.append(el);
+    setTimeout(()=>el.remove(),3500);
+  }
+  function confirmLink() {
+    return new Promise(resolve=>{
+      const dialog=document.createElement('dialog'); dialog.className='c-confirm';
+      dialog.innerHTML=`<div class="c-setting-icon">${icon('share')}</div><h2>ربط حساب الختمات</h2><p>اربط حسابك لتتمكن من مشاركة ختماتك العامة مع المجتمع.</p><div class="c-confirm-actions"><button type="button" class="c-primary" data-choice="yes">ربط الحساب</button><button type="button" data-choice="no">إلغاء</button></div>`;
+      overlay.append(dialog);
+      let accepted=false;
+      dialog.addEventListener('click',e=>{const choice=e.target.closest('[data-choice]'); if(choice){accepted=choice.dataset.choice==='yes'; dialog.close();}});
+      dialog.addEventListener('close',()=>{dialog.remove(); resolve(accepted);},{once:true});
+      dialog.showModal();
+    });
+  }
+  function settingsPage() {
+    const row=(action,title,sub,ico)=>`<button class="c-setting-row" type="button" data-c-action="${action}"><span class="c-setting-icon">${icon(ico)}</span><span><strong>${title}</strong><small>${sub}</small></span><b aria-hidden="true">‹</b></button>`;
+    show(`<section class="c-settings-intro"><div class="c-setting-icon">${icon('settings')}</div><div><h2>إعدادات المجتمع</h2><p>إدارة حسابك وتفضيلات مجتمع الأشرف</p></div></section>
+      <h3 class="c-group-title">الحساب</h3><section class="c-setting-group">${row('editProfile','الملف الشخصي','الاسم واسم المستخدم والنبذة','me')}${row('linkKhatma',khatmaLinked?'حساب الختمات مرتبط':'ربط حساب الختمات','مشاركة ختماتك مع المجتمع','share')}${row('shareKhatma','مشاركة ختمة','اختر ختمة عامة للنشر','saved')}</section>
+      <h3 class="c-group-title">الخصوصية والإدارة</h3><section class="c-setting-group">${row('blocked','الحسابات المحظورة','إدارة الحسابات التي حظرتها','saved')}${isAdmin?row('admin','لوحة الإدارة','مراجعة البلاغات','settings'):''}${row('logout','تسجيل الخروج','إنهاء جلسة المجتمع على هذا الجهاز','back')}</section>`, 'settings');
+  }
+  function searchPage() {
+    show(`<section class="c-search-page"><h2>البحث عن حساب</h2><p>ابحث باسم المستخدم للوصول إلى ملفه.</p><label class="c-search-field">${icon('search')}<input id="c-user-query" type="search" placeholder="اسم المستخدم" autocomplete="off" autocapitalize="none" spellcheck="false" dir="ltr"></label><div id="c-user-results" class="c-search-results"><p class="c-muted">اكتب اسم المستخدم للبحث.</p></div></section>`,'userSearch');
+    root.querySelector('#c-user-query').focus();
+  }
+  async function searchUsers(term,gen) {
+    const target=root.querySelector('#c-user-results'); if(!target) return;
+    if(!/^[a-z0-9_]{1,24}$/i.test(term.replace(/^@/,''))) { target.innerHTML='<p class="c-muted">اكتب اسم مستخدم صالحًا للبحث.</p>'; return; }
+    target.innerHTML='<div class="c-inline-loader" role="status" aria-label="جارٍ البحث"></div>';
+    try {
+      const users=await api('searchUsers',{term}); if(gen!==searchGeneration || !target.isConnected) return;
+      target.innerHTML=users.map(p=>`<button class="c-user-result" data-c-action="profile" data-id="${esc(p.uid)}">${avatar(p)}<span><strong>${esc(p.name)}</strong><small dir="ltr">@${esc(p.username)}</small></span></button>`).join('')||'<p class="c-muted">لم نجد حسابات مطابقة.</p>';
+    } catch(e) { if(gen===searchGeneration && target.isConnected) target.textContent=e.message; }
+  }
+  window.CommunityBack=(fromPop=false)=>{
+    if(!overlay.classList.contains('open')) return false;
+    if(screen==='details' && detailHistory) {
+      if(!fromPop && history.state?.communityDetails) { history.back(); return true; }
+      detailHistory=false; renderFeed(); root.scrollTop=feedScroll; return true;
+    }
+    if(screen!=='feed' && !['login','signup','loading','error','profileForm'].includes(screen) && me) {
+      searchGeneration++; renderFeed(); root.scrollTop=feedScroll; return true;
+    }
+    if(screen==='feed' && ['saved','profile'].includes(mode)) { mode='latest'; profileUid=''; feed(); return true; }
+    return false;
+  };
   function card(p) {
     return `<article class="c-post"><div class="c-row">${avatar(p)}<div class="c-author"><button class="c-link" data-c-action="profile" data-id="${esc(p.uid)}">${esc(p.name)}</button><span class="c-muted">${date(p.createdAt)}</span></div><button class="c-more" data-c-action="more" data-id="${esc(p.id)}" aria-label="المزيد">${icon('more')}</button></div><div class="c-post-body">
       <p style="white-space:pre-wrap">${esc(p.content)}</p>
@@ -153,9 +209,13 @@
   async function details(id) {
     activePost = posts.find(p=>p.id===id) || activePost;
     if (!activePost || activePost.id !== id) throw new Error('افتح المنشور من القائمة');
+    if(screen!=='details' && !detailHistory) {
+      feedScroll=root.scrollTop;
+      try { history.pushState({...history.state,communityDetails:true},'',''); detailHistory=true; } catch (_) {}
+    }
     reply = ''; loading('details');
     const comments = await api('comments',{id});
-    show(`${card(activePost)}<h3>التعليقات</h3>${comments.map(c=>`<article class="c-card"><strong>${esc(c.name)}</strong><p>${c.parentId?'رد · ':''}${esc(c.content)}</p><div class="c-actions">${btn('reply','رد',c.id)}${c.uid===me.uid?btn('editComment','تعديل',c.id)+btn('deleteComment','حذف',c.id):''}${btn('reportComment','إبلاغ',c.id)}</div></article>`).join('')}
+    show(`${card(activePost)}<div class="c-section-title"><h3>التعليقات</h3>${btn('back','رجوع')}</div>${comments.map(c=>`<article class="c-card"><strong>${esc(c.name)}</strong><p>${c.parentId?'رد · ':''}${esc(c.content)}</p><div class="c-actions">${btn('reply','رد',c.id)}${c.uid===me.uid?btn('editComment','تعديل',c.id)+btn('deleteComment','حذف',c.id):''}${btn('reportComment','إبلاغ',c.id)}</div></article>`).join('') || '<p class="c-muted">كن أول من يعلّق.</p>'}
       <form id="c-comment-form"><input name="content" maxlength="1500" required placeholder="اكتب تعليقًا"><p id="c-reply-label" class="c-muted"></p><button class="c-primary">إرسال</button></form>`, 'details');
     root._comments = comments;
   }
@@ -177,6 +237,7 @@
     root.insertAdjacentHTML('beforeend', btn('adminUser','البحث عن حساب'));
   }
   async function handle(a, id) {
+    if (a==='back') { if(!window.CommunityBack()) window.AppBridge.closeOverlay('#community-overlay'); return; }
     if (a==='close') { generation++; window.AppBridge.closeOverlay('#community-overlay'); return; }
     if (a==='signIn' || a==='signUp') return authForm(a==='signUp');
     if (a==='retry') return open();
@@ -193,14 +254,17 @@
     if (a==='editProfile') return profileForm(me);
     if (a==='notifications') return notifications();
     if (a==='read') { await api('readNotification',{id}); return notifications(); }
-    if (a==='settings') { show(`<h2>إعدادات المجتمع</h2>${btn('editProfile','تعديل الملف')}${btn('linkKhatma','ربط حساب الختمات')}${btn('shareKhatma','مشاركة ختمة')}${btn('blocked','الحسابات المحظورة')}${isAdmin?btn('admin','لوحة الإدارة'):''}${btn('logout','تسجيل الخروج')}<p class="c-muted">المحتوى المنشور من المستخدمين يحتاج مراجعة مصادره.</p>`, 'settings'); return; }
+    if (a==='settings') return settingsPage();
+    if (a==='userSearch') { if(screen==='feed') feedScroll=root.scrollTop; return searchPage(); }
     if (a==='linkKhatma') {
+      if(khatmaLinked) { notice('حساب الختمات مرتبط بالفعل'); return; }
+      if(!await confirmLink()) return;
       const uid=await window.AppBridge.kgEnsureCommunityUid?.();
       if(!uid) throw new Error('افتح الختمات أولًا لتجهيز الحساب');
       const link=await api('khatmaLink');
       if(link && link.khatmaUid!==uid) throw new Error('حساب المجتمع مرتبط بحساب ختمات آخر');
       await api('linkKhatma',{khatmaUid:uid});
-      khatmaLinked=true; root.prepend(document.createTextNode('تم ربط الحسابين')); return;
+      khatmaLinked=true; if(screen==='feed') renderFeed(); else settingsPage(); notice('تم ربط حساب المجتمع بحساب الختمات'); return;
     }
     if (a==='shareKhatma') {
       const uid=await window.AppBridge.kgEnsureCommunityUid?.();
@@ -271,6 +335,13 @@
     if(e.target.id==='c-avatar-upload' && e.target.files[0]) {
       try { await upload(e.target.files[0],true); const r=await api('me'); me=r.profile; await profile(me.uid); } catch(err) { error(err); }
     }
+  });
+  overlay.addEventListener('input',e=>{
+    if(e.target.id!=='c-user-query') return;
+    const term=e.target.value.trim(), gen=++searchGeneration;
+    clearTimeout(searchTimer);
+    if(!term) { root.querySelector('#c-user-results').innerHTML='<p class="c-muted">اكتب اسم المستخدم للبحث.</p>'; return; }
+    searchTimer=setTimeout(()=>searchUsers(term,gen),250);
   });
   overlay.addEventListener('submit', async e => {
     e.preventDefault(); if(busy) return; busy=true;

@@ -26981,6 +26981,7 @@
   /* ---------------------------------------------------------------- */
   function initBackNavigation() {
     window.addEventListener('popstate', (e) => {
+      if ($('#community-overlay')?.classList.contains('open') && window.CommunityBack?.(true)) return;
       const hadithParent = exploreChildViewReturns.get('hadith');
       const backTab = (e.state && e.state.tab) || 'tools';
       // لو فيه نافذة/أوفرلاي مفتوحة (زي بحث المدينة أو تعديل الأذكار)
@@ -27055,6 +27056,7 @@
         const z = parseInt(window.getComputedStyle(ov).zIndex, 10) || 0;
         if (z >= topZ) { topZ = z; top = ov; }
       });
+      if (top.id === 'community-overlay' && window.CommunityBack?.()) return true;
       // تبويبات الصوتيات صفحات داخلية؛ أول رجوع منها يعرض مكتبة الصوتيات
       // الرئيسية، والرجوع التالي فقط يغلق الصفحة كاملة.
       if (top.id === 'downloaded-audio-overlay' && apActiveTab !== 'library') {
