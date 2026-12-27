@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "5.5.74",
-  "versionCode": 106,
+  "versionName": "5.5.75",
+  "versionCode": 107,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.74",
+  "tagName": "v5.5.75",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "2324c3e526c3f5a1a77f3c93a876d0e6107aef1fb881fc796e293b9c27f903f6",
+  "sha256": "74bacf3972c87358a76594d08f493dd75804c5691adf7589a9ffa15da3486359",
   "releaseNotes": [
-    "تحسين عرض المنشورات المشتركة والتعليقات عليها."
+    "تحسينات للمجتمع تشمل الوسوم والمسودات والإشعارات."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تحسين عرض المنشورات المشتركة والتعليقات عليها."
+      "تحسينات للمجتمع تشمل الوسوم والمسودات والإشعارات."
     ],
     "en": [
-      "Improved shared post previews and captions."
+      "Community improvements for tags, drafts, and notifications."
     ],
     "fa": [
-      "بهبود نمایش پست‌های اشتراک‌گذاری‌شده."
+      "بهبود برچسب‌ها، پیش‌نویس‌ها و اعلان‌های انجمن."
     ],
     "fr": [
-      "Aperçu et légendes des publications partagées améliorés."
+      "Améliorations des tags, brouillons et notifications de communauté."
     ],
     "tr": [
-      "Paylaşılan gönderi önizlemeleri iyileştirildi."
+      "Topluluk etiketleri, taslakları ve bildirimleri iyileştirildi."
     ],
     "ur": [
-      "شیئر شدہ پوسٹس کی نمائش بہتر کی گئی۔"
+      "کمیونٹی ٹیگز، ڈرافٹس اور اطلاعات میں بہتری۔"
     ],
     "id": [
-      "Peningkatan pratinjau kiriman yang dibagikan."
+      "Peningkatan tag, draf, dan notifikasi komunitas."
     ],
     "ru": [
-      "Улучшен просмотр общих публикаций."
+      "Улучшены теги, черновики и уведомления сообщества."
     ],
     "es": [
-      "Mejoras en las publicaciones compartidas."
+      "Mejoras en etiquetas, borradores y notificaciones de la comunidad."
     ]
   }
 }
