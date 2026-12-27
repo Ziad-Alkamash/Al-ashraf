@@ -46,7 +46,12 @@
     try { setUnread(await api('unreadNotifications')); } catch (_) { setUnread(false); }
   }
   setInterval(()=>{if(me && overlay.classList.contains('open') && !document.hidden) refreshUnread();},60000);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden && me && overlay.classList.contains('open')) refreshUnread();});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden) return;
+    if(screen==='verifyEmail'){void syncVerification();return;}
+    if(me && overlay.classList.contains('open')) refreshUnread();
+  });
+  window.addEventListener('focus',()=>{if(screen==='verifyEmail') void syncVerification();});
   const backButton=overlay.querySelector('.community-header [data-c-action="back"]');
   backButton.innerHTML=icon('close');
   overlay.querySelector('.community-header [data-c-action="userSearch"]').innerHTML=icon('search');
@@ -74,7 +79,22 @@
       <form id="c-login-form"><input type="hidden" name="register" value="${register?'yes':'no'}"><label>البريد الإلكتروني</label><input name="email" type="email" required autocomplete="email"><label>كلمة المرور</label><input name="password" type="password" ${register?'minlength="8"':''} required autocomplete="${register?'new-password':'current-password'}"><button class="c-primary" type="submit">${register?'إنشاء الحساب':'تسجيل الدخول'}</button></form>
       <button type="button" class="c-google-auth" data-c-action="googleSignIn"><span aria-hidden="true">G</span>المتابعة باستخدام Google</button>${btn(register?'signIn':'signUp',register?'لديك حساب؟ سجّل الدخول':'ليس لديك حساب؟ أنشئ حسابًا')}</section>`,register?'signup':'login');
   }
-  function verificationPage(){const email=esc(window.CommunityFirebase.currentEmail?.()||'البريد الذي سجلت به');show(`<section class="c-auth c-verify"><div class="c-brand-mark">✉</div><h2>تحقق من بريدك الإلكتروني</h2><p>أرسلنا رابط التحقق إلى:</p><strong class="c-verify-email" dir="ltr">${email}</strong><p>في Gmail ابحث عن رسالة من <bdi dir="ltr">noreply@almushaf-alashraf-b284b.firebaseapp.com</bdi>. لو مش ظاهرة في الوارد، راجع الرسائل غير المرغوب فيها (Spam)، والعروض الترويجية (Promotions)، وكل البريد (All Mail). قد يتأخر وصولها قليلًا.</p>${btn('checkVerification','تحققت من بريدي','','c-primary')}${btn('resendVerification','إعادة إرسال رسالة التحقق')}${btn('googleSignIn','المتابعة باستخدام Google')}${btn('logout','تسجيل الخروج')}</section>`,'verifyEmail');}
+  function verificationPage(){const email=esc(window.CommunityFirebase.currentEmail?.()||'البريد الذي سجلت به');show(`<section class="c-auth c-verify"><div class="c-brand-mark">✉</div><h2>تحقق من بريدك الإلكتروني</h2><p>افتح رابط تحقق واحد من الرسائل التي وصلتك، ثم ارجع للتطبيق. مش محتاج تفتح كل الرسائل.</p><strong class="c-verify-email" dir="ltr">${email}</strong><p>لو فتحت الرابط ولسه التطبيق ما حدّثش الحالة، اضغط الزر بالأسفل. في Gmail راجع الوارد وSpam والعروض الترويجية.</p>${btn('checkVerification','تحديث حالة التحقق','','c-primary')}${btn('resendVerification','إعادة إرسال رسالة التحقق')}${btn('googleSignIn','المتابعة باستخدام Google')}${btn('logout','تسجيل الخروج')}</section>`,'verifyEmail');}
+  let verificationBusy=false;
+  async function syncVerification(){
+    if(screen!=='verifyEmail'||verificationBusy) return false;
+    verificationBusy=true;
+    try {
+      for(let attempt=0;attempt<3;attempt++){
+        if(await window.CommunityFirebase.reloadUser()){
+          if(screen==='verifyEmail'){notice('تم التحقق من البريد');await open();}
+          return true;
+        }
+        if(attempt<2) await new Promise(resolve=>setTimeout(resolve,700));
+      }
+      return false;
+    } finally {verificationBusy=false;}
+  }
   async function api(action, data = {}) {
     try {
       if(!window.CommunityFirebase) throw new Error('تعذّر تحميل خدمة المجتمع');
@@ -298,7 +318,7 @@
     if (a==='close') { generation++; window.AppBridge.closeOverlay('#community-overlay'); return; }
     if (a==='signIn' || a==='signUp') return authForm(a==='signUp');
     if(a==='googleSignIn'){try{await window.CommunityFirebase.signInGoogle();return open();}catch(e){if(e.code==='auth/credential-already-in-use'||e.code==='auth/account-exists-with-different-credential')throw new Error('حساب Google ده مربوط بحساب مجتمع آخر. سجّل الدخول بالحساب المرتبط أو استخدم Google المطابق للبريد الحالي.');if(e.code==='auth/popup-closed-by-user')return;throw e;}}
-    if(a==='checkVerification'){if(await window.CommunityFirebase.reloadUser()){notice('تم التحقق من البريد');return open();}notice('لم يتم العثور على التحقق بعد');return;}
+    if(a==='checkVerification'){if(!(await syncVerification())) notice('ما زال البريد غير مؤكد. افتح رابط تحقق واحد من رسائلك ثم أعد المحاولة.');return;}
     if(a==='resendVerification'){try{await window.CommunityFirebase.resendVerification();notice('طلبنا إعادة إرسال الرابط. راجع الوارد وSpam والعروض الترويجية.');}catch(e){if(e.code==='auth/too-many-requests')throw new Error('أُرسلت طلبات كثيرة. انتظر قليلًا قبل إعادة المحاولة.');throw new Error('تعذّر طلب رسالة التحقق الآن. تحقق من الاتصال وحاول بعد قليل.');}return;}
     if (a==='retry') return open();
     if (a==='retryFeed' && me) return feed();

@@ -287,7 +287,7 @@ window.CommunityFirebase = {
   currentEmail:()=>auth.currentUser?.email||'',
   googleLinked:()=>!!auth.currentUser?.providerData?.some(provider=>provider.providerId==='google.com'),
   isEmailVerified:()=>!auth.currentUser||auth.currentUser.emailVerified,
-  reloadUser:async()=>{if(auth.currentUser) await reload(auth.currentUser); return !auth.currentUser||auth.currentUser.emailVerified;},
+  reloadUser:async()=>{const user=auth.currentUser;if(!user)return true;await reload(user);await user.getIdToken(true);return user.emailVerified;},
   resendVerification:async()=>{if(!auth.currentUser) throw new Error('سجّل الدخول أولًا'); auth.languageCode='ar'; await sendEmailVerification(auth.currentUser);},
   signInGoogle:async()=>{const provider=new GoogleAuthProvider(); const user=auth.currentUser; const result=user?(auth.currentUser.providerData.some(item=>item.providerId==='google.com')?{user}:await linkWithPopup(user,provider)):await signInWithPopup(auth,provider); await reload(result.user); clearLegacy(); return result;},
   signOut:async()=>{ await signOut(auth); clearLegacy(); }, api
