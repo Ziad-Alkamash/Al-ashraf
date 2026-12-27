@@ -141,7 +141,7 @@
   const postURL=id=>{const url=new URL('https://almushaf-alashraf-b284b.web.app/');url.searchParams.set('communityPost',id);return String(url);};
   async function copyPostLink(id){const url=postURL(id);let copied=false;try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);copied=true;}}catch(_){}if(!copied){const field=document.createElement('textarea');field.value=url;field.style.cssText='position:fixed;inset:-1000px auto auto -1000px;opacity:0';document.body.append(field);field.select();copied=document.execCommand('copy');field.remove();}if(!copied)throw new Error('تعذّر نسخ الرابط');await api('recordShare',{postId:id});notice('تم نسخ رابط المنشور');}
   const date = t => new Date(Number(t) || Date.now()).toLocaleString(({ar:'ar',fa:'fa',en:'en',fr:'fr',tr:'tr',ur:'ur',id:'id',ru:'ru',es:'es'})[communityLanguage()]||'ar', { dateStyle:'medium', timeStyle:'short' });
-  const avatar = p => p.avatar ? `<img class="c-avatar" alt="" src="${esc(p.avatar)}">` : `<span class="c-avatar">${esc((p.name || 'م').slice(0,1))}</span>`;
+  const avatar = p => {const uid=p.uid?` data-avatar-uid="${esc(p.uid)}" role="button" tabindex="0" aria-label="${esc(p.name||'الملف الشخصي')}"`:'';return p.avatar ? `<img class="c-avatar" alt="" src="${esc(p.avatar)}"${uid}>` : `<span class="c-avatar"${uid}>${esc((p.name || 'م').slice(0,1))}</span>`;};
   let me = null, isAdmin = false, screen = '', mode = 'recommended', category = '', cursor = null, posts = [], activePost = null, busy = false, generation = 0, imagePath = '', editing = '', reply = '', profileUid = '', sharedPostId = '', sharedKhatma = null, offlineMode=false;
   let pendingPost = new URL(location.href).searchParams.get('communityPost') || '';
   let khatmaLinked = false, feedScroll=0, searchGeneration=0, searchTimer, detailHistory=false;
@@ -580,6 +580,12 @@
     if (a==='followers') { const r=await api('connections',{uid:me.uid}); show(`<h2>متابعوك</h2>${r.followers.map(x=>btn('profile',esc(x.name),x.uid)).join('')||'<p>لا يوجد متابعون بعد.</p>'}<h2>تتابعهم</h2>${r.following.map(x=>btn('profile',esc(x.name),x.uid)).join('')||'<p>لا تتابع حسابات بعد.</p>'}`, 'connections'); }
   }
   overlay.addEventListener('click', async e => {
+    const photo=e.target.closest('.c-avatar[data-avatar-uid]');
+    if(photo&&!photo.closest('.c-notify-item')){
+      if(busy)return;e.preventDefault();e.stopPropagation();busy=true;
+      try{await handle('profile',photo.dataset.avatarUid);}catch(err){error(err);}finally{busy=false;}
+      return;
+    }
     const b=e.target.closest('[data-c-action]'); if(!b || busy) return;
     if(b.dataset.cAction==='like'){
       const postId=b.dataset.id,p=posts.find(x=>x.id===postId)||activePost;
@@ -596,6 +602,10 @@
     }
     const sheet=b.closest('.c-action-sheet');if(sheet&&b.dataset.cAction!=='closeSheet')sheet.close();
     busy=true; try { await handle(b.dataset.cAction,b.dataset.id || ''); } catch(err) { error(err); } finally { busy=false; }
+  });
+  overlay.addEventListener('keydown',e=>{
+    const photo=e.target.closest('.c-avatar[data-avatar-uid]');
+    if(photo&&!photo.closest('.c-notify-item')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();photo.click();}
   });
   overlay.addEventListener('click',e=>{
     const button=e.target.closest('[data-c-action="togglePassword"]');
