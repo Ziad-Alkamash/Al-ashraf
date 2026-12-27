@@ -1,9 +1,9 @@
 {
   "ar": [
-    "تحسين إعادة النشر ومسافة حقل إنشاء المنشور."
+    "تحسين إعادة النشر وتحديث لونها عند حذفها."
   ],
   "en": [
-    "Improved repost icon and composer spacing."
+    "Improved repost controls and deletion feedback."
   ],
   "fa": [
     "اعلان نوشته‌های تازه و بازنشر با یک لمس."
