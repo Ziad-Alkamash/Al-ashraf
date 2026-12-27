@@ -1,24 +1,24 @@
 {
   "enabled": true,
-  "versionName": "5.5.68",
-  "versionCode": 100,
+  "versionName": "5.5.69",
+  "versionCode": 101,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.68",
+  "tagName": "v5.5.69",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "cc7f8fc295c85f2f44eed61b00f63b85be781e049ae917dde4f745dbcb94f353",
+  "sha256": "7652a834ef93d4336596cbc4875d09b81cab5331e406e643161344442b625377",
   "releaseNotes": [
-    "بحث عن المستخدمين باسم المستخدم، ورجوع للتعليقات إلى المنشورات.",
-    "تحسين إعدادات المجتمع والفلاتر وحالات التحميل ورسائل ربط الختمات."
+    "تفاعلات واضحة بألوان زيتونية وواجهات محسّنة للملف الشخصي والإشعارات.",
+    "ترتيب اختياري حسب الموقع التقريبي، وخصوصية قوائم المتابعة، وتحسين مشاركة الختمات."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "بحث عن المستخدمين باسم المستخدم، ورجوع للتعليقات إلى المنشورات.",
-      "تحسين إعدادات المجتمع والفلاتر وحالات التحميل ورسائل ربط الختمات."
+      "تفاعلات واضحة بألوان زيتونية وواجهات محسّنة للملف الشخصي والإشعارات.",
+      "ترتيب اختياري حسب الموقع التقريبي، وخصوصية قوائم المتابعة، وتحسين مشاركة الختمات."
     ],
     "en": [
-      "Username search and back navigation from comments to the feed.",
-      "Refined community settings, filters, loading states and Khatma linking dialogs."
+      "Olive reactions and refreshed profiles and notifications.",
+      "Private follow lists, optional approximate-location ranking and improved Khatma sharing."
     ],
     "fa": [
       "طراحی تازه جامعه و اتصال ختمه‌ها."
