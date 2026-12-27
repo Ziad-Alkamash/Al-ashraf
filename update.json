@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.0.4",
-  "versionCode": 137,
+  "versionName": "6.0.5",
+  "versionCode": 138,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v6.0.4",
+  "tagName": "v6.0.5",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "0b7a389c7eafa42d0ddd247d23e2dd7b30647017281f7b07cfc7a2035b65eb1e",
+  "sha256": "0a038d11f202bed6cf33ba9f947f1994eff3c8bcaff728612f8d918da4f6f7ea",
   "releaseNotes": [
-    "سحب مباشر وانسيابي بين الخلاصات مع إظهار زر إنشاء المنشور أثناء التمرير."
+    "تحسين التنقل بين الخلاصات والعودة للمنشورات، مع منشورات نصية وزر إنشاء بسيط أثناء التمرير."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "سحب مباشر وانسيابي بين الخلاصات مع إظهار زر إنشاء المنشور أثناء التمرير."
+      "تحسين التنقل بين الخلاصات والعودة للمنشورات، مع منشورات نصية وزر إنشاء بسيط أثناء التمرير."
     ],
     "en": [
-      "Direct, smooth feed swipes and a floating create post button while scrolling."
+      "Improved feed switching and return to posts, with text-only posts and a simple create button while scrolling."
     ],
     "fa": [
-      "کشیدن مستقیم و روان میان خوراک‌ها و نمایش دکمه شناور ایجاد پست هنگام پیمایش."
+      "بهبود جابه‌جایی میان خوراک‌ها و بازگشت به پست‌ها، با پست‌های متنی و دکمه ساده ایجاد هنگام پیمایش."
     ],
     "fr": [
-      "Glissement direct et fluide entre les fils, avec un bouton de publication flottant au défilement."
+      "Navigation améliorée entre les fils et retour aux publications, avec des publications textuelles et un bouton discret."
     ],
     "tr": [
-      "Akışlar arasında doğrudan ve akıcı kaydırma; gezinirken yüzen gönderi oluşturma düğmesi."
+      "Akışlar arasında geçiş ve gönderilere dönüş iyileştirildi; gönderiler metin tabanlı ve oluşturma düğmesi sade."
     ],
     "ur": [
-      "فیڈز کے درمیان براہِ راست ہموار سوائپ، اور اسکرول کے دوران تیرتا ہوا پوسٹ بٹن۔"
+      "فیڈز کے درمیان تبدیلی اور پوسٹس پر واپسی بہتر؛ پوسٹس صرف متن پر مشتمل اور پوسٹ بٹن سادہ۔"
     ],
     "id": [
-      "Geser feed langsung dan mulus, dengan tombol posting mengambang saat menggulir."
+      "Peralihan feed dan kembali ke postingan diperbaiki; postingan hanya teks dengan tombol buat yang sederhana."
     ],
     "ru": [
-      "Плавное перелистывание лент и плавающая кнопка создания публикации при прокрутке."
+      "Улучшено переключение лент и возврат к публикациям; публикации только текстовые, кнопка создания простая."
     ],
     "es": [
-      "Deslizamiento directo y fluido entre feeds, con botón flotante para publicar al desplazarse."
+      "Mejor cambio entre feeds y regreso a publicaciones; publicaciones solo de texto y botón sencillo para crear."
     ]
   }
 }
