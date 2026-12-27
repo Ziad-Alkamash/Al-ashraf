@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "5.5.90",
-  "versionCode": 122,
+  "versionName": "5.5.91",
+  "versionCode": 123,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.90",
+  "tagName": "v5.5.91",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "a13d54aa00bb7a0fdcfcc758e255a9f5b6fc1fc20438fb2a2dad50959f145ac5",
+  "sha256": "01630f322d338c8d891e19241ceaa403dca9c0c781087e5a6fe8876ab6a29a94",
   "releaseNotes": [
-    "تحسينات في سرعة مجتمع الأشرف وإشعارات التفاعل."
+    "تحسينات في مجتمع الأشرف وإشعارات المنشورات الجديدة."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تحسينات في سرعة مجتمع الأشرف وإشعارات التفاعل."
+      "تحسينات في مجتمع الأشرف وإشعارات المنشورات الجديدة."
     ],
     "en": [
-      "Smoother community browsing and improved activity notifications."
+      "Community improvements and notifications for new posts."
     ],
     "fa": [
-      "مرور روان‌تر انجمن و بهبود اعلان‌های تعامل."
+      "بهبودهای انجمن و اعلان برای نوشته‌های تازه."
     ],
     "fr": [
-      "Navigation plus fluide et notifications d’activité améliorées."
+      "Améliorations de la communauté et alertes des nouvelles publications."
     ],
     "tr": [
-      "Daha akıcı topluluk gezintisi ve geliştirilmiş etkinlik bildirimleri."
+      "Topluluk iyileştirmeleri ve yeni gönderi bildirimleri."
     ],
     "ur": [
-      "کمیونٹی میں بہتر روانی اور سرگرمی کی اطلاعات۔"
+      "کمیونٹی میں بہتری اور نئی پوسٹس کی اطلاعات۔"
     ],
     "id": [
-      "Penjelajahan komunitas lebih lancar dan notifikasi aktivitas ditingkatkan."
+      "Peningkatan komunitas dan notifikasi untuk postingan baru."
     ],
     "ru": [
-      "Более плавная работа сообщества и улучшенные уведомления."
+      "Улучшения сообщества и уведомления о новых публикациях."
     ],
     "es": [
-      "Navegación más fluida y mejores notificaciones de actividad."
+      "Mejoras en la comunidad y avisos de nuevas publicaciones."
     ]
   }
 }
