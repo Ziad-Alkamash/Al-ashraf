@@ -34,7 +34,7 @@
   };
   for(const [lang,phrases] of Object.entries(sharedCommunityPhrases))Object.assign(communityCopy[lang]||= {},phrases);
   const postNotificationLabels={
-    en:{'نشر منشورًا جديدًا':'published a new post'},fr:{'نشر منشورًا جديدًا':'a publié une nouvelle publication'},tr:{'نشر منشورًا جديدًا':'yeni bir gönderi paylaştı'},es:{'نشر منشورًا جديدًا':'publicó una nueva publicación'},id:{'نشر منشورًا جديدًا':'menerbitkan postingan baru'},ru:{'نشر منشورًا جديدًا':'опубликовал новую запись'},fa:{'نشر منشورًا جديدًا':'یک پست جدید منتشر کرد'},ur:{'نشر منشورًا جديدًا':'ایک نئی پوسٹ شائع کی'}
+    en:{'نشر منشورًا جديدًا':'published a new post','تمت إعادة نشر المنشور':'Reposted'},fr:{'نشر منشورًا جديدًا':'a publié une nouvelle publication','تمت إعادة نشر المنشور':'Publication repartagée'},tr:{'نشر منشورًا جديدًا':'yeni bir gönderi paylaştı','تمت إعادة نشر المنشور':'Yeniden paylaşıldı'},es:{'نشر منشورًا جديدًا':'publicó una nueva publicación','تمت إعادة نشر المنشور':'Republicado'},id:{'نشر منشورًا جديدًا':'menerbitkan postingan baru','تمت إعادة نشر المنشور':'Diposting ulang'},ru:{'نشر منشورًا جديدًا':'опубликовал новую запись','تمت إعادة نشر المنشور':'Опубликовано повторно'},fa:{'نشر منشورًا جديدًا':'یک پست جدید منتشر کرد','تمت إعادة نشر المنشور':'بازنشر شد'},ur:{'نشر منشورًا جديدًا':'ایک نئی پوسٹ شائع کی','تمت إعادة نشر المنشور':'دوبارہ پوسٹ کر دیا گیا'}
   };
   for(const [lang,phrases] of Object.entries(postNotificationLabels))Object.assign(communityCopy[lang]||= {},phrases);
   const passwordLabels={
@@ -289,7 +289,7 @@
       ${p.khatma ? `<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(p.khatma.title)}</strong>${btn('joinKhatma','عرض والانضمام',p.khatma.code)}</div>` : ''}
       ${p.sharedPost ? sharedPreview(p.sharedPost) : ''}
       ${p.reference ? `<p class="c-muted">المصدر المذكور: ${esc(p.reference)}</p>` : ''}
-      <div class="c-actions c-reactions">${action('like','like',0,p.liked,p.likes||0)}${action('details','details',1,false,p.comments||0)}${action('share','reshare',2,false,null)}${action('save','save',3,p.saved,null)}</div></div></article>`;
+      <div class="c-actions c-reactions">${action('like','like',0,p.liked,p.likes||0)}${action('details','details',1,false,p.comments||0)}${action('reshare','reshare',2,false,null)}${action('save','save',3,p.saved,null)}</div></div></article>`;
   }
   function renderFeed() {
     const filters = ['saved','profile'].includes(mode) ? '' : `<div class="c-filters">${Object.entries(modes).map(([k,v]) => btn('mode',v,k,k===mode?'active':'')).join('')}</div>`;
@@ -628,6 +628,7 @@
     if (a==='cancelReply') {reply='';return details(activePost.id);}
     if (a==='editComment' || a==='deleteComment') { const c=root._comments.find(x=>x.id===id); if (!c) return; if(a==='deleteComment') { if(!confirm('حذف التعليق؟')) return; await api('commentDelete',{id,postId:activePost.id}); } else { const content=prompt('تعديل التعليق',c.content); if(!content) return; await api('commentSave',{id,postId:activePost.id,content}); } return details(activePost.id); }
     if (a==='copyPostLink') return copyPostLink(id);
+    if (a==='reshare' && p) { await api('postCreate',{content:'',sharedPostId:p.id});notice('تمت إعادة نشر المنشور');return; }
     if (a==='share' && p) { activePost=p;openPostSheet(p,'share');return; }
     if (a==='shareInternal' && activePost) { sharedPostId=activePost.id; sharedKhatma=null; compose(); return; }
     if (a==='shareExternal' && activePost) { const post=activePost;const url=postURL(post.id);const data={title:'مجتمع الأشرف',text:`${post.name}\n${post.content.slice(0,300)}`,url};if(navigator.share){try{await navigator.share(data);await api('recordShare',{postId:post.id});notice('تمت مشاركة المنشور');}catch(e){if(e.name!=='AbortError')throw e;}}else return copyPostLink(post.id);return; }

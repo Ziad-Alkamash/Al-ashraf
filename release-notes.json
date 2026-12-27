@@ -1,29 +1,29 @@
 {
   "ar": [
-    "إشعارات للمنشورات الجديدة وزر إعادة نشر أوضح."
+    "إشعارات للمنشورات الجديدة وإعادة نشر مباشرة."
   ],
   "en": [
-    "New post notifications and a clearer repost button."
+    "New post notifications and one-tap reposts."
   ],
   "fa": [
-    "اعلان نوشته‌های تازه و دکمه بازنشر واضح‌تر."
+    "اعلان نوشته‌های تازه و بازنشر با یک لمس."
   ],
   "fr": [
-    "Notifications des nouvelles publications et bouton de republication plus clair."
+    "Alertes des nouvelles publications et republication en un geste."
   ],
   "tr": [
-    "Yeni gönderi bildirimleri ve daha belirgin yeniden paylaşım düğmesi."
+    "Yeni gönderi bildirimleri ve tek dokunuşla yeniden paylaşım."
   ],
   "ur": [
-    "نئی پوسٹس کی اطلاعات اور واضح دوبارہ پوسٹ بٹن۔"
+    "نئی پوسٹس کی اطلاعات اور ایک بار ٹچ کرکے دوبارہ پوسٹ۔"
   ],
   "id": [
-    "Notifikasi postingan baru dan tombol posting ulang yang lebih jelas."
+    "Notifikasi postingan baru dan posting ulang sekali sentuh."
   ],
   "ru": [
-    "Уведомления о новых публикациях и более заметная кнопка репоста."
+    "Уведомления о новых публикациях и репост одним нажатием."
   ],
   "es": [
-    "Avisos de nuevas publicaciones y un botón de republicación más claro."
+    "Avisos de nuevas publicaciones y republicación con un toque."
   ]
 }
