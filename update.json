@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "5.5.71",
-  "versionCode": 103,
+  "versionName": "5.5.72",
+  "versionCode": 104,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.71",
+  "tagName": "v5.5.72",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "eabd4a25d45b455fb219cd3d5915683fa634ba7db1b9c1222d2166045673fd36",
+  "sha256": "faa1b98d350e323aebf5fbebef213622992a703726c8c947c4baccfafcaab93a",
   "releaseNotes": [
-    "تحسينات عامة في مجتمع الأشرف والإشعارات."
+    "إصلاح عرض صور الحسابات في المنشورات."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تحسينات عامة في مجتمع الأشرف والإشعارات."
+      "إصلاح عرض صور الحسابات في المنشورات."
     ],
     "en": [
-      "Community and notification improvements."
+      "Fixed profile photos on community posts."
     ],
     "fa": [
-      "طراحی تازه جامعه و اتصال ختمه‌ها."
+      "رفع مشکل نمایش تصویر حساب در پست‌ها."
     ],
     "fr": [
-      "Nouvelle interface et partage des khatmas publiques."
+      "Correction des photos de profil dans les publications."
     ],
     "tr": [
-      "Yeni topluluk tasarımı ve hatim paylaşımı."
+      "Gönderilerde profil fotoğrafları düzeltildi."
     ],
     "ur": [
-      "نیا کمیونٹی ڈیزائن اور ختمہ شیئرنگ۔"
+      "پوسٹس میں پروفائل تصویر کی نمائش درست کی گئی۔"
     ],
     "id": [
-      "Desain komunitas baru dan berbagi khatma."
+      "Perbaikan foto profil pada postingan."
     ],
     "ru": [
-      "Новый дизайн сообщества и обмен хатмами."
+      "Исправлено отображение фото профиля в публикациях."
     ],
     "es": [
-      "Nuevo diseño y publicaciones de khatmas públicas."
+      "Se corrigieron las fotos de perfil en las publicaciones."
     ]
   }
 }
