@@ -1,21 +1,21 @@
 {
   "enabled": true,
-  "versionName": "5.5.76",
-  "versionCode": 108,
+  "versionName": "5.5.77",
+  "versionCode": 109,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.76",
+  "tagName": "v5.5.77",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "fd51efc53ba5ffa6a0fb01c6b46ecad5aeb5a8ed48e9248a85d2a327a24ee09c",
+  "sha256": "4cebff5e9dd34f2865bfe6433514f1168b1620fa3cf8b4f579b1bf010e55f083",
   "releaseNotes": [
-    "إضافة تسجيل دخول أسهل باستخدام Google وتحسينات للمجتمع."
+    "تحسين تحديث حالة التحقق من البريد وإضافة تسجيل دخول أسهل باستخدام Google."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "إضافة تسجيل دخول أسهل باستخدام Google وتحسينات للمجتمع."
+      "تحسين تحديث حالة التحقق من البريد وإضافة تسجيل دخول أسهل باستخدام Google."
     ],
     "en": [
-      "Added easier Google sign-in and community improvements."
+      "Improved email verification refresh and added easier Google sign-in."
     ],
     "fa": [
       "ورود آسان‌تر با Google و بهبودهای انجمن."
