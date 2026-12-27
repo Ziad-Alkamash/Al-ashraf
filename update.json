@@ -1,27 +1,24 @@
 {
   "enabled": true,
-  "versionName": "5.5.66",
-  "versionCode": 98,
+  "versionName": "5.5.67",
+  "versionCode": 99,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.66",
+  "tagName": "v5.5.67",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "0b683bd5f3f7f61a82ab7809782db7088b43d8851f30b41efb1ec9461d07183e",
+  "sha256": "7cb95d113d86a52836af1a0d4f87fda3c8af4812a7e014e23b72ea59bee97678",
   "releaseNotes": [
-    "واجهة جديدة لمجتمع الأشرف بألوان التطبيق وشاشتي دخول وتسجيل مستقلتين.",
-    "ربط حساب الختمات بالمجتمع ومشاركة الختمات العامة والانضمام إليها.",
-    "إصلاح اتصال المجتمع بـ Firebase في WebView."
+    "إصلاح استعادة جلسات الدخول القديمة وفتح مجتمع الأشرف بعد إعادة تشغيل التطبيق.",
+    "واجهة محسّنة للمجتمع بألوان زيتونية وأدوات نشر وتصفية أوضح."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "واجهة جديدة لمجتمع الأشرف بألوان التطبيق وشاشتي دخول وتسجيل مستقلتين.",
-      "ربط حساب الختمات بالمجتمع ومشاركة الختمات العامة والانضمام إليها.",
-      "إصلاح اتصال المجتمع بـ Firebase في WebView."
+      "إصلاح استعادة جلسات الدخول القديمة وفتح مجتمع الأشرف بعد إعادة تشغيل التطبيق.",
+      "واجهة محسّنة للمجتمع بألوان زيتونية وأدوات نشر وتصفية أوضح."
     ],
     "en": [
-      "Refined community design and separate sign-in and sign-up screens.",
-      "Link Khatma accounts and share public reading groups.",
-      "Improved Firebase connectivity in WebView."
+      "Restore legacy community sessions after reopening the app.",
+      "Refreshed olive community feed with clearer posting and filtering controls."
     ],
     "fa": [
       "طراحی تازه جامعه و اتصال ختمه‌ها."
