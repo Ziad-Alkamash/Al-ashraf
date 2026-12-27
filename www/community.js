@@ -69,6 +69,9 @@
   }
   const feedCacheKey=(uid,feedMode,feedCategory,owner='')=>`ashraf:community-feed:${uid}:${feedMode}:${feedCategory||'all'}:${owner||''}`;
   const profileCacheKey=uid=>`ashraf:community-profile:${uid}`;
+  const reshareKey=uid=>`ashraf:community-reshared:${uid}`;
+  function loadReshares(uid){try{const value=JSON.parse(localStorage.getItem(reshareKey(uid))||'[]');return new Set(Array.isArray(value)?value.filter(x=>typeof x==='string'):[]);}catch(_){return new Set();}}
+  let resharedPosts=new Set();
   function offlineProfile(uid){try{const p=JSON.parse(localStorage.getItem(profileCacheKey(uid))||'null');return p?.uid===uid?p:null;}catch(_){return null;}}
   function storeProfile(p){try{const safe={uid:p.uid,name:p.name,username:p.username,bio:p.bio||'',avatar:typeof p.avatar==='string'&&p.avatar.length<30000?p.avatar:''};localStorage.setItem(profileCacheKey(p.uid),JSON.stringify(safe));}catch(_){}}
   function safeCachedPost(p){const safe={...p,avatar:typeof p.avatar==='string'&&p.avatar.length<30000?p.avatar:''};if(p.sharedPost)safe.sharedPost=safeCachedPost(p.sharedPost);return safe;}
@@ -289,7 +292,7 @@
       ${p.khatma ? `<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(p.khatma.title)}</strong>${btn('joinKhatma','عرض والانضمام',p.khatma.code)}</div>` : ''}
       ${p.sharedPost ? sharedPreview(p.sharedPost) : ''}
       ${p.reference ? `<p class="c-muted">المصدر المذكور: ${esc(p.reference)}</p>` : ''}
-      <div class="c-actions c-reactions">${action('like','like',0,p.liked,p.likes||0)}${action('details','details',1,false,p.comments||0)}${action('reshare','reshare',2,false,null)}${action('save','save',3,p.saved,null)}</div></div></article>`;
+      <div class="c-actions c-reactions">${action('like','like',0,p.liked,p.likes||0)}${action('details','details',1,false,p.comments||0)}${action('reshare','reshare',2,!!p.reshared||resharedPosts.has(p.id),null)}${action('save','save',3,p.saved,null)}</div></div></article>`;
   }
   function renderFeed() {
     const filters = ['saved','profile'].includes(mode) ? '' : `<div class="c-filters">${Object.entries(modes).map(([k,v]) => btn('mode',v,k,k===mode?'active':'')).join('')}</div>`;
@@ -366,8 +369,8 @@
       if(window.CommunityFirebase.isEmailVerified && !window.CommunityFirebase.isEmailVerified()){verificationPage();return;}
       const cachedUid=window.CommunityFirebase.currentUid?.()||'',cached=offlineProfile(cachedUid),cachedPosts=readFeedCache(cachedUid,'recommended','','');
       const hasCachedFeed=!!(cached&&cachedPosts.length);
-      if(hasCachedFeed){me=cached;isAdmin=false;mode='recommended';category='';profileUid='';offlineMode=!navigator.onLine;posts=cachedPosts.slice(0,12);cursor=cachedPosts.length>12?'offline-more':null;khatmaLinked=true;renderFeed();if(!navigator.onLine){loadCommunityPrefs();return;}}
-      try { const r = await api('me'); me = r.profile; isAdmin = r.admin; storeProfile(me); offlineMode=false; }
+      if(hasCachedFeed){me=cached;resharedPosts=loadReshares(me.uid);isAdmin=false;mode='recommended';category='';profileUid='';offlineMode=!navigator.onLine;posts=cachedPosts.slice(0,12);cursor=cachedPosts.length>12?'offline-more':null;khatmaLinked=true;renderFeed();if(!navigator.onLine){loadCommunityPrefs();return;}}
+      try { const r = await api('me'); me = r.profile; resharedPosts=loadReshares(me.uid); isAdmin = r.admin; storeProfile(me); offlineMode=false; }
       catch(e) {
         if (/أنشئ ملف المجتمع/.test(e.message)) { profileForm(); return; }
         if(hasCachedFeed&&(!navigator.onLine||/تعذّر الاتصال|offline|unavailable/i.test(e.message))){me=cached;isAdmin=false;khatmaLinked=true;loadCommunityPrefs();mode='recommended';category='';profileUid='';offlineMode=true;posts=cachedPosts.slice(0,12);cursor=cachedPosts.length>12?'offline-more':null;renderFeed();return;}
@@ -628,7 +631,7 @@
     if (a==='cancelReply') {reply='';return details(activePost.id);}
     if (a==='editComment' || a==='deleteComment') { const c=root._comments.find(x=>x.id===id); if (!c) return; if(a==='deleteComment') { if(!confirm('حذف التعليق؟')) return; await api('commentDelete',{id,postId:activePost.id}); } else { const content=prompt('تعديل التعليق',c.content); if(!content) return; await api('commentSave',{id,postId:activePost.id,content}); } return details(activePost.id); }
     if (a==='copyPostLink') return copyPostLink(id);
-    if (a==='reshare' && p) { await api('postCreate',{content:'',sharedPostId:p.id});notice('تمت إعادة نشر المنشور');return; }
+    if (a==='reshare' && p) { await api('postCreate',{content:'',sharedPostId:p.id});p.reshared=true;resharedPosts.add(p.id);try{localStorage.setItem(reshareKey(me.uid),JSON.stringify([...resharedPosts]));}catch(_){}return; }
     if (a==='share' && p) { activePost=p;openPostSheet(p,'share');return; }
     if (a==='shareInternal' && activePost) { sharedPostId=activePost.id; sharedKhatma=null; compose(); return; }
     if (a==='shareExternal' && activePost) { const post=activePost;const url=postURL(post.id);const data={title:'مجتمع الأشرف',text:`${post.name}\n${post.content.slice(0,300)}`,url};if(navigator.share){try{await navigator.share(data);await api('recordShare',{postId:post.id});notice('تمت مشاركة المنشور');}catch(e){if(e.name!=='AbortError')throw e;}}else return copyPostLink(post.id);return; }
@@ -643,6 +646,15 @@
       return;
     }
     const b=e.target.closest('[data-c-action]'); if(!b || busy) return;
+    if(b.dataset.cAction==='reshare'){
+      const postId=b.dataset.id,p=posts.find(x=>x.id===postId)||activePost;
+      if(!p||p.reshared||resharedPosts.has(postId)||offlineMode)return;
+      p.reshared=true;b.classList.add('selected');b.setAttribute('aria-pressed','true');b.disabled=true;
+      try{await handle('reshare',postId);}
+      catch(err){p.reshared=false;b.classList.remove('selected');b.setAttribute('aria-pressed','false');error(err);}
+      finally{b.disabled=false;}
+      return;
+    }
     if(['like','save'].includes(b.dataset.cAction)){
       const action=b.dataset.cAction,key=action==='like'?'liked':'saved';
       const postId=b.dataset.id,p=posts.find(x=>x.id===postId)||activePost;

@@ -168,6 +168,9 @@ body.theme-night #community-overlay { --c-gold:var(--gold-soft,#eac96c); }
 #community-overlay .c-reaction { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-width:42px; padding:5px; border:0; background:transparent; color:var(--c-muted); }
 #community-overlay .c-reaction span { font-size:10px; line-height:1.4; }
 #community-overlay .c-reaction.selected { color:var(--c-accent); }
+#community-overlay .c-reaction[data-c-action="reshare"] .c-reshare-icon { transition:color .18s ease, transform .18s ease; }
+#community-overlay .c-reaction.selected[data-c-action="reshare"] { color:var(--c-accent); }
+#community-overlay .c-reaction.selected[data-c-action="reshare"] .c-reshare-icon { stroke:var(--c-accent); transform:scale(1.04); }
 #community-overlay .c-reaction.selected .c-icon { fill:var(--c-accent); stroke:var(--c-accent); }
 #community-overlay .c-reaction.selected[data-c-action="save"] .c-icon { fill:var(--c-accent)!important; stroke:var(--c-accent); }
 #community-overlay .c-follow-inline { flex:none; padding:2px 7px; border:0; border-radius:999px; color:var(--c-accent); background:color-mix(in srgb,var(--c-accent) 11%,var(--c-bg)); font-size:10px; font-weight:700; line-height:1.4; }
