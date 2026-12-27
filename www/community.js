@@ -99,6 +99,7 @@
     search:'M10.5 3.5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5',
     eye:'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
     eyeOff:'M3 3l18 18M10.6 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a14 14 0 0 1-3.1 3.8M6.2 6.3C3.5 8.1 2 12 2 12s3.5 7 10 7c1.5 0 2.8-.4 4-1M9.9 9.9a3 3 0 0 0 4.2 4.2',
+    quiet:'M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13z',
     back:'M4 12h15m-6-6 6 6-6 6'
   };
   const icon = (key, filled=false) => '<svg class="c-icon" viewBox="0 0 24 24" width="22" height="22" fill="'+(filled?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(paths[key]||'')+'"/></svg>';
@@ -281,7 +282,7 @@
     const title=mode==='saved'?'المحفوظات':mode==='profile'?'منشورات الحساب':'مساحة المجتمع';
     show(`<section class="c-feed-heading"><div class="c-feed-kicker"><span></span> مجتمع الأشرف</div><h2>${title}</h2><p>تواصل وشارك الفوائد والختمات.</p></section>
       ${offlineMode?'<aside class="c-offline-banner"><span>◌</span> أنت غير متصل. هذه منشورات محفوظة من زيارتك السابقة.</aside>':`<section class="c-compose-row">${me?avatar(me):''}<div class="c-compose-text">${btn('compose','شارك ما تود قوله…','', 'c-compose-link')}</div>${btn('compose',icon('compose'),'','c-compose-add')}</section>`}
-      ${filters}<div class="c-feed-tools"><label for="c-category">التصنيف</label><select id="c-category" aria-label="تصنيف المنشورات"><option value="">كل التصنيفات</option>${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${category===k?'selected':''}>${v}</option>`).join('')}</select>${btn('toggleQuiet',quietReading?'إنهاء القراءة الهادئة':'قراءة هادئة','','c-quiet-toggle')}</div>
+      ${filters}${!['saved','profile'].includes(mode)?`<div class="c-feed-toolbar"><button type="button" class="c-quiet-toggle${quietReading?' active':''}" data-c-action="toggleQuiet" aria-pressed="${quietReading}">${icon('quiet')}<span>${tx(quietReading?'إنهاء القراءة الهادئة':'قراءة هادئة')}</span></button></div>`:''}
       ${me&&!offlineMode&&!khatmaLinked?`<aside class="c-link-prompt"><span>شارك ختماتك العامة بعد ربط حسابك</span>${btn('linkKhatma','ربط الحساب')}</aside>`:''}
       <div class="c-feed-list">${posts.length ? posts.map(card).join('') : '<div class="c-empty"><strong>لا توجد منشورات هنا بعد</strong><p>يمكنك بدء الحوار بمنشور جديد.</p></div>'}</div>${cursor ? btn('moreFeed','تحميل المزيد') : ''}`, 'feed');
     requestAnimationFrame(()=>{
@@ -369,9 +370,16 @@
     editing = p?.id || '';
     imagePath = '';
     const shared=p?.sharedPost || (sharedPostId && activePost?.id===sharedPostId ? activePost : null);
+    if(shared){
+      overlay.querySelector('.c-share-compose-sheet')?.remove();
+      const dialog=document.createElement('dialog');
+      dialog.className='c-action-sheet c-share-compose-sheet';
+      dialog.innerHTML=`<div class="c-sheet-grabber"></div><header><div><h2>${tx('إعادة النشر داخل المجتمع')}</h2><p>${tx('أضف تعليقًا على المشاركة…')}</p></div><button type="button" class="c-sheet-close" data-c-action="cancelCompose" aria-label="${tx('إلغاء')}">×</button></header><form id="c-post-form" class="c-share-compose-form"><textarea name="content" maxlength="5000" rows="2" placeholder="${tx('أضف تعليقًا على المشاركة…')}">${esc(p?.content||'')}</textarea>${sharedPreview(shared)}<div class="c-share-compose-actions"><button type="button" class="c-chip" data-c-action="cancelCompose">${tx('إلغاء')}</button><button class="c-primary" type="submit">${tx('نشر')}</button></div></form>`;
+      applyCommunityLocale(dialog);overlay.append(dialog);dialog.showModal();dialog.querySelector('textarea')?.focus({preventScroll:true});return;
+    }
     let draft={}; if(!p&&!shared&&!sharedKhatma){try{draft=JSON.parse(localStorage.getItem(draftKey(me.uid))||'{}')||{};}catch(_){draft={};}}
     const val=p?.content??draft.content??'', cat=p?.category??draft.category??'advice', ref=p?.reference??draft.reference??'', tags=p?.tags??draft.tags??[];
-    show(`<h2>${p?'تعديل المنشور':shared?'مشاركة المنشور':'إنشاء منشور'}</h2>${!p&&!shared&&!sharedKhatma&&draft.content?`<aside class="c-draft-banner"><span>وجدت مسودة محفوظة على هذا الجهاز</span>${btn('clearDraft','حذف المسودة')}</aside>`:''}<form id="c-post-form"><textarea name="content" maxlength="5000" ${shared?'':'required'} placeholder="${shared?'أضف تعليقًا على المشاركة…':'شارك فائدة أو تذكيرًا… استخدم @اسم_المستخدم للإشارة إلى شخص'}">${esc(val)}</textarea><div class="c-draft-status" aria-live="polite">المسودة تحفظ تلقائيًا على هذا الجهاز</div>${shared?sharedPreview(shared):''}${sharedKhatma?`<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(sharedKhatma.title)}</strong><label><input type="checkbox" name="pin" checked> تثبيت الختمة على ملفي الشخصي</label></div>`:''}<label class="c-form-label">التصنيف</label><select name="category">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${cat===k?'selected':''}>${v}</option>`).join('')}</select><label class="c-form-label">وسوم اختيارية</label><div class="c-tag-picker">${tagOptions.map(t=>`<label><input type="checkbox" name="tags" value="${esc(t)}" ${tags.includes(t)?'checked':''}><span>#${esc(t)}</span></label>`).join('')}</div><input name="reference" maxlength="300" placeholder="المصدر أو المرجع إن وجد" value="${esc(ref)}"><button class="c-primary">نشر</button></form>${btn('home','إلغاء')}`, 'compose');
+    show(`<h2>${p?'تعديل المنشور':'إنشاء منشور'}</h2>${!p&&!sharedKhatma&&draft.content?`<aside class="c-draft-banner"><span>وجدت مسودة محفوظة على هذا الجهاز</span>${btn('clearDraft','حذف المسودة')}</aside>`:''}<form id="c-post-form"><textarea name="content" maxlength="5000" required placeholder="شارك فائدة أو تذكيرًا… استخدم @اسم_المستخدم للإشارة إلى شخص">${esc(val)}</textarea><div class="c-draft-status" aria-live="polite">المسودة تحفظ تلقائيًا على هذا الجهاز</div>${sharedKhatma?`<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(sharedKhatma.title)}</strong><label><input type="checkbox" name="pin" checked> تثبيت الختمة على ملفي الشخصي</label></div>`:''}<label class="c-form-label">التصنيف</label><select name="category">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${cat===k?'selected':''}>${v}</option>`).join('')}</select><label class="c-form-label">وسوم اختيارية</label><div class="c-tag-picker">${tagOptions.map(t=>`<label><input type="checkbox" name="tags" value="${esc(t)}" ${tags.includes(t)?'checked':''}><span>#${esc(t)}</span></label>`).join('')}</div><input name="reference" maxlength="300" placeholder="المصدر أو المرجع إن وجد" value="${esc(ref)}"><div class="c-form-actions"><button class="c-primary">نشر</button>${btn('home','إلغاء')}</div></form>`, 'compose');
   }
   async function upload(file, avatarUpload = false) {
     if (!file || !['image/jpeg','image/png','image/webp'].includes(file.type)) throw new Error('اختر صورة JPG أو PNG أو WebP');
@@ -445,6 +453,7 @@
     if (a==='back') { if(!window.CommunityBack()) window.AppBridge.closeOverlay('#community-overlay'); return; }
     if (a==='close') { generation++; window.AppBridge.closeOverlay('#community-overlay'); return; }
     if (a==='closeSheet') return;
+    if(a==='cancelCompose'){overlay.querySelector('.c-share-compose-sheet')?.remove();sharedPostId='';sharedKhatma=null;return;}
     if (a==='togglePassword') return;
     if (a==='signIn' || a==='signUp') return authForm(a==='signUp');
     if(a==='googleSignIn'){try{await window.CommunityFirebase.signInGoogle();return open();}catch(e){if(e.code==='auth/credential-already-in-use'||e.code==='auth/account-exists-with-different-credential')throw new Error('حساب Google ده مربوط بحساب مجتمع آخر. سجّل الدخول بالحساب المرتبط أو استخدم Google المطابق للبريد الحالي.');if(e.code==='auth/popup-closed-by-user')return;throw e;}}
@@ -552,7 +561,7 @@
     if (a==='toggleReplies') {if(expandedReplyThreads.has(id))expandedReplyThreads.delete(id);else expandedReplyThreads.add(id);return details(activePost.id);}
     if (a==='commentLike') {const comment=root._comments?.find(c=>c.id===id);if(!comment)return;const result=await api('commentLike',{id,enabled:!comment.liked});comment.liked=result.liked;comment.likes=result.likes;return details(activePost.id);}
     const p = posts.find(x=>x.id===id) || (activePost?.id===id?activePost:null);
-    if (['like','save'].includes(a) && p) { const key=a==='like'?'liked':'saved'; await api(a==='like'?'like':'bookmark',{id,enabled:!p[key]}); p[key]=!p[key]; if(a==='like') p.likes+=p[key]?1:-1; if(screen==='details') return details(p.id); return renderFeed(); }
+    if (a==='save' && p) { p.saved=!p.saved; const enabled=p.saved; await api('bookmark',{id,enabled}); return renderFeed(); }
     if (a==='follow' || a==='block' || a==='unblock') { const pr=await api('profile',{uid:id}); await api(a==='unblock'?'block':a,{id,enabled:a==='block'?true:a==='unblock'?false:!pr.isFollowing}); return a==='block'?feed():profile(id); }
     if (a==='blocked') { const list=await api('blocked'); show(`<h2>الحسابات المحظورة</h2>${list.map(p=>`<article class="c-card">${esc(p.name)} ${btn('unblock','إلغاء الحظر',p.uid)}</article>`).join('') || '<p>لا توجد حسابات محظورة.</p>'}`, 'blocked'); return; }
     if (a==='manageBlocks') return handle('blocked','');
@@ -572,6 +581,19 @@
   }
   overlay.addEventListener('click', async e => {
     const b=e.target.closest('[data-c-action]'); if(!b || busy) return;
+    if(b.dataset.cAction==='like'){
+      const postId=b.dataset.id,p=posts.find(x=>x.id===postId)||activePost;
+      if(!p)return;
+      const previousLiked=!!p.liked,previousLikes=Number(p.likes)||0;
+      p.liked=!previousLiked;p.likes=Math.max(0,previousLikes+(p.liked?1:-1));
+      b.classList.toggle('selected',p.liked);b.setAttribute('aria-pressed',String(p.liked));
+      const label=b.querySelector('span');if(label)label.textContent=`${words()[0]} · ${p.likes}`;
+      b.disabled=true;
+      try{await api('like',{id:postId,enabled:p.liked});}
+      catch(err){p.liked=previousLiked;p.likes=previousLikes;b.classList.toggle('selected',p.liked);b.setAttribute('aria-pressed',String(p.liked));if(label)label.textContent=`${words()[0]} · ${p.likes}`;error(err);}
+      finally{b.disabled=false;}
+      return;
+    }
     const sheet=b.closest('.c-action-sheet');if(sheet&&b.dataset.cAction!=='closeSheet')sheet.close();
     busy=true; try { await handle(b.dataset.cAction,b.dataset.id || ''); } catch(err) { error(err); } finally { busy=false; }
   });
