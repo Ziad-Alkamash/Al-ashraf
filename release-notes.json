@@ -1,11 +1,11 @@
 {
-  "ar": ["نقل مجتمع الأشرف إلى استكشف الأشرف وتمييزه كزر عادي، مع تحسين زر إنشاء المنشور العائم."],
-  "en": ["Moved Al-Ashraf Community into Explore as a regular highlighted button and refined the floating create-post button."],
-  "fa": ["جامعه الأشرف به‌صورت دکمه‌ای برجسته به بخش کاوش منتقل شد و دکمه شناور ایجاد پست بهبود یافت."],
-  "fr": ["La communauté Al-Ashraf rejoint Explorer comme bouton discret mis en valeur, et le bouton flottant de publication est amélioré."],
-  "tr": ["Al-Ashraf Topluluğu, Keşfet bölümüne vurgulu normal bir düğme olarak taşındı; kayan gönderi düğmesi düzenlendi."],
-  "ur": ["مجتمع الأشرف کو دریافت کریں میں نمایاں عام بٹن کے طور پر منتقل کیا، اور پوسٹ بنانے کے تیرتے بٹن کو بہتر کیا۔"],
-  "id": ["Komunitas Al-Ashraf dipindahkan ke Jelajahi sebagai tombol biasa yang ditonjolkan; tombol buat posting melayang diperbarui."],
-  "ru": ["Сообщество Аль-Ашраф перенесено в раздел «Обзор» как обычная выделенная кнопка; плавающая кнопка публикации улучшена."],
-  "es": ["La comunidad Al-Ashraf ahora aparece en Explorar como botón normal destacado; se mejoró el botón flotante para publicar."]
+  "ar": ["إضافة مجتمع الأشرف إلى البوتومبار مكان الصوتيات، وإصلاح تحديد الزر بعد إغلاق المجتمع."],
+  "en": ["Moved Community into the bottom bar position used by Audio and restored the previous selection when Community closes."],
+  "fa": ["جای جامعه و صوتیات در نوار پایین عوض شد و انتخاب نوار پس از بستن جامعه اصلاح شد."],
+  "fr": ["La communauté et l’audio ont échangé leur place dans la barre, et la sélection est rétablie à la fermeture."],
+  "tr": ["Topluluk ve Sesler alt çubukta yer değiştirdi; topluluk kapanınca önceki seçim geri yükleniyor."],
+  "ur": ["کمیونٹی اور آڈیو کو نیچے کے بار میں ایک دوسرے کی جگہ دی، بند کرنے پر سابقہ انتخاب بحال ہوتا ہے۔"],
+  "id": ["Komunitas dan Audio bertukar posisi di bilah bawah, dan pilihan sebelumnya dipulihkan saat komunitas ditutup."],
+  "ru": ["Сообщество и аудио поменялись местами в нижней панели; после закрытия восстанавливается прежний выбор."],
+  "es": ["Comunidad y Audio intercambiaron posiciones en la barra inferior y se restaura la selección al cerrar."]
 }

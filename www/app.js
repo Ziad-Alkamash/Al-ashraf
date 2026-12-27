@@ -300,6 +300,7 @@
 
   let audioOverlayReturnBarKey = null;
   let audioBarRestoreTimer = null;
+  let communityOverlayReturnBarKey = null;
 
   function scheduleAudioBarRestore(delay = 300) {
     if (audioBarRestoreTimer) clearTimeout(audioBarRestoreTimer);
@@ -612,6 +613,15 @@
 
   function closeOverlay(id) {
     const el = $(id);
+    if (id === '#community-overlay') {
+      const returnKey = communityOverlayReturnBarKey || bottomBarKeyForTab(currentTab) || 'tools';
+      communityOverlayReturnBarKey = null;
+      setToolsBarSelection(returnKey);
+      $$('.tools-bottom-bar, .mushaf-quick-bar').forEach((nav) => {
+        const active = nav.querySelector(':scope > .tools-bar-btn.active');
+        if (active) toolsBarPlaceIndicator(nav, null, active);
+      });
+    }
     if (id === '#audio-category-overlay') {
       apActiveTab = 'library';
       $$('#audio-page-tabs .ap-tab').forEach((button) => { button.classList.remove('active'); button.setAttribute('aria-pressed', 'false'); });
@@ -1814,6 +1824,7 @@
         } else if (action === 'memorization-mode') {
           openMemorizationModeOverlay();
         } else if (action === 'community') {
+          communityOverlayReturnBarKey = bottomBarKeyForTab(currentTab) || 'tools';
           if (window.openIslamicCommunity) window.openIslamicCommunity();
         } else if (action === 'tasmee') {
           openTasmeeOverlay();
@@ -1897,6 +1908,8 @@
           closeAudioOverlayInstant();
           switchToTab('tools', false, true, true);
         } else if (target === 'community') {
+          const activeButton = document.querySelector('.tools-bottom-bar .tools-bar-btn.active, .mushaf-quick-bar .tools-bar-btn.active');
+          communityOverlayReturnBarKey = activeButton?.dataset.toolsBar || bottomBarKeyForTab(currentTab) || 'tools';
           closeAudioOverlayInstant();
           setToolsBarSelection('community');
           if (window.openIslamicCommunity) window.openIslamicCommunity();
