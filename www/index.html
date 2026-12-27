@@ -1809,11 +1809,6 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
 
       </div>
 
-      <button type="button" class="nav-item home-community-feature" data-action="community" aria-label="مجتمع الأشرف">
-        <span class="home-community-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M2.5 20v-2a6.5 6.5 0 0 1 13 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3.5 5v1"/></svg></span>
-        <span class="home-community-copy"><strong data-i18n="bar.community">مجتمع الأشرف</strong><small data-i18n="nav.community_sub">مساحة للتواصل ومشاركة الفوائد والختمات</small></span>
-        <span class="home-community-open" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-      </button>
       <h4 class="nav-section-title" data-i18n="nav.explore_ashraf">استكشف الأشرف</h4>
 
       <!-- بدل ما كل قسم يظهر بأيقوناته كلها على طول، بقى كل قسم أيقونة واحدة
@@ -1824,6 +1819,10 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
            اللي متربطة بيها عند initApp تفضل شغالة زي ما هي من غير أي تكرار
            لكود الربط (شوف openExploreCategory في app.js) -->
       <div class="nav-grid nav-cat-grid">
+        <button type="button" class="nav-item nav-community-entry" data-action="community" aria-label="مجتمع الأشرف">
+          <span class="nav-item-icon nav-community-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M2.5 20v-2a6.5 6.5 0 0 1 13 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3.5 5v1"/></svg><i></i></span>
+          <span data-i18n="bar.community">مجتمع الأشرف</span>
+        </button>
         <button type="button" class="nav-item" id="khatma-entry" data-tab="home"><span class="nav-item-icon clr-1"><svg><use href="#icon-khatma-emblem"></use></svg></span><span data-i18n="nav.item.khatma">الختمة</span></button>
         <button class="nav-item" data-tab="live">
           <span class="nav-item-icon clr-live">
