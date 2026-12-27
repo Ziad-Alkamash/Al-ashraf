@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "5.5.89",
-  "versionCode": 121,
+  "versionName": "5.5.90",
+  "versionCode": 122,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.89",
+  "tagName": "v5.5.90",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "fc29e78413d109bbd948953ae000e4ad58eb7c2eef4f8ca49b8a854d2a4e483e",
+  "sha256": "a13d54aa00bb7a0fdcfcc758e255a9f5b6fc1fc20438fb2a2dad50959f145ac5",
   "releaseNotes": [
-    "واجهة مجتمع أكثر سلاسة مع متابعة وحفظ أسرع وتحديث فوري للمنشورات."
+    "تحسينات في سرعة مجتمع الأشرف وإشعارات التفاعل."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "واجهة مجتمع أكثر سلاسة مع متابعة وحفظ أسرع وتحديث فوري للمنشورات."
+      "تحسينات في سرعة مجتمع الأشرف وإشعارات التفاعل."
     ],
     "en": [
-      "Fixed Google sign-in, added password visibility, improved comment photos, and linked reshares to original posts."
+      "Smoother community browsing and improved activity notifications."
     ],
     "fa": [
-      "ورود آسان‌تر با Google و بهبودهای انجمن."
+      "مرور روان‌تر انجمن و بهبود اعلان‌های تعامل."
     ],
     "fr": [
-      "Connexion Google simplifiée et améliorations de la communauté."
+      "Navigation plus fluide et notifications d’activité améliorées."
     ],
     "tr": [
-      "Daha kolay Google ile giriş ve topluluk iyileştirmeleri."
+      "Daha akıcı topluluk gezintisi ve geliştirilmiş etkinlik bildirimleri."
     ],
     "ur": [
-      "آسان Google سائن اِن اور کمیونٹی میں بہتری۔"
+      "کمیونٹی میں بہتر روانی اور سرگرمی کی اطلاعات۔"
     ],
     "id": [
-      "Login Google yang lebih mudah dan peningkatan komunitas."
+      "Penjelajahan komunitas lebih lancar dan notifikasi aktivitas ditingkatkan."
     ],
     "ru": [
-      "Упрощён вход через Google и улучшено сообщество."
+      "Более плавная работа сообщества и улучшенные уведомления."
     ],
     "es": [
-      "Inicio de sesión con Google más sencillo y mejoras de la comunidad."
+      "Navegación más fluida y mejores notificaciones de actividad."
     ]
   }
 }
