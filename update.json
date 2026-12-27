@@ -1,24 +1,24 @@
 {
   "enabled": true,
-  "versionName": "5.5.67",
-  "versionCode": 99,
+  "versionName": "5.5.68",
+  "versionCode": 100,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v5.5.67",
+  "tagName": "v5.5.68",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "7cb95d113d86a52836af1a0d4f87fda3c8af4812a7e014e23b72ea59bee97678",
+  "sha256": "cc7f8fc295c85f2f44eed61b00f63b85be781e049ae917dde4f745dbcb94f353",
   "releaseNotes": [
-    "إصلاح استعادة جلسات الدخول القديمة وفتح مجتمع الأشرف بعد إعادة تشغيل التطبيق.",
-    "واجهة محسّنة للمجتمع بألوان زيتونية وأدوات نشر وتصفية أوضح."
+    "بحث عن المستخدمين باسم المستخدم، ورجوع للتعليقات إلى المنشورات.",
+    "تحسين إعدادات المجتمع والفلاتر وحالات التحميل ورسائل ربط الختمات."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "إصلاح استعادة جلسات الدخول القديمة وفتح مجتمع الأشرف بعد إعادة تشغيل التطبيق.",
-      "واجهة محسّنة للمجتمع بألوان زيتونية وأدوات نشر وتصفية أوضح."
+      "بحث عن المستخدمين باسم المستخدم، ورجوع للتعليقات إلى المنشورات.",
+      "تحسين إعدادات المجتمع والفلاتر وحالات التحميل ورسائل ربط الختمات."
     ],
     "en": [
-      "Restore legacy community sessions after reopening the app.",
-      "Refreshed olive community feed with clearer posting and filtering controls."
+      "Username search and back navigation from comments to the feed.",
+      "Refined community settings, filters, loading states and Khatma linking dialogs."
     ],
     "fa": [
       "طراحی تازه جامعه و اتصال ختمه‌ها."
