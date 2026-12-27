@@ -292,7 +292,7 @@
       ${p.khatma ? `<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(p.khatma.title)}</strong>${btn('joinKhatma','عرض والانضمام',p.khatma.code)}</div>` : ''}
       ${p.sharedPost ? sharedPreview(p.sharedPost) : ''}
       ${p.reference ? `<p class="c-muted">المصدر المذكور: ${esc(p.reference)}</p>` : ''}
-      <div class="c-actions c-reactions">${action('like','like',0,p.liked,p.likes||0)}${action('details','details',1,false,p.comments||0)}${action('reshare','reshare',2,!!p.reshared||resharedPosts.has(p.id),null)}${action('save','save',3,p.saved,null)}</div></div></article>`;
+      <div class="c-actions c-reactions">${action('like','like',0,p.liked,p.likes||0)}${action('details','details',1,false,p.comments||0)}${action('reshare','reshare',2,resharedPosts.has(p.id),null)}${action('save','save',3,p.saved,null)}</div></div></article>`;
   }
   function renderFeed() {
     const filters = ['saved','profile'].includes(mode) ? '' : `<div class="c-filters">${Object.entries(modes).map(([k,v]) => btn('mode',v,k,k===mode?'active':'')).join('')}</div>`;
@@ -625,13 +625,13 @@
     if (a==='manageBlocks') return handle('blocked','');
     if (a==='more' && p) { activePost=p;openPostSheet(p,'post');return; }
     if (a==='editPost' && p) return compose(p);
-    if (a==='deletePost') { if(confirm('حذف المنشور؟')) { await api('postDelete',{id}); return feed(); } return; }
+    if (a==='deletePost') { if(confirm('حذف المنشور؟')) { const deleted=posts.find(x=>x.id===id)||activePost, originalId=deleted?.uid===me?.uid?deleted?.sharedPost?.id:''; await api('postDelete',{id}); if(originalId){const another=posts.some(x=>x.id!==id&&x.uid===me?.uid&&x.sharedPost?.id===originalId);if(!another){resharedPosts.delete(originalId);try{localStorage.setItem(reshareKey(me.uid),JSON.stringify([...resharedPosts]));}catch(_){}}} return feed(); } return; }
     if (a==='report' || a==='reportComment') { const reason=prompt('سبب الإبلاغ'); if(reason) { await api('report',{id,kind:a==='report'?'post':'comment',reason}); root.prepend(document.createTextNode('تم إرسال البلاغ')); } return; }
     if (a==='reply') { reply=id; expandReplyPath(id,root._comments||[]);root.querySelector('#c-comment-content')?.focus();return; }
     if (a==='cancelReply') {reply='';return details(activePost.id);}
     if (a==='editComment' || a==='deleteComment') { const c=root._comments.find(x=>x.id===id); if (!c) return; if(a==='deleteComment') { if(!confirm('حذف التعليق؟')) return; await api('commentDelete',{id,postId:activePost.id}); } else { const content=prompt('تعديل التعليق',c.content); if(!content) return; await api('commentSave',{id,postId:activePost.id,content}); } return details(activePost.id); }
     if (a==='copyPostLink') return copyPostLink(id);
-    if (a==='reshare' && p) { await api('postCreate',{content:'',sharedPostId:p.id});p.reshared=true;resharedPosts.add(p.id);try{localStorage.setItem(reshareKey(me.uid),JSON.stringify([...resharedPosts]));}catch(_){}return; }
+    if (a==='reshare' && p) { await api('postCreate',{content:'',sharedPostId:p.id});resharedPosts.add(p.id);try{localStorage.setItem(reshareKey(me.uid),JSON.stringify([...resharedPosts]));}catch(_){}return; }
     if (a==='share' && p) { activePost=p;openPostSheet(p,'share');return; }
     if (a==='shareInternal' && activePost) { sharedPostId=activePost.id; sharedKhatma=null; compose(); return; }
     if (a==='shareExternal' && activePost) { const post=activePost;const url=postURL(post.id);const data={title:'مجتمع الأشرف',text:`${post.name}\n${post.content.slice(0,300)}`,url};if(navigator.share){try{await navigator.share(data);await api('recordShare',{postId:post.id});notice('تمت مشاركة المنشور');}catch(e){if(e.name!=='AbortError')throw e;}}else return copyPostLink(post.id);return; }
@@ -648,10 +648,10 @@
     const b=e.target.closest('[data-c-action]'); if(!b || busy) return;
     if(b.dataset.cAction==='reshare'){
       const postId=b.dataset.id,p=posts.find(x=>x.id===postId)||activePost;
-      if(!p||p.reshared||resharedPosts.has(postId)||offlineMode)return;
-      p.reshared=true;b.classList.add('selected');b.setAttribute('aria-pressed','true');b.disabled=true;
+      if(!p||resharedPosts.has(postId)||offlineMode)return;
+      b.classList.add('selected');b.setAttribute('aria-pressed','true');b.disabled=true;
       try{await handle('reshare',postId);}
-      catch(err){p.reshared=false;b.classList.remove('selected');b.setAttribute('aria-pressed','false');error(err);}
+      catch(err){b.classList.remove('selected');b.setAttribute('aria-pressed','false');error(err);}
       finally{b.disabled=false;}
       return;
     }
