@@ -294,9 +294,8 @@
 
   function bottomBarKeyForTab(tab) {
     return tab === 'quran' ? 'quran'
-      : tab === 'home' ? 'khatma'
-        : tab === 'prayer' ? 'prayer'
-          : tab === 'tools' ? 'tools' : null;
+      : tab === 'prayer' ? 'prayer'
+        : tab === 'tools' ? 'tools' : null;
   }
 
   let audioOverlayReturnBarKey = null;
@@ -1897,6 +1896,10 @@
         } else if (target === 'tools') {
           closeAudioOverlayInstant();
           switchToTab('tools', false, true, true);
+        } else if (target === 'community') {
+          closeAudioOverlayInstant();
+          setToolsBarSelection('community');
+          if (window.openIslamicCommunity) window.openIslamicCommunity();
         } else if (target === 'khatma') {
           closeAudioOverlayInstant();
           switchToTab('home', false, true, true);
