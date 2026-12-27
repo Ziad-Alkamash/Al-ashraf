@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.0.5",
-  "versionCode": 138,
+  "versionName": "6.0.6",
+  "versionCode": 139,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-27",
-  "tagName": "v6.0.5",
+  "tagName": "v6.0.6",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "0a038d11f202bed6cf33ba9f947f1994eff3c8bcaff728612f8d918da4f6f7ea",
+  "sha256": "7bc38a9ecf3c68a35985672d91789cb5f1ff8758eaa4b26b775ad8ec0d686f02",
   "releaseNotes": [
-    "تحسين التنقل بين الخلاصات والعودة للمنشورات، مع منشورات نصية وزر إنشاء بسيط أثناء التمرير."
+    "تطوير إعدادات المجتمع وتفضيلات الخلاصة وإبراز مدخل المجتمع في الرئيسية، مع منع تكرار إشعار الصلاة على النبي."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تحسين التنقل بين الخلاصات والعودة للمنشورات، مع منشورات نصية وزر إنشاء بسيط أثناء التمرير."
+      "تطوير إعدادات المجتمع وتفضيلات الخلاصة وإبراز مدخل المجتمع في الرئيسية، مع منع تكرار إشعار الصلاة على النبي."
     ],
     "en": [
-      "Improved feed switching and return to posts, with text-only posts and a simple create button while scrolling."
+      "Refined community settings and feed preferences, added a clear home entry, and removed the duplicate Prophet-prayer reminder notification."
     ],
     "fa": [
-      "بهبود جابه‌جایی میان خوراک‌ها و بازگشت به پست‌ها، با پست‌های متنی و دکمه ساده ایجاد هنگام پیمایش."
+      "تنظیمات جامعه و ترجیحات خوراک بهبود یافت، دسترسی جامعه در صفحه اصلی برجسته شد و اعلان تکراری صلوات حذف شد."
     ],
     "fr": [
-      "Navigation améliorée entre les fils et retour aux publications, avec des publications textuelles et un bouton discret."
+      "Réglages de la communauté et préférences du fil améliorés, accès ajouté à l’accueil et notification en double supprimée."
     ],
     "tr": [
-      "Akışlar arasında geçiş ve gönderilere dönüş iyileştirildi; gönderiler metin tabanlı ve oluşturma düğmesi sade."
+      "Topluluk ayarları ve akış tercihleri iyileştirildi, ana sayfaya topluluk kısayolu eklendi ve yinelenen salavat bildirimi kaldırıldı."
     ],
     "ur": [
-      "فیڈز کے درمیان تبدیلی اور پوسٹس پر واپسی بہتر؛ پوسٹس صرف متن پر مشتمل اور پوسٹ بٹن سادہ۔"
+      "کمیونٹی کی ترتیبات اور فیڈ ترجیحات بہتر کیں، ہوم پر کمیونٹی کا واضح راستہ شامل کیا اور درود کی دہرائی اطلاع ہٹا دی۔"
     ],
     "id": [
-      "Peralihan feed dan kembali ke postingan diperbaiki; postingan hanya teks dengan tombol buat yang sederhana."
+      "Pengaturan komunitas dan preferensi feed diperbarui, akses komunitas ditambahkan di beranda, dan notifikasi salawat duplikat dihapus."
     ],
     "ru": [
-      "Улучшено переключение лент и возврат к публикациям; публикации только текстовые, кнопка создания простая."
+      "Улучшены настройки сообщества и ленты, добавлен переход в сообщество с главной, удалено повторное уведомление о салавате."
     ],
     "es": [
-      "Mejor cambio entre feeds y regreso a publicaciones; publicaciones solo de texto y botón sencillo para crear."
+      "Se mejoraron los ajustes de comunidad y del feed, se añadió un acceso en inicio y se eliminó el aviso duplicado de salawat."
     ]
   }
 }
