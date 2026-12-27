@@ -50,6 +50,15 @@ const coll = c => collection(db, 'community'+c);
 const read = async (c,id) => { const s=await getDoc(ref(c,id)); return s.exists()?{id:s.id,...s.data()}:null; };
 const list = async (c,...q) => (await getDocs(query(coll(c),...q))).docs.map(s=>({id:s.id,...s.data()}));
 const uid = () => { if (!sessionAuth.currentUser) throw new Error('سجّل الدخول أولًا'); return sessionAuth.currentUser.uid; };
+async function callCommunityFunction(action,data={}) {
+  const user=sessionAuth.currentUser;if(!user)throw new Error('سجّل الدخول أولًا');
+  const token=await user.getIdToken();
+  const endpoint=`https://us-central1-${window.FIREBASE_KHATMA_CONFIG.projectId}.cloudfunctions.net/communityApi`;
+  const response=await fetch(endpoint,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({action,...data}),signal:AbortSignal.timeout(20000)});
+  let payload;try{payload=await response.json();}catch(_){payload={};}
+  if(!response.ok)throw new Error(payload.error||'تعذّر تفعيل إشعارات المجتمع');
+  return payload.result;
+}
 const pair = (a,b) => a+'_'+b;
 const id = () => doc(coll('Posts')).id;
 const stamp = () => Date.now();
@@ -312,6 +321,12 @@ async function api(action,b={}) {
     }
     return listItems.map(n=>({...n,actorName:names.get(n.actor)||'عضو المجتمع',actorAvatar:avatars.get(n.actor)||''}));
   }
+  if(action==='notificationGet') {
+    const item=await read('Notifications',b.id);if(!item||item.uid!==u)throw new Error('الإشعار غير متاح');
+    if(!item.read)await updateDoc(ref('Notifications',b.id),{read:true}).catch(()=>{});
+    const actor=item.actor?await read('Profiles',item.actor).catch(()=>null):null;
+    return {...item,read:true,actorName:actor?.name||'عضو المجتمع',actorAvatar:actor?.avatar||''};
+  }
   if(action==='connections') {
     if(b.uid!==u) throw new Error('يمكنك عرض متابعيك ومتابَعيك فقط');
     const [a,z]=await Promise.all([list('Follows',where('target','==',u),limit(100)),list('Follows',where('uid','==',u),limit(100))]);
@@ -320,8 +335,8 @@ async function api(action,b={}) {
   if(action==='readNotification') {await updateDoc(ref('Notifications',b.id),{read:true}); return true;}
   if(action==='blocked') {const a=await list('Blocks',where('uid','==',u),limit(100)); return (await Promise.all(a.map(e=>profile(e.target)))).filter(Boolean);}
   if(action==='report') {await setDoc(ref('Reports',u+'_'+b.kind+'_'+b.id),{uid:u,kind:b.kind==='comment'?'comment':'post',target:b.id,reason:String(b.reason||'').slice(0,300),status:'pending',createdAt:stamp()}); return true;}
-  if(action==='pushRemove') return true;
-  if(action==='pushRegister') throw new Error('إشعارات الجهاز تحتاج خدمة إرسال مفعلة');
+  if(action==='pushRemove') return callCommunityFunction('pushRemove');
+  if(action==='pushRegister') return callCommunityFunction('pushRegister',{token:String(b.token||'')});
   if(action.startsWith('admin')) {
     if(!(await sessionAuth.currentUser.getIdTokenResult()).claims.admin) throw new Error('للمشرفين فقط');
     if(action==='adminDashboard') {const [users,posts,comments,reports,items]=await Promise.all([getCountFromServer(coll('Profiles')),getCountFromServer(coll('Posts')),getCountFromServer(coll('Comments')),getCountFromServer(coll('Reports')),list('Reports',where('status','==','pending'),limit(50))]); return {users:users.data().count,posts:posts.data().count,comments:comments.data().count,reports:reports.data().count,pending:items.length,reportedPosts:items.filter(x=>x.kind==='post').length,reportedComments:items.filter(x=>x.kind==='comment').length,items};}

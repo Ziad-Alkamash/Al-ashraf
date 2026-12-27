@@ -348,8 +348,17 @@ exports.communityPush = onDocumentCreated({ document: 'communityNotifications/{n
   if (!n) return;
   const token = await col('PushTokens').doc(n.uid).get();
   if (!token.exists || !token.data().token) return;
-  const bodies = { like: 'أعجب أحدهم بمنشورك', comment: 'هناك تعليق جديد على منشورك', reply: 'هناك رد جديد على تعليقك', follow: 'بدأ أحدهم متابعتك' };
+  const bodies = { like: 'أعجب أحدهم بمنشورك', comment: 'هناك تعليق جديد على منشورك', commentLike: 'أعجب أحدهم بتعليقك', reply: 'هناك رد جديد على تعليقك', share: 'شارك أحدهم منشورك', follow: 'بدأ أحدهم متابعتك', mention: 'أشار إليك أحدهم في منشور أو تعليق' };
   try {
-    await getMessaging().send({ token: token.data().token, notification: { title: 'المجتمع الإسلامي', body: bodies[n.type] || 'إشعار جديد' }, data: { communityPost: n.postId || '', communityNotification: event.params.notificationId } });
-  } catch (e) { console.warn('Community push delivery failed', e.code); }
+    await getMessaging().send({
+      token: token.data().token,
+      notification: { title: 'مجتمع الأشرف', body: bodies[n.type] || 'لديك إشعار جديد في مجتمع الأشرف' },
+      data: { communityPost: n.postId || '', communityNotification: event.params.notificationId, communityType: n.type || '' },
+      android: { priority: 'high', notification: { channelId: 'community_updates', sound: 'default' } },
+      apns: { headers: { 'apns-priority': '10' }, payload: { aps: { sound: 'default', badge: 1 } } }
+    });
+  } catch (e) {
+    if (['messaging/registration-token-not-registered','messaging/invalid-registration-token'].includes(e.code)) await token.ref.delete().catch(() => {});
+    console.warn('Community push delivery failed', e.code);
+  }
 });
