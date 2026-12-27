@@ -5,12 +5,47 @@ import { createCommunityStore } from './community-firestore-rest.js';
 const categories = ['quran','hadith','azkar','thought','story','benefit','qa','advice'];
 const app = initializeApp(window.FIREBASE_KHATMA_CONFIG, 'ashraf-community');
 const auth = initializeAuth(app, { persistence: browserLocalPersistence });
-const { db, doc, collection, getDoc, getDocs, setDoc, updateDoc, deleteDoc, query, where, orderBy, limit, startAfter, runTransaction, writeBatch, increment, getCountFromServer } = createCommunityStore(auth,window.FIREBASE_KHATMA_CONFIG.projectId);
+// Earlier community versions stored REST credentials before the SDK was introduced.
+// Keep those sessions usable until the user signs in through the current client.
+const legacyKey='almus-hraf:communityAuth';
+let legacy=null, legacyRefresh=null;
+try { legacy=JSON.parse(localStorage.getItem(legacyKey)||'null'); } catch (_) {}
+function tokenClaims(token) {
+  try {
+    const part=token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
+    return JSON.parse(decodeURIComponent(Array.from(atob(part),c=>'%'+c.charCodeAt(0).toString(16).padStart(2,'0')).join('')));
+  } catch (_) { return {}; }
+}
+function clearLegacy() { legacy=null; try { localStorage.removeItem(legacyKey); } catch (_) {} }
+async function legacyToken(force=false) {
+  if(!legacy?.refresh) throw new Error('سجّل الدخول أولًا');
+  if(force || !legacy.token || Number(legacy.expires)<Date.now()+60000) {
+    if(!legacyRefresh) legacyRefresh=(async()=>{
+      const response=await fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(window.FIREBASE_KHATMA_CONFIG.apiKey),{
+        method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+        body:new URLSearchParams({grant_type:'refresh_token',refresh_token:legacy.refresh}),signal:AbortSignal.timeout(20000)
+      });
+      const data=await response.json();
+      if(!response.ok) { const e=new Error('انتهت جلسة الدخول. سجّل الدخول مجددًا.'); e.code='auth/session-expired'; throw e; }
+      legacy={token:data.id_token,refresh:data.refresh_token,expires:Date.now()+Number(data.expires_in)*1000};
+      try { localStorage.setItem(legacyKey,JSON.stringify(legacy)); } catch (_) {}
+    })().finally(()=>{legacyRefresh=null;});
+    await legacyRefresh;
+  }
+  return legacy.token;
+}
+const legacyUser={
+  get uid() { const c=tokenClaims(legacy?.token||''); return c.user_id||c.sub; },
+  getIdToken:legacyToken,
+  async getIdTokenResult() { return {claims:tokenClaims(await legacyToken())}; }
+};
+const sessionAuth={get currentUser() { return auth.currentUser || (legacy?.refresh?legacyUser:null); }};
+const { db, doc, collection, getDoc, getDocs, setDoc, updateDoc, deleteDoc, query, where, orderBy, limit, startAfter, runTransaction, writeBatch, increment, getCountFromServer } = createCommunityStore(sessionAuth,window.FIREBASE_KHATMA_CONFIG.projectId);
 const ref = (c,id) => doc(db, 'community'+c, id);
 const coll = c => collection(db, 'community'+c);
 const read = async (c,id) => { const s=await getDoc(ref(c,id)); return s.exists()?{id:s.id,...s.data()}:null; };
 const list = async (c,...q) => (await getDocs(query(coll(c),...q))).docs.map(s=>({id:s.id,...s.data()}));
-const uid = () => { if (!auth.currentUser) throw new Error('سجّل الدخول أولًا'); return auth.currentUser.uid; };
+const uid = () => { if (!sessionAuth.currentUser) throw new Error('سجّل الدخول أولًا'); return sessionAuth.currentUser.uid; };
 const pair = (a,b) => a+'_'+b;
 const id = () => doc(coll('Posts')).id;
 const stamp = () => Date.now();
@@ -25,8 +60,8 @@ const notify = async (target,type,postId='',commentId='') => {
   await setDoc(ref('Notifications',id()),{uid:target,actor:uid(),type,postId,commentId,createdAt:stamp(),read:false});
 };
 async function decorate(p) {
-  const [like,save,comments]=await Promise.all([read('Likes',pair(uid(),p.id)),read('Bookmarks',pair(uid(),p.id)),count('Comments','postId',p.id)]);
-  return {...p,comments,liked:!!like,saved:!!save};
+  const [like,save,comments]=await Promise.allSettled([read('Likes',pair(uid(),p.id)),read('Bookmarks',pair(uid(),p.id)),count('Comments','postId',p.id)]);
+  return {...p,comments:comments.status==='fulfilled'?comments.value:0,liked:like.status==='fulfilled'&&!!like.value,saved:save.status==='fulfilled'&&!!save.value};
 }
 async function api(action,b={}) {
   const u=uid();
@@ -39,9 +74,15 @@ async function api(action,b={}) {
       if(old.exists()&&old.data().username!==username) tx.delete(ref('Names',old.data().username));
       tx.set(ref('Names',username),{uid:u});
       tx.set(ref('Profiles',u),{...(old.data()||{}),uid:u,name,username,bio:String(b.bio||'').slice(0,200),avatar:old.data()?.avatar||'',createdAt:old.data()?.createdAt||stamp()});
-    }); return profile(u);
+    }); return {...(await read('Profiles',u)),uid:u};
   }
-  if(action==='me') { const p=await profile(u); if(!p) throw new Error('أنشئ ملف المجتمع أولًا'); return {profile:p,admin:!!(await auth.currentUser.getIdTokenResult()).claims.admin}; }
+  if(action==='me') {
+    const p=await read('Profiles',u);
+    if(!p) throw new Error('أنشئ ملف المجتمع أولًا');
+    let admin=false;
+    try { admin=!!(await sessionAuth.currentUser.getIdTokenResult()).claims.admin; } catch (_) {}
+    return {profile:{...p,uid:u},admin};
+  }
   const me=await read('Profiles',u); if(!me) throw new Error('أنشئ ملف المجتمع أولًا');
   if(action==='linkKhatma') {
     const bytes=new Uint8Array(32); crypto.getRandomValues(bytes);
@@ -71,7 +112,9 @@ async function api(action,b={}) {
     let edges, ids;
     if(b.mode==='saved') {edges=await list('Bookmarks',where('uid','==',u),orderBy('createdAt','desc')); const all=await Promise.all(edges.map(e=>read('Posts',e.target))); const filtered=all.filter(p=>p&&(!b.category||p.category===b.category)); const offset=Number(b.cursor)||0; return {posts:await Promise.all(filtered.slice(offset,offset+12).map(decorate)),cursor:offset+12<filtered.length?String(offset+12):null};}
     if(b.mode==='following') { edges=await list('Follows',where('uid','==',u)); ids=new Set(edges.map(e=>e.target)); }
-    const blocked=new Set((await list('Blocks',where('uid','==',u))).map(e=>e.target));
+    let blocked;
+    try { blocked=new Set((await list('Blocks',where('uid','==',u))).map(e=>e.target)); }
+    catch (_) { blocked=null; }
     const constraints=[]; if(b.mode==='profile') constraints.push(where('uid','==',b.uid||u));
     if(b.category) constraints.push(where('category','==',b.category));
     if(b.mode==='popular') constraints.push(orderBy('likes','desc'));
@@ -79,6 +122,13 @@ async function api(action,b={}) {
     // Cursor is a document id so the same ordering is used on subsequent requests.
     if(b.cursor) {const s=await getDoc(ref('Posts',b.cursor)); if(s.exists()) constraints.push(startAfter(s));}
     constraints.push(limit(40)); const raw=await list('Posts',...constraints);
+    // Some older rule deployments cannot authorize a collection query for blocks.
+    // Check the caller's own edge directly in that case before showing any post.
+    if(!blocked) {
+      const authors=[...new Set(raw.map(p=>p.uid).filter(a=>a!==u))];
+      const edges=await Promise.all(authors.map(a=>read('Blocks',pair(u,a))));
+      blocked=new Set(authors.filter((_,i)=>!!edges[i]));
+    }
     const visible=raw.filter(p=>!blocked.has(p.uid)&&(!ids||ids.has(p.uid))); const page=visible.slice(0,12);
     const last=page.length===12?page[11]:raw[raw.length-1];
     return {posts:await Promise.all(page.map(decorate)),cursor:last&&(raw.length===40||visible.length>12)?last.id:null};
@@ -114,7 +164,7 @@ async function api(action,b={}) {
   if(action==='pushRemove') return true;
   if(action==='pushRegister') throw new Error('إشعارات الجهاز تحتاج خدمة إرسال مفعلة');
   if(action.startsWith('admin')) {
-    if(!(await auth.currentUser.getIdTokenResult()).claims.admin) throw new Error('للمشرفين فقط');
+    if(!(await sessionAuth.currentUser.getIdTokenResult()).claims.admin) throw new Error('للمشرفين فقط');
     if(action==='adminDashboard') {const [users,posts,comments,reports,items]=await Promise.all([getCountFromServer(coll('Profiles')),getCountFromServer(coll('Posts')),getCountFromServer(coll('Comments')),getCountFromServer(coll('Reports')),list('Reports',where('status','==','pending'),limit(50))]); return {users:users.data().count,posts:posts.data().count,comments:comments.data().count,reports:reports.data().count,pending:items.length,reportedPosts:items.filter(x=>x.kind==='post').length,reportedComments:items.filter(x=>x.kind==='comment').length,items};}
     if(action==='adminUser') {const p=await profile(b.uid); return p?{...p,banned:!!(await read('Bans',b.uid))?.active}:null;}
     if(action==='adminInspect') return read(b.kind==='comment'?'Comments':'Posts',b.id);
@@ -123,4 +173,11 @@ async function api(action,b={}) {
   }
   throw new Error('العملية غير متاحة');
 }
-window.CommunityFirebase = { ready:()=>auth.authStateReady(), signedIn:()=>!!auth.currentUser, authenticate:async (email,password,register)=>register?createUserWithEmailAndPassword(auth,email,password):signInWithEmailAndPassword(auth,email,password), signOut:()=>signOut(auth), api };
+window.CommunityFirebase = {
+  ready:()=>auth.authStateReady(), signedIn:()=>!!sessionAuth.currentUser,
+  authenticate:async (email,password,register)=>{
+    const result=await (register?createUserWithEmailAndPassword(auth,email,password):signInWithEmailAndPassword(auth,email,password));
+    clearLegacy(); return result;
+  },
+  signOut:async()=>{ await signOut(auth); clearLegacy(); }, api
+};

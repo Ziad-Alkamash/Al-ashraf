@@ -12,7 +12,9 @@ export function createCommunityStore(auth, projectId) {
     if(!token) throw new Error('سجّل الدخول أولًا');
     const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),20000);
     try {
-      const r=await fetch(url,{method,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal});
+      const send=token=>fetch(url,{method,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal});
+      let r=await send(token);
+      if(r.status===401 && auth.currentUser) r=await send(await auth.currentUser.getIdToken(true));
       const data=await r.json().catch(()=>null);
       if(!r.ok) {const e=new Error(data?.error?.message||'تعذّر الاتصال بالمجتمع'); e.code=data?.error?.status||'network'; e.status=r.status; if(r.status===404) return null; throw e;}
       return data;
