@@ -77,7 +77,7 @@ body.theme-night #community-overlay { --c-gold:var(--gold-soft,#eac96c); }
 #community-overlay .c-feed-heading p { margin:0; color:#eef0dc; font-size:14px; }
 #community-overlay .c-compose-row { margin:0 16px 10px; padding:12px; border:1px solid var(--c-line); border-radius:20px; background:var(--c-bg); gap:10px; }
 #community-overlay .c-compose-text { flex:1; min-width:0; }
-#community-overlay .c-compose-link { width:100%; padding:7px 0; font-size:15px; }
+#community-overlay .c-compose-link { box-sizing:border-box; width:100%; padding:7px 12px; font-size:15px; }
 #community-overlay .c-compose-add { width:38px; height:38px; display:grid; place-items:center; padding:0; border:0; border-radius:13px; color:var(--c-accent); background:var(--c-soft); }
 #community-overlay .c-filters { padding:4px 16px 0; gap:14px; }
 #community-overlay .c-filters .c-chip { padding:10px 2px; border:0; border-radius:0; background:transparent; color:var(--c-muted); font-size:14px; position:relative; }
