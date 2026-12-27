@@ -62,8 +62,8 @@
   async function authenticate(email, password, register) {
     try { await window.CommunityFirebase.authenticate(email,password,register); }
     catch (e) {
-      const messages = {'auth/email-already-in-use':'البريد مسجل بالفعل، سجّل الدخول.', 'auth/operation-not-allowed':'تسجيل البريد غير مفعّل حاليًا.', 'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة.', 'auth/weak-password':'اختر كلمة مرور من 8 أحرف على الأقل.'};
-      throw new Error(messages[e.code] || 'تعذّر تسجيل الدخول. تحقق من البيانات والاتصال.');
+      const messages = {'auth/email-already-in-use':'البريد مسجل بالفعل، سجّل الدخول.', 'auth/operation-not-allowed':'تسجيل البريد غير مفعّل حاليًا.', 'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة.', 'auth/weak-password':'اختر كلمة مرور من 8 أحرف على الأقل.', 'auth/too-many-requests':'تم طلب رسائل كثيرة خلال وقت قصير. انتظر قليلًا ثم أعد المحاولة.', 'auth/network-request-failed':'تعذّر الاتصال بخدمة البريد. تحقق من الإنترنت ثم أعد المحاولة.'};
+      throw new Error(messages[e.code] || 'تعذّر إكمال الطلب. تحقق من البيانات والاتصال ثم أعد المحاولة.');
     }
   }
   function loginForm() {
@@ -74,7 +74,7 @@
       <form id="c-login-form"><input type="hidden" name="register" value="${register?'yes':'no'}"><label>البريد الإلكتروني</label><input name="email" type="email" required autocomplete="email"><label>كلمة المرور</label><input name="password" type="password" ${register?'minlength="8"':''} required autocomplete="${register?'new-password':'current-password'}"><button class="c-primary" type="submit">${register?'إنشاء الحساب':'تسجيل الدخول'}</button></form>
       <button type="button" class="c-google-auth" data-c-action="googleSignIn"><span aria-hidden="true">G</span>المتابعة باستخدام Google</button>${btn(register?'signIn':'signUp',register?'لديك حساب؟ سجّل الدخول':'ليس لديك حساب؟ أنشئ حسابًا')}</section>`,register?'signup':'login');
   }
-  function verificationPage(){show(`<section class="c-auth c-verify"><div class="c-brand-mark">✉</div><h2>تحقق من بريدك الإلكتروني</h2><p>أرسلنا رسالة تحقق إلى بريدك. افتح الرابط الموجود فيها، ثم ارجع واضغط «تحققت من بريدي» لإكمال إنشاء الحساب.</p>${btn('checkVerification','تحققت من بريدي','','c-primary')}${btn('resendVerification','إعادة إرسال رسالة التحقق')}${btn('logout','تسجيل الخروج')}</section>`,'verifyEmail');}
+  function verificationPage(){const email=esc(window.CommunityFirebase.currentEmail?.()||'البريد الذي سجلت به');show(`<section class="c-auth c-verify"><div class="c-brand-mark">✉</div><h2>تحقق من بريدك الإلكتروني</h2><p>أرسلنا رابط التحقق إلى:</p><strong class="c-verify-email" dir="ltr">${email}</strong><p>في Gmail ابحث عن رسالة من <bdi dir="ltr">noreply@almushaf-alashraf-b284b.firebaseapp.com</bdi>. لو مش ظاهرة في الوارد، راجع الرسائل غير المرغوب فيها (Spam)، والعروض الترويجية (Promotions)، وكل البريد (All Mail). قد يتأخر وصولها قليلًا.</p>${btn('checkVerification','تحققت من بريدي','','c-primary')}${btn('resendVerification','إعادة إرسال رسالة التحقق')}${btn('googleSignIn','المتابعة باستخدام Google')}${btn('logout','تسجيل الخروج')}</section>`,'verifyEmail');}
   async function api(action, data = {}) {
     try {
       if(!window.CommunityFirebase) throw new Error('تعذّر تحميل خدمة المجتمع');
@@ -122,8 +122,9 @@
   }
   function settingsPage() {
     const row=(action,title,sub,ico)=>`<button class="c-setting-row" type="button" data-c-action="${action}"><span class="c-setting-icon">${icon(ico)}</span><span><strong>${title}</strong><small>${sub}</small></span><b aria-hidden="true">‹</b></button>`;
+    const googleLinked=window.CommunityFirebase.googleLinked?.();
     show(`<section class="c-settings-intro"><div class="c-setting-icon">${icon('settings')}</div><div><h2>إعدادات المجتمع</h2><p>إدارة حسابك وتفضيلات مجتمع الأشرف</p></div></section>
-      <h3 class="c-group-title">الحساب</h3><section class="c-setting-group">${row('editProfile','الملف الشخصي','الاسم واسم المستخدم والنبذة','me')}${row('linkKhatma',khatmaLinked?'حساب الختمات مرتبط':'ربط حساب الختمات',khatmaLinked?'عرض تفاصيل الربط':'مشاركة ختماتك مع المجتمع','share')}${row('shareKhatma','مشاركة ختمة','اختر ختمة عامة للنشر','saved')}</section>
+      <h3 class="c-group-title">الحساب</h3><section class="c-setting-group">${row('editProfile','الملف الشخصي','الاسم واسم المستخدم والنبذة','me')}${row('googleSignIn',googleLinked?'Google مرتبط بالحساب':'ربط Google بالحساب',googleLinked?'يمكنك تسجيل الدخول باستخدام Google':'دخول أسرع بدون انتظار رسالة تحقق','me')}${row('linkKhatma',khatmaLinked?'حساب الختمات مرتبط':'ربط حساب الختمات',khatmaLinked?'عرض تفاصيل الربط':'مشاركة ختماتك مع المجتمع','share')}${row('shareKhatma','مشاركة ختمة','اختر ختمة عامة للنشر','saved')}</section>
       <h3 class="c-group-title">تفضيلات الخلاصة</h3><section class="c-setting-group"><div class="c-hidden-cats"><strong>إخفاء تصنيفات من الخلاصة</strong><small>تفضيل محفوظ على هذا الجهاز، ويمكن تغييره في أي وقت.</small>${Object.entries(categories).map(([k,v])=>`<label><input type="checkbox" data-hidden-category="${k}" ${hiddenCategories.has(k)?'checked':''}>${v}</label>`).join('')}</div></section>
       <h3 class="c-group-title">الخصوصية والإدارة</h3><section class="c-setting-group">${row('regionSettings','أولوية الموقع','تحكم في استخدام موقع تقريبي لترتيب المنشورات','settings')}${row('followers','متابعوك ومتابَعوهم','قوائم حسابك الخاصة','me')}${row('blocked','الحسابات المحظورة','إدارة الحسابات التي حظرتها','saved')}${isAdmin?row('admin','لوحة الإدارة','مراجعة البلاغات','settings'):''}${row('logout','تسجيل الخروج','إنهاء جلسة المجتمع على هذا الجهاز','back')}</section>`, 'settings');
   }
@@ -296,9 +297,9 @@
     if (a==='back') { if(!window.CommunityBack()) window.AppBridge.closeOverlay('#community-overlay'); return; }
     if (a==='close') { generation++; window.AppBridge.closeOverlay('#community-overlay'); return; }
     if (a==='signIn' || a==='signUp') return authForm(a==='signUp');
-    if(a==='googleSignIn'){await window.CommunityFirebase.signInGoogle();return open();}
+    if(a==='googleSignIn'){try{await window.CommunityFirebase.signInGoogle();return open();}catch(e){if(e.code==='auth/credential-already-in-use'||e.code==='auth/account-exists-with-different-credential')throw new Error('حساب Google ده مربوط بحساب مجتمع آخر. سجّل الدخول بالحساب المرتبط أو استخدم Google المطابق للبريد الحالي.');if(e.code==='auth/popup-closed-by-user')return;throw e;}}
     if(a==='checkVerification'){if(await window.CommunityFirebase.reloadUser()){notice('تم التحقق من البريد');return open();}notice('لم يتم العثور على التحقق بعد');return;}
-    if(a==='resendVerification'){await window.CommunityFirebase.resendVerification();notice('أُعيد إرسال رسالة التحقق');return;}
+    if(a==='resendVerification'){try{await window.CommunityFirebase.resendVerification();notice('طلبنا إعادة إرسال الرابط. راجع الوارد وSpam والعروض الترويجية.');}catch(e){if(e.code==='auth/too-many-requests')throw new Error('أُرسلت طلبات كثيرة. انتظر قليلًا قبل إعادة المحاولة.');throw new Error('تعذّر طلب رسالة التحقق الآن. تحقق من الاتصال وحاول بعد قليل.');}return;}
     if (a==='retry') return open();
     if (a==='retryFeed' && me) return feed();
     if (a==='recoverSession') { await window.CommunityFirebase.signOut(); me=null; return loginForm(); }

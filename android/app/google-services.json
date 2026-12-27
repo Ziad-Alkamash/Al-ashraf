@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "861251710168",
+    "project_id": "almushaf-alashraf-b284b",
+    "storage_bucket": "almushaf-alashraf-b284b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:861251710168:android:d7fef59ae304bc2b46fbad",
+        "android_client_info": {
+          "package_name": "com.ashraf.mushaf"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "861251710168-fh41dtn0fuu1c1lg9eo7d58hb9uq4f3g.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ashraf.mushaf",
+            "certificate_hash": "6fabf3405d101aa32e775a8859cdff886e572585"
+          }
+        },
+        {
+          "client_id": "861251710168-hnd9jab3gsunv8mimmpljrfpmq4pu1ju.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBMLnQrzIkN3QKHfPRHff8dZ_Oz7Ufjm14"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "861251710168-hnd9jab3gsunv8mimmpljrfpmq4pu1ju.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

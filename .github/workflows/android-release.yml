@@ -55,10 +55,14 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$ANDROID_KEYSTORE_BASE64" || { echo 'Missing ANDROID_KEYSTORE_BASE64 secret.'; exit 1; }
-          test -n "$GOOGLE_SERVICES_JSON_BASE64" || { echo 'Missing GOOGLE_SERVICES_JSON_BASE64 secret.'; exit 1; }
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/alashraf-release.jks"
           chmod 600 "$RUNNER_TEMP/alashraf-release.jks"
-          printf '%s' "$GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > android/app/google-services.json
+          if [[ -s android/app/google-services.json ]]; then
+            echo 'Using the versioned Firebase Android client configuration.'
+          else
+            test -n "$GOOGLE_SERVICES_JSON_BASE64" || { echo 'Missing Android Firebase config.'; exit 1; }
+            printf '%s' "$GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > android/app/google-services.json
+          fi
           echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/alashraf-release.jks" >> "$GITHUB_ENV"
 
       - name: Configure this repository's public update manifest URL

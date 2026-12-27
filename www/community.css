@@ -42,6 +42,8 @@ body.theme-night #community-overlay { --c-bg:var(--paper,#121212); --c-ink:var(-
 #community-overlay .c-auth { max-width:400px; margin:clamp(20px,8vh,80px) auto; padding:24px; }
 #community-overlay .c-auth h2 { margin:16px 0 6px; }
 #community-overlay .c-auth p { color:var(--c-muted); }
+#community-overlay .c-verify-email { display:block; margin:10px 0 16px; padding:12px; border:1px solid var(--c-line); border-radius:13px; background:var(--c-soft); color:var(--c-ink); overflow-wrap:anywhere; text-align:center; }
+#community-overlay .c-verify p bdi { overflow-wrap:anywhere; }
 #community-overlay .c-auth form { margin:20px 0 12px; display:grid; gap:8px; }
 #community-overlay .c-auth .c-primary { min-height:44px; margin-top:8px; }
 #community-overlay .c-brand-mark { width:48px; height:48px; display:grid; place-items:center; font-size:32px; border-radius:16px; color:var(--c-accent); background:linear-gradient(140deg,var(--c-soft),var(--c-bg)); border:1px solid var(--c-line); }

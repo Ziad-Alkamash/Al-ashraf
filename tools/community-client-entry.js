@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { initializeAuth, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, GoogleAuthProvider, signInWithPopup, reload, signOut } from 'firebase/auth';
+import { initializeAuth, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, GoogleAuthProvider, signInWithPopup, linkWithPopup, reload, signOut } from 'firebase/auth';
 import { createCommunityStore } from './community-firestore-rest.js';
 import { hydratePostAvatars } from './community-author-avatars.mjs';
 import { hydratePostShares } from './community-shared-previews.mjs';
@@ -281,12 +281,14 @@ window.CommunityFirebase = {
   ready:()=>auth.authStateReady(), signedIn:()=>!!sessionAuth.currentUser,
   authenticate:async (email,password,register)=>{
     const result=await (register?createUserWithEmailAndPassword(auth,email,password):signInWithEmailAndPassword(auth,email,password));
-    if(register) await sendEmailVerification(result.user);
+    if(register) { auth.languageCode='ar'; await sendEmailVerification(result.user); }
     clearLegacy(); return result;
   },
+  currentEmail:()=>auth.currentUser?.email||'',
+  googleLinked:()=>!!auth.currentUser?.providerData?.some(provider=>provider.providerId==='google.com'),
   isEmailVerified:()=>!auth.currentUser||auth.currentUser.emailVerified,
   reloadUser:async()=>{if(auth.currentUser) await reload(auth.currentUser); return !auth.currentUser||auth.currentUser.emailVerified;},
-  resendVerification:async()=>{if(!auth.currentUser) throw new Error('سجّل الدخول أولًا'); await sendEmailVerification(auth.currentUser);},
-  signInGoogle:async()=>{const provider=new GoogleAuthProvider(); const result=await signInWithPopup(auth,provider); clearLegacy(); return result;},
+  resendVerification:async()=>{if(!auth.currentUser) throw new Error('سجّل الدخول أولًا'); auth.languageCode='ar'; await sendEmailVerification(auth.currentUser);},
+  signInGoogle:async()=>{const provider=new GoogleAuthProvider(); const user=auth.currentUser; const result=user?(auth.currentUser.providerData.some(item=>item.providerId==='google.com')?{user}:await linkWithPopup(user,provider)):await signInWithPopup(auth,provider); await reload(result.user); clearLegacy(); return result;},
   signOut:async()=>{ await signOut(auth); clearLegacy(); }, api
 };
