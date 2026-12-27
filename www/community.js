@@ -91,7 +91,7 @@
     like:'M20 8c0 5-8 11-8 11S4 13 4 8a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2z',
     details:'M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.7-4.2A8.5 8.5 0 1 1 21 11.5z',
     share:'M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6',
-    reshare:'M20 7H7a4 4 0 0 0-4 4v1m0 0 4-4m-4 4-4-4M4 17h13a4 4 0 0 0 4-4v-1m0 0-4 4m4-4 4 4',
+    reshare:'M20.5 7.5H8A5 5 0 0 0 3 12.5V14m.5 0 4-4m-4 4 4 4M3.5 16.5H16a5 5 0 0 0 5-5V10m-.5 0-4 4m4-4-4-4',
     send:'M4 12h15m-6-6 6 6-6 6',
     save:'M6 3h12v18l-6-4-6 4z',
     more:'M5 12h.1M12 12h.1M19 12h.1',
@@ -110,7 +110,7 @@
     camera:'M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm8 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
     back:'M4 12h15m-6-6 6 6-6 6'
   };
-  const icon = (key, filled=false) => '<svg class="c-icon" viewBox="0 0 24 24" width="22" height="22" fill="'+(filled?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(paths[key]||'')+'"/></svg>';
+  const icon = (key, filled=false) => '<svg class="c-icon'+(key==='reshare'?' c-reshare-icon':'')+'" viewBox="0 0 24 24" width="22" height="22" fill="'+(filled?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(key==='reshare'?'2.8':'1.8')+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(paths[key]||'')+'"/></svg>';
   const navKeys = ['home','saved','compose','notifications','me'];
   overlay.querySelectorAll('.community-nav button').forEach((el,i)=>{
     if(i>=navKeys.length){el.remove();return;}
