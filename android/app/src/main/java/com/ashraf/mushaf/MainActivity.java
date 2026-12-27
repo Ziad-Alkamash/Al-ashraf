@@ -50,7 +50,12 @@ public class MainActivity extends BridgeActivity {
         // (زي WebView الافتراضي بتاع Capacitor)، فبنستخدم User-Agent
         // قياسي لمتصفح Chrome على أندرويد عشان السيرفر يعاملنا كمتصفح عادي
         WebView webView = (getBridge() != null) ? getBridge().getWebView() : null;
+        // Match the web splash before the first WebView frame, including the
+        // area behind the transparent system navigation bar.
+        getWindow().getDecorView().setBackgroundColor(0xff050807);
+        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0xff050807));
         if (webView != null) {
+            webView.setBackgroundColor(0xff050807);
             WebSettings settings = webView.getSettings();
             settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
             settings.setMediaPlaybackRequiresUserGesture(false);
