@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.1.1",
-  "versionCode": 144,
+  "versionName": "6.1.2",
+  "versionCode": 145,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.1",
+  "tagName": "v6.1.2",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "5ef247d896a23a061870a73971fe39b819465f492cf55e1065785b6778c1edb5",
+  "sha256": "fb71842b52742d201a91e8fb98fe2b0d6ea66fe772c0da44d2aaf6bdb04825c6",
   "releaseNotes": [
-    "تحسين تذكيرات المناسبات، وتحديث تصميم مواقيت الصلاة، وتحسين تقليب الخلاصة في مجتمع الأشرف."
+    "متابعة أسرع لقضاء رمضان، وزينة رمضانية خفيفة، وحركات تنقل ونشر أكثر سلاسة في المجتمع."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تحسين تذكيرات المناسبات، وتحديث تصميم مواقيت الصلاة، وتحسين تقليب الخلاصة في مجتمع الأشرف."
+      "متابعة أسرع لقضاء رمضان، وزينة رمضانية خفيفة، وحركات تنقل ونشر أكثر سلاسة في المجتمع."
     ],
     "en": [
-      "Improved occasion reminders, refreshed prayer times, and smoother community feed page turns."
+      "Track missed Ramadan fasts by Hijri year, enjoy seasonal Ramadan details, and use smoother community navigation and posting."
     ],
     "fa": [
-      "یادآوری مناسبت‌ها بهتر شد، صفحه اوقات نماز بازطراحی شد و ورق‌زدن فید جامعه روان‌تر شد."
+      "پیگیری روزهای قضای رمضان بر اساس سال هجری، جزئیات رمضانی و ناوبری و انتشار روان‌تر در جامعه."
     ],
     "fr": [
-      "Rappels des occasions améliorés, horaires de prière repensés et navigation du fil plus fluide."
+      "Suivi des jours de jeûne à rattraper par année hégirienne, touches du Ramadan et navigation communautaire plus fluide."
     ],
     "tr": [
-      "Özel gün hatırlatmaları iyileştirildi, namaz vakitleri yenilendi ve akış geçişleri akıcılaştı."
+      "Ramazan kaza oruçlarını Hicri yıla göre takip edin; Ramazan ayrıntıları ve daha akıcı topluluk geçişleri."
     ],
     "ur": [
-      "مناسبات کی یاددہانی بہتر، نماز کے اوقات کا صفحہ نیا، اور کمیونٹی فیڈ کی تبدیلی زیادہ ہموار۔"
+      "رمضان کے قضا روزوں کی ہجری سال کے حساب سے پیروی، رمضان کی جھلکیاں اور کمیونٹی میں ہموار نیویگیشن۔"
     ],
     "id": [
-      "Pengingat hari penting ditingkatkan, jadwal salat diperbarui, dan perpindahan linimasa lebih mulus."
+      "Lacak puasa Ramadan yang perlu diganti per tahun Hijriah, nikmati sentuhan Ramadan, serta navigasi komunitas yang lebih lancar."
     ],
     "ru": [
-      "Улучшены напоминания о событиях, обновлена страница молитв и сглажено перелистывание ленты."
+      "Учет пропущенных постов по годам хиджры, оформление Рамадана и более плавная навигация сообщества."
     ],
     "es": [
-      "Mejoras en los recordatorios, rediseño de horarios de oración y transiciones más fluidas en la comunidad."
+      "Seguimiento de ayunos pendientes por año hijri, detalles de Ramadán y navegación más fluida en la comunidad."
     ]
   }
 }
