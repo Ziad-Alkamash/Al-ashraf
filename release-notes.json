@@ -1,11 +1,11 @@
 {
-  "ar": ["تحسين ظهور المحفوظات فور فتحها وإزالة صندوق النشر منها.", "تحديث أيقونات المجتمع لتكون أوضح في حالتي التحديد وعدم التحديد.", "إضافة منشورات سؤال وجواب بخيارات متعددة ونتائج التصويت."],
-  "en": ["Saved posts now appear immediately, and the composer is removed from Saved.", "Updated community icons with clear selected and unselected states.", "Added multiple-choice Q&A posts with voting results."],
-  "fa": ["نمایش موارد ذخیره‌شده سریع‌تر شد و کادر انتشار از این صفحه حذف شد.", "نمادهای جامعه با حالت انتخاب‌شده و انتخاب‌نشده واضح‌تر شدند.", "پرسش‌های چندگزینه‌ای با نتیجه رأی‌گیری اضافه شدند."],
-  "fr": ["Les favoris s’affichent plus vite et le formulaire est retiré de cette page.", "Les icônes de la communauté distinguent mieux les états actifs et inactifs.", "Ajout de questions à choix multiples avec résultats du vote."],
-  "tr": ["Kaydedilenler daha hızlı görünür ve paylaşım kutusu bu sayfadan kaldırıldı.", "Topluluk simgelerinin seçili ve seçili olmayan durumları netleştirildi.", "Oylama sonuçlarıyla çoktan seçmeli soru gönderileri eklendi."],
-  "ur": ["محفوظات فوراً دکھائے جاتے ہیں اور اس صفحے سے پوسٹ باکس ہٹا دیا گیا ہے۔", "کمیونٹی آئیکنز کی منتخب اور غیر منتخب حالتیں واضح کی گئیں۔", "ووٹ کے نتائج کے ساتھ متعدد انتخابی سوالات شامل کیے گئے۔"],
-  "id": ["Posting tersimpan kini tampil lebih cepat dan kolom posting dihapus dari halaman ini.", "Ikon komunitas kini membedakan status aktif dan nonaktif dengan jelas.", "Posting tanya jawab pilihan ganda dengan hasil voting ditambahkan."],
-  "ru": ["Сохранённые публикации отображаются быстрее, поле публикации убрано с этой страницы.", "Обновлены значки сообщества с ясными активным и неактивным состояниями.", "Добавлены вопросы с вариантами ответа и результатами голосования."],
-  "es": ["Las publicaciones guardadas aparecen antes y se quitó el cuadro de publicación de esta página.", "Se actualizaron los iconos con estados activo e inactivo más claros.", "Se añadieron preguntas de opción múltiple con resultados de votación."]
+  "ar": ["إزالة المحفوظات من مجتمع الأشرف وإعادة ترتيب شريطه.", "إصلاح فتح الملفات الشخصية وتوسيع المنشورات دون إرجاع الصفحة للأعلى."],
+  "en": ["Removed Saved from Al-Ashraf Community and adjusted its navigation bar.", "Fixed profile opening and post expansion without scrolling back to the top."],
+  "fa": ["بخش موارد ذخیره‌شده از جامعه حذف و نوار آن مرتب شد.", "باز شدن نمایه و گسترش پست‌ها بدون پرش صفحه اصلاح شد."],
+  "fr": ["Les favoris ont été retirés de la communauté et sa barre réorganisée.", "Ouverture des profils et développement des publications sans saut corrigés."],
+  "tr": ["Topluluktaki Kaydedilenler kaldırıldı ve gezinme çubuğu düzenlendi.", "Profillerin açılması ve sayfa sıçramadan gönderi genişletme düzeltildi."],
+  "ur": ["کمیونٹی سے محفوظات ہٹا کر نیویگیشن بار کو ترتیب دیا گیا۔", "پروفائل کھلنے اور صفحہ اوپر اچھلے بغیر پوسٹ پھیلانے کا مسئلہ درست کیا۔"],
+  "id": ["Tersimpan di komunitas dihapus dan bilah navigasi dirapikan.", "Profil dan perluasan posting diperbaiki tanpa menggulir halaman ke atas."],
+  "ru": ["Сохранённое удалено из сообщества, панель навигации упорядочена.", "Исправлено открытие профилей и раскрытие постов без скачка вверх."],
+  "es": ["Se quitó Guardados de la comunidad y se reorganizó la navegación.", "Se corrigió la apertura de perfiles y la expansión sin saltar arriba."]
 }
