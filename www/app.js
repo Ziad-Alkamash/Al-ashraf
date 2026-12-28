@@ -19850,6 +19850,7 @@
   const QADAA_KEY_PREFIX = 'almus-hraf:ramadanQadaa:';
   const QADAA_CAL_CACHE_PREFIX = 'almus-hraf:ramadanCalendar:';
   let qadaaHijriRangeBaseYear = null;
+  let qadaaCalendarLoadSequence = 0;
   // حالات يوم القضاء التلاتة، بترتيب الدورة اللي بيوديها زر التبديل:
   // صمت (افتراضي) → أفطرت → قضيت (يعني رجع وصام اليوم ده تاني تعويضًا) → صمت...
   // اسم كل حالة هنا هو نفسه اسم كلاس الـ CSS المستخدَم في الزرار (fasted/broke/qada)
@@ -19921,24 +19922,57 @@
   // النتيجة في localStorage لتفادي إعادة الطلب في كل مرة يُفتح فيها نفس العام
   async function fetchRamadanCalendar(hijriYear) {
     const cacheKey = QADAA_CAL_CACHE_PREFIX + hijriYear;
+    let cachedDays = null, cachedAt = 0;
     try {
       const cached = localStorage.getItem(cacheKey);
       if (cached) {
         const parsed = JSON.parse(cached);
-        if (Array.isArray(parsed) && parsed.length) return parsed;
+        if (Array.isArray(parsed)) cachedDays = parsed;
+        else if (Array.isArray(parsed?.days)) { cachedDays = parsed.days; cachedAt = Number(parsed.savedAt) || 0; }
       }
     } catch (e) { /* تجاهل */ }
+    const now = Date.now(), currentHijriYear = Number(estimateHijriYMDCalibrated(new Date()).year);
+    const cacheAgeLimit = Number(hijriYear) >= currentHijriYear ? 6 * 60 * 60 * 1000 : 30 * 24 * 60 * 60 * 1000;
+    if (cachedDays?.length && cachedAt && now - cachedAt < cacheAgeLimit) return cachedDays;
 
-    const res = await fetchWithTimeout(`https://api.aladhan.com/v1/hToGCalendar/9/${hijriYear}`, { timeoutMs: 20000 });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    const days = (data.data || []).map((item) => {
-      const g = String(item.gregorian.date || '').split('-'); // DD-MM-YYYY
-      const iso = g.length === 3 ? `${g[2]}-${g[1]}-${g[0]}` : '';
-      return { day: Number(item.hijri.day), date: iso };
-    });
-    try { localStorage.setItem(cacheKey, JSON.stringify(days)); } catch (e) { /* تجاهل */ }
-    return days;
+    try {
+      const res = await fetchWithTimeout(`https://api.aladhan.com/v1/hToGCalendar/9/${hijriYear}`, { timeoutMs: 12000 });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const days = (data.data || []).map((item) => {
+        const g = String(item.gregorian.date || '').split('-'); // DD-MM-YYYY
+        const iso = g.length === 3 ? `${g[2]}-${g[1]}-${g[0]}` : '';
+        return { day: Number(item.hijri.day), date: iso };
+      }).filter((item) => Number.isInteger(item.day) && item.day >= 1 && item.date);
+      if (days.length < 29 || days.length > 30 || new Set(days.map((item) => item.day)).size !== days.length) throw new Error('Invalid Ramadan calendar length');
+      days.sort((a, b) => a.day - b.day);
+      if (!days.every((item, index) => item.day === index + 1)) throw new Error('Invalid Ramadan calendar sequence');
+      try { localStorage.setItem(cacheKey, JSON.stringify({ savedAt: now, days })); } catch (e) { /* تجاهل */ }
+      return days;
+    } catch (e) {
+      // في غياب الشبكة استخدم تقويم أم القرى في Intl؛ عدد أيام الشهر
+      // والتاريخ الميلادي يُحسبان من بيانات التقويم المحلية بدل تخمين 30 يومًا.
+      return cachedDays?.length ? cachedDays : buildRamadanCalendarLocal(hijriYear);
+    }
+  }
+
+  function buildRamadanCalendarLocal(hijriYear) {
+    try {
+      const format = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', {
+        year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC'
+      });
+      const approxGregorianYear = Math.floor(Number(hijriYear) * 0.970224 + 621.5774);
+      const start = Date.UTC(approxGregorianYear - 1, 7, 1);
+      const end = Date.UTC(approxGregorianYear + 1, 5, 1);
+      const days = [];
+      for (let stamp = start; stamp < end; stamp += 86400000) {
+        const parts = Object.fromEntries(format.formatToParts(new Date(stamp)).map((part) => [part.type, part.value]));
+        if (Number(parts.year) === Number(hijriYear) && Number(parts.month) === 9) {
+          days.push({ day: Number(parts.day), date: new Date(stamp).toISOString().slice(0, 10) });
+        }
+      }
+      return days.sort((a, b) => a.day - b.day).slice(0, 30);
+    } catch (e) { return []; }
   }
 
   function updateQadaaStatusText(count) {
@@ -20011,13 +20045,20 @@
   }
 
   async function loadQadaaYear(year) {
+    const sequence = ++qadaaCalendarLoadSequence;
     const statusEl = $('#qadaa-status-text');
     const listWrap = $('#qadaa-days-list');
     if (statusEl) { statusEl.textContent = tUI('qadaa.status_text', 'جارٍ تحديد أيام رمضان...'); statusEl.classList.remove('all-done'); }
-    if (listWrap) listWrap.innerHTML = '';
+    if (listWrap) {
+      const instant = buildRamadanCalendarLocal(year);
+      if (instant.length) renderQadaaDaysList(year, instant);
+      else listWrap.innerHTML = '';
+    }
     try {
       const days = await fetchRamadanCalendar(year);
-      renderQadaaDaysList(year, days);
+      if (sequence !== qadaaCalendarLoadSequence || Number(state.qadaaYear) !== Number(year)) return;
+      if (days.length) renderQadaaDaysList(year, days);
+      else throw new Error('No calendar days');
     } catch (e) {
       if (statusEl) statusEl.textContent = tUI('qadaa.load_error', 'تعذّر تحميل تقويم رمضان، تأكد من الاتصال بالإنترنت');
     }
@@ -20027,15 +20068,13 @@
     const panel = $('#qadaa-year-panel');
     if (!panel) return;
     panel.innerHTML = years.map((y) => `
-      <button type="button" class="qadaa-year-choice ${y === selectedYear ? 'active' : ''}" data-qadaa-year="${y}">${qadaaRamadanWord()} ${localeDigits(y)} ${qadaaHijriEra()}</button>
+      <button type="button" class="qadaa-year-choice ${y === selectedYear ? 'active' : ''}" data-qadaa-year="${y}" role="tab" aria-selected="${y === selectedYear}">${qadaaRamadanWord()} ${localeDigits(y)} ${qadaaHijriEra()}</button>
     `).join('');
+    requestAnimationFrame(() => panel.querySelector('.qadaa-year-choice.active')?.scrollIntoView({ block: 'nearest', inline: 'center' }));
     $$('[data-qadaa-year]', panel).forEach((btn) => {
       btn.addEventListener('click', () => {
         const y = Number(btn.dataset.qadaaYear);
         state.qadaaYear = y;
-        panel.classList.add('hidden');
-        const trigger = $('#btn-qadaa-year');
-        if (trigger) trigger.setAttribute('aria-expanded', 'false');
         renderQadaaYearPanel(y, years);
         loadQadaaYear(y);
       });
@@ -20044,17 +20083,30 @@
 
   async function openQadaaOverlay() {
     openOverlay('#qadaa-overlay');
-    const { year: baseYear } = await getCurrentHijriYearMonth();
+    const baseYear = Number(estimateHijriYMDCalibrated(new Date()).year);
     // القائمة دائمًا تشمل رمضان السنة الهجرية الحالية والثلاث التالية.
     // لو انتقل التاريخ الهجري لسنة جديدة، نبدأ تلقائيًا برمضان السنة الجديدة.
     if (qadaaHijriRangeBaseYear !== baseYear || !state.qadaaYear) {
       qadaaHijriRangeBaseYear = baseYear;
       state.qadaaYear = baseYear;
     }
-    const years = Array.from({ length: 4 }, (_, index) => baseYear + index);
+    const years = Array.from({ length: 14 }, (_, index) => baseYear - 10 + index);
     if (!years.includes(state.qadaaYear)) state.qadaaYear = baseYear;
     renderQadaaYearPanel(state.qadaaYear, years);
     loadQadaaYear(state.qadaaYear);
+    // عرض السنوات والأيام فورًا من التقويم المحلي، ثم تصحيح سنة البداية
+    // بهدوء إذا أعاد التقويم الشبكي سنة مختلفة بعد فتح الصفحة.
+    void getCurrentHijriYearMonth().then(({ year: accurateYear }) => {
+      if (!Number.isFinite(accurateYear) || accurateYear === qadaaHijriRangeBaseYear) return;
+      const previousBase = qadaaHijriRangeBaseYear;
+      const followedCurrentYear = state.qadaaYear === previousBase;
+      qadaaHijriRangeBaseYear = accurateYear;
+      if (followedCurrentYear) state.qadaaYear = accurateYear;
+      const updatedYears = Array.from({ length: 14 }, (_, index) => accurateYear - 10 + index);
+      if (!updatedYears.includes(state.qadaaYear)) state.qadaaYear = accurateYear;
+      renderQadaaYearPanel(state.qadaaYear, updatedYears);
+      if (followedCurrentYear) loadQadaaYear(state.qadaaYear);
+    }).catch(() => {});
   }
 
   /* ------------------------------------------------------------------ */
@@ -20607,26 +20659,19 @@
     });
   }
 
+  function syncRamadanHeaderDecor() {
+    const active = Number(estimateHijriYMDCalibrated(new Date()).month) === 9;
+    document.querySelectorAll('#view-tools .tools-page-title, #community-overlay .community-header')
+      .forEach((header) => header.classList.toggle('is-ramadan', active));
+  }
+
   function initQadaaOverlay() {
     const closeBtn = $('#btn-close-qadaa');
     if (closeBtn) closeBtn.addEventListener('click', () => closeOverlay('#qadaa-overlay'));
     initDragToClose('#qadaa-overlay .qadaa-header', '#qadaa-overlay .qadaa-sheet', () => closeOverlay('#qadaa-overlay'));
 
-    const trigger = $('#btn-qadaa-year');
     const panel = $('#qadaa-year-panel');
-    if (trigger && panel) {
-      trigger.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const willOpen = panel.classList.contains('hidden');
-        panel.classList.toggle('hidden', !willOpen);
-        trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-      });
-      panel.addEventListener('click', (e) => e.stopPropagation());
-      document.addEventListener('click', () => {
-        panel.classList.add('hidden');
-        trigger.setAttribute('aria-expanded', 'false');
-      });
-    }
+    panel?.addEventListener('click', (e) => e.stopPropagation());
   }
 
   /* ---------------------------------------------------------------- */
@@ -24781,8 +24826,8 @@
       // مفتوحة بالفعل ومحمَّلة
       try {
         if (state.qadaaYear && typeof renderQadaaYearPanel === 'function') {
-          const baseYear = state.qadaaYear;
-          renderQadaaYearPanel(baseYear, [baseYear, baseYear - 1, baseYear - 2, baseYear - 3]);
+          const baseYear = qadaaHijriRangeBaseYear || state.qadaaYear;
+          renderQadaaYearPanel(state.qadaaYear, Array.from({ length: 14 }, (_, index) => baseYear - 10 + index));
         }
         if (state.qadaaYear && typeof getQadaaDayStatuses === 'function' && typeof fetchRamadanCalendar === 'function') {
           fetchRamadanCalendar(state.qadaaYear).then((days) => renderQadaaDaysList(state.qadaaYear, days)).catch(() => {});
@@ -31281,6 +31326,8 @@
     safeCall(initNavMenu, 'initNavMenu');
     safeCall(initResumeCard, 'initResumeCard');
     safeCall(initHomeCardsToggle, 'initHomeCardsToggle');
+    safeCall(syncRamadanHeaderDecor, 'syncRamadanHeaderDecor');
+    setInterval(() => safeCall(syncRamadanHeaderDecor, 'syncRamadanHeaderDecor'), 60 * 60 * 1000);
     safeCall(initHomeOccasionCard, 'initHomeOccasionCard');
     safeCall(initNavGridSwipeDots, 'initNavGridSwipeDots');
     safeCall(initBookmarksOverlay, 'initBookmarksOverlay');

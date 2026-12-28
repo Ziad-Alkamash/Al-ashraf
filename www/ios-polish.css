@@ -91,3 +91,31 @@ body.theme-night #view-prayer #prayer-grid .p-card { box-shadow:0 3px 14px rgba(
 @media(prefers-reduced-motion:reduce) {
   #view-prayer #prayer-grid .p-card { transition-duration:.01ms; }
 }
+
+/* Ramadan decoration and compact Hijri year capsules */
+#view-tools .tools-page-title { position:relative; }
+#view-tools .ramadan-header-decor,
+#community-overlay .ramadan-header-decor { display:none; align-items:center; justify-content:center; gap:5px; position:absolute; inset-inline-start:50%; top:1px; transform:translateX(-50%); width:max-content; height:28px; pointer-events:none; color:var(--ap-gold,#c6a54a); }
+#view-tools .tools-page-title.is-ramadan .ramadan-header-decor,
+#community-overlay .community-header.is-ramadan .ramadan-header-decor { display:flex; }
+#community-overlay .community-header { position:relative; }
+.ramadan-crescent { display:inline-block; color:var(--ap-gold,#c6a54a); font:700 22px/1 Georgia,serif; text-shadow:0 1px 7px #d8bb6840; animation:ramadan-crescent-float 2.4s ease-in-out infinite; }
+.ramadan-lantern { display:block; width:17px; height:25px; overflow:visible; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; transform-origin:50% 3px; animation:ramadan-lantern-sway 2.1s ease-in-out infinite; filter:drop-shadow(0 1px 4px #c6a54a2c); }
+.ramadan-lantern-small { width:13px; height:20px; opacity:.72; animation-delay:-.8s; }
+@keyframes ramadan-lantern-sway { 0%,100% { transform:rotate(-5deg); } 50% { transform:rotate(5deg); } }
+@keyframes ramadan-crescent-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-2px); } }
+.qadaa-header { flex-wrap:wrap; }
+.qadaa-year-dropdown { order:4; flex:0 0 100%; width:100%; min-width:0; }
+.qadaa-year-panel.qadaa-year-strip { position:static; display:flex; align-items:center; gap:7px; min-width:0; width:100%; max-width:100%; overflow-x:auto; padding:7px 1px 9px; border:0; border-radius:0; background:transparent; box-shadow:none; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.qadaa-year-panel.qadaa-year-strip::-webkit-scrollbar { display:none; }
+.qadaa-year-panel.qadaa-year-strip .qadaa-year-choice { display:inline-flex; flex:0 0 auto; align-items:center; justify-content:center; width:auto; min-height:36px; padding:0 12px; border:1px solid var(--ap-line); border-radius:999px; color:var(--ap-ink-2); background:var(--ap-card); font-size:12px; font-weight:700; white-space:nowrap; transition:transform .15s ease,color .15s ease,background .15s ease,border-color .15s ease; }
+.qadaa-year-panel.qadaa-year-strip .qadaa-year-choice:active { transform:scale(.96); }
+.qadaa-year-panel.qadaa-year-strip .qadaa-year-choice.active { color:#fff; border-color:var(--ap-olive); background:var(--ap-olive); }
+body.theme-night .qadaa-year-panel.qadaa-year-strip .qadaa-year-choice.active { color:#191a16; background:var(--ap-olive); }
+#qadaa-days-list .qadaa-day-row { transition:background .15s ease,transform .15s ease; }
+#qadaa-days-list .qadaa-day-toggle { transition:transform .14s ease,color .14s ease,background .14s ease,border-color .14s ease; }
+#qadaa-days-list .qadaa-day-toggle:active { transform:scale(.95); }
+@media(prefers-reduced-motion:reduce) {
+  .ramadan-crescent,.ramadan-lantern { animation:none !important; }
+  .qadaa-year-panel.qadaa-year-strip .qadaa-year-choice,#qadaa-days-list .qadaa-day-row,#qadaa-days-list .qadaa-day-toggle { transition-duration:.01ms !important; }
+}

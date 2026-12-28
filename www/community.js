@@ -22,6 +22,8 @@
     fa:{'مجتمع الأشرف':'جامعه‌ٔ الاشرف','مساحة المجتمع':'جامعه','التصنيف':'دسته‌بندی','كل التصنيفات':'همه دسته‌بندی‌ها','الأحدث':'جدیدترین','الأكثر تفاعلًا':'محبوب','أتابعهم':'دنبال‌شده‌ها','المحفوظات':'ذخیره‌شده‌ها','الإشعارات':'اعلان‌ها','خيارات المنشور':'گزینه‌های پست','مشاركة المنشور':'اشتراک‌گذاری پست','إعادة النشر داخل المجتمع':'بازنشر در جامعه','مشاركة خارج التطبيق':'اشتراک‌گذاری بیرون برنامه','نسخ الرابط':'کپی پیوند','تعديل المنشور':'ویرایش پست','حذف المنشور':'حذف پست','إبلاغ عن المنشور':'گزارش پست','حظر صاحب المنشور':'مسدودکردن نویسنده','التعليقات':'دیدگاه‌ها','رد':'پاسخ','إخفاء الردود':'پنهان‌کردن پاسخ‌ها','الإعدادات':'تنظیمات','تسجيل الخروج':'خروج','إنشاء حساب':'ساخت حساب','تسجيل الدخول':'ورود','البريد الإلكتروني':'ایمیل','كلمة المرور':'گذرواژه','حفظ':'ذخیره','نشر':'انتشار','إلغاء':'لغو'},
     ur:{'مجتمع الأشرف':'الاشرف کمیونٹی','مساحة المجتمع':'کمیونٹی','التصنيف':'زمرہ','كل التصنيفات':'تمام زمرے','الأحدث':'تازہ ترین','الأكثر تفاعلًا':'مقبول','أتابعهم':'فالو کر رہے ہیں','المحفوظات':'محفوظ شدہ','الإشعارات':'اطلاعات','خيارات المنشور':'پوسٹ کے اختیارات','مشاركة المنشور':'پوسٹ شیئر کریں','إعادة النشر داخل المجتمع':'کمیونٹی میں دوبارہ شیئر','مشاركة خارج التطبيق':'ایپ سے باہر شیئر','نسخ الرابط':'لنک کاپی کریں','تعديل المنشور':'پوسٹ میں ترمیم','حذف المنشور':'پوسٹ حذف کریں','إبلاغ عن المنشور':'پوسٹ رپورٹ کریں','حظر صاحب المنشور':'مصنف کو بلاک کریں','التعليقات':'تبصرے','رد':'جواب','إخفاء الردود':'جوابات چھپائیں','الإعدادات':'ترتیبات','تسجيل الخروج':'لاگ آؤٹ','إنشاء حساب':'اکاؤنٹ بنائیں','تسجيل الدخول':'سائن ان','البريد الإلكتروني':'ای میل','كلمة المرور':'پاس ورڈ','حفظ':'محفوظ کریں','نشر':'پوسٹ کریں','إلغاء':'منسوخ'},
   };
+  const publishingLabels={ar:'جارٍ النشر',en:'Posting…',fa:'در حال انتشار…',fr:'Publication…',tr:'Paylaşılıyor…',ur:'شائع کیا جا رہا ہے…',id:'Mengirim…',ru:'Публикация…',es:'Publicando…'};
+  const publishingLabel=()=>publishingLabels[communityLanguage()]||publishingLabels.ar;
   const sharedCommunityPhrases={
     en:{'تواصل وشارك الفوائد والختمات.':'Connect and share benefits and khatmas.','الاسم واسم المستخدم والنبذة':'Name, username, and bio','إدارة حسابك وتفضيلات مجتمع الأشرف':'Manage your Al-Ashraf Community account and preferences','الحساب':'Account','اللغة':'Language','لغة المجتمع':'Community language','اتبع لغة التطبيق أو اختر لغة مستقلة لهذا القسم.':'Follow the app language or choose a separate language for this section.','لغة التطبيق تلقائيًا':'Use app language','تفضيلات الخلاصة':'Feed preferences','إخفاء تصنيفات من الخلاصة':'Hide categories from feed','تفضيل محفوظ على هذا الجهاز، ويمكن تغييره في أي وقت.':'Saved on this device. You can change it anytime.','الخصوصية والإدارة':'Privacy and moderation','أولوية الموقع':'Location priority','تحكم في استخدام موقع تقريبي لترتيب المنشورات':'Control the use of approximate location to rank posts','متابعوك ومتابَعوهم':'Your followers and following','قوائم حسابك الخاصة':'Your private account lists','الحسابات المحظورة':'Blocked accounts','إدارة الحسابات التي حظرتها':'Manage accounts you blocked','لوحة الإدارة':'Admin dashboard','مراجعة البلاغات':'Review reports','إنهاء جلسة المجتمع على هذا الجهاز':'Sign out of the community on this device','الملف الشخصي':'Profile','ربط حساب الختمات':'Link khatma account','مشاركة ختمة':'Share a khatma','تسجيل الخروج':'Sign out','حفظ التغييرات':'Save changes','إنشاء حساب':'Create account','تسجيل الدخول':'Sign in','البريد الإلكتروني':'Email','كلمة المرور':'Password','المتابعة باستخدام Google':'Continue with Google','تحقق من بريدك الإلكتروني':'Verify your email','تحديث حالة التحقق':'Refresh verification status','إعادة إرسال رسالة التحقق':'Resend verification email','تم التحقق من البريد':'Email verified','كل شيء جاهز':'All set','إنهاء القراءة الهادئة':'Exit quiet reading','قراءة هادئة':'Quiet reading','عرض المزيد':'Read more','عرض أقل':'Show less','تحميل المزيد':'Load more','لا توجد منشورات هنا بعد':'No posts here yet','يمكنك بدء الحوار بمنشور جديد.':'Start the conversation with a post.','إنشاء منشور':'Create post','التصنيفات':'Categories','التصنيفات المخفية':'Hidden categories','مستخدم المجتمع':'Community member','تعديل الحساب':'Edit account','المتابعون':'Followers','يتابع':'Following','النشر':'Post','نشر':'Publish','رد على':'Replying to','تم نسخ رابط المنشور':'Post link copied','تعذّر نسخ الرابط':'Could not copy link','تمت مشاركة المنشور':'Post shared','أنت غير متصل. هذه منشورات محفوظة من زيارتك السابقة.':'You are offline. Showing posts saved from your last visit.','التعليقات والنشر يتطلبان اتصالًا':'Commenting and posting require a connection.','البحث عن حساب':'Find an account','ابحث باسم المستخدم للوصول إلى ملفه.':'Search by username to open a profile.','اسم المستخدم':'Username','اكتب اسم المستخدم للبحث.':'Enter a username to search.','اكتب اسم مستخدم صالحًا للبحث.':'Enter a valid username.','لم نجد حسابات مطابقة.':'No matching accounts found.','المنشورات':'Posts','منشور تمت مشاركته':'Shared post','ختمة جماعية':'Group khatma','عرض والانضمام':'View and join','المصدر المذكور:':'Source:','عضو المجتمع':'Community member','رد':'Reply','إخفاء الردود':'Hide replies','عرض الردود':'Show replies','اكتب تعليقًا…':'Write a comment…','نشر التعليق':'Post comment','إلغاء':'Cancel','إبلاغ':'Report','حذف':'Delete','تعديل':'Edit','إعدادات المجتمع':'Community settings','جارٍ تحميل المنشورات…':'Loading posts…','آخر التفاعلات مع حسابك':'Recent activity on your account','لا توجد إشعارات بعد':'No notifications yet','ستظهر تفاعلات المجتمع هنا.':'Community activity will appear here.','أعجب بمنشورك':'liked your post','علّق على منشورك':'commented on your post','أعجب بتعليقك':'liked your comment','شارك منشورك':'shared your post','رد على تعليقك':'replied to your comment','بدأ متابعتك':'started following you','أشار إليك في منشور أو تعليق':'mentioned you in a post or comment'},
     fr:{'تواصل وشارك الفوائد والختمات.':'Échangez et partagez des bienfaits et des khatmas.','اللغة':'Langue','لغة المجتمع':'Langue de la communauté','اتبع لغة التطبيق أو اختر لغة مستقلة لهذا القسم.':'Suivez la langue de l’application ou choisissez une langue distincte.','لغة التطبيق تلقائيًا':'Langue de l’application','الحساب':'Compte','الملف الشخصي':'Profil','إنشاء منشور':'Créer une publication','إنشاء حساب':'Créer un compte','تسجيل الدخول':'Se connecter','البريد الإلكتروني':'E-mail','كلمة المرور':'Mot de passe','المتابعة باستخدام Google':'Continuer avec Google','جارٍ تحميل المنشورات…':'Chargement des publications…','لا توجد منشورات هنا بعد':'Aucune publication pour le moment','يمكنك بدء الحوار بمنشور جديد.':'Lancez la conversation avec une publication.','اكتب تعليقًا…':'Écrire un commentaire…','نشر التعليق':'Publier le commentaire','رد':'Répondre','عرض الردود':'Afficher les réponses','إخفاء الردود':'Masquer les réponses','حفظ':'Enregistrer','إلغاء':'Annuler','حذف':'Supprimer','تعديل':'Modifier','البحث عن حساب':'Rechercher un compte','اسم المستخدم':'Nom d’utilisateur','تحميل المزيد':'Charger plus','لا توجد إشعارات بعد':'Aucune notification','آخر التفاعلات مع حسابك':'Activité récente sur votre compte'},
@@ -230,8 +232,8 @@
   function show(html, page) {
     if(screen==='feed' && page!=='feed') feedScroll=root.scrollTop;
     const pageChanged=screen!==page;
-    root.classList.remove('c-page-enter');
-    screen = page; root.innerHTML = html; root.scrollTop = 0;applyCommunityLocale(overlay);
+    root.classList.remove('c-page-enter','c-page-dragging','c-page-snapback','c-page-dismissing');root.style.transform='';root.style.opacity='';
+    screen = page; root.dataset.screen = page; root.innerHTML = html; root.scrollTop = 0;applyCommunityLocale(overlay);
     overlay.querySelector('.community-shell')?.classList.remove('nav-hidden');lastContentScroll=0;
     if(pageChanged){requestAnimationFrame(()=>root.classList.add('c-page-enter'));}
     overlay.querySelectorAll('.community-nav button').forEach(el=>{
@@ -757,6 +759,9 @@
   });
   overlay.addEventListener('submit', async e => {
     e.preventDefault(); if(busy) return; busy=true;
+    const submitButton=e.target.id==='c-post-form'?(e.submitter||e.target.querySelector('button[type="submit"],button:not([type])')):null;
+    const originalSubmitMarkup=submitButton?.innerHTML;
+    if(submitButton){submitButton.disabled=true;submitButton.setAttribute('aria-busy','true');submitButton.innerHTML='<span class="c-publish-spinner" aria-hidden="true"></span>'+publishingLabel();}
     try {
       const f=new FormData(e.target);
       if(e.target.id==='c-login-form') { const registering=f.get('register')==='yes';const result=await authenticate(f.get('email'),f.get('password'),registering); await open(); if(registering&&result?.verificationSent===false)notice('تم إنشاء الحساب بنجاح، لكن تعذّر إرسال رسالة التحقق الآن. اضغط «إعادة إرسال رسالة التحقق» بعد قليل.'); }
@@ -774,10 +779,11 @@
       }
       else if(e.target.id==='c-comment-form') {const parentId=reply;if(parentId)expandReplyPath(parentId,root._comments||[]);await api('commentSave',{postId:activePost.id,content:f.get('content'),parentId});if(parentId)expandedReplyThreads.add(parentId);reply='';await details(activePost.id);}
       else if(e.target.id==='c-ban-form') { await api('adminBan',{uid:f.get('uid'),enabled:e.submitter.value==='yes'}); await dashboard(); }
-    } catch(err) { error(err); } finally { busy=false; }
+    } catch(err) { error(err); } finally { if(submitButton?.isConnected){submitButton.disabled=false;submitButton.removeAttribute('aria-busy');submitButton.innerHTML=originalSubmitMarkup;} busy=false; }
   });
-  let touchStart=null,refreshStartY=null,swipeLocked=false,swipeFrame=0,swipeDx=0,swipeWidth=1,swipeUnderlay=null;
+  let touchStart=null,refreshStartY=null,dismissStart=null,swipeLocked=false,swipeFrame=0,swipeDx=0,swipeWidth=1,swipeUnderlay=null;
   function swipeTarget(dx){const rtl=communityIsRTL();return dx>0?(rtl?'following':'recommended'):(rtl?'recommended':'following');}
+  function isNestedCommunityPage(){return screen!=='feed'||['saved','profile'].includes(mode);}
   function clearSwipeUnderlay(){swipeUnderlay?.remove();swipeUnderlay=null;const panel=root.querySelector('.c-feed-panel');panel?.classList.remove('is-swipe-foreground','is-dragging','is-turning','is-snapback');if(panel){panel.style.transform='';panel.style.transformOrigin='';panel.style.opacity='';}}
   function prepareSwipeUnderlay(targetMode){
     if(targetMode===mode){clearSwipeUnderlay();return;}
@@ -795,11 +801,17 @@
   root.addEventListener('touchstart',e=>{
     const t=e.changedTouches[0],target=e.target;
     refreshStartY=root.scrollTop===0?t.clientY:null;
+    dismissStart=isNestedCommunityPage()&&root.scrollTop<=2&&!target.closest('button,input,textarea,select,audio,video,[contenteditable="true"]')?{x:t.clientX,y:t.clientY}:null;
     touchStart=screen==='feed'&&!['saved','profile'].includes(mode)&&!target.closest('button,input,textarea,select,audio,video,[contenteditable="true"]')?{x:t.clientX,y:t.clientY}:null;
     swipeWidth=Math.max(1,root.clientWidth);
     swipeLocked=false;
   },{passive:true});
   root.addEventListener('touchmove',e=>{
+    if(dismissStart&&isNestedCommunityPage()){
+      const t=e.changedTouches[0],dx=t.clientX-dismissStart.x,dy=t.clientY-dismissStart.y;
+      if(dy>8&&dy>Math.abs(dx)*1.08){e.preventDefault();root.classList.add('c-page-dragging');root.style.transform=`translate3d(0,${Math.min(240,dy)}px,0)`;root.style.opacity=String(Math.max(.55,1-dy/520));}
+      return;
+    }
     if(!touchStart||screen!=='feed')return;
     const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;
     if(!swipeLocked){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dx)<=Math.abs(dy)*1.12){touchStart=null;return;}swipeLocked=true;}
@@ -815,6 +827,13 @@
   },{passive:false});
   root.addEventListener('touchend',e=>{
     const t=e.changedTouches[0],dx=touchStart?t.clientX-touchStart.x:0,dy=touchStart?t.clientY-touchStart.y:0;
+    if(dismissStart&&isNestedCommunityPage()){
+      const dismissDy=t.clientY-dismissStart.y;
+      root.classList.remove('c-page-dragging');root.classList.add(dismissDy>84?'c-page-dismissing':'c-page-snapback');root.style.transform=dismissDy>84?'translate3d(0,100%,0)':'translate3d(0,0,0)';root.style.opacity=dismissDy>84?'0':'1';
+      const shouldBack=dismissDy>84;
+      setTimeout(()=>{if(shouldBack){if(!window.CommunityBack())window.AppBridge.closeOverlay('#community-overlay');}else{root.style.transform='';root.style.opacity='';root.classList.remove('c-page-snapback');}},shouldBack?145:180);
+      dismissStart=null;touchStart=null;refreshStartY=null;swipeLocked=false;return;
+    }
     if(swipeFrame){cancelAnimationFrame(swipeFrame);swipeFrame=0;}
     let switched=false;
     if(swipeLocked&&Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.15&&!busy){
@@ -824,7 +843,7 @@
     if(swipeLocked){const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');if(panel&&!switched){panel.classList.remove('is-dragging');panel.classList.add('is-snapback');panel.style.transform='';panel.style.opacity='';setTimeout(()=>panel.classList.remove('is-snapback'),220);}if(indicator&&!switched){indicator.style.transition='';indicator.style.transform='';}if(!switched&&swipeUnderlay)setTimeout(clearSwipeUnderlay,220);}
     touchStart=null;refreshStartY=null;swipeLocked=false;
   },{passive:true});
-  root.addEventListener('touchcancel',()=>{if(swipeFrame){cancelAnimationFrame(swipeFrame);swipeFrame=0;}const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');panel?.classList.remove('is-dragging');if(panel){panel.classList.add('is-snapback');panel.style.transform='';panel.style.opacity='';setTimeout(()=>panel.classList.remove('is-snapback'),220);}if(indicator){indicator.style.transition='';indicator.style.transform='';}clearSwipeUnderlay();root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===mode;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});touchStart=null;refreshStartY=null;swipeLocked=false;},{passive:true});
+  root.addEventListener('touchcancel',()=>{if(swipeFrame){cancelAnimationFrame(swipeFrame);swipeFrame=0;}const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');root.classList.remove('c-page-dragging','c-page-snapback','c-page-dismissing');root.style.transform='';root.style.opacity='';panel?.classList.remove('is-dragging');if(panel){panel.classList.add('is-snapback');panel.style.transform='';panel.style.opacity='';setTimeout(()=>panel.classList.remove('is-snapback'),220);}if(indicator){indicator.style.transition='';indicator.style.transform='';}clearSwipeUnderlay();root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===mode;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});dismissStart=null;touchStart=null;refreshStartY=null;swipeLocked=false;},{passive:true});
   let lastContentScroll=0,scrollDirectionTimer=0,suppressNavScrollUntil=0;
   root.addEventListener('scroll',()=>{
     const current=root.scrollTop,shell=overlay.querySelector('.community-shell');
