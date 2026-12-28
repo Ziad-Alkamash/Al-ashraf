@@ -246,13 +246,23 @@
       throw e;
     }
   }
+  let communityPageBackdrop=null,lastMainFeedMode='recommended';
   function show(html, page) {
     if(screen==='feed' && page!=='feed') feedScroll=root.scrollTop;
     const pageChanged=screen!==page;
+    const feedSubpage=page==='feed'&&['saved','profile'].includes(mode);
+    if(!communityPageBackdrop&&screen==='feed'&&page!=='feed'&&!['login','signup','loading','error'].includes(page)){
+      communityPageBackdrop={html:root.innerHTML,scrollTop:root.scrollTop,mode:root.querySelector('.c-feed-tab.active')?.dataset.id||lastMainFeedMode};
+    }else if(!communityPageBackdrop&&feedSubpage&&root.querySelector('.c-feed-panel')){
+      communityPageBackdrop={html:root.innerHTML,scrollTop:root.scrollTop,mode:lastMainFeedMode};
+    }
+    if(page==='feed'&&!feedSubpage)communityPageBackdrop=null;
     root.classList.remove('c-page-enter');
-    screen = page; root.innerHTML = html; root.scrollTop = 0;applyCommunityLocale(overlay);
+    screen = page;
+    root.innerHTML=communityPageBackdrop?`<div class="c-screen-foreground">${html}</div><div class="c-screen-underlay" aria-hidden="true" inert>${communityPageBackdrop.html}</div>`:html;
+    root.scrollTop = 0;applyCommunityLocale(overlay);
     overlay.querySelector('.community-shell')?.classList.remove('nav-hidden');lastContentScroll=0;
-    if(pageChanged){requestAnimationFrame(()=>root.classList.add('c-page-enter'));}
+    if(pageChanged){requestAnimationFrame(()=>root.querySelector('.c-screen-foreground')?.classList.add('c-page-enter')||(!communityPageBackdrop&&root.classList.add('c-page-enter')));}
     overlay.querySelectorAll('.community-nav button').forEach(el=>{
       const key=el.dataset.cAction;
       const active=key==='home'?page==='feed'&&!['saved','profile'].includes(mode):key==='saved'?page==='feed'&&mode==='saved':key==='notifications'?page==='notifications':key==='settings'?page==='settings':key==='me'&&page==='profile'&&profileUid===me?.uid;
@@ -262,6 +272,14 @@
     const exit=atHome||['login','signup','loading','error'].includes(page);
     backButton.innerHTML=icon(exit?'close':'back');
     backButton.setAttribute('aria-label',tx(exit?'إغلاق المجتمع':'رجوع'));
+  }
+  function restoreCommunityFeed(){
+    if(!communityPageBackdrop)return false;
+    const saved=communityPageBackdrop,scrollTop=saved.scrollTop||0;
+    mode=saved.mode||'recommended';profileUid='';
+    show(saved.html,'feed');
+    root.scrollTop=scrollTop;lastContentScroll=scrollTop;
+    return true;
   }
   function error(e) { const el = document.createElement('p'); el.className = 'c-error'; el.textContent = e.message || 'تعذّر الاتصال، حاول مجددًا'; root.prepend(el); }
   function loading(page) { show('<div class="c-skeleton" role="status" aria-label="جارٍ التحميل"><div class="c-skeleton-head"></div><div class="c-skeleton-row"><i></i><div><b></b><b></b></div></div><div class="c-skeleton-row"><i></i><div><b></b><b></b></div></div></div>', page); }
@@ -315,13 +333,13 @@
     const actionSheet=overlay.querySelector('.c-action-sheet[open]');if(actionSheet){actionSheet.close();return true;}
     if(screen==='details' && detailHistory) {
       if(!fromPop && history.state?.communityDetails) { history.back(); return true; }
-      detailHistory=false; renderFeed(); root.scrollTop=feedScroll; return true;
+      detailHistory=false;if(restoreCommunityFeed())return true;renderFeed(); root.scrollTop=feedScroll; return true;
     }
     if(screen==='profileForm'){profile(activeProfile?.uid||me.uid);return true;}
     if(screen!=='feed' && !['login','signup','loading','error','profileForm'].includes(screen) && me) {
-      searchGeneration++; renderFeed(); root.scrollTop=feedScroll; return true;
+      searchGeneration++;if(restoreCommunityFeed())return true;renderFeed(); root.scrollTop=feedScroll; return true;
     }
-    if(screen==='feed' && ['saved','profile'].includes(mode)) { mode='recommended'; profileUid=''; feed(); return true; }
+    if(screen==='feed' && ['saved','profile'].includes(mode)) { if(restoreCommunityFeed())return true;mode='recommended'; profileUid=''; feed(); return true; }
     return false;
   };
   function sharedPreview(p, depth=0, ownerId='') {
@@ -349,6 +367,7 @@
   }
   let nextFeedMotion='',useSwipeTransition=false;
   function renderFeed() {
+    if(modes[mode])lastMainFeedMode=mode;
     const keepScroll=screen==='feed'?root.scrollTop:null,keepNavHidden=screen==='feed'&&overlay.querySelector('.community-shell')?.classList.contains('nav-hidden');
     const feedLabels={ar:{recommended:'لك',following:'أتابعهم'},en:{recommended:'For you',following:'Following'},fa:{recommended:'برای شما',following:'دنبال‌شده‌ها'},fr:{recommended:'Pour vous',following:'Abonnements'},tr:{recommended:'Sana özel',following:'Takip ettiklerim'},ur:{recommended:'آپ کے لیے',following:'فالو کر رہے ہیں'},id:{recommended:'Untuk Anda',following:'Mengikuti'},ru:{recommended:'Для вас',following:'Подписки'},es:{recommended:'Para ti',following:'Siguiendo'}}[communityLanguage()]||modes;
     const tabs = ['saved','profile'].includes(mode) ? '' : `<nav class="c-feed-switcher" dir="${communityIsRTL()?'rtl':'ltr'}" aria-label="خلاصات المجتمع" role="tablist">${Object.keys(modes).map(k=>`<button type="button" class="c-feed-tab${k===mode?' active':''}" data-c-action="mode" data-id="${k}" role="tab" aria-label="${esc(feedLabels[k])}" title="${esc(feedLabels[k])}" aria-selected="${k===mode}">${icon(k==='recommended'?'forYou':'users')}<span class="c-feed-tab-label">${esc(feedLabels[k])}</span></button>`).join('')}</nav>`;
@@ -961,8 +980,9 @@
     return !['','login','signup','loading','error'].includes(screen);
   }
   let pageDrag=null,pageClosePending=false;
+  function communityPageMotion(){return overlay.querySelector('.c-screen-foreground')||overlay.querySelector('.community-shell');}
   function resetCommunityPageMotion(){
-    const motion=overlay.querySelector('.community-shell');if(!motion)return;
+    const motion=communityPageMotion();if(!motion)return;
     motion.classList.remove('community-page-dragging','community-page-returning','community-page-snapback');
     motion.style.removeProperty('transition');motion.style.removeProperty('transform');motion.style.removeProperty('opacity');
   }
@@ -980,7 +1000,7 @@
       if(dy < -10 || (Math.abs(dx)>10&&Math.abs(dx)>Math.max(0,dy))) { pageDrag=null; return; }
       if(dy<10)return;
       if(root.scrollTop>2){pageDrag=null;return;}
-      const motion=overlay.querySelector('.community-shell');if(!motion){pageDrag=null;return;}
+      const motion=communityPageMotion();if(!motion){pageDrag=null;return;}
       pageDrag.engaged=true;
       motion.classList.add('community-page-dragging');
       motion.style.setProperty('transition','none','important');
@@ -988,7 +1008,7 @@
     if(e.cancelable)e.preventDefault();
     pageDrag.lastY=t.clientY;
     const distance=Math.max(0,dy);
-    const motion=overlay.querySelector('.community-shell');if(!motion)return;
+    const motion=communityPageMotion();if(!motion)return;
       motion.style.setProperty('transform',`translate3d(0,${distance}px,0)`,'important');
     motion.style.opacity=String(Math.max(.82,1-distance/1300));
   },{passive:false});
@@ -997,7 +1017,7 @@
     const drag=pageDrag;pageDrag=null;
     if(!drag.engaged)return;
     const distance=Math.max(0,drag.lastY-drag.y),elapsed=Math.max(1,Date.now()-drag.startedAt),velocity=distance/elapsed;
-    const shouldReturn=distance>88||velocity>.65,motion=overlay.querySelector('.community-shell');if(!motion)return;
+    const shouldReturn=distance>88||velocity>.65,motion=communityPageMotion();if(!motion)return;
     if(shouldReturn){
       pageClosePending=true;
       motion.classList.remove('community-page-dragging');motion.classList.add('community-page-returning');
@@ -1018,7 +1038,7 @@
       setTimeout(resetCommunityPageMotion,250);
     }
   },{passive:true});
-  overlay.addEventListener('touchcancel',()=>{if(pageDrag?.engaged){pageDrag=null;const motion=overlay.querySelector('.community-shell');motion?.classList.add('community-page-snapback');motion?.style.setProperty('transition','transform .24s cubic-bezier(.16,1,.3,1), opacity .2s ease','important');motion?.style.setProperty('transform','translate3d(0,0,0)','important');if(motion)motion.style.opacity='1';setTimeout(resetCommunityPageMotion,250);}else pageDrag=null;},{passive:true});
+  overlay.addEventListener('touchcancel',()=>{if(pageDrag?.engaged){pageDrag=null;const motion=communityPageMotion();motion?.classList.add('community-page-snapback');motion?.style.setProperty('transition','transform .24s cubic-bezier(.16,1,.3,1), opacity .2s ease','important');motion?.style.setProperty('transform','translate3d(0,0,0)','important');if(motion)motion.style.opacity='1';setTimeout(resetCommunityPageMotion,250);}else pageDrag=null;},{passive:true});
   let lastContentScroll=0,scrollDirectionTimer=0,suppressNavScrollUntil=0;
   root.addEventListener('scroll',()=>{
     const current=root.scrollTop,shell=overlay.querySelector('.community-shell');
