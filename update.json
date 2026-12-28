@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.1.22",
-  "versionCode": 165,
+  "versionName": "6.1.23",
+  "versionCode": 166,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.22",
+  "tagName": "v6.1.23",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "9a5e4cd6e192a9362be80c3a62a1e58b3dbb57d4ef9e27f53cfd145c0d2ced8e",
+  "sha256": "c1ca63c907fb720aebb30e8c4a0e70f448e06e71c0eb4585764e6eae0ca3eb0e",
   "releaseNotes": [
-    "إظهار خصوصية الحساب وعدد متابعي الحسابات العامة، وتحسين التنقل والحفظ في الملف الشخصي."
+    "إعادة تصميم قسم استكشف الأشرف ببطاقات مرتبة وألوان هادئة."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "إظهار خصوصية الحساب وعدد متابعي الحسابات العامة، وتحسين التنقل والحفظ في الملف الشخصي."
+      "إعادة تصميم قسم استكشف الأشرف ببطاقات مرتبة وألوان هادئة."
     ],
     "en": [
-      "Show account privacy and public follower counts, and improve profile navigation and saving."
+      "Redesigned Explore Al-Ashraf with an organized card layout and calm colors."
     ],
     "fa": [
-      "نمایش حریم خصوصی حساب و شمار دنبال‌کنندگان حساب‌های عمومی و بهبود پیمایش و ذخیره نمایه."
+      "بخش کاوش الأشرف با کارت‌های منظم و رنگ‌های آرام بازطراحی شد."
     ],
     "fr": [
-      "Affichage de la confidentialité et du nombre d’abonnés publics, avec une navigation et un enregistrement du profil améliorés."
+      "La section Explorer Al-Ashraf a été repensée avec des cartes organisées et des couleurs douces."
     ],
     "tr": [
-      "Hesap gizliliği ve herkese açık hesapların takipçi sayıları gösterildi; profil gezinmesi ve kaydetme iyileştirildi."
+      "Al-Ashraf'ı Keşfet bölümü düzenli kartlar ve sakin renklerle yeniden tasarlandı."
     ],
     "ur": [
-      "اکاؤنٹ کی رازداری اور عوامی اکاؤنٹس کے فالوورز کی تعداد دکھائی گئی، پروفائل کی نیویگیشن اور محفوظ کرنا بہتر کیا گیا۔"
+      "Explore Al-Ashraf کو منظم کارڈز اور نرم رنگوں کے ساتھ نئے سرے سے ڈیزائن کیا گیا۔"
     ],
     "id": [
-      "Menampilkan privasi akun dan jumlah pengikut akun publik, serta meningkatkan navigasi dan penyimpanan profil."
+      "Bagian Jelajahi Al-Ashraf didesain ulang dengan kartu teratur dan warna yang lembut."
     ],
     "ru": [
-      "Добавлен показ приватности аккаунта и числа подписчиков открытых аккаунтов; улучшены переходы и сохранение профиля."
+      "Раздел «Откройте Аль-Ашраф» обновлён: упорядоченные карточки и спокойные цвета."
     ],
     "es": [
-      "Se muestra la privacidad y el número de seguidores de cuentas públicas; se mejoraron la navegación y el guardado del perfil."
+      "Se rediseñó Explorar Al-Ashraf con tarjetas ordenadas y colores suaves."
     ]
   }
 }
