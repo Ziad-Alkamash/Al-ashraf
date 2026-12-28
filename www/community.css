@@ -459,6 +459,16 @@ body.theme-night #community-overlay { --c-gold:var(--gold-soft,#eac96c); }
 #community-overlay .c-profile-tabs button.active { color:var(--c-ink); }
 #community-overlay .c-profile-tabs button.active::after { position:absolute; inset-inline:18%; bottom:0; height:2px; border-radius:2px; background:var(--c-ink); content:""; }
 #community-overlay .c-profile-posts { min-height:180px; }
+#community-overlay .c-profile-tabs button { min-height:45px; font-size:14px; }
+#community-overlay .c-profile-swipe-underlay { position:absolute; z-index:1; inset-inline:0; box-sizing:border-box; overflow:hidden; pointer-events:none; background:var(--c-bg); }
+#community-overlay #c-profile-posts.is-profile-dragging { position:relative; transition:none; will-change:transform; }
+#community-overlay #c-profile-posts.is-profile-snapback { transition:transform .18s cubic-bezier(.2,.75,.25,1)!important; }
+#community-overlay #c-profile-posts.is-profile-tab-exit { animation:c-profile-tab-out .09s ease both; }
+#community-overlay #c-profile-posts.is-profile-tab-enter { animation:c-profile-tab-in .17s cubic-bezier(.2,.75,.25,1) both; }
+#community-overlay #c-profile-posts.is-profile-tab-settled { animation:c-profile-tab-settle .16s cubic-bezier(.2,.75,.25,1) both; }
+@keyframes c-profile-tab-out { to { opacity:.35; transform:translate3d(var(--profile-swipe-out, -18px),0,0); } }
+@keyframes c-profile-tab-in { from { opacity:.5; transform:translate3d(var(--profile-swipe-in, 18px),0,0); } to { opacity:1; transform:translate3d(0,0,0); } }
+@keyframes c-profile-tab-settle { from { opacity:.7; transform:translate3d(18px,0,0); } to { opacity:1; transform:translate3d(0,0,0); } }
 #community-overlay .c-region-page { padding:18px 16px 28px; }
 #community-overlay .c-region-heading { display:flex; align-items:flex-start; gap:13px; margin:8px 0 20px; }
 #community-overlay .c-region-mark { display:grid; width:46px; height:46px; flex:none; place-items:center; border-radius:15px; color:var(--c-accent); background:var(--c-soft); }

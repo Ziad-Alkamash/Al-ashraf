@@ -545,8 +545,7 @@
     };
     const render=(p,items=[])=>{
       profilePostRows=items;
-      show(`<section class="c-profile-toolbar"><div class="c-profile-toolbar-spacer"></div>${own?btn('myActivity',icon('chart'),'','c-profile-tool'):''}${btn('userSearch',icon('search'),'','c-profile-tool')}${own?btn('settings',icon('settings'),'','c-profile-tool'):''}</section>
-      <section class="c-profile-page"><header class="c-profile-summary"><div class="c-profile-identity"><h2>${esc(p.name)}</h2><span dir="ltr">@${esc(p.username)}</span></div>${own?avatarPicker(p):avatar(p)}</header>
+      show(`<section class="c-profile-page"><header class="c-profile-summary"><div class="c-profile-identity"><h2>${esc(p.name)}</h2><span dir="ltr">@${esc(p.username)}</span></div>${own?avatarPicker(p):avatar(p)}</header>
         ${p.bio?`<p class="c-profile-bio">${esc(p.bio)}</p>`:''}<p class="c-profile-recommendation">${own?'مجتمع الأشرف · حسابك الشخصي':'عضو في مجتمع الأشرف'}</p>
         <div class="c-profile-stats"><span><b>${p.posts||0}</b> منشور</span>${own?`<button type="button" data-c-action="followers" data-id="${esc(uid)}" aria-label="فتح قائمة المتابعين والمتابَعين"><b>${p.followers||0}</b> متابعون <span aria-hidden="true">·</span> <b>${p.following||0}</b> يتابعهم</button>`:`<span><b>${p.followers||0}</b> متابعون</span>`}</div>
         <div class="c-profile-actions">${own?btn('editProfile','تعديل الملف')+btn('shareProfile','مشاركة الملف'):btn('follow',tx(p.isFollowing?'متابع':'متابعة'),uid,`c-profile-follow${p.isFollowing?' following':''}`)+btn('shareProfile','مشاركة الملف')+btn('block','حظر',uid,'c-profile-block')}</div>
@@ -558,11 +557,32 @@
     if(cached)render(cached,cachedPosts.slice(0,12));else loading('profile');
     const p=await api('profile',{uid});if(!p)throw new Error('الحساب غير موجود');
     if(screen!=='profile'||profileUid!==uid)return;activeProfile=p;render(p,cachedPosts.slice(0,12));
-    const [r,pin]=await Promise.all([api('feed',{mode:'profile',uid}),api('pinnedKhatma',{uid}).catch(()=>null)]);
-    if(own&&me?.uid===uid){const previousMode=mode,previousOwner=profileUid;mode='profile';profileUid=uid;storeFeedCache(r.posts);mode=previousMode;profileUid=previousOwner;}
-    if(screen==='profile' && profileUid===uid && pin) root.querySelector('.c-profile-tabs')?.insertAdjacentHTML('beforebegin',
-      `<section class="c-pin-card"><small>ختمة مثبتة</small><strong>${esc(pin.khatma.title)}</strong>${btn('joinKhatma','عرض الختمة والانضمام',pin.khatma.code)}${own?btn('unpinKhatma','إلغاء التثبيت'):''}</section>`);
-    if(screen==='profile' && profileUid===uid){profilePostRows=r.posts;paintPosts();}
+    void Promise.all([api('feed',{mode:'profile',uid}),api('pinnedKhatma',{uid}).catch(()=>null)]).then(([r,pin])=>{
+      if(screen!=='profile'||profileUid!==uid)return;
+      if(own&&me?.uid===uid){const previousMode=mode,previousOwner=profileUid;mode='profile';profileUid=uid;storeFeedCache(r.posts);mode=previousMode;profileUid=previousOwner;}
+      if(pin?.khatma&&!root.querySelector('.c-profile-pin')) root.querySelector('.c-profile-tabs')?.insertAdjacentHTML('beforebegin',
+        `<section class="c-pin-card c-profile-pin"><small>ختمة مثبتة</small><strong>${esc(pin.khatma.title)}</strong>${btn('joinKhatma','عرض الختمة والانضمام',pin.khatma.code)}${own?btn('unpinKhatma','إلغاء التثبيت'):''}</section>`);
+      profilePostRows=r.posts;paintPosts();
+    }).catch(()=>{});
+  }
+  function setProfileTab(tab,{animate=true,swipeDirection=0}={}){
+    if(!['posts','reshares'].includes(tab)||screen!=='profile'||profileTab===tab)return false;
+    const list=root.querySelector('#c-profile-posts');if(!list)return false;
+    const rows=tab==='reshares'?profilePostRows.filter(p=>p.sharedPost):profilePostRows;
+    const html=rows.map(card).join('')||`<div class="c-empty"><strong>${tab==='reshares'?'لا توجد إعادات نشر بعد.':'لا توجد منشورات بعد.'}</strong></div>`;
+    profileTab=tab;
+    root.querySelectorAll('.c-profile-tabs [data-c-action="profileTab"]').forEach(button=>{const selected=button.dataset.id===tab;button.classList.toggle('active',selected);button.setAttribute('aria-selected',String(selected));});
+    if(!animate){list.innerHTML=html;return true;}
+    list.classList.remove('is-profile-tab-enter');list.classList.add('is-profile-tab-exit');
+    list.style.setProperty('--profile-swipe-out',`${swipeDirection}px`);
+    setTimeout(()=>{
+      if(screen!=='profile'||profileTab!==tab||!list.isConnected)return;
+      list.innerHTML=html;list.style.setProperty('--profile-swipe-in',`${-swipeDirection||24}px`);
+      list.classList.remove('is-profile-tab-exit');list.classList.add('is-profile-tab-enter');
+      requestAnimationFrame(()=>list.classList.add('is-profile-tab-settled'));
+      setTimeout(()=>{list.classList.remove('is-profile-tab-enter','is-profile-tab-settled');list.style.removeProperty('--profile-swipe-out');list.style.removeProperty('--profile-swipe-in');},190);
+    },95);
+    return true;
   }
   async function activityPage(){
     loading('activity'); const [mine,saved,pin]=await Promise.all([api('feed',{mode:'profile',uid:me.uid}),api('feed',{mode:'saved',uid:me.uid}),api('pinnedKhatma',{uid:me.uid}).catch(()=>null)]);
@@ -745,9 +765,8 @@
       const r=await api('connections',{uid:me.uid});if(screen!=='connections')return;writeConnectionsCache(me.uid,r);renderConnections(r);return;
     }
     if (a==='profileTab') {
-      if(!['posts','reshares'].includes(id))return;
-      profileTab=id;root.querySelectorAll('.c-profile-tabs [data-c-action="profileTab"]').forEach(tab=>{const selected=tab.dataset.id===id;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});
-      const list=root.querySelector('#c-profile-posts');if(list){const rows=id==='reshares'?profilePostRows.filter(p=>p.sharedPost):profilePostRows;list.innerHTML=rows.map(card).join('')||`<div class="c-empty"><strong>${id==='reshares'?'لا توجد إعادات نشر بعد.':'لا توجد منشورات بعد.'}</strong></div>`;}return;
+      if(!['posts','reshares'].includes(id)||screen!=='profile')return;
+      setProfileTab(id);return;
     }
     if (a==='shareProfile') {
       const target=activeProfile?.uid||me.uid,url=new URL(location.href);url.searchParams.set('communityProfile',target);
@@ -867,6 +886,38 @@
     layer.querySelector('.c-feed-tab-indicator')?.classList.toggle('following',targetMode==='following');
     root.appendChild(layer);swipeUnderlay=layer;panel.classList.add('is-swipe-foreground');
   }
+  let profileSwipe=null,profileSwipeLayer=null;
+  function clearProfileSwipe(){
+    profileSwipeLayer?.remove();profileSwipeLayer=null;
+    const list=root.querySelector('#c-profile-posts');if(list){list.classList.remove('is-profile-dragging','is-profile-snapback');list.style.removeProperty('transform');list.style.removeProperty('transition');list.style.removeProperty('z-index');}
+  }
+  root.addEventListener('touchstart',e=>{
+    profileSwipe=null;
+    if(screen!=='profile'||!e.touches||e.touches.length!==1)return;
+    const target=e.target;if(!(target instanceof Element)||!target.closest('.c-profile-tabs,#c-profile-posts'))return;
+    profileSwipe={x:e.touches[0].clientX,y:e.touches[0].clientY,lastX:e.touches[0].clientX,engaged:false};
+  },{passive:true});
+  root.addEventListener('touchmove',e=>{
+    if(!profileSwipe||screen!=='profile'||!e.touches?.length)return;
+    const t=e.touches[0],dx=t.clientX-profileSwipe.x,dy=t.clientY-profileSwipe.y;
+    if(!profileSwipe.engaged){if(Math.abs(dy)>Math.abs(dx)+4){profileSwipe=null;return;}if(Math.abs(dx)<9)return;profileSwipe.engaged=true;
+      const list=root.querySelector('#c-profile-posts');
+      if(list&&list.offsetHeight){const next=profileTab==='posts'?'reshares':'posts',rows=next==='reshares'?profilePostRows.filter(p=>p.sharedPost):profilePostRows,layer=document.createElement('div');layer.className='c-profile-swipe-underlay';layer.setAttribute('aria-hidden','true');layer.innerHTML=rows.map(card).join('')||`<div class="c-empty"><strong>${next==='reshares'?'لا توجد إعادات نشر بعد.':'لا توجد منشورات بعد.'}</strong></div>`;layer.style.top=`${list.offsetTop}px`;layer.style.minHeight=`${list.offsetHeight}px`;list.before(layer);profileSwipeLayer=layer;list.classList.add('is-profile-dragging');list.style.zIndex='2';}
+    }
+    if(!profileSwipe.engaged)return;
+    if(e.cancelable)e.preventDefault();profileSwipe.lastX=t.clientX;
+    const list=root.querySelector('#c-profile-posts');if(list)list.style.transform=`translate3d(${dx}px,0,0)`;
+  },{passive:false});
+  root.addEventListener('touchend',()=>{
+    if(!profileSwipe)return;const drag=profileSwipe;profileSwipe=null;if(!drag.engaged){clearProfileSwipe();return;}
+    const dx=drag.lastX-drag.x,rtl=communityIsRTL(),logical=dx*(rtl?-1:1),next=logical<0?'posts':'reshares',current=profileTab,list=root.querySelector('#c-profile-posts');
+    const shouldSwitch=Math.abs(dx)>48&&Math.abs(dx)>24;
+    if(shouldSwitch&&next!==current){
+      if(list){list.style.transition='transform .14s cubic-bezier(.2,.75,.25,1)';list.style.transform=`translate3d(${dx<0?'-100%':'100%'},0,0)`;}
+      setTimeout(()=>{clearProfileSwipe();setProfileTab(next,{animate:false});const updated=root.querySelector('#c-profile-posts');updated?.classList.add('is-profile-tab-settled');setTimeout(()=>updated?.classList.remove('is-profile-tab-settled'),170);},145);
+    }else if(list){list.classList.add('is-profile-snapback');list.style.transition='transform .18s cubic-bezier(.2,.75,.25,1)';list.style.transform='translate3d(0,0,0)';setTimeout(clearProfileSwipe,190);}else clearProfileSwipe();
+  },{passive:true});
+  root.addEventListener('touchcancel',()=>{profileSwipe=null;clearProfileSwipe();},{passive:true});
   root.addEventListener('touchstart',e=>{
     const t=e.changedTouches[0],target=e.target;
     refreshStartY=root.scrollTop===0?t.clientY:null;
@@ -936,8 +987,9 @@
     if(e.cancelable)e.preventDefault();
     pageDrag.lastY=t.clientY;
     const distance=Math.max(0,dy);
-    overlay.style.transform=`translate3d(0,${distance}px,0)`;
-    overlay.style.opacity=String(Math.max(.82,1-distance/1300));
+    const motion=overlay.querySelector('.community-shell');if(!motion)return;
+      motion.style.setProperty('transform',`translate3d(0,${distance}px,0)`,'important');
+    motion.style.opacity=String(Math.max(.82,1-distance/1300));
   },{passive:false});
   overlay.addEventListener('touchend',()=>{
     if(!pageDrag)return;
@@ -949,7 +1001,7 @@
       pageClosePending=true;
       motion.classList.remove('community-page-dragging');motion.classList.add('community-page-returning');
       motion.style.setProperty('transition','transform .22s cubic-bezier(.2,.75,.25,1), opacity .22s ease','important');
-      motion.style.transform=`translate3d(0,${Math.max(window.innerHeight,motion.clientHeight)+24}px,0)`;
+      motion.style.setProperty('transform',`translate3d(0,${Math.max(window.innerHeight,motion.clientHeight)+24}px,0)`,'important');
       motion.style.opacity='.84';
       setTimeout(()=>{
         if(!overlay.classList.contains('open')){resetCommunityPageMotion();pageClosePending=false;return;}
@@ -961,11 +1013,11 @@
     }else{
       motion.classList.remove('community-page-dragging');motion.classList.add('community-page-snapback');
       motion.style.setProperty('transition','transform .24s cubic-bezier(.16,1,.3,1), opacity .2s ease','important');
-      motion.style.transform='translate3d(0,0,0)';motion.style.opacity='1';
+      motion.style.setProperty('transform','translate3d(0,0,0)','important');motion.style.opacity='1';
       setTimeout(resetCommunityPageMotion,250);
     }
   },{passive:true});
-  overlay.addEventListener('touchcancel',()=>{if(pageDrag?.engaged){pageDrag=null;const motion=overlay.querySelector('.community-shell');motion?.classList.add('community-page-snapback');motion?.style.setProperty('transition','transform .24s cubic-bezier(.16,1,.3,1), opacity .2s ease','important');if(motion){motion.style.transform='translate3d(0,0,0)';motion.style.opacity='1';}setTimeout(resetCommunityPageMotion,250);}else pageDrag=null;},{passive:true});
+  overlay.addEventListener('touchcancel',()=>{if(pageDrag?.engaged){pageDrag=null;const motion=overlay.querySelector('.community-shell');motion?.classList.add('community-page-snapback');motion?.style.setProperty('transition','transform .24s cubic-bezier(.16,1,.3,1), opacity .2s ease','important');motion?.style.setProperty('transform','translate3d(0,0,0)','important');if(motion)motion.style.opacity='1';setTimeout(resetCommunityPageMotion,250);}else pageDrag=null;},{passive:true});
   let lastContentScroll=0,scrollDirectionTimer=0,suppressNavScrollUntil=0;
   root.addEventListener('scroll',()=>{
     const current=root.scrollTop,shell=overlay.querySelector('.community-shell');

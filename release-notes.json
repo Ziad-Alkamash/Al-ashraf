@@ -1,11 +1,11 @@
 {
-  "ar": ["تحسين فتح صفحات المجتمع والملف الشخصي."],
-  "en": ["Faster community screens and an updated profile."],
-  "fa": ["باز شدن سریع‌تر صفحات انجمن و نمایهٔ به‌روزشده."],
-  "fr": ["Ouverture plus rapide des pages communautaires et profil actualisé."],
-  "tr": ["Topluluk sayfaları daha hızlı açılır, profil yenilendi."],
-  "ur": ["کمیونٹی صفحات کی تیز رفتار اور نیا پروفائل۔"],
-  "id": ["Halaman komunitas lebih cepat dan profil diperbarui."],
-  "ru": ["Страницы сообщества открываются быстрее, профиль обновлён."],
-  "es": ["Páginas de comunidad más rápidas y perfil actualizado."]
+  "ar": ["تحسين سحب وإغلاق صفحات المجتمع والملف الشخصي."],
+  "en": ["Fixed community swipe close and improved profile tabs."],
+  "fa": ["بستن صفحات انجمن با کشیدن و زبانه‌های نمایه بهبود یافت."],
+  "fr": ["Fermeture par glissement et onglets du profil améliorés."],
+  "tr": ["Topluluk sayfalarında kaydırarak kapatma ve profil sekmeleri düzeltildi."],
+  "ur": ["کمیونٹی صفحات کی سوائپ بندش اور پروفائل ٹیبز بہتر کیے گئے۔"],
+  "id": ["Penutupan geser komunitas dan tab profil diperbaiki."],
+  "ru": ["Исправлено закрытие страниц сообщества свайпом и вкладки профиля."],
+  "es": ["Se corrigieron el cierre por deslizamiento y las pestañas del perfil."]
 }
