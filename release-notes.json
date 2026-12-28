@@ -1,11 +1,11 @@
 {
-  "ar": ["تحسين سرعة تأكيد حفظ الملف الشخصي والخصوصية."],
-  "en": ["Improved profile and privacy save feedback."],
-  "fa": ["بازخورد ذخیره نمایه و حریم خصوصی سریع‌تر شد."],
-  "fr": ["Amélioration du retour lors de l’enregistrement du profil et de la confidentialité."],
-  "tr": ["Profil ve gizlilik kaydetme geri bildirimi iyileştirildi."],
-  "ur": ["پروفائل اور رازداری محفوظ کرنے کا فوری فیڈبیک بہتر کیا گیا۔"],
-  "id": ["Umpan balik penyimpanan profil dan privasi ditingkatkan."],
-  "ru": ["Улучшена обратная связь при сохранении профиля и настроек приватности."],
-  "es": ["Se mejoró la confirmación al guardar el perfil y la privacidad."]
+  "ar": ["إظهار خصوصية الحساب وعدد متابعي الحسابات العامة، وتحسين التنقل والحفظ في الملف الشخصي."],
+  "en": ["Show account privacy and public follower counts, and improve profile navigation and saving."],
+  "fa": ["نمایش حریم خصوصی حساب و شمار دنبال‌کنندگان حساب‌های عمومی و بهبود پیمایش و ذخیره نمایه."],
+  "fr": ["Affichage de la confidentialité et du nombre d’abonnés publics, avec une navigation et un enregistrement du profil améliorés."],
+  "tr": ["Hesap gizliliği ve herkese açık hesapların takipçi sayıları gösterildi; profil gezinmesi ve kaydetme iyileştirildi."],
+  "ur": ["اکاؤنٹ کی رازداری اور عوامی اکاؤنٹس کے فالوورز کی تعداد دکھائی گئی، پروفائل کی نیویگیشن اور محفوظ کرنا بہتر کیا گیا۔"],
+  "id": ["Menampilkan privasi akun dan jumlah pengikut akun publik, serta meningkatkan navigasi dan penyimpanan profil."],
+  "ru": ["Добавлен показ приватности аккаунта и числа подписчиков открытых аккаунтов; улучшены переходы и сохранение профиля."],
+  "es": ["Se muestra la privacidad y el número de seguidores de cuentas públicas; se mejoraron la navegación y el guardado del perfil."]
 }

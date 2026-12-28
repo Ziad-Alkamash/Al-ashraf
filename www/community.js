@@ -84,6 +84,12 @@
   for(const [lang,label] of Object.entries(privacyTitleCopy))communityCopy[lang]['خصوصية الحساب']=label;
   const followAcceptedCopy={en:'Follow request accepted',fr:'Demande acceptée',tr:'Takip isteği kabul edildi',es:'Solicitud aceptada',id:'Permintaan diterima',ru:'Запрос принят',fa:'درخواست پذیرفته شد',ur:'فالو کی درخواست قبول ہو گئی'};
   for(const [lang,label] of Object.entries(followAcceptedCopy))communityCopy[lang]['تم قبول طلب المتابعة']=label;
+  const profileSaveCopy={
+    en:['Saving…','Profile saved'],fr:['Enregistrement…','Profil enregistré'],tr:['Kaydediliyor…','Profil kaydedildi'],
+    es:['Guardando…','Perfil guardado'],id:['Menyimpan…','Profil tersimpan'],ru:['Сохранение…','Профиль сохранён'],
+    fa:['در حال ذخیره…','نمایه ذخیره شد'],ur:['محفوظ ہو رہا ہے…','پروفائل محفوظ ہو گیا']
+  };
+  for(const [lang,[saving,saved]] of Object.entries(profileSaveCopy))Object.assign(communityCopy[lang],{'جارٍ الحفظ…':saving,'تم حفظ الملف الشخصي':saved});
   Object.assign(communityCopy.en||={}, {'إجابات الاختيار من متعدد':'Multiple-choice answers','أضف من إجابتين إلى 6 إجابات، ويمكن لكل شخص اختيار إجابة واحدة.':'Add 2–6 answers. Each person can choose one.','إضافة إجابة':'Add answer','اكتب السؤال هنا…':'Write your question…','اختيارات السؤال':'Question choices','صوت':'votes'});
   const pollOptionLabel=index=>communityLanguage()==='en'?`Answer ${index+1}`:`الإجابة ${index+1}`;
   function applyCommunityLocale(scope=root){
@@ -612,9 +618,9 @@
     };
     const render=(p,items=[])=>{
       profilePostRows=items;
-      show(`<section class="c-profile-page"><header class="c-profile-summary"><div class="c-profile-identity"><h2>${esc(p.name)}</h2><span dir="ltr">@${esc(p.username)}</span></div>${own?avatarPicker(p):avatar(p)}</header>
+      show(`<section class="c-profile-page"><header class="c-profile-summary"><div class="c-profile-identity"><h2 class="c-profile-title">${esc(p.name)} <small class="c-profile-account-type ${p.private?'is-private':'is-public'}">${tx(p.private?'حساب خاص':'حساب عام')}</small></h2><span dir="ltr">@${esc(p.username)}</span></div>${own?avatarPicker(p):avatar(p)}</header>
         ${p.bio?`<p class="c-profile-bio">${esc(p.bio)}</p>`:''}<p class="c-profile-recommendation">${own?'مجتمع الأشرف · حسابك الشخصي':'عضو في مجتمع الأشرف'}</p>
-        <div class="c-profile-stats"><span><b>${p.posts??'—'}</b> منشور</span>${own?`<button type="button" data-c-action="followers" data-id="${esc(uid)}" aria-label="فتح قائمة المتابعين والمتابَعين"><b data-profile-followers>${p.followers??'—'}</b> متابعون <span aria-hidden="true">·</span> <b data-profile-following>${p.following??'—'}</b> يتابعهم</button>`:`<span><b>${p.followers??'—'}</b> متابعون</span>`}</div>
+        <div class="c-profile-stats"><span><b>${p.posts??'—'}</b> منشور</span>${own?`<button type="button" data-c-action="followers" data-id="${esc(uid)}" aria-label="فتح قائمة المتابعين والمتابَعين"><b data-profile-followers>${p.followers??'—'}</b> متابعون <span aria-hidden="true">·</span> <b data-profile-following>${p.following??'—'}</b> يتابعهم</button>`:p.private?`<span class="c-profile-private-count">قوائم المتابعة خاصة</span>`:`<span><b>${p.followers??'—'}</b> متابعون</span>`}</div>
         <div class="c-profile-actions">${own?btn('editProfile','تعديل الملف')+btn('shareProfile','مشاركة الملف'):`<button type="button" class="c-profile-follow${p.isFollowing?' following':''}${p.followRequestedByMe?' requested':''}" data-c-action="follow" data-id="${esc(uid)}" aria-pressed="${!!(p.isFollowing||p.followRequestedByMe)}">${tx(p.isFollowing?'متابع':p.followRequestedByMe?'تم إرسال الطلب':'متابعة')}</button>`+btn('shareProfile','مشاركة الملف')+btn('block','حظر',uid,'c-profile-block')}</div>
       </section>
       <nav class="c-profile-tabs" role="tablist" aria-label="منشورات الحساب"><button type="button" data-c-action="profileTab" data-id="posts" class="${profileTab==='posts'?'active':''}" role="tab" aria-selected="${profileTab==='posts'}">المنشورات</button><button type="button" data-c-action="profileTab" data-id="reshares" class="${profileTab==='reshares'?'active':''}" role="tab" aria-selected="${profileTab==='reshares'}">إعادات النشر</button></nav>
@@ -848,7 +854,7 @@
     }
     if (a==='profileTab') {
       if(!['posts','reshares'].includes(id)||screen!=='profile')return;
-      setProfileTab(id);return;
+      setProfileTab(id,{animate:false});return;
     }
     if (a==='shareProfile') {
       const target=activeProfile?.uid||me.uid,url=new URL(location.href);url.searchParams.set('communityProfile',target);
@@ -1060,6 +1066,7 @@
   const pageDismissIgnore='button,[role="button"],input,textarea,select,audio,video,a,[contenteditable="true"],.c-action-sheet';
   function isNestedCommunityPage(){
     if(!me)return false;
+    if(screen==='profile')return false;
     if(screen==='feed')return mode==='profile';
     return !['','login','signup','loading','error'].includes(screen);
   }
