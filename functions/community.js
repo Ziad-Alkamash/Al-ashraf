@@ -80,8 +80,8 @@ exports.communityApi = onRequest({ region: 'us-central1', timeoutSeconds: 60, me
         const doc = await col('Posts').doc(id(b.id)).get();
         if (!doc.exists) fail(404, 'المنشور غير موجود');
         if ((await col('Blocks').doc(pair(uid, doc.data().uid)).get()).exists) fail(403, 'المستخدم محظور');
-        const [like, saved] = await Promise.all([col('Likes').doc(pair(uid, doc.id)).get(), col('Bookmarks').doc(pair(uid, doc.id)).get()]);
-        result = { id: doc.id, ...doc.data(), liked: like.exists, saved: saved.exists };
+        const [like, saved, vote] = await Promise.all([col('Likes').doc(pair(uid, doc.id)).get(), col('Bookmarks').doc(pair(uid, doc.id)).get(), doc.data().poll ? col('PollVotes').doc(pair(uid, doc.id)).get() : Promise.resolve({ exists: false })]);
+        result = { id: doc.id, ...doc.data(), liked: like.exists, saved: saved.exists, pollVote: vote.exists ? vote.data().option : null };
       } else if (action === 'connections') {
         const target = id(b.uid);
         if(target!==uid) fail(403,'يمكنك عرض قوائم حسابك فقط');
@@ -137,8 +137,8 @@ exports.communityApi = onRequest({ region: 'us-central1', timeoutSeconds: 60, me
           const docs = refs.length ? await db.getAll(...refs) : [];
           const posts = [];
           for (const doc of docs.filter(d => d.exists && !blocked.has(d.data().uid)).sort((a,b) => b.data().createdAt - a.data().createdAt).slice(0, limit)) {
-            const [like, bookmark] = await Promise.all([col('Likes').doc(pair(uid, doc.id)).get(), col('Bookmarks').doc(pair(uid, doc.id)).get()]);
-            if (!b.category || doc.data().category === b.category) posts.push({ id: doc.id, ...doc.data(), liked: like.exists, saved: bookmark.exists });
+            const [like, bookmark, vote] = await Promise.all([col('Likes').doc(pair(uid, doc.id)).get(), col('Bookmarks').doc(pair(uid, doc.id)).get(), doc.data().poll ? col('PollVotes').doc(pair(uid, doc.id)).get() : Promise.resolve({ exists: false })]);
+            if (!b.category || doc.data().category === b.category) posts.push({ id: doc.id, ...doc.data(), liked: like.exists, saved: bookmark.exists, pollVote: vote.exists ? vote.data().option : null });
           }
           result = { posts, cursor: page.size === limit ? page.docs[page.docs.length - 1].id : null };
           return res.json({ result });
@@ -159,8 +159,8 @@ exports.communityApi = onRequest({ region: 'us-central1', timeoutSeconds: 60, me
             .filter(d => !blocked.has(d.data().uid)).sort((a,b) => b.data().createdAt - a.data().createdAt || b.id.localeCompare(a.id));
           const posts = [];
           for (const doc of candidates.slice(0, limit)) {
-            const [like, saved] = await Promise.all([col('Likes').doc(pair(uid, doc.id)).get(), col('Bookmarks').doc(pair(uid, doc.id)).get()]);
-            posts.push({ id: doc.id, ...doc.data(), liked: like.exists, saved: saved.exists });
+            const [like, saved, vote] = await Promise.all([col('Likes').doc(pair(uid, doc.id)).get(), col('Bookmarks').doc(pair(uid, doc.id)).get(), doc.data().poll ? col('PollVotes').doc(pair(uid, doc.id)).get() : Promise.resolve({ exists: false })]);
+            posts.push({ id: doc.id, ...doc.data(), liked: like.exists, saved: saved.exists, pollVote: vote.exists ? vote.data().option : null });
           }
           return res.json({ result: { posts, cursor: candidates.length > limit ? posts[posts.length - 1].id : null } });
         }
@@ -180,8 +180,8 @@ exports.communityApi = onRequest({ region: 'us-central1', timeoutSeconds: 60, me
           for (const doc of snap.docs) {
             last = doc; const p = doc.data();
             if (blocked.has(p.uid) || (following && !following.has(p.uid)) || (saved && !saved.has(doc.id))) continue;
-            const [like, bookmark] = await Promise.all([col('Likes').doc(pair(uid, doc.id)).get(), col('Bookmarks').doc(pair(uid, doc.id)).get()]);
-            posts.push({ id: doc.id, ...p, liked: like.exists, saved: bookmark.exists });
+            const [like, bookmark, vote] = await Promise.all([col('Likes').doc(pair(uid, doc.id)).get(), col('Bookmarks').doc(pair(uid, doc.id)).get(), p.poll ? col('PollVotes').doc(pair(uid, doc.id)).get() : Promise.resolve({ exists: false })]);
+            posts.push({ id: doc.id, ...p, liked: like.exists, saved: bookmark.exists, pollVote: vote.exists ? vote.data().option : null });
             if (posts.length === limit) break;
           }
           more = snap.size === limit || last?.id !== snap.docs[snap.docs.length - 1].id;
@@ -193,6 +193,9 @@ exports.communityApi = onRequest({ region: 'us-central1', timeoutSeconds: 60, me
         const content = str(b.content, 5000, true), category = cats.includes(b.category) ? b.category : 'advice';
         const reference = str(b.reference || '', 300), imagePath = str(b.imagePath || '', 200);
         const tags = Array.isArray(b.tags) ? [...new Set(b.tags.filter(t => ['تدبر','حديث','سؤال','ختمة','ذكر','فائدة','تذكير'].includes(t)))].slice(0, 5) : [];
+        const pollOptions = Array.isArray(b.pollOptions) ? [...new Set(b.pollOptions.filter(value => typeof value === 'string').map(value => value.trim()).filter(Boolean))].slice(0, 6) : [];
+        if (category === 'qa' && pollOptions.length < 2) fail(400, 'أضف إجابتين على الأقل للسؤال');
+        if (category === 'qa' && pollOptions.some(option => option.length > 100)) fail(400, 'الإجابة طويلة جدًا');
         let sharedPost = null;
         if (b.sharedPostId) {
           const source = await col('Posts').doc(id(b.sharedPostId)).get();
@@ -212,7 +215,10 @@ exports.communityApi = onRequest({ region: 'us-central1', timeoutSeconds: 60, me
           const p = await tx.get(profileRef), old = await tx.get(ref);
           if (action === 'postEdit' && (!old.exists || old.data().uid !== uid)) fail(403, 'غير مسموح');
           if (action === 'postCreate' && now() - (p.data().lastPostAt || 0) < 15000) fail(429, 'انتظر قليلًا قبل النشر');
-          const fields = { content, category, reference, tags, image, imagePath, sharedPost: action === 'postEdit' ? old.data().sharedPost || null : sharedPost, updatedAt: now() };
+          const previousPoll = action === 'postEdit' && old.exists ? old.data().poll : null;
+          const sameOptions = previousPoll && Array.isArray(previousPoll.options) && previousPoll.options.length === pollOptions.length && previousPoll.options.every((option,index) => option === pollOptions[index]);
+          const poll = category === 'qa' ? { options: pollOptions, counts: sameOptions && Array.isArray(previousPoll.counts) ? previousPoll.counts : pollOptions.map(() => 0), total: sameOptions ? Number(previousPoll.total) || 0 : 0 } : null;
+          const fields = { content, category, reference, tags, image, imagePath, poll, sharedPost: action === 'postEdit' ? old.data().sharedPost || null : sharedPost, updatedAt: now() };
           if (action === 'postCreate') {
             tx.set(ref, { ...fields, uid, name: profile.name, username: profile.username, avatar: profile.avatar || '', createdAt: now(), likes: 0, comments: 0 });
             tx.update(profileRef, { posts: FieldValue.increment(1), lastPostAt: now() });
@@ -220,6 +226,27 @@ exports.communityApi = onRequest({ region: 'us-central1', timeoutSeconds: 60, me
         });
         await notifyMentions(content, uid, ref.id);
         result = { id: ref.id };
+      } else if (action === 'pollVote') {
+        const postId = id(b.id), option = Number(b.option);
+        if (!Number.isInteger(option) || option < 0 || option > 5) fail(400, 'إجابة غير صالحة');
+        const postRef = col('Posts').doc(postId), voteRef = col('PollVotes').doc(pair(uid, postId));
+        await db.runTransaction(async tx => {
+          const [postSnap, voteSnap] = await Promise.all([tx.get(postRef), tx.get(voteRef)]);
+          if (!postSnap.exists || !postSnap.data().poll || !Array.isArray(postSnap.data().poll.options)) fail(404, 'السؤال غير متاح');
+          const poll = postSnap.data().poll;
+          if (option >= poll.options.length) fail(400, 'إجابة غير صالحة');
+          const previous = voteSnap.exists ? Number(voteSnap.data().option) : null;
+          const counts = poll.options.map((_,index) => Math.max(0, Number(poll.counts?.[index]) || 0));
+          let total = Math.max(0, Number(poll.total) || 0);
+          if (previous === option) { result = { poll, pollVote: previous }; return; }
+          if (Number.isInteger(previous) && previous >= 0 && previous < counts.length) counts[previous] = Math.max(0, counts[previous] - 1);
+          else total += 1;
+          counts[option] += 1;
+          const updatedPoll = { options: poll.options, counts, total };
+          tx.update(postRef, { poll: updatedPoll });
+          tx.set(voteRef, { uid, postId, option, updatedAt: now() });
+          result = { poll: updatedPoll, pollVote: option };
+        });
       } else if (action === 'postDelete') {
         const ref = col('Posts').doc(id(b.id));
         await db.runTransaction(async tx => {

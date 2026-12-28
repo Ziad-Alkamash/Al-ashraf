@@ -69,6 +69,8 @@
   };
   for(const [lang,phrases] of Object.entries(profileLabels))Object.assign(communityCopy[lang]||= {},phrases);
   function tx(text){const lang=communityLanguage();return lang==='ar'?text:(communityCopy[lang]?.[text]||text);}
+  Object.assign(communityCopy.en||={}, {'إجابات الاختيار من متعدد':'Multiple-choice answers','أضف من إجابتين إلى 6 إجابات، ويمكن لكل شخص اختيار إجابة واحدة.':'Add 2–6 answers. Each person can choose one.','إضافة إجابة':'Add answer','اكتب السؤال هنا…':'Write your question…','اختيارات السؤال':'Question choices','صوت':'votes'});
+  const pollOptionLabel=index=>communityLanguage()==='en'?`Answer ${index+1}`:`الإجابة ${index+1}`;
   function applyCommunityLocale(scope=root){
     const lang=communityLanguage();
     scope.dir=communityIsRTL(lang)?'rtl':'ltr';
@@ -148,10 +150,10 @@
     camera:'M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm8 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
     back:'M4 12h15m-6-6 6 6-6 6'
   };
-  const navSymbols={home:'icon-home',saved:'icon-bookmark',notifications:'icon-bell',me:'icon-user',compose:'icon-plus'};
+  const navSymbols={home:['icon-home','icon-home-solid'],saved:['icon-bookmark-outline','icon-bookmark'],notifications:['icon-bell','icon-bell-solid'],me:['icon-user','icon-user-solid'],compose:['icon-plus','icon-plus']};
   const icon = (key, filled=false) => {
-    const symbol=navSymbols[key];
-    if(symbol&&!filled)return '<svg class="c-icon c-icon-app" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><use href="#'+symbol+'"></use></svg>';
+    const symbols=navSymbols[key];
+    if(symbols){const symbol=symbols[filled?1:0];return '<svg class="c-icon c-icon-app" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><use href="#'+symbol+'"></use></svg>';}
     return '<svg class="c-icon'+(key==='reshare'?' c-reshare-icon':'')+'" viewBox="0 0 24 24" width="22" height="22" fill="'+(filled?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(key==='reshare'?'2.1':'1.8')+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(paths[key]||'')+'"/></svg>';
   };
   const navKeys = ['home','saved','compose','notifications','me'];
@@ -275,7 +277,9 @@
     overlay.querySelectorAll('.community-nav button').forEach(el=>{
       const key=el.dataset.cAction;
       const active=key==='home'?page==='feed'&&!['saved','profile'].includes(mode):key==='saved'?page==='feed'&&mode==='saved':key==='notifications'?page==='notifications':key==='settings'?page==='settings':key==='me'&&page==='profile'&&profileUid===me?.uid;
-      el.classList.toggle('active',active); if(active) el.setAttribute('aria-current','page'); else el.removeAttribute('aria-current');
+      el.classList.toggle('active',active);
+      const navIcon=el.querySelector('.c-icon');if(navIcon)navIcon.outerHTML=icon(key,active);
+      if(active) el.setAttribute('aria-current','page'); else el.removeAttribute('aria-current');
     });
     const atHome=page==='feed' && !['saved','profile'].includes(mode);
     const exit=atHome||['login','signup','loading','error'].includes(page);
@@ -361,6 +365,24 @@
     if (!p || p.unavailable) return '<span>المنشور الأصلي غير متاح</span>';
     return `<span><strong>${esc(p.name || 'عضو المجتمع')}</strong><span class="c-shared-content">${esc(p.content)}</span></span>${p.sharedPost && depth<2 ? sharedPreviewText(p.sharedPost,depth+1) : ''}`;
   }
+  function pollMarkup(p){
+    const poll=p.poll;if(!poll||!Array.isArray(poll.options)||poll.options.length<2)return '';
+    const counts=poll.options.map((_,index)=>Math.max(0,Number(poll.counts?.[index])||0)),total=counts.reduce((sum,count)=>sum+count,0),selected=Number.isInteger(p.pollVote)?p.pollVote:null;
+    return `<section class="c-poll-card" data-poll-post="${esc(p.id)}" aria-label="${tx('اختيارات السؤال')}">${poll.options.map((option,index)=>{const percent=total?Math.round(counts[index]*100/total):0;return `<button type="button" class="c-poll-choice${selected===index?' selected':''}" data-c-action="pollVote" data-id="${esc(p.id)}" data-option="${index}" aria-pressed="${selected===index}" ${offlineMode?'disabled aria-disabled="true"':''}><span class="c-poll-choice-copy"><i aria-hidden="true">${selected===index?'✓':''}</i><span>${esc(option)}</span></span>${selected!==null?`<span class="c-poll-result-track"><i style="width:${percent}%"></i></span><b class="c-poll-percent">${percent}%</b>`:''}</button>`;}).join('')}<small class="c-poll-total">${new Intl.NumberFormat(communityLanguage(),{useGrouping:false}).format(total)} ${tx('صوت')}</small></section>`;
+  }
+  async function votePoll(postId,option,button){
+    const post=posts.find(item=>item.id===postId)||searchPostsCache.find(item=>item.id===postId)||profilePostRows.find(item=>item.id===postId)||activePost;
+    if(!post?.poll||!Number.isInteger(option)||option<0||option>=post.poll.options.length||offlineMode)return;
+    const oldVote=Number.isInteger(post.pollVote)?post.pollVote:null;if(oldVote===option)return;
+    const group=button.closest('[data-poll-post]');if(!group)return;
+    group.querySelectorAll('button').forEach(item=>item.disabled=true);
+    const counts=post.poll.options.map((_,index)=>Math.max(0,Number(post.poll.counts?.[index])||0));
+    if(oldVote!==null)counts[oldVote]=Math.max(0,counts[oldVote]-1);else post.poll.total=(Number(post.poll.total)||0)+1;
+    counts[option]+=1;post.poll={...post.poll,counts};post.pollVote=option;
+    group.innerHTML=pollMarkup(post).replace(/^<section[^>]*>|<\/section>$/g,'');
+    try{const result=await api('pollVote',{id:postId,option});if(result?.poll){post.poll=result.poll;post.pollVote=result.pollVote;}group.innerHTML=pollMarkup(post).replace(/^<section[^>]*>|<\/section>$/g,'');}
+    catch(err){post.poll.counts=counts.map((count,index)=>Math.max(0,count+(index===option?-1:0)+(index===oldVote?1:0)));if(oldVote===null)post.poll.total=Math.max(0,(Number(post.poll.total)||1)-1);post.pollVote=oldVote;group.innerHTML=pollMarkup(post).replace(/^<section[^>]*>|<\/section>$/g,'');error(err);}
+  }
   function card(p) {
     const labels=words();
     const number=value=>new Intl.NumberFormat(communityLanguage(),{useGrouping:false}).format(Math.max(0,Number(value)||0));
@@ -370,6 +392,7 @@
       ${p.content ? `<div class="c-post-copy${expanded?' is-expanded':''}"><p class="c-post-text${expanded?'':' is-collapsed'}" style="white-space:pre-wrap">${esc(full)}</p>${btn('togglePost',expanded?'عرض أقل':'عرض المزيد',p.id,'c-read-more')}</div>` : ''}
       ${Array.isArray(p.tags)&&p.tags.length?`<div class="c-post-tags">${p.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>`:''}
       ${p.khatma ? `<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(p.khatma.title)}</strong>${btn('joinKhatma','عرض والانضمام',p.khatma.code)}</div>` : ''}
+      ${pollMarkup(p)}
       ${p.sharedPost ? sharedPreview(p.sharedPost,0,p.id) : ''}
       ${p.reference ? `<p class="c-muted">المصدر المذكور: ${esc(p.reference)}</p>` : ''}
       <div class="c-actions c-reactions">${action('like','like',0,p.liked,p.likes||0)}${action('details','details',1,false,p.comments||0)}${action('reshare','reshare',2,p.resharedByMe===undefined?offlineMode&&resharedPosts.has(p.id):!!p.resharedByMe,p.shares||0)}${action('save','save',3,p.saved,p.saves||0)}</div></div></article>`;
@@ -381,10 +404,10 @@
     const feedLabels={ar:{recommended:'لك',following:'أتابعهم'},en:{recommended:'For you',following:'Following'},fa:{recommended:'برای شما',following:'دنبال‌شده‌ها'},fr:{recommended:'Pour vous',following:'Abonnements'},tr:{recommended:'Sana özel',following:'Takip ettiklerim'},ur:{recommended:'آپ کے لیے',following:'فالو کر رہے ہیں'},id:{recommended:'Untuk Anda',following:'Mengikuti'},ru:{recommended:'Для вас',following:'Подписки'},es:{recommended:'Para ti',following:'Siguiendo'}}[communityLanguage()]||modes;
     const tabs = ['saved','profile'].includes(mode) ? '' : `<nav class="c-feed-switcher" dir="${communityIsRTL()?'rtl':'ltr'}" aria-label="خلاصات المجتمع" role="tablist">${Object.keys(modes).map(k=>`<button type="button" class="c-feed-tab${k===mode?' active':''}" data-c-action="mode" data-id="${k}" role="tab" aria-label="${esc(feedLabels[k])}" title="${esc(feedLabels[k])}" aria-selected="${k===mode}">${icon(k==='recommended'?'forYou':'users')}<span class="c-feed-tab-label">${esc(feedLabels[k])}</span></button>`).join('')}</nav>`;
     const motion=nextFeedMotion;nextFeedMotion='';
-    show(`<div class="c-feed-panel${motion?` c-feed-panel-enter ${motion}`:''}">${offlineMode?'<aside class="c-offline-banner"><span>◌</span> أنت غير متصل. هذه منشورات محفوظة من زيارتك السابقة.</aside>':`<section class="c-compose-row">${me?avatar(me):''}<div class="c-compose-text">${btn('compose','شارك ما تود قوله…','', 'c-compose-link')}</div>${btn('compose',icon('compose'),'','c-compose-add')}</section>`}
+    show(`<div class="c-feed-panel${motion?` c-feed-panel-enter ${motion}`:''}">${offlineMode?'<aside class="c-offline-banner"><span>◌</span> أنت غير متصل. هذه منشورات محفوظة من زيارتك السابقة.</aside>':mode==='saved'?'':`<section class="c-compose-row">${me?avatar(me):''}<div class="c-compose-text">${btn('compose','شارك ما تود قوله…','', 'c-compose-link')}</div>${btn('compose',icon('compose'),'','c-compose-add')}</section>`}
       ${tabs}
       ${me&&!offlineMode&&!khatmaLinked?`<aside class="c-link-prompt"><span>شارك ختماتك العامة بعد ربط حسابك</span>${btn('linkKhatma','ربط الحساب')}</aside>`:''}
-      <div class="c-feed-list">${posts.length ? posts.map(card).join('') : '<div class="c-empty"><strong>لا توجد منشورات هنا بعد</strong><p>يمكنك بدء الحوار بمنشور جديد.</p></div>'}</div>${cursor ? btn('moreFeed','تحميل المزيد') : ''}</div>`, 'feed');
+      <div class="c-feed-list">${posts.length ? posts.map(card).join('') : feedRequestBusy.has(mode)?'':'<div class="c-empty"><strong>لا توجد منشورات هنا بعد</strong><p>يمكنك بدء الحوار بمنشور جديد.</p></div>'}</div>${cursor ? btn('moreFeed','تحميل المزيد') : ''}</div>`, 'feed');
     if(keepScroll!==null){root.scrollTop=keepScroll;if(keepNavHidden)overlay.querySelector('.community-shell')?.classList.add('nav-hidden');lastContentScroll=keepScroll;}
     if(motion)requestAnimationFrame(()=>root.querySelector('.c-feed-panel-enter')?.classList.add('settled'));
     requestAnimationFrame(()=>{
@@ -502,8 +525,9 @@
       applyCommunityLocale(dialog);overlay.append(dialog);dialog.showModal();dialog.querySelector('textarea')?.focus({preventScroll:true});return;
     }
     let draft={}; if(!p&&!shared&&!sharedKhatma){try{draft=JSON.parse(localStorage.getItem(draftKey(me.uid))||'{}')||{};}catch(_){draft={};}}
-    const val=p?.content??draft.content??'', cat=p?.category??draft.category??'advice', ref=p?.reference??draft.reference??'', tags=p?.tags??draft.tags??[];
-    show(`<h2>${p?'تعديل المنشور':'إنشاء منشور'}</h2>${!p&&!sharedKhatma&&draft.content?`<aside class="c-draft-banner"><span>وجدت مسودة محفوظة على هذا الجهاز</span>${btn('clearDraft','حذف المسودة')}</aside>`:''}<form id="c-post-form"><textarea name="content" maxlength="5000" placeholder="شارك فائدة أو تذكيرًا… استخدم @اسم_المستخدم للإشارة إلى شخص">${esc(val)}</textarea><div class="c-draft-status" aria-live="polite">المسودة تحفظ تلقائيًا على هذا الجهاز</div>${sharedKhatma?`<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(sharedKhatma.title)}</strong><label><input type="checkbox" name="pin" checked> تثبيت الختمة على ملفي الشخصي</label></div>`:''}<label class="c-form-label">التصنيف</label><select name="category">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${k===cat?'selected':''}>${v}</option>`).join('')}</select><label class="c-form-label">وسوم اختيارية</label><div class="c-tag-picker">${tagOptions.map(t=>`<label><input type="checkbox" name="tags" value="${esc(t)}" ${tags.includes(t)?'checked':''}><span>#${esc(t)}</span></label>`).join('')}</div><input name="reference" maxlength="300" placeholder="المصدر أو المرجع إن وجد" value="${esc(ref)}"><div class="c-form-actions"><button class="c-primary">نشر</button>${btn('home','إلغاء')}</div></form>`, 'compose');
+    const val=p?.content??draft.content??'', cat=p?.category??draft.category??'advice', ref=p?.reference??draft.reference??'', tags=p?.tags??draft.tags??[],pollOptions=p?.poll?.options??draft.pollOptions??['',''];
+    const pollFields=(options)=>options.map((option,index)=>`<label class="c-poll-edit-option"><span>${index+1}</span><input name="pollOption" maxlength="100" value="${esc(option)}" placeholder="${pollOptionLabel(index)}">${options.length>2?`<button type="button" data-c-action="removePollOption" data-id="${index}" aria-label="حذف الإجابة">×</button>`:''}</label>`).join('');
+    show(`<h2>${p?'تعديل المنشور':'إنشاء المنشور'}</h2>${!p&&!sharedKhatma&&draft.content?`<aside class="c-draft-banner"><span>وجدت مسودة محفوظة على هذا الجهاز</span>${btn('clearDraft','حذف المسودة')}</aside>`:''}<form id="c-post-form"><textarea name="content" maxlength="5000" placeholder="${cat==='qa'?tx('اكتب السؤال هنا…'):'شارك فائدة أو تذكيرًا… استخدم @اسم_المستخدم للإشارة إلى شخص'}">${esc(val)}</textarea><div class="c-draft-status" aria-live="polite">المسودة تحفظ تلقائيًا على هذا الجهاز</div>${sharedKhatma?`<div class="c-khatma-card"><small>ختمة جماعية</small><strong>${esc(sharedKhatma.title)}</strong><label><input type="checkbox" name="pin" checked> تثبيت الختمة على ملفي الشخصي</label></div>`:''}<label class="c-form-label">التصنيف</label><select name="category" id="c-post-category">${Object.entries(categories).map(([k,v])=>`<option value="${k}" ${k===cat?'selected':''}>${v}</option>`).join('')}</select><section class="c-poll-editor" data-poll-editor ${cat==='qa'?'':'hidden'}><div><strong>${tx('إجابات الاختيار من متعدد')}</strong><small>${tx('أضف من إجابتين إلى 6 إجابات، ويمكن لكل شخص اختيار إجابة واحدة.')}</small></div><div class="c-poll-edit-options">${pollFields(pollOptions.length>=2?pollOptions.slice(0,6):['',''])}</div><button type="button" class="c-poll-add-option" data-c-action="addPollOption">＋ ${tx('إضافة إجابة')}</button></section><label class="c-form-label">وسوم اختيارية</label><div class="c-tag-picker">${tagOptions.map(t=>`<label><input type="checkbox" name="tags" value="${esc(t)}" ${tags.includes(t)?'checked':''}><span>#${esc(t)}</span></label>`).join('')}</div><input name="reference" maxlength="300" placeholder="المصدر أو المرجع إن وجد" value="${esc(ref)}"><div class="c-form-actions"><button class="c-primary">نشر</button>${btn('home','إلغاء')}</div></form>`, 'compose');
   }
   async function upload(file, avatarUpload = false) {
     if (!file || !['image/jpeg','image/png','image/webp'].includes(file.type)) throw new Error('اختر صورة JPG أو PNG أو WebP');
@@ -690,6 +714,7 @@
       const previousMode=mode;
       mode = a==='saved'?'saved':a==='mode'?id:a==='profilePosts'?'profile':'recommended';
       if (a==='profilePosts') profileUid=id; else profileUid=''; category='';
+      if(a==='saved'){const cached=readFeedCache(me.uid,'saved','','');if(cached.length){posts=cached.slice(0,12);cursor=cached.length>12?'offline-more':null;offlineMode=!navigator.onLine;renderFeed();if(navigator.onLine)void feed(true,true);return;}}
       if(a==='mode'){if(previousMode===mode)return;nextFeedMotion=useSwipeTransition?'':((mode==='recommended')===communityIsRTL()?'from-right':'from-left');useSwipeTransition=false;const cached=cachedModeFeed(mode),hasCache=!!cached.posts.length;if(hasCache){posts=cached.posts.slice();cursor=cached.cursor;offlineMode=!navigator.onLine;renderFeed();}else{cursor=null;renderFeed();}const cacheFresh=hasCache&&cached.at>0&&Date.now()-cached.at<45000;if(!cacheFresh)void feed(true,true);void preloadFeedMode(mode==='recommended'?'following':'recommended');return;}
       return feed();
     }
@@ -820,6 +845,15 @@
       return;
     }
     const b=e.target.closest('[data-c-action]'); if(!b || busy) return;
+    if(b.dataset.cAction==='addPollOption'||b.dataset.cAction==='removePollOption'){
+      const form=root.querySelector('#c-post-form'),container=form?.querySelector('.c-poll-edit-options');if(!container)return;
+      const values=[...container.querySelectorAll('[name="pollOption"]')].map(input=>input.value);
+      if(b.dataset.cAction==='addPollOption'){if(values.length>=6)return;values.push('');}
+      else if(values.length>2)values.splice(Number(b.dataset.id),1);
+      container.innerHTML=values.map((value,index)=>`<label class="c-poll-edit-option"><span>${index+1}</span><input name="pollOption" maxlength="100" value="${esc(value)}" placeholder="${pollOptionLabel(index)}">${values.length>2?`<button type="button" data-c-action="removePollOption" data-id="${index}" aria-label="حذف الإجابة">×</button>`:''}</label>`).join('');
+      container.querySelector(`[name="pollOption"]:last-of-type`)?.focus({preventScroll:true});return;
+    }
+    if(b.dataset.cAction==='pollVote'){await votePoll(b.dataset.id,Number(b.dataset.option),b);return;}
     if(b.dataset.cAction==='searchKind'){searchKind=b.dataset.id==='posts'?'posts':'users';overlay.querySelectorAll('.c-search-tabs [data-c-action="searchKind"]').forEach(tab=>{const selected=tab.dataset.id===searchKind;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});const input=root.querySelector('#c-user-query');if(input){input.value='';input.placeholder=tx(searchKind==='users'?'ابحث باسم المستخدم':'ابحث في نص المنشورات');input.focus();}const target=root.querySelector('#c-user-results');if(target)target.innerHTML=`<p class="c-muted">${tx(searchKind==='users'?'اكتب اسم المستخدم للبحث.':'اكتب كلمة للبحث في المنشورات.')}</p>`;return;}
     if(b.dataset.cAction==='openMedia'){const dialog=document.createElement('dialog');dialog.className='c-media-viewer';dialog.innerHTML=`<button type="button" class="c-media-viewer-close" aria-label="إغلاق">×</button><img src="${esc(b.dataset.url)}" alt="صورة من المنشور">`;dialog.addEventListener('click',event=>{if(event.target===dialog||event.target.closest('.c-media-viewer-close'))dialog.close();});dialog.addEventListener('close',()=>dialog.remove(),{once:true});overlay.append(dialog);dialog.showModal();return;}
     if(b.dataset.cAction==='reshare'){
@@ -868,7 +902,8 @@
   },true);
   overlay.addEventListener('change', async e => {
     if(e.target.id==='c-community-language') {try{if(e.target.value==='app')localStorage.removeItem(communityLangKey);else localStorage.setItem(communityLangKey,e.target.value);}catch(_){}applyCommunityLocale(overlay);return;}
-    if(e.target.closest('#c-post-form') && me && !editing){const f=e.target.form;if(f){const d={content:f.elements.content?.value||'',category:f.elements.category?.value||'advice',reference:f.elements.reference?.value||'',tags:[...f.querySelectorAll('[name="tags"]:checked')].map(x=>x.value),savedAt:Date.now()};try{localStorage.setItem(draftKey(me.uid),JSON.stringify(d));}catch(_){}}}
+    if(e.target.id==='c-post-category'){const editor=root.querySelector('[data-poll-editor]'),question=root.querySelector('#c-post-form [name="content"]');if(editor)editor.hidden=e.target.value!=='qa';if(question)question.placeholder=e.target.value==='qa'?tx('اكتب السؤال هنا…'):'شارك فائدة أو تذكيرًا… استخدم @اسم_المستخدم للإشارة إلى شخص';}
+    if(e.target.closest('#c-post-form') && me && !editing){const f=e.target.form;if(f){const d={content:f.elements.content?.value||'',category:f.elements.category?.value||'advice',reference:f.elements.reference?.value||'',tags:[...f.querySelectorAll('[name="tags"]:checked')].map(x=>x.value),pollOptions:[...f.querySelectorAll('[name="pollOption"]')].map(x=>x.value),savedAt:Date.now()};try{localStorage.setItem(draftKey(me.uid),JSON.stringify(d));}catch(_){}}}
     if(e.target.id==='c-category') { category=e.target.value; await feed(); }
     if(e.target.matches('[data-hidden-category]')) { const k=e.target.dataset.hiddenCategory; e.target.checked?hiddenCategories.add(k):hiddenCategories.delete(k); localStorage.setItem(hiddenPrefKey(me.uid),JSON.stringify([...hiddenCategories])); if(screen==='feed') await feed(); }
     if(e.target.id==='c-avatar-upload' && e.target.files[0]) {
@@ -878,7 +913,7 @@
   let draftTimer;
   overlay.addEventListener('input',e=>{
     if(e.target.id==='c-comment-content'){e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,128)+'px';}
-    if(e.target.closest('#c-post-form') && me) { clearTimeout(draftTimer); draftTimer=setTimeout(()=>{const f=e.target.form;if(!f||editing)return; const d={content:f.elements.content?.value||'',category:f.elements.category?.value||'advice',reference:f.elements.reference?.value||'',tags:[...f.querySelectorAll('[name="tags"]:checked')].map(x=>x.value),savedAt:Date.now()}; try{localStorage.setItem(draftKey(me.uid),JSON.stringify(d)); const status=f.querySelector('.c-draft-status'); if(status) status.textContent='تم حفظ المسودة على هذا الجهاز';}catch(_){}},350); }
+    if(e.target.closest('#c-post-form') && me) { clearTimeout(draftTimer); draftTimer=setTimeout(()=>{const f=e.target.form;if(!f||editing)return; const d={content:f.elements.content?.value||'',category:f.elements.category?.value||'advice',reference:f.elements.reference?.value||'',tags:[...f.querySelectorAll('[name="tags"]:checked')].map(x=>x.value),pollOptions:[...f.querySelectorAll('[name="pollOption"]')].map(x=>x.value),savedAt:Date.now()}; try{localStorage.setItem(draftKey(me.uid),JSON.stringify(d)); const status=f.querySelector('.c-draft-status'); if(status) status.textContent='تم حفظ المسودة على هذا الجهاز';}catch(_){}},350); }
     if(e.target.id!=='c-user-query') return;
     const term=e.target.value.trim(), gen=++searchGeneration;
     clearTimeout(searchTimer);
@@ -894,6 +929,8 @@
       else if(e.target.id==='c-post-form') {
         const data=Object.fromEntries(f); data.tags=f.getAll('tags');
         if(!String(data.content||'').trim()&&!sharedPostId)throw new Error('اكتب نص المنشور');
+        data.pollOptions=f.getAll('pollOption').map(option=>String(option||'').trim()).filter(Boolean);
+        if(data.category==='qa'&&data.pollOptions.length<2)throw new Error('أضف إجابتين على الأقل للسؤال');
         delete data.pin;
         const result=await api(editing?'postEdit':'postCreate',{...data,media:[],id:editing,imagePath,sharedPostId,khatma:sharedKhatma});
         if(!editing) localStorage.removeItem(draftKey(me.uid));

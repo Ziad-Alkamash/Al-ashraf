@@ -1,47 +1,11 @@
 {
-  "ar": [
-    "تحسين عرض صفحات المجتمع ومنع ظهور الصفحة الخلفية في الإشعارات والمحفوظات والإعدادات.",
-    "إضافة مساحة أسفل إعدادات المجتمع وإخفاء زر النشر خارج الخلاصة.",
-    "عرض بيانات الملف الشخصي المحفوظة فورًا وتحديث أيقونات شريط المجتمع."
-  ],
-  "en": [
-    "Fixed the background page showing through notifications, saved posts, and settings.",
-    "Added bottom spacing to settings and hid the post button outside the feed.",
-    "Show cached profile counts immediately and refreshed the community navigation icons."
-  ],
-  "fa": [
-    "نمایش صفحه زیرین در اعلان‌ها، ذخیره‌شده‌ها و تنظیمات جامعه اصلاح شد.",
-    "برای تنظیمات فضای پایین اضافه شد و دکمه پست بیرون از فید پنهان شد.",
-    "شمارنده‌های ذخیره‌شده نمایه فوری نمایش داده می‌شوند و نمادهای نوار جامعه به‌روز شدند."
-  ],
-  "fr": [
-    "Correction de l’arrière-plan visible dans les notifications, favoris et paramètres.",
-    "Ajout d’un espace inférieur aux paramètres et masquage du bouton hors du fil.",
-    "Affichage immédiat des statistiques en cache et icônes de navigation actualisées."
-  ],
-  "tr": [
-    "Bildirim, kaydedilenler ve ayarlarda alttaki sayfanın görünmesi düzeltildi.",
-    "Ayarlara alt boşluk eklendi ve akış dışındaki gönderi düğmesi gizlendi.",
-    "Önbellekteki profil sayıları hemen gösterilir, topluluk simgeleri yenilendi."
-  ],
-  "ur": [
-    "اطلاعات، محفوظ شدہ پوسٹس اور ترتیبات میں پس منظر کا صفحہ نظر آنے کا مسئلہ درست کیا۔",
-    "ترتیبات کے نیچے جگہ بڑھائی اور فیڈ سے باہر پوسٹ بٹن چھپا دیا۔",
-    "محفوظ شدہ پروفائل اعداد فوراً دکھائے جاتے ہیں اور کمیونٹی آئیکنز تازہ کیے گئے۔"
-  ],
-  "id": [
-    "Memperbaiki halaman latar yang terlihat pada notifikasi, tersimpan, dan pengaturan.",
-    "Menambah ruang bawah pengaturan dan menyembunyikan tombol posting di luar feed.",
-    "Jumlah profil tersimpan tampil langsung dan ikon navigasi komunitas diperbarui."
-  ],
-  "ru": [
-    "Исправлено просвечивание ленты на страницах уведомлений, сохранённого и настроек.",
-    "Добавлен нижний отступ настроек, кнопка публикации скрыта вне ленты.",
-    "Сохранённые счётчики профиля отображаются сразу, значки сообщества обновлены."
-  ],
-  "es": [
-    "Se corrigió la vista de la página inferior en notificaciones, guardados y ajustes.",
-    "Se añadió espacio inferior a ajustes y se ocultó el botón fuera del feed.",
-    "Los contadores guardados del perfil aparecen al instante y se actualizaron los iconos."
-  ]
+  "ar": ["تحديث أيقونات شريط المجتمع لتظهر بوضوح وبأسلوب متناسق مع التطبيق.", "إضافة منشورات سؤال وجواب بخيارات وتصويت فوري مع عرض النتيجة.", "تحسين فتح المحفوظات وإزالة صندوق النشر منها."],
+  "en": ["Refreshed community navigation icons with clear active states matching the app.", "Added multiple-choice Q&A posts with voting and live results.", "Improved saved-post loading and removed the composer from Saved."],
+  "fa": ["نمادهای نوار جامعه با حالت فعال هماهنگ با برنامه به‌روز شدند.", "پست پرسش‌وپاسخ چندگزینه‌ای با رأی‌گیری و نمایش نتیجه اضافه شد.", "بارگذاری ذخیره‌شده‌ها بهتر شد و کادر انتشار از آن حذف شد."],
+  "fr": ["Icônes de navigation actualisées avec un état actif cohérent avec l’application.", "Ajout de questions à choix multiples avec vote et résultats instantanés.", "Chargement des favoris amélioré et formulaire retiré des éléments enregistrés."],
+  "tr": ["Topluluk simgeleri uygulamayla uyumlu etkin durumlarla yenilendi.", "Oylama ve anlık sonuçlarla çoktan seçmeli soru gönderileri eklendi.", "Kaydedilenlerin yüklenmesi iyileştirildi, paylaşım kutusu kaldırıldı."],
+  "ur": ["کمیونٹی آئیکنز کو ایپ سے ہم آہنگ واضح فعال حالت کے ساتھ بہتر کیا۔", "ووٹنگ اور فوری نتائج کے ساتھ متعدد انتخابی سوالات شامل کیے۔", "محفوظ پوسٹس کی لوڈنگ بہتر کی اور وہاں پوسٹ باکس ہٹا دیا۔"],
+  "id": ["Ikon navigasi komunitas diperbarui dengan status aktif yang selaras dengan aplikasi.", "Posting tanya jawab pilihan ganda dengan voting dan hasil langsung ditambahkan.", "Pemuatan tersimpan ditingkatkan dan kolom posting dihapus dari halaman Tersimpan."],
+  "ru": ["Обновлены значки сообщества с заметным активным состоянием в стиле приложения.", "Добавлены вопросы с вариантами ответа, голосованием и быстрыми результатами.", "Улучшена загрузка сохранённого, поле публикации убрано с этой страницы."],
+  "es": ["Se actualizaron los iconos con estados activos claros, acordes con la aplicación.", "Se añadieron preguntas de opción múltiple con votos y resultados instantáneos.", "Se mejoró la carga de guardados y se quitó el cuadro de publicación."]
 }

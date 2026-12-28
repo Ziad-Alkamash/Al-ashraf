@@ -1,2 +1,2 @@
 // Generated from version.properties for this signed release.
-window.AlAshrafBundledVersion = Object.freeze({"versionName":"6.1.14","versionCode":157});
+window.AlAshrafBundledVersion = Object.freeze({"versionName":"6.1.15","versionCode":158});

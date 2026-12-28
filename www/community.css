@@ -493,3 +493,29 @@ body.theme-night #community-overlay { --c-gold:var(--gold-soft,#eac96c); }
 #community-overlay .c-region-status { display:inline-flex; padding:5px 10px; border-radius:999px; color:var(--c-muted); background:var(--c-bg); font-size:11px; }
 #community-overlay .c-region-status.is-on { color:var(--c-accent); }
 #community-overlay .c-region-back { margin-top:14px; }
+
+/* Polished poll cards for community Q&A posts. */
+#community-overlay .c-poll-card { display:grid; gap:7px; margin:12px 0 10px; padding:10px; border:1px solid var(--c-line); border-radius:16px; background:color-mix(in srgb,var(--c-soft) 48%,var(--c-bg)); }
+#community-overlay .c-poll-choice { position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px 10px; width:100%; min-height:42px; overflow:hidden; padding:8px 10px; border:1px solid var(--c-line); border-radius:12px; color:var(--c-ink); background:var(--c-bg); text-align:start; transition:border-color .16s ease,background .16s ease,transform .14s ease; }
+#community-overlay .c-poll-choice:active { transform:scale(.99); }
+#community-overlay .c-poll-choice.selected { border-color:color-mix(in srgb,var(--c-accent) 66%,var(--c-line)); background:color-mix(in srgb,var(--c-accent) 5%,var(--c-bg)); }
+#community-overlay .c-poll-choice-copy { display:flex; align-items:center; min-width:0; gap:9px; font-size:13px; line-height:1.4; }
+#community-overlay .c-poll-choice-copy > i { display:grid; width:19px; height:19px; flex:none; place-items:center; border:1.5px solid color-mix(in srgb,var(--c-muted) 45%,var(--c-line)); border-radius:50%; color:var(--c-bg); font-size:11px; font-style:normal; transition:background .16s ease,border-color .16s ease; }
+#community-overlay .c-poll-choice.selected .c-poll-choice-copy > i { border-color:var(--c-accent); background:var(--c-accent); }
+#community-overlay .c-poll-result-track { grid-column:1/-1; height:3px; overflow:hidden; border-radius:99px; background:var(--c-soft); }
+#community-overlay .c-poll-result-track > i { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--c-accent),color-mix(in srgb,var(--c-accent) 65%,var(--c-gold))); transition:width .22s ease; }
+#community-overlay .c-poll-percent { grid-column:2; grid-row:1; color:var(--c-muted); font-size:11px; font-variant-numeric:tabular-nums; }
+#community-overlay .c-poll-total { justify-self:end; padding:1px 2px 0; color:var(--c-muted); font-size:10px; }
+#community-overlay .c-poll-editor { display:grid; gap:9px; margin:12px 0; padding:12px; border:1px solid var(--c-line); border-radius:16px; background:color-mix(in srgb,var(--c-accent) 4%,var(--c-bg)); }
+#community-overlay .c-poll-editor[hidden] { display:none!important; }
+#community-overlay .c-poll-editor > div:first-child { display:grid; gap:3px; }
+#community-overlay .c-poll-editor strong { color:var(--c-ink); font-size:13px; }
+#community-overlay .c-poll-editor small { color:var(--c-muted); font-size:10px; line-height:1.5; }
+#community-overlay .c-poll-edit-options { display:grid; gap:7px; }
+#community-overlay .c-poll-edit-option { display:flex; align-items:center; gap:8px; min-height:40px; padding:3px 7px 3px 10px; border:1px solid var(--c-line); border-radius:12px; background:var(--c-bg); }
+#community-overlay .c-poll-edit-option > span { display:grid; width:22px; height:22px; flex:none; place-items:center; border-radius:50%; color:var(--c-accent); background:var(--c-soft); font-size:10px; font-weight:700; }
+#community-overlay .c-poll-edit-option input { flex:1; min-width:0; height:34px; padding:0 3px; border:0; outline:0; color:var(--c-ink); background:transparent; font:inherit; font-size:13px; }
+#community-overlay .c-poll-edit-option button { width:27px; height:27px; flex:none; border:0; border-radius:50%; color:var(--c-muted); background:var(--c-soft); font-size:18px; line-height:1; }
+#community-overlay .c-poll-add-option { justify-self:start; padding:6px 10px; border:0; border-radius:10px; color:var(--c-accent); background:var(--c-soft); font-size:12px; font-weight:650; }
+#community-overlay .community-nav button .c-icon-app { width:23px; height:23px; }
+#community-overlay .community-nav button.active .c-icon-app { transform:scale(1.04); }
