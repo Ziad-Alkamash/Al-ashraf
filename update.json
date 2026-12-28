@@ -1,52 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.1.19",
-  "versionCode": 162,
+  "versionName": "6.1.21",
+  "versionCode": 164,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.19",
+  "tagName": "v6.1.21",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "9ea4871659dcc5d801bf56addf31d42b63aed2fb807d01a4310dc7a868f68ef1",
+  "sha256": "3e33993615bf8fc87f8a38bfc18220c669dac9b0342582c167be5efc945fa0e9",
   "releaseNotes": [
-    "نقل إعداد خصوصية الحساب إلى تعديل الملف الشخصي وترتيب قسم الخصوصية قبل تفضيلات الخلاصة.",
-    "إصلاح تحميل طلبات المتابعة والتبديل بين الحساب الخاص والعام."
+    "تحسين سرعة تأكيد حفظ الملف الشخصي والخصوصية."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "نقل إعداد خصوصية الحساب إلى تعديل الملف الشخصي وترتيب قسم الخصوصية قبل تفضيلات الخلاصة.",
-      "إصلاح تحميل طلبات المتابعة والتبديل بين الحساب الخاص والعام."
+      "تحسين سرعة تأكيد حفظ الملف الشخصي والخصوصية."
     ],
     "en": [
-      "Moved account privacy into Edit Profile and placed privacy settings before feed preferences.",
-      "Fixed follow request loading and switching between private and public accounts."
+      "Improved profile and privacy save feedback."
     ],
     "fa": [
-      "تنظیم حریم خصوصی حساب به ویرایش نمایه منتقل شد و پیش از ترجیحات خوراک قرار گرفت.",
-      "بارگذاری درخواست‌های دنبال‌کردن و تغییر حساب خصوصی و عمومی اصلاح شد."
+      "بازخورد ذخیره نمایه و حریم خصوصی سریع‌تر شد."
     ],
     "fr": [
-      "Le réglage de confidentialité est dans Modifier le profil, avant les préférences du fil.",
-      "Chargement des demandes et changement entre compte privé et public corrigés."
+      "Amélioration du retour lors de l’enregistrement du profil et de la confidentialité."
     ],
     "tr": [
-      "Hesap gizliliği Profil düzenleme bölümüne taşındı ve akış tercihlerinden önce sıralandı.",
-      "Takip istekleri yükleme ve gizli/açık hesap geçişi düzeltildi."
+      "Profil ve gizlilik kaydetme geri bildirimi iyileştirildi."
     ],
     "ur": [
-      "اکاؤنٹ کی رازداری پروفائل میں ترمیم کے اندر منتقل کی اور فیڈ ترجیحات سے پہلے رکھی۔",
-      "فالو درخواستوں کی لوڈنگ اور نجی و عوامی اکاؤنٹ کی تبدیلی درست کی گئی۔"
+      "پروفائل اور رازداری محفوظ کرنے کا فوری فیڈبیک بہتر کیا گیا۔"
     ],
     "id": [
-      "Privasi akun dipindahkan ke Edit Profil dan diletakkan sebelum preferensi feed.",
-      "Pemuatan permintaan mengikuti dan pergantian akun privat/publik diperbaiki."
+      "Umpan balik penyimpanan profil dan privasi ditingkatkan."
     ],
     "ru": [
-      "Настройка приватности перенесена в редактирование профиля и поставлена перед настройками ленты.",
-      "Исправлена загрузка запросов и переключение закрытого и открытого аккаунта."
+      "Улучшена обратная связь при сохранении профиля и настроек приватности."
     ],
     "es": [
-      "La privacidad se movió a Editar perfil y se colocó antes de las preferencias del feed.",
-      "Se corrigió la carga de solicitudes y el cambio entre cuentas privadas y públicas."
+      "Se mejoró la confirmación al guardar el perfil y la privacidad."
     ]
   }
 }
