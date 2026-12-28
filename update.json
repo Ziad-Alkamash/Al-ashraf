@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.1.23",
-  "versionCode": 166,
+  "versionName": "6.1.24",
+  "versionCode": 167,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.23",
+  "tagName": "v6.1.24",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "c1ca63c907fb720aebb30e8c4a0e70f448e06e71c0eb4585764e6eae0ca3eb0e",
+  "sha256": "dd55d742c7d02d00773b1370951d85fbe105c6381225989026d154a0fccfa3da",
   "releaseNotes": [
-    "إعادة تصميم قسم استكشف الأشرف ببطاقات مرتبة وألوان هادئة."
+    "تطابق قسم استكشف الأشرف مع التصميم المرجعي باستخدام الرسومات نفسها وترتيب البطاقات في صفوف ثابتة."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "إعادة تصميم قسم استكشف الأشرف ببطاقات مرتبة وألوان هادئة."
+      "تطابق قسم استكشف الأشرف مع التصميم المرجعي باستخدام الرسومات نفسها وترتيب البطاقات في صفوف ثابتة."
     ],
     "en": [
-      "Redesigned Explore Al-Ashraf with an organized card layout and calm colors."
+      "Explore Al-Ashraf now follows the reference design, using its illustrations and a fixed card layout."
     ],
     "fa": [
-      "بخش کاوش الأشرف با کارت‌های منظم و رنگ‌های آرام بازطراحی شد."
+      "بخش کاوش الأشرف اکنون با استفاده از تصویرسازی‌ها و چیدمان ثابت کارت‌ها با طرح مرجع هماهنگ است."
     ],
     "fr": [
-      "La section Explorer Al-Ashraf a été repensée avec des cartes organisées et des couleurs douces."
+      "La section Explorer Al-Ashraf reprend le design de référence, ses illustrations et une grille de cartes fixe."
     ],
     "tr": [
-      "Al-Ashraf'ı Keşfet bölümü düzenli kartlar ve sakin renklerle yeniden tasarlandı."
+      "Al-Ashraf’ı Keşfet bölümü, referans tasarımdaki çizimler ve sabit kart düzeniyle yenilendi."
     ],
     "ur": [
-      "Explore Al-Ashraf کو منظم کارڈز اور نرم رنگوں کے ساتھ نئے سرے سے ڈیزائن کیا گیا۔"
+      "Explore Al-Ashraf کو حوالہ ڈیزائن کی اصل تصویروں اور مقررہ کارڈ ترتیب کے مطابق کیا گیا۔"
     ],
     "id": [
-      "Bagian Jelajahi Al-Ashraf didesain ulang dengan kartu teratur dan warna yang lembut."
+      "Jelajahi Al-Ashraf kini mengikuti desain referensi dengan ilustrasi yang sama dan susunan kartu tetap."
     ],
     "ru": [
-      "Раздел «Откройте Аль-Ашраф» обновлён: упорядоченные карточки и спокойные цвета."
+      "Раздел «Откройте Аль-Ашраф» приведён к референсному дизайну с теми же иллюстрациями и фиксированной сеткой карточек."
     ],
     "es": [
-      "Se rediseñó Explorar Al-Ashraf con tarjetas ordenadas y colores suaves."
+      "Explorar Al-Ashraf ahora sigue el diseño de referencia con sus ilustraciones y una cuadrícula fija de tarjetas."
     ]
   }
 }
