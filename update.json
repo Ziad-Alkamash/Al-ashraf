@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.1.20",
-  "versionCode": 163,
+  "versionName": "6.1.21",
+  "versionCode": 164,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.20",
+  "tagName": "v6.1.21",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "0f8eb41295e0f5d89bbcffb634cc1307ef8d2a5c60bc0b6e1502b88d9053a836",
+  "sha256": "3e33993615bf8fc87f8a38bfc18220c669dac9b0342582c167be5efc945fa0e9",
   "releaseNotes": [
-    "إصلاح مشكلة تعديل الملف الشخصي."
+    "تحسين سرعة تأكيد حفظ الملف الشخصي والخصوصية."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "إصلاح مشكلة تعديل الملف الشخصي."
+      "تحسين سرعة تأكيد حفظ الملف الشخصي والخصوصية."
     ],
     "en": [
-      "Fixed a profile editing error."
+      "Improved profile and privacy save feedback."
     ],
     "fa": [
-      "خطای ویرایش نمایه برطرف شد."
+      "بازخورد ذخیره نمایه و حریم خصوصی سریع‌تر شد."
     ],
     "fr": [
-      "Correction d’une erreur lors de la modification du profil."
+      "Amélioration du retour lors de l’enregistrement du profil et de la confidentialité."
     ],
     "tr": [
-      "Profil düzenleme hatası düzeltildi."
+      "Profil ve gizlilik kaydetme geri bildirimi iyileştirildi."
     ],
     "ur": [
-      "پروفائل میں ترمیم کی خرابی درست کر دی گئی۔"
+      "پروفائل اور رازداری محفوظ کرنے کا فوری فیڈبیک بہتر کیا گیا۔"
     ],
     "id": [
-      "Memperbaiki kesalahan saat mengedit profil."
+      "Umpan balik penyimpanan profil dan privasi ditingkatkan."
     ],
     "ru": [
-      "Исправлена ошибка редактирования профиля."
+      "Улучшена обратная связь при сохранении профиля и настроек приватности."
     ],
     "es": [
-      "Se corrigió un error al editar el perfil."
+      "Se mejoró la confirmación al guardar el perfil y la privacidad."
     ]
   }
 }
