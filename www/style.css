@@ -27429,9 +27429,11 @@ html[dir="rtl"] #view-tools .nav-explore-reference-layout > .nav-live-entry {
 html[dir="rtl"] #view-tools .nav-live-entry .nav-live-art { grid-column:2 !important; grid-row:1 !important; justify-self:end !important; }
 html[dir="rtl"] #view-tools .nav-live-entry .nav-live-badge { grid-column:1 !important; grid-row:1 !important; justify-self:start !important; }
 #view-tools .nav-explore-reference-layout > .nav-live-entry { justify-content:center !important; }
+#view-tools .nav-explore-reference-layout > .nav-khatma-entry,
+#view-tools .nav-explore-reference-layout > .nav-live-entry { padding-block:6px !important; }
 #view-tools .nav-live-entry .nav-live-badge {
   display:inline-flex !important; flex-direction:row !important; align-items:center !important; justify-content:center !important;
-  gap:7px !important; padding:7px 13px !important; border:0 !important; border-radius:999px !important;
+  gap:7px !important; padding:5px 13px !important; border:0 !important; border-radius:999px !important;
   background:rgba(255,255,255,.78) !important; color:#c94f58 !important; font-size:13px !important; font-weight:800 !important;
 }
 #view-tools .nav-live-entry .nav-live-art { display:block !important; flex:0 0 25px !important; width:25px !important; height:25px !important; }
@@ -27449,8 +27451,16 @@ body.theme-night #view-tools .nav-community-join {
   background:linear-gradient(135deg,#b7824d 0%,#91633b 52%,#6d4b34 100%) !important;
   color:#fffaf2 !important;
 }
-body:not(.theme-night) #view-tools .nav-explore-reference-layout > .nav-explore-subheading { color:#59643d !important; }
-body.theme-night #view-tools .nav-explore-reference-layout > .nav-explore-subheading { color:#aaa9a2 !important; }
+body:not(.theme-night) #view-tools .nav-explore-reference-layout > .nav-explore-subheading { color:#59643d !important; font-size:14px !important; }
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-explore-subheading { color:#aaa9a2 !important; font-size:14px !important; }
+@keyframes navLiveCardPulse {
+  0%,100% { box-shadow:0 0 0 0 rgba(216,88,96,0), 0 2px 8px rgba(216,88,96,.04); }
+  50% { box-shadow:0 0 0 3px rgba(216,88,96,.08), 0 3px 13px rgba(216,88,96,.12); }
+}
+#view-tools .nav-explore-reference-layout > .nav-live-entry { animation:navLiveCardPulse 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion:reduce) {
+  #view-tools .nav-explore-reference-layout > .nav-live-entry { animation:none !important; }
+}
 #view-tools .nav-explore-reference-layout > .nav-service-item { grid-column:span 3 !important; }
 #view-tools .nav-service-qadaa,#view-tools .nav-service-zakat { grid-row:7 !important; }
 #view-tools .nav-service-occasions,#view-tools .nav-service-stats { grid-row:8 !important; }

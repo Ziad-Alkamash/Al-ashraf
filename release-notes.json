@@ -2,46 +2,64 @@
   "ar": [
     "عناوين الأقسام بالزيتوني في الوضع الفاتح والرمادي في الداكن، مثل عنوان استكشف الأشرف.",
     "تثبيت عناوين كبسولات الأذكار في سطر واحد، وإزالة عبارة البث المباشر والاكتفاء بعلامة بث حمراء وكلمة مباشر.",
-    "إضافة تدرج بني لزر انضم الآن في بطاقة مجتمع الأشرف."
+    "إضافة تدرج بني لزر انضم الآن في بطاقة مجتمع الأشرف.",
+    "تصغير عناوين أقسام استكشف الأشرف قليلًا في الوضعين الفاتح والداكن.",
+    "تقليل البادنج العمودي لبطاقتي الختمة ومباشر، مع إضافة نبض خفيف لبطاقة البث."
   ],
   "en": [
     "Explore section headings now use olive in light mode and gray in dark mode.",
     "Category names stay on one line; the extra live-broadcast title was removed in favor of a red live signal and label.",
-    "Added a brown gradient to the Join Now button on the Ashraf Community card."
+    "Added a brown gradient to the Join Now button on the Ashraf Community card.",
+    "Slightly reduced Explore section heading sizes in both themes.",
+    "Reduced vertical padding on the Khatma and Live cards and added a subtle pulse to the Live card."
   ],
   "fa": [
     "عنوان بخش‌های کاوش در حالت روشن زیتونی و در حالت تیره خاکستری است.",
     "نام دسته‌ها در یک خط می‌ماند و عنوان اضافی پخش زنده با نشان قرمز و واژه زنده جایگزین شد.",
-    "برای دکمه پیوستن در کارت جامعه الأشرف طیف قهوه‌ای اضافه شد."
+    "برای دکمه پیوستن در کارت جامعه الأشرف طیف قهوه‌ای اضافه شد.",
+    "اندازه عنوان بخش‌های کاوش در هر دو حالت روشن و تیره کمی کوچک‌تر شد.",
+    "فاصله عمودی کارت‌های ختم و زنده کمتر شد و یک نبض ملایم به کارت زنده اضافه شد."
   ],
   "fr": [
     "Les titres Explorer sont olive en mode clair et gris en mode sombre.",
     "Les noms de catégories restent sur une ligne et le titre du direct est remplacé par un signal rouge et son libellé.",
-    "Un dégradé brun a été ajouté au bouton Rejoindre la communauté."
+    "Un dégradé brun a été ajouté au bouton Rejoindre la communauté.",
+    "Les titres des sections Explorer ont été légèrement réduits dans les deux thèmes.",
+    "Le remplissage vertical des cartes Khatma et Direct a été réduit, avec une pulsation discrète sur la carte Direct."
   ],
   "tr": [
     "Keşfet başlıkları açık temada zeytin, koyu temada gri gösterilir.",
     "Kategori adları tek satırda kalır; canlı yayın başlığı kaldırılıp kırmızı canlı işareti ve etiketi bırakıldı.",
-    "Topluluk kartındaki Şimdi Katıl düğmesine kahverengi geçiş eklendi."
+    "Topluluk kartındaki Şimdi Katıl düğmesine kahverengi geçiş eklendi.",
+    "Keşfet bölüm başlıkları her iki temada da biraz küçültüldü.",
+    "Hatim ve Canlı kartlarının dikey boşluğu azaltıldı ve Canlı karta hafif bir nabız animasyonu eklendi."
   ],
   "ur": [
     "Explore کے عنوانات لائٹ موڈ میں زیتونی اور ڈارک موڈ میں سرمئی ہیں۔",
     "زمرہ کے نام ایک سطر میں رہتے ہیں؛ اضافی لائیو عنوان ہٹا کر سرخ لائیو نشان اور لفظ رکھا گیا۔",
-    "کمیونٹی کارڈ کے شامل ہوں بٹن میں بھورا گریڈینٹ شامل کیا گیا۔"
+    "کمیونٹی کارڈ کے شامل ہوں بٹن میں بھورا گریڈینٹ شامل کیا گیا۔",
+    "دونوں تھیمز میں Explore سیکشن کے عنوانات قدرے چھوٹے کیے گئے۔",
+    "ختمہ اور لائیو کارڈز کی عمودی جگہ کم کی اور لائیو کارڈ میں ہلکی نبض شامل کی۔"
   ],
   "id": [
     "Judul bagian Jelajahi berwarna zaitun dalam mode terang dan abu-abu dalam mode gelap.",
     "Nama kategori tetap satu baris; judul siaran langsung tambahan dihapus dan diganti tanda serta label Live merah.",
-    "Tombol Gabung Sekarang pada kartu Komunitas Ashraf kini memakai gradasi cokelat."
+    "Tombol Gabung Sekarang pada kartu Komunitas Ashraf kini memakai gradasi cokelat.",
+    "Ukuran judul bagian Jelajahi sedikit diperkecil pada kedua tema.",
+    "Padding vertikal kartu Khatam dan Live dikurangi, serta animasi denyut lembut ditambahkan ke kartu Live."
   ],
   "ru": [
     "Заголовки разделов «Обзор» теперь оливковые в светлой теме и серые в тёмной.",
     "Названия категорий остаются в одной строке; лишний заголовок эфира заменён красным значком и словом «Эфир».",
-    "Кнопка вступления в карточке сообщества получила коричневый градиент."
+    "Кнопка вступления в карточке сообщества получила коричневый градиент.",
+    "Размер заголовков разделов «Обзор» немного уменьшен в обеих темах.",
+    "Уменьшены вертикальные отступы карточек хатма и эфира, добавлена мягкая пульсация карточки эфира."
   ],
   "es": [
     "Los títulos de Explorar ahora son oliva en modo claro y grises en modo oscuro.",
     "Los nombres de categoría quedan en una sola línea; se quitó el título extra del directo y se dejó un indicador rojo con su etiqueta.",
-    "El botón Unirse ahora de la tarjeta de comunidad tiene un degradado marrón."
+    "El botón Unirse ahora de la tarjeta de comunidad tiene un degradado marrón.",
+    "Se redujo un poco el tamaño de los títulos de Explorar en ambos temas.",
+    "Se redujo el relleno vertical de las tarjetas de Khatma y Directo y se añadió un pulso sutil a la tarjeta Directo."
   ]
 }
