@@ -583,7 +583,7 @@
     if (a==='toggleSharedPost') { if(expandedSharedPosts.has(id))expandedSharedPosts.delete(id);else expandedSharedPosts.add(id);const scroll=root.scrollTop;renderFeed();root.scrollTop=scroll;return; }
     if (a==='myActivity') return activityPage();
     if (a==='clearDraft') { localStorage.removeItem(draftKey(me.uid)); return compose(); }
-    if (a==='openNotificationPost') { const n=notificationCache.get(id)||await api('notificationGet',{id});notificationCache.set(id,n);return openNotification(n); }
+    if (a==='openNotificationPost') { loading('notificationPost');const n=notificationCache.get(id)||await api('notificationGet',{id});notificationCache.set(id,n);return openNotification(n); }
     if (a==='compose') { sharedPostId=''; sharedKhatma=null; return compose(); }
     if (a==='me' || a==='profile') return profile(a==='me'?me.uid:id);
     if (a==='editProfile') return profileForm(me);
@@ -596,7 +596,7 @@
     if (a==='read') { await api('readNotification',{id}); await notifications(); return refreshUnread(); }
     if (a==='settings') return settingsPage();
     if (a==='regionSettings') {
-      const region=await api('region');
+      loading('regionSettings');const region=await api('region');
       show(`<section class="c-region-page"><div class="c-region-heading"><span class="c-region-mark">${icon('settings')}</span><div><small>ترتيب الخلاصة</small><h2>أولوية الموقع</h2><p>استخدم نطاقًا تقريبيًا لإظهار المنشورات الأقرب أولًا.</p></div></div><div class="c-region-card"><span class="c-region-status ${region?'is-on':''}">${region?'مفعّل':'متوقف'}</span><strong>${region?'الموقع التقريبي مفعّل':'خلاصتك بدون موقع'}</strong><p>لا يظهر موقعك الدقيق للآخرين. يمكنك إيقاف هذه الميزة وحذف بياناتها في أي وقت.</p>${btn(region?'disableRegion':'enableRegion',region?'إيقاف وحذف الموقع':'تفعيل الموقع التقريبي','','c-primary')}</div>${btn('settings','العودة للإعدادات','', 'c-region-back')}</section>`, 'regionSettings'); return;
     }
     if (a==='enableRegion') {
@@ -620,6 +620,7 @@
       khatmaLinked=true; if(screen==='feed') renderFeed(); else settingsPage(); notice('تم ربط حساب المجتمع بحساب الختمات'); return;
     }
     if (a==='shareKhatma') {
+      loading('khatmas');
       const uid=await window.AppBridge.kgEnsureCommunityUid?.();
       const link=await api('khatmaLink');
       if(!link || link.khatmaUid!==uid) throw new Error('اربط حساب الختمات من إعدادات المجتمع أولًا');
@@ -679,8 +680,8 @@
     if (a==='share' && p) { activePost=p;openPostSheet(p,'share');return; }
     if (a==='shareInternal' && activePost) { sharedPostId=activePost.id; sharedKhatma=null; compose(); return; }
     if (a==='shareExternal' && activePost) { const post=activePost;const url=postURL(post.id);const data={title:'مجتمع الأشرف',text:`${post.name}\n${post.content.slice(0,300)}`,url};if(navigator.share){try{await navigator.share(data);await api('recordShare',{postId:post.id});notice('تمت مشاركة المنشور');}catch(e){if(e.name!=='AbortError')throw e;}}else return copyPostLink(post.id);return; }
-    if (a==='sharedPost') { activePost=await api('postGet',{id}); return details(id); }
-    if (a==='followers') { const r=await api('connections',{uid:me.uid});const list=(items,empty)=>items.map(x=>`<button class="c-connection-row" type="button" data-c-action="profile" data-id="${esc(x.uid)}">${avatar(x)}<span><strong>${esc(x.name)}</strong><small dir="ltr">@${esc(x.username||'')}</small></span><b aria-hidden="true">›</b></button>`).join('')||`<p class="c-muted c-connection-empty">${empty}</p>`;show(`<section class="c-connections-page"><h2>المتابعون والمتابَعون</h2><section><h3>المتابعون <span>${r.followers.length}</span></h3>${list(r.followers,'لا يوجد متابعون بعد.')}</section><section><h3>تتابعهم <span>${r.following.length}</span></h3>${list(r.following,'لا تتابع حسابات بعد.')}</section></section>`, 'connections'); }
+    if (a==='sharedPost') { loading('details');activePost=await api('postGet',{id}); return details(id,{immediate:true}); }
+    if (a==='followers') { loading('connections');const r=await api('connections',{uid:me.uid});const list=(items,empty)=>items.map(x=>`<button class="c-connection-row" type="button" data-c-action="profile" data-id="${esc(x.uid)}">${avatar(x)}<span><strong>${esc(x.name)}</strong><small dir="ltr">@${esc(x.username||'')}</small></span><b aria-hidden="true">›</b></button>`).join('')||`<p class="c-muted c-connection-empty">${empty}</p>`;show(`<section class="c-connections-page"><h2>المتابعون والمتابَعون</h2><section><h3>المتابعون <span>${r.followers.length}</span></h3>${list(r.followers,'لا يوجد متابعون بعد.')}</section><section><h3>تتابعهم <span>${r.following.length}</span></h3>${list(r.following,'لا تتابع حسابات بعد.')}</section></section>`, 'connections'); }
   }
   overlay.addEventListener('click', async e => {
     const photo=e.target.closest('.c-avatar[data-avatar-uid]');
@@ -825,6 +826,65 @@
     touchStart=null;refreshStartY=null;swipeLocked=false;
   },{passive:true});
   root.addEventListener('touchcancel',()=>{if(swipeFrame){cancelAnimationFrame(swipeFrame);swipeFrame=0;}const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');panel?.classList.remove('is-dragging');if(panel){panel.classList.add('is-snapback');panel.style.transform='';panel.style.opacity='';setTimeout(()=>panel.classList.remove('is-snapback'),220);}if(indicator){indicator.style.transition='';indicator.style.transform='';}clearSwipeUnderlay();root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===mode;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});touchStart=null;refreshStartY=null;swipeLocked=false;},{passive:true});
+  // إغلاق الشاشات الداخلية في المجتمع بسحب الصفحة نفسها مع الإصبع.
+  // لا نربط السحب بأزرار التحكم ولا نسمح به قبل رجوع مساحة المحتوى لأعلى الصفحة.
+  const pageDismissIgnore='button,input,textarea,select,audio,video,a,[contenteditable="true"],.c-action-sheet';
+  let pageDrag=null,pageClosePending=false;
+  function resetCommunityPageMotion(){
+    overlay.classList.remove('community-page-dragging','community-page-returning','community-page-snapback');
+    overlay.style.removeProperty('transition');overlay.style.removeProperty('transform');overlay.style.removeProperty('opacity');
+  }
+  overlay.addEventListener('touchstart',e=>{
+    pageDrag=null;
+    if(!overlay.classList.contains('open')||pageClosePending||!isNestedCommunityPage()||root.scrollTop>2||!e.touches||e.touches.length!==1)return;
+    const target=e.target;
+    if(!(target instanceof Element)||target.closest(pageDismissIgnore))return;
+    pageDrag={x:e.touches[0].clientX,y:e.touches[0].clientY,lastY:e.touches[0].clientY,startedAt:Date.now(),engaged:false};
+  },{passive:true});
+  overlay.addEventListener('touchmove',e=>{
+    if(!pageDrag||pageClosePending||!e.touches||!e.touches.length)return;
+    const t=e.touches[0],dx=t.clientX-pageDrag.x,dy=t.clientY-pageDrag.y;
+    if(!pageDrag.engaged){
+      if(dy < -10 || (Math.abs(dx)>10&&Math.abs(dx)>Math.max(0,dy))) { pageDrag=null; return; }
+      if(dy<10)return;
+      if(root.scrollTop>2){pageDrag=null;return;}
+      pageDrag.engaged=true;
+      overlay.classList.add('community-page-dragging');
+      overlay.style.setProperty('transition','none','important');
+    }
+    if(e.cancelable)e.preventDefault();
+    pageDrag.lastY=t.clientY;
+    const distance=Math.max(0,dy);
+    overlay.style.transform=`translate3d(0,${distance}px,0)`;
+    overlay.style.opacity=String(Math.max(.82,1-distance/1300));
+  },{passive:false});
+  overlay.addEventListener('touchend',()=>{
+    if(!pageDrag)return;
+    const drag=pageDrag;pageDrag=null;
+    if(!drag.engaged)return;
+    const distance=Math.max(0,drag.lastY-drag.y),elapsed=Math.max(1,Date.now()-drag.startedAt),velocity=distance/elapsed;
+    const shouldReturn=distance>88||velocity>.65;
+    if(shouldReturn){
+      pageClosePending=true;
+      overlay.classList.remove('community-page-dragging');overlay.classList.add('community-page-returning');
+      overlay.style.setProperty('transition','transform .22s cubic-bezier(.2,.75,.25,1), opacity .22s ease','important');
+      overlay.style.transform=`translate3d(0,${Math.max(window.innerHeight,overlay.clientHeight)+24}px,0)`;
+      overlay.style.opacity='.84';
+      setTimeout(()=>{
+        if(!overlay.classList.contains('open')){resetCommunityPageMotion();pageClosePending=false;return;}
+        resetCommunityPageMotion();
+        const handled=window.CommunityBack();
+        if(!handled)window.AppBridge.closeOverlay('#community-overlay');
+        pageClosePending=false;
+      },235);
+    }else{
+      overlay.classList.remove('community-page-dragging');overlay.classList.add('community-page-snapback');
+      overlay.style.setProperty('transition','transform .24s cubic-bezier(.16,1,.3,1), opacity .2s ease','important');
+      overlay.style.transform='translate3d(0,0,0)';overlay.style.opacity='1';
+      setTimeout(resetCommunityPageMotion,250);
+    }
+  },{passive:true});
+  overlay.addEventListener('touchcancel',()=>{if(pageDrag?.engaged){pageDrag=null;overlay.classList.add('community-page-snapback');overlay.style.setProperty('transition','transform .24s cubic-bezier(.16,1,.3,1), opacity .2s ease','important');overlay.style.transform='translate3d(0,0,0)';overlay.style.opacity='1';setTimeout(resetCommunityPageMotion,250);}else pageDrag=null;},{passive:true});
   let lastContentScroll=0,scrollDirectionTimer=0,suppressNavScrollUntil=0;
   root.addEventListener('scroll',()=>{
     const current=root.scrollTop,shell=overlay.querySelector('.community-shell');
