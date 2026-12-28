@@ -1800,24 +1800,20 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
            لكود الربط (شوف openExploreCategory في app.js) -->
       <div class="nav-grid nav-cat-grid">
         <button type="button" class="nav-item nav-community-entry" data-action="community" aria-label="مجتمع الأشرف">
-          <span class="nav-item-icon nav-community-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="15" r="7"/><path d="M4.5 38v-3.5a12.5 12.5 0 0 1 25 0V38M32 11a7 7 0 0 1 0 13m2.5 5A10 10 0 0 1 42 38"/><path d="m34 5 1.8 3.5L39.5 10l-3.7 1.5L34 15l-1.8-3.5L28.5 10l3.7-1.5L34 5Z" fill="currentColor" stroke="none"/></svg><i></i></span>
-          <span class="nav-community-copy"><strong data-i18n="bar.community">مجتمع الأشرف</strong><small data-i18n="nav.community_subtitle">تواصل وتفاعل مع الإخوة</small></span>
-          <span class="nav-community-avatars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="nav-community-copy"><strong data-i18n="bar.community">مجتمع الأشرف</strong><small data-i18n="nav.community_subtitle">تواصل وتفاعل مع الإخوة</small><img class="nav-community-avatars" src="images/explore-community-avatars.png" alt="" aria-hidden="true"></span>
+          <img class="nav-community-art" src="images/explore-community-art.png" alt="" aria-hidden="true">
         </button>
         <button type="button" class="nav-item nav-khatma-entry" id="khatma-entry" data-action="group-khatma">
-          <span class="nav-item-icon clr-1"><svg><use href="#icon-group-khatma"></use></svg></span>
+          <img class="nav-feature-art" src="images/explore-group-khatma-art.png" alt="" aria-hidden="true">
           <span class="nav-feature-copy"><strong data-i18n="khatma_group.hub_title">الختمة الجماعية</strong><small data-i18n="khatma_group.type_group_desc">مع الأصدقاء أو أفراد الأسرة، وليقرأ كل مشارك جزءًا</small><i aria-hidden="true"><b></b></i></span>
         </button>
         <button class="nav-item nav-live-entry" data-tab="live">
-          <span class="nav-item-icon clr-live">
-            <span class="nav-item-live-dot"></span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.4" fill="var(--olive-soft)"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9.2 9.2 0 0 0 0 12.8M18.4 5.6a9.2 9.2 0 0 1 0 12.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          </span>
+          <img class="nav-live-art" src="images/explore-live-art.png" alt="" aria-hidden="true">
           <span data-i18n="nav.item.live">مباشر</span>
         </button>
         <button class="nav-item nav-cat-item" data-explore-cat="quran">
           <span class="nav-item-icon clr-6">
-            <span class="tools-bar-icon-logo" aria-hidden="true"></span>
+            <img src="images/explore-quran-art.png" alt="" aria-hidden="true">
             <span class="nav-cat-badge" aria-hidden="true"><svg><use href="#icon-chevron-left"></use></svg></span>
           </span>
           <span data-i18n="nav.section.quran">في ظلال القرآن</span>
@@ -1825,7 +1821,7 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
         </button>
         <button class="nav-item nav-cat-item" data-explore-cat="azkar_duas">
           <span class="nav-item-icon clr-3">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="1.8"/><circle cx="18" cy="7" r="1.8"/><circle cx="20.2" cy="13.2" r="1.8" fill="var(--olive-soft)"/><circle cx="16" cy="18.5" r="1.8"/><circle cx="9" cy="19.4" r="1.8"/><circle cx="3.8" cy="15" r="1.8"/><circle cx="4.2" cy="8.6" r="1.8"/><circle cx="8.6" cy="4.4" r="1.5"/></svg>
+            <img src="images/explore-azkar-art.png" alt="" aria-hidden="true">
             <span class="nav-cat-badge" aria-hidden="true"><svg><use href="#icon-chevron-left"></use></svg></span>
           </span>
           <span data-i18n="nav.section.azkar_duas">الأذكار والأدعية</span>
@@ -1833,41 +1829,41 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
         </button>
         <button class="nav-item nav-cat-item" data-explore-cat="sunnah">
           <span class="nav-item-icon clr-8">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4.5 19A2.5 2.5 0 0 1 7 16.5h13M7 2.5h13v20H7A2.5 2.5 0 0 1 4.5 20V5A2.5 2.5 0 0 1 7 2.5z"/><path fill="none" stroke="var(--olive-soft)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m9 10 2 2 4-4.5"/></svg>
+            <img src="images/explore-sunnah-art.png" alt="" aria-hidden="true">
             <span class="nav-cat-badge" aria-hidden="true"><svg><use href="#icon-chevron-left"></use></svg></span>
           </span>
           <span data-i18n="nav.section.sunnah">السُنّة</span>
           <span class="nav-cat-count" data-cat-count="sunnah"></span>
         </button>
         <button class="nav-item" data-tab="qibla">
-          <span class="nav-item-icon clr-7"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-kaaba"></use></svg></span>
+          <span class="nav-item-icon clr-7"><img src="images/explore-qibla-art.png" alt="" aria-hidden="true"></span>
           <span data-i18n="nav.item.qibla">اتجاه القبلة</span>
         </button>
         <button class="nav-item" data-tab="mosque">
-          <span class="nav-item-icon clr-7"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-mosque"></use></svg></span>
+          <span class="nav-item-icon clr-7"><img src="images/explore-mosque-art.png" alt="" aria-hidden="true"></span>
           <span data-i18n="nav.item.mosque">أقرب مسجد</span>
         </button>
         <button class="nav-item" data-action="qadaa">
           <span class="nav-item-icon nav-item-icon-img clr-10">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 6v9M33 6v9M8 19h32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M24 24.5a8 8 0 1 0 7.6 10.5A7 7 0 0 1 24 24.5Z" transform="translate(-5 -4)" fill="#D5AE53"/><path d="m28.5 29.5 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <img src="images/explore-qadaa-art.png" alt="" aria-hidden="true">
           </span>
           <span data-i18n="nav.item.qadaa">قضاء رمضان</span>
         </button>
         <button class="nav-item" data-action="zakat">
           <span class="nav-item-icon nav-item-icon-img clr-2">
-            <img src="images/zakat.webp" alt="" width="26" height="26" draggable="false">
+            <img src="images/explore-zakat-art.png" alt="" width="26" height="26" draggable="false">
           </span>
           <span data-i18n="nav.item.zakat">حاسبة الزكاة</span>
         </button>
         <button class="nav-item" data-action="islamic-occasions">
           <span class="nav-item-icon clr-8 occ-nav-icon">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/><circle class="occ-nav-dot" cx="8.5" cy="14" r="1.4" fill="currentColor" stroke="none"/><circle class="occ-nav-dot" cx="15.5" cy="14" r="1.4" fill="currentColor" stroke="none"/></svg>
+            <img src="images/explore-occasions-art.png" alt="" aria-hidden="true">
           </span>
           <span data-i18n="nav.item.islamic_occasions">المناسبات الإسلامية</span>
         </button>
         <button class="nav-item" data-action="stats">
           <span class="nav-item-icon nav-item-icon-img clr-9">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h3v9M17 20V9h3v11M2.5 20.5h19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 20V4h4v16" fill="none" stroke="var(--olive-soft)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <img src="images/explore-stats-art.png" alt="" aria-hidden="true">
           </span>
           <span data-i18n="nav.item.stats">إحصائيات</span>
         </button>

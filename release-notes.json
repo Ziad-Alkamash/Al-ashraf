@@ -1,11 +1,29 @@
 {
-  "ar": ["إعادة تصميم قسم استكشف الأشرف ببطاقات مرتبة وألوان هادئة."],
-  "en": ["Redesigned Explore Al-Ashraf with an organized card layout and calm colors."],
-  "fa": ["بخش کاوش الأشرف با کارت‌های منظم و رنگ‌های آرام بازطراحی شد."],
-  "fr": ["La section Explorer Al-Ashraf a été repensée avec des cartes organisées et des couleurs douces."],
-  "tr": ["Al-Ashraf'ı Keşfet bölümü düzenli kartlar ve sakin renklerle yeniden tasarlandı."],
-  "ur": ["Explore Al-Ashraf کو منظم کارڈز اور نرم رنگوں کے ساتھ نئے سرے سے ڈیزائن کیا گیا۔"],
-  "id": ["Bagian Jelajahi Al-Ashraf didesain ulang dengan kartu teratur dan warna yang lembut."],
-  "ru": ["Раздел «Откройте Аль-Ашраф» обновлён: упорядоченные карточки и спокойные цвета."],
-  "es": ["Se rediseñó Explorar Al-Ashraf con tarjetas ordenadas y colores suaves."]
+  "ar": [
+    "تطابق قسم استكشف الأشرف مع التصميم المرجعي باستخدام الرسومات نفسها وترتيب البطاقات في صفوف ثابتة."
+  ],
+  "en": [
+    "Explore Al-Ashraf now follows the reference design, using its illustrations and a fixed card layout."
+  ],
+  "fa": [
+    "بخش کاوش الأشرف اکنون با استفاده از تصویرسازی‌ها و چیدمان ثابت کارت‌ها با طرح مرجع هماهنگ است."
+  ],
+  "fr": [
+    "La section Explorer Al-Ashraf reprend le design de référence, ses illustrations et une grille de cartes fixe."
+  ],
+  "tr": [
+    "Al-Ashraf’ı Keşfet bölümü, referans tasarımdaki çizimler ve sabit kart düzeniyle yenilendi."
+  ],
+  "ur": [
+    "Explore Al-Ashraf کو حوالہ ڈیزائن کی اصل تصویروں اور مقررہ کارڈ ترتیب کے مطابق کیا گیا۔"
+  ],
+  "id": [
+    "Jelajahi Al-Ashraf kini mengikuti desain referensi dengan ilustrasi yang sama dan susunan kartu tetap."
+  ],
+  "ru": [
+    "Раздел «Откройте Аль-Ашраф» приведён к референсному дизайну с теми же иллюстрациями и фиксированной сеткой карточек."
+  ],
+  "es": [
+    "Explorar Al-Ashraf ahora sigue el diseño de referencia con sus ilustraciones y una cuadrícula fija de tarjetas."
+  ]
 }
