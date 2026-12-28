@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.1.7",
-  "versionCode": 150,
+  "versionName": "6.1.8",
+  "versionCode": 151,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.7",
+  "tagName": "v6.1.8",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "1e5f002f0ca122d2a829cae265f67e115e1e0d62972484091fad6ee68991b134",
+  "sha256": "86addc0a3c11dd598de2bc7c393359539e22293749b732ffab2f1e330e3a7ac9",
   "releaseNotes": [
-    "Restores the previous version and improves stability."
+    "Smooth swipe-back and faster feedback across community pages."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "Restores the previous version and improves stability."
+      "Smooth swipe-back and faster feedback across community pages."
     ],
     "en": [
-      "Restores the previous version and improves stability."
+      "Smooth swipe-back and faster feedback across community pages."
     ],
     "fa": [
-      "Restores the previous version and improves stability."
+      "Smooth swipe-back and faster feedback across community pages."
     ],
     "fr": [
-      "Restores the previous version and improves stability."
+      "Smooth swipe-back and faster feedback across community pages."
     ],
     "tr": [
-      "Restores the previous version and improves stability."
+      "Smooth swipe-back and faster feedback across community pages."
     ],
     "ur": [
-      "Restores the previous version and improves stability."
+      "Smooth swipe-back and faster feedback across community pages."
     ],
     "id": [
-      "Restores the previous version and improves stability."
+      "Smooth swipe-back and faster feedback across community pages."
     ],
     "ru": [
-      "Restores the previous version and improves stability."
+      "Smooth swipe-back and faster feedback across community pages."
     ],
     "es": [
-      "Restores the previous version and improves stability."
+      "Smooth swipe-back and faster feedback across community pages."
     ]
   }
 }
