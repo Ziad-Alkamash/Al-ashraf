@@ -946,7 +946,7 @@
     try {
       const f=new FormData(e.target);
       if(e.target.id==='c-login-form') { const registering=f.get('register')==='yes';const result=await authenticate(f.get('email'),f.get('password'),registering); await open(); if(registering&&result?.verificationSent===false)notice('تم إنشاء الحساب بنجاح، لكن تعذّر إرسال رسالة التحقق الآن. اضغط «إعادة إرسال رسالة التحقق» بعد قليل.'); }
-      else if(e.target.id==='c-profile-form') { const data=Object.fromEntries(f),makePrivate=data.privacy==='private',wasPrivate=f.dataset.currentPrivate==='true',existing=f.dataset.existing==='true';delete data.privacy;if(existing){me=await api('profileSave',{...data,private:wasPrivate});if(makePrivate!==wasPrivate){const updated=await api('profilePrivacy',{private:makePrivate});me={...me,private:updated.private};}}else me=await api('profileSave',{...data,private:makePrivate});storeProfile(me);await open(); }
+      else if(e.target.id==='c-profile-form') { const form=e.target,data=Object.fromEntries(f),makePrivate=data.privacy==='private',wasPrivate=form.dataset.currentPrivate==='true',existing=form.dataset.existing==='true';delete data.privacy;if(existing){me=await api('profileSave',{...data,private:wasPrivate});if(makePrivate!==wasPrivate){const updated=await api('profilePrivacy',{private:makePrivate});me={...me,private:updated.private};}}else me=await api('profileSave',{...data,private:makePrivate});storeProfile(me);await open(); }
       else if(e.target.id==='c-post-form') {
         const data=Object.fromEntries(f); data.tags=f.getAll('tags');
         if(!String(data.content||'').trim()&&!sharedPostId)throw new Error('اكتب نص المنشور');
