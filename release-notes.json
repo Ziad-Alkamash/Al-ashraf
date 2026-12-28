@@ -1,11 +1,11 @@
 {
-  "ar": ["تحديث أيقونات شريط المجتمع لتظهر بوضوح وبأسلوب متناسق مع التطبيق.", "إضافة منشورات سؤال وجواب بخيارات وتصويت فوري مع عرض النتيجة.", "تحسين فتح المحفوظات وإزالة صندوق النشر منها."],
-  "en": ["Refreshed community navigation icons with clear active states matching the app.", "Added multiple-choice Q&A posts with voting and live results.", "Improved saved-post loading and removed the composer from Saved."],
-  "fa": ["نمادهای نوار جامعه با حالت فعال هماهنگ با برنامه به‌روز شدند.", "پست پرسش‌وپاسخ چندگزینه‌ای با رأی‌گیری و نمایش نتیجه اضافه شد.", "بارگذاری ذخیره‌شده‌ها بهتر شد و کادر انتشار از آن حذف شد."],
-  "fr": ["Icônes de navigation actualisées avec un état actif cohérent avec l’application.", "Ajout de questions à choix multiples avec vote et résultats instantanés.", "Chargement des favoris amélioré et formulaire retiré des éléments enregistrés."],
-  "tr": ["Topluluk simgeleri uygulamayla uyumlu etkin durumlarla yenilendi.", "Oylama ve anlık sonuçlarla çoktan seçmeli soru gönderileri eklendi.", "Kaydedilenlerin yüklenmesi iyileştirildi, paylaşım kutusu kaldırıldı."],
-  "ur": ["کمیونٹی آئیکنز کو ایپ سے ہم آہنگ واضح فعال حالت کے ساتھ بہتر کیا۔", "ووٹنگ اور فوری نتائج کے ساتھ متعدد انتخابی سوالات شامل کیے۔", "محفوظ پوسٹس کی لوڈنگ بہتر کی اور وہاں پوسٹ باکس ہٹا دیا۔"],
-  "id": ["Ikon navigasi komunitas diperbarui dengan status aktif yang selaras dengan aplikasi.", "Posting tanya jawab pilihan ganda dengan voting dan hasil langsung ditambahkan.", "Pemuatan tersimpan ditingkatkan dan kolom posting dihapus dari halaman Tersimpan."],
-  "ru": ["Обновлены значки сообщества с заметным активным состоянием в стиле приложения.", "Добавлены вопросы с вариантами ответа, голосованием и быстрыми результатами.", "Улучшена загрузка сохранённого, поле публикации убрано с этой страницы."],
-  "es": ["Se actualizaron los iconos con estados activos claros, acordes con la aplicación.", "Se añadieron preguntas de opción múltiple con votos y resultados instantáneos.", "Se mejoró la carga de guardados y se quitó el cuadro de publicación."]
+  "ar": ["تحسين ظهور المحفوظات فور فتحها وإزالة صندوق النشر منها.", "تحديث أيقونات المجتمع لتكون أوضح في حالتي التحديد وعدم التحديد.", "إضافة منشورات سؤال وجواب بخيارات متعددة ونتائج التصويت."],
+  "en": ["Saved posts now appear immediately, and the composer is removed from Saved.", "Updated community icons with clear selected and unselected states.", "Added multiple-choice Q&A posts with voting results."],
+  "fa": ["نمایش موارد ذخیره‌شده سریع‌تر شد و کادر انتشار از این صفحه حذف شد.", "نمادهای جامعه با حالت انتخاب‌شده و انتخاب‌نشده واضح‌تر شدند.", "پرسش‌های چندگزینه‌ای با نتیجه رأی‌گیری اضافه شدند."],
+  "fr": ["Les favoris s’affichent plus vite et le formulaire est retiré de cette page.", "Les icônes de la communauté distinguent mieux les états actifs et inactifs.", "Ajout de questions à choix multiples avec résultats du vote."],
+  "tr": ["Kaydedilenler daha hızlı görünür ve paylaşım kutusu bu sayfadan kaldırıldı.", "Topluluk simgelerinin seçili ve seçili olmayan durumları netleştirildi.", "Oylama sonuçlarıyla çoktan seçmeli soru gönderileri eklendi."],
+  "ur": ["محفوظات فوراً دکھائے جاتے ہیں اور اس صفحے سے پوسٹ باکس ہٹا دیا گیا ہے۔", "کمیونٹی آئیکنز کی منتخب اور غیر منتخب حالتیں واضح کی گئیں۔", "ووٹ کے نتائج کے ساتھ متعدد انتخابی سوالات شامل کیے گئے۔"],
+  "id": ["Posting tersimpan kini tampil lebih cepat dan kolom posting dihapus dari halaman ini.", "Ikon komunitas kini membedakan status aktif dan nonaktif dengan jelas.", "Posting tanya jawab pilihan ganda dengan hasil voting ditambahkan."],
+  "ru": ["Сохранённые публикации отображаются быстрее, поле публикации убрано с этой страницы.", "Обновлены значки сообщества с ясными активным и неактивным состояниями.", "Добавлены вопросы с вариантами ответа и результатами голосования."],
+  "es": ["Las publicaciones guardadas aparecen antes y se quitó el cuadro de publicación de esta página.", "Se actualizaron los iconos con estados activo e inactivo más claros.", "Se añadieron preguntas de opción múltiple con resultados de votación."]
 }
