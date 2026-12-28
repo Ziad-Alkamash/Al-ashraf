@@ -1,29 +1,11 @@
 {
-  "ar": [
-    "Smooth swipe-back and faster feedback across community pages."
-  ],
-  "en": [
-    "Smooth swipe-back and faster feedback across community pages."
-  ],
-  "fa": [
-    "Smooth swipe-back and faster feedback across community pages."
-  ],
-  "fr": [
-    "Smooth swipe-back and faster feedback across community pages."
-  ],
-  "tr": [
-    "Smooth swipe-back and faster feedback across community pages."
-  ],
-  "ur": [
-    "Smooth swipe-back and faster feedback across community pages."
-  ],
-  "id": [
-    "Smooth swipe-back and faster feedback across community pages."
-  ],
-  "ru": [
-    "Smooth swipe-back and faster feedback across community pages."
-  ],
-  "es": [
-    "Smooth swipe-back and faster feedback across community pages."
-  ]
+  "ar": ["تحسين فتح صفحات المجتمع والملف الشخصي."],
+  "en": ["Faster community screens and an updated profile."],
+  "fa": ["باز شدن سریع‌تر صفحات انجمن و نمایهٔ به‌روزشده."],
+  "fr": ["Ouverture plus rapide des pages communautaires et profil actualisé."],
+  "tr": ["Topluluk sayfaları daha hızlı açılır, profil yenilendi."],
+  "ur": ["کمیونٹی صفحات کی تیز رفتار اور نیا پروفائل۔"],
+  "id": ["Halaman komunitas lebih cepat dan profil diperbarui."],
+  "ru": ["Страницы сообщества открываются быстрее, профиль обновлён."],
+  "es": ["Páginas de comunidad más rápidas y perfil actualizado."]
 }

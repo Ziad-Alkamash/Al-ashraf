@@ -227,9 +227,10 @@ body.theme-night #community-overlay { --c-gold:var(--gold-soft,#eac96c); }
 #community-overlay .c-sheet-close { display:grid; width:34px; height:34px; place-items:center; border:0; border-radius:50%; color:var(--c-muted); background:var(--c-soft); font-size:22px; }
 #community-overlay .c-action-sheet .c-action-menu { margin:0; padding:0; border:0; border-radius:0; background:transparent; }
 #community-overlay .community-content.c-page-enter { animation:c-community-enter .18s cubic-bezier(.2,.75,.25,1) both; }
-#community-overlay.community-page-dragging { will-change:transform,opacity; }
-#community-overlay.community-page-returning,
-#community-overlay.community-page-snapback { will-change:transform,opacity; }
+#community-overlay .community-shell.community-page-dragging { will-change:transform,opacity; }
+#community-overlay .community-shell.community-page-returning,
+#community-overlay .community-shell.community-page-snapback { will-change:transform,opacity; }
+#community-overlay .community-shell.community-page-dragging .community-content { touch-action:none; }
 #community-overlay button:not(:disabled) { transition:color .16s ease,background-color .16s ease,border-color .16s ease,transform .16s ease,opacity .16s ease; }
 #community-overlay button:not(:disabled):active { transform:scale(.975); }
 #community-overlay .c-post { transition:background-color .18s ease; }
@@ -424,6 +425,40 @@ body.theme-night #community-overlay { --c-gold:var(--gold-soft,#eac96c); }
 #community-overlay .c-connection-row small { color:var(--c-muted); font-size:12px; }
 #community-overlay .c-connection-row > b { color:var(--c-muted); font-size:22px; font-weight:400; }
 #community-overlay .c-connection-empty { padding:12px 0; }
+#community-overlay .c-profile-toolbar { display:flex; align-items:center; gap:9px; min-height:54px; padding:5px 18px; }
+#community-overlay .c-profile-toolbar-spacer { flex:1; }
+#community-overlay .c-profile-tool { display:grid; width:42px; height:42px; padding:0; place-items:center; border:0; border-radius:50%; color:var(--c-ink); background:transparent; }
+#community-overlay .c-profile-tool .c-icon { width:24px; height:24px; }
+#community-overlay .c-profile-page { padding:17px 20px 12px; }
+#community-overlay .c-profile-summary { display:flex; align-items:center; justify-content:space-between; gap:18px; direction:ltr; }
+#community-overlay .c-profile-identity { min-width:0; direction:rtl; text-align:start; }
+#community-overlay .c-profile-identity h2 { margin:0 0 4px; font-size:23px; line-height:1.3; }
+#community-overlay .c-profile-identity span { display:block; color:var(--c-muted); font-size:14px; }
+#community-overlay .c-profile-summary > .c-avatar { width:92px; height:92px; border:0; font-size:34px; }
+#community-overlay .c-profile-summary .c-avatar-picker { width:92px; height:92px; margin:0; flex:none; }
+#community-overlay .c-profile-summary .c-avatar-picker > .c-avatar { width:92px; height:92px; margin:0; border:0; font-size:34px; }
+#community-overlay .c-profile-summary .c-avatar-camera { inset-inline-end:2px; bottom:2px; width:30px; height:30px; }
+#community-overlay .c-profile-bio { margin:14px 0 8px; font-size:14px; line-height:1.6; overflow-wrap:anywhere; }
+#community-overlay .c-profile-recommendation { margin:13px 0 10px; color:var(--c-muted); font-size:13px; }
+#community-overlay .c-profile-stats { display:flex; flex-wrap:wrap; gap:7px 18px; margin:10px 0 18px; color:var(--c-muted); font-size:13px; }
+#community-overlay .c-profile-stats > span { padding:0; color:var(--c-muted); }
+#community-overlay .c-profile-stats b { color:var(--c-ink); font-weight:750; }
+#community-overlay .c-profile-stats button { min-height:42px; margin:-10px -10px -8px; padding:10px; border:0; border-radius:12px; color:var(--c-muted); background:transparent; font-size:13px; text-align:start; touch-action:manipulation; }
+#community-overlay .c-profile-stats button:active { background:var(--c-soft); }
+#community-overlay .c-profile-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:0; }
+#community-overlay .c-profile-actions .c-chip { min-height:43px; margin:0; border:1px solid var(--c-line); border-radius:14px; background:var(--c-soft); font-weight:650; }
+#community-overlay .c-profile-actions .c-profile-follow { color:var(--c-bg); background:var(--c-accent); }
+#community-overlay .c-profile-actions .c-profile-follow.following { color:var(--c-accent); background:var(--c-soft); }
+#community-overlay .c-profile-actions .c-profile-block { grid-column:1/-1; justify-self:start; min-height:32px; border:0; color:#c74444; background:transparent; }
+#community-overlay .c-profile-compose { display:flex; align-items:center; gap:11px; width:calc(100% - 36px); min-height:64px; margin:8px 18px 4px; padding:8px 12px; border:1px solid var(--c-line); border-radius:17px; color:var(--c-muted); background:var(--c-bg); text-align:start; }
+#community-overlay .c-profile-compose .c-avatar { width:42px; height:42px; }
+#community-overlay .c-profile-compose > span { flex:1; }
+#community-overlay .c-profile-compose > b { color:var(--c-accent); font-size:25px; font-weight:400; }
+#community-overlay .c-profile-tabs { position:sticky; top:0; z-index:2; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-bottom:1px solid var(--c-line); background:var(--c-bg); }
+#community-overlay .c-profile-tabs button { position:relative; min-height:51px; padding:8px 12px; border:0; color:var(--c-muted); background:transparent; font-weight:650; }
+#community-overlay .c-profile-tabs button.active { color:var(--c-ink); }
+#community-overlay .c-profile-tabs button.active::after { position:absolute; inset-inline:18%; bottom:0; height:2px; border-radius:2px; background:var(--c-ink); content:""; }
+#community-overlay .c-profile-posts { min-height:180px; }
 #community-overlay .c-region-page { padding:18px 16px 28px; }
 #community-overlay .c-region-heading { display:flex; align-items:flex-start; gap:13px; margin:8px 0 20px; }
 #community-overlay .c-region-mark { display:grid; width:46px; height:46px; flex:none; place-items:center; border-radius:15px; color:var(--c-accent); background:var(--c-soft); }
