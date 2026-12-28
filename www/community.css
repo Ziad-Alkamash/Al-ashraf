@@ -205,6 +205,13 @@ body.theme-night #community-overlay { --c-gold:var(--gold-soft,#eac96c); }
 #community-overlay .c-avatar-camera { position:absolute; inset-inline-end:-3px; bottom:-2px; z-index:1; display:grid; place-items:center; width:27px; height:27px; padding:0; border:2px solid var(--c-bg); border-radius:50%; color:var(--c-ink); background:var(--c-soft); }
 #community-overlay .c-avatar-camera .c-icon { width:15px; height:15px; }
 #community-overlay .c-profile-edit { margin:16px; }
+#community-overlay .c-profile-privacy { display:grid; gap:8px; min-width:0; margin:18px 0; padding:0; border:0; }
+#community-overlay .c-profile-privacy legend { margin-bottom:8px; color:var(--c-ink); font-size:14px; font-weight:750; }
+#community-overlay .c-privacy-choice { display:flex; align-items:center; gap:10px; min-height:58px; padding:9px 12px; border:1px solid var(--c-line); border-radius:15px; color:var(--c-ink); background:var(--c-bg); cursor:pointer; }
+#community-overlay .c-privacy-choice:has(input:checked) { border-color:color-mix(in srgb,var(--c-accent) 62%,var(--c-line)); background:color-mix(in srgb,var(--c-accent) 6%,var(--c-bg)); }
+#community-overlay .c-privacy-choice input { width:18px; height:18px; flex:none; margin:0; accent-color:var(--c-accent); }
+#community-overlay .c-privacy-choice > span { display:grid; gap:2px; }
+#community-overlay .c-privacy-choice small { color:var(--c-muted); font-size:11px; }
 #community-overlay .c-profile-edit .c-avatar-picker { margin:16px auto 22px; }
 #community-overlay .c-refresh-indicator { display:grid; place-items:center; height:36px; margin:0 auto; color:var(--c-accent); }
 #community-overlay .c-refresh-indicator span { display:block; width:21px; height:21px; border:2px solid color-mix(in srgb,var(--c-accent) 24%,transparent); border-top-color:var(--c-accent); border-radius:50%; animation:c-feed-spin .52s linear infinite; }
