@@ -19,6 +19,12 @@
 body.theme-night #view-tools .nav-cat-grid > .nav-community-entry { border-color:color-mix(in srgb,var(--olive-soft,#c3d96f) 25%,var(--paper-line,#343630)); color:var(--ink,#efeee9); background:linear-gradient(155deg,color-mix(in srgb,var(--olive-soft,#c3d96f) 9%,var(--paper,#151612)),var(--paper,#151612) 90%); box-shadow:0 3px 10px rgba(0,0,0,.12); }
 body.theme-night #view-tools .nav-community-entry .nav-community-icon { color:var(--olive-soft,#c3d96f); background:color-mix(in srgb,var(--olive-soft,#c3d96f) 15%,transparent); }
 body.theme-night #view-tools .nav-community-icon > i { border-color:var(--paper,#151612); background:var(--gold-soft,#eac96c); }
+#view-tools .nav-cat-grid > .nav-community-entry,
+body.theme-night #view-tools .nav-cat-grid > .nav-community-entry { border:0; border-radius:16px; background:transparent; box-shadow:none; }
+#view-tools .nav-community-entry .nav-community-icon,
+body.theme-night #view-tools .nav-community-entry .nav-community-icon { color:#80532f; background:transparent; }
+#view-tools .nav-community-entry > span:last-child { color:#80532f; }
+body.theme-night #view-tools .nav-community-entry > span:last-child { color:#b98555; }
 @font-face {
   font-family: 'Inter Digits';
   src: url('fonts/Inter-Latin.woff2') format('woff2');

@@ -92,8 +92,8 @@
   function readFeedCache(uid,feedMode=mode,feedCategory=category,owner=profileUid){try{const rows=JSON.parse(localStorage.getItem(feedCacheKey(uid,feedMode,feedCategory,owner))||'[]');const deleted=deletedPostIds(uid);return Array.isArray(rows)?rows.filter(p=>!deleted.has(p.id)):[];}catch(_){return[];}}
   function storeFeedCache(items){try{const deleted=deletedPostIds(me.uid),key=feedCacheKey(me.uid,mode,category,profileUid),merged=new Map(readFeedCache(me.uid,mode,category,profileUid).map(p=>[p.id,p]));for(const p of items)if(!deleted.has(p.id))merged.set(p.id,safeCachedPost(p));const rows=[...merged.values()].filter(p=>!deleted.has(p.id)).sort((a,b)=>Number(b.createdAt)-Number(a.createdAt)).slice(0,48);localStorage.setItem(key,JSON.stringify(rows));}catch(_){}}
   const feedModeCache=new Map(),feedPrefetchBusy=new Set(),feedPrefetchQueued=new Set(),feedRequestBusy=new Set();
-  function cachedModeFeed(feedMode){const cached=feedModeCache.get(feedMode);if(cached)return cached;const rows=readFeedCache(me.uid,feedMode,'','').slice(0,12),snapshot={posts:rows,cursor:readFeedCache(me.uid,feedMode,'','').length>12?'offline-more':null,at:0};if(rows.length)feedModeCache.set(feedMode,snapshot);return snapshot;}
-  function storeModeFeed(feedMode,items,nextCursor){const safe=items.map(safeCachedPost);feedModeCache.set(feedMode,{posts:safe,cursor:nextCursor,at:Date.now()});try{const key=feedCacheKey(me.uid,feedMode,'',''),merged=new Map(readFeedCache(me.uid,feedMode,'','').map(p=>[p.id,p]));for(const p of safe)merged.set(p.id,p);localStorage.setItem(key,JSON.stringify([...merged.values()].sort((a,b)=>Number(b.createdAt)-Number(a.createdAt)).slice(0,48)));}catch(_){}}
+  function cachedModeFeed(feedMode){const cached=feedModeCache.get(feedMode);if(cached){if(['recommended','following'].includes(feedMode))cached.posts=cached.posts.filter(p=>p.uid!==me?.uid||p.id===justPublishedPostId);return cached;}let rows=readFeedCache(me.uid,feedMode,'','');if(['recommended','following'].includes(feedMode))rows=rows.filter(p=>p.uid!==me?.uid||p.id===justPublishedPostId);const snapshot={posts:rows.slice(0,12),cursor:rows.length>12?'offline-more':null,at:0};if(rows.length)feedModeCache.set(feedMode,snapshot);return snapshot;}
+  function storeModeFeed(feedMode,items,nextCursor){const safe=items.filter(p=>!['recommended','following'].includes(feedMode)||p.uid!==me?.uid||p.id===justPublishedPostId).map(safeCachedPost);feedModeCache.set(feedMode,{posts:safe,cursor:nextCursor,at:Date.now()});try{const key=feedCacheKey(me.uid,feedMode,'',''),merged=new Map(readFeedCache(me.uid,feedMode,'','').filter(p=>!['recommended','following'].includes(feedMode)||p.uid!==me?.uid||p.id===justPublishedPostId).map(p=>[p.id,p]));for(const p of safe)merged.set(p.id,p);localStorage.setItem(key,JSON.stringify([...merged.values()].sort((a,b)=>Number(b.createdAt)-Number(a.createdAt)).slice(0,48)));}catch(_){}}
   function clearCachedReshare(uid,originalId){for(const feedMode of ['recommended','following']){const cached=readFeedCache(uid,feedMode,'','').map(p=>p.id===originalId?{...p,resharedByMe:false,shares:Math.max(0,(Number(p.shares)||0)-1)}:p);try{localStorage.setItem(feedCacheKey(uid,feedMode,'',''),JSON.stringify(cached));}catch(_){}const snapshot=feedModeCache.get(feedMode);if(snapshot)snapshot.posts=snapshot.posts.map(p=>p.id===originalId?{...p,resharedByMe:false,shares:Math.max(0,(Number(p.shares)||0)-1)}:p);}}
   function preloadFeedMode(feedMode){const cached=feedModeCache.get(feedMode);if(!me||!navigator.onLine||feedRequestBusy.has(feedMode)||feedPrefetchBusy.has(feedMode)||feedPrefetchQueued.has(feedMode)||['saved','profile'].includes(feedMode)||(cached&&Date.now()-cached.at<45000))return;feedPrefetchQueued.add(feedMode);const run=async()=>{feedPrefetchQueued.delete(feedMode);if(!me||!navigator.onLine||document.hidden||!overlay.classList.contains('open')||screen!=='feed'||feedRequestBusy.has(feedMode)||feedPrefetchBusy.has(feedMode))return;feedPrefetchBusy.add(feedMode);try{const result=await api('feed',{mode:feedMode,category:'',cursor:null,uid:me.uid,sortPreference:'balanced',hiddenCategories:[...hiddenCategories]});if(me&&screen==='feed')storeModeFeed(feedMode,result.posts,result.cursor);}catch(_){}finally{feedPrefetchBusy.delete(feedMode);}};setTimeout(run,0);}
   const actionWords={
@@ -128,6 +128,7 @@
     settings:'M4 6h16M4 12h16M4 18h16',
     search:'M10.5 3.5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5',
     sparkle:'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z',
+    forYou:'M12 2.8a9.2 9.2 0 1 0 0 18.4 9.2 9.2 0 0 0 0-18.4zM14.8 9.2l-1.7 4-3.9 1.7 1.7-4 3.9-1.7z',
     users:'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M20 8a3 3 0 0 1-2.3 2.9M22 21v-2a4 4 0 0 0-3-3.9',
     eye:'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
     eyeOff:'M3 3l18 18M10.6 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a14 14 0 0 1-3.1 3.8M6.2 6.3C3.5 8.1 2 12 2 12s3.5 7 10 7c1.5 0 2.8-.4 4-1M9.9 9.9a3 3 0 0 0 4.2 4.2',
@@ -177,7 +178,7 @@
   const date = t => new Date(Number(t) || Date.now()).toLocaleString(({ar:'ar',fa:'fa',en:'en',fr:'fr',tr:'tr',ur:'ur',id:'id',ru:'ru',es:'es'})[communityLanguage()]||'ar', { dateStyle:'medium', timeStyle:'short' });
   const avatar = p => {const uid=p.uid?` data-avatar-uid="${esc(p.uid)}" role="button" tabindex="0" aria-label="${esc(p.name||'الملف الشخصي')}"`:'';return p.avatar ? `<img class="c-avatar" alt="" src="${esc(p.avatar)}"${uid}>` : `<span class="c-avatar"${uid}>${esc((p.name || 'م').slice(0,1))}</span>`;};
   const avatarPicker = p => `<div class="c-avatar-picker">${avatar(p)}<button type="button" class="c-avatar-camera" data-c-action="changeAvatar" aria-label="${tx('تغيير الصورة')}">${icon('camera')}</button></div>`;
-  let me = null, isAdmin = false, screen = '', mode = 'recommended', category = '', cursor = null, posts = [], searchPostsCache=[], activePost = null, activeProfile=null, busy = false, generation = 0, imagePath = '', editing = '', reply = '', profileUid = '', sharedPostId = '', sharedKhatma = null, offlineMode=false;
+  let me = null, isAdmin = false, screen = '', mode = 'recommended', category = '', cursor = null, posts = [], searchPostsCache=[], activePost = null, activeProfile=null, busy = false, generation = 0, imagePath = '', editing = '', reply = '', profileUid = '', sharedPostId = '', sharedKhatma = null, offlineMode=false, justPublishedPostId='';
   const notificationCache=new Map();
   let pendingPost = new URL(location.href).searchParams.get('communityPost') || '';
   let pendingNotification = new URL(location.href).searchParams.get('communityNotification') || '';
@@ -330,7 +331,7 @@
   function renderFeed() {
     const keepScroll=screen==='feed'?root.scrollTop:null,keepNavHidden=screen==='feed'&&overlay.querySelector('.community-shell')?.classList.contains('nav-hidden');
     const feedLabels={ar:{recommended:'لك',following:'أتابعهم'},en:{recommended:'For you',following:'Following'},fa:{recommended:'برای شما',following:'دنبال‌شده‌ها'},fr:{recommended:'Pour vous',following:'Abonnements'},tr:{recommended:'Sana özel',following:'Takip ettiklerim'},ur:{recommended:'آپ کے لیے',following:'فالو کر رہے ہیں'},id:{recommended:'Untuk Anda',following:'Mengikuti'},ru:{recommended:'Для вас',following:'Подписки'},es:{recommended:'Para ti',following:'Siguiendo'}}[communityLanguage()]||modes;
-    const tabs = ['saved','profile'].includes(mode) ? '' : `<nav class="c-feed-switcher" dir="${communityIsRTL()?'rtl':'ltr'}" aria-label="خلاصات المجتمع" role="tablist">${Object.keys(modes).map(k=>`<button type="button" class="c-feed-tab${k===mode?' active':''}" data-c-action="mode" data-id="${k}" role="tab" aria-label="${esc(feedLabels[k])}" title="${esc(feedLabels[k])}" aria-selected="${k===mode}">${icon(k==='recommended'?'sparkle':'users')}<span class="c-feed-tab-label">${esc(feedLabels[k])}</span></button>`).join('')}</nav>`;
+    const tabs = ['saved','profile'].includes(mode) ? '' : `<nav class="c-feed-switcher" dir="${communityIsRTL()?'rtl':'ltr'}" aria-label="خلاصات المجتمع" role="tablist">${Object.keys(modes).map(k=>`<button type="button" class="c-feed-tab${k===mode?' active':''}" data-c-action="mode" data-id="${k}" role="tab" aria-label="${esc(feedLabels[k])}" title="${esc(feedLabels[k])}" aria-selected="${k===mode}">${icon(k==='recommended'?'forYou':'users')}<span class="c-feed-tab-label">${esc(feedLabels[k])}</span></button>`).join('')}</nav>`;
     const motion=nextFeedMotion;nextFeedMotion='';
     show(`<div class="c-feed-panel${motion?` c-feed-panel-enter ${motion}`:''}">${offlineMode?'<aside class="c-offline-banner"><span>◌</span> أنت غير متصل. هذه منشورات محفوظة من زيارتك السابقة.</aside>':`<section class="c-compose-row">${me?avatar(me):''}<div class="c-compose-text">${btn('compose','شارك ما تود قوله…','', 'c-compose-link')}</div>${btn('compose',icon('compose'),'','c-compose-add')}</section>`}
       ${tabs}
@@ -364,15 +365,17 @@
   }
   async function feed(reset = true, quiet = false) {
     const g = ++generation;
-    if(offlineMode&&!navigator.onLine){const cached=readFeedCache(me.uid);if(reset){posts=cached.slice(0,12);}else{const seen=new Set(posts.map(p=>p.id));posts.push(...cached.filter(p=>!seen.has(p.id)).slice(0,12));}const seen=new Set(posts.map(p=>p.id));cursor=cached.some(p=>!seen.has(p.id))?'offline-more':null;renderFeed();return;}
+    if(offlineMode&&!navigator.onLine){let cached=readFeedCache(me.uid);if(['recommended','following'].includes(mode)&&!profileUid)cached=cached.filter(p=>p.uid!==me.uid||p.id===justPublishedPostId);if(reset){posts=cached.slice(0,12);}else{const seen=new Set(posts.map(p=>p.id));posts.push(...cached.filter(p=>!seen.has(p.id)).slice(0,12));}const seen=new Set(posts.map(p=>p.id));cursor=cached.some(p=>!seen.has(p.id))?'offline-more':null;renderFeed();return;}
     const requestMode=mode;feedRequestBusy.add(requestMode);
     let refreshIndicator=null;
-    if (reset && !quiet) { offlineMode=false; cursor = null; posts = []; renderFeed(); root.insertAdjacentHTML('beforeend',`<div class="c-feed-status" role="status"><span class="c-feed-spinner" aria-hidden="true"></span><span>${tx('جارٍ تحميل المنشورات…')}</span></div>`); }
+    if (reset && !quiet) { const warm=mode==='recommended'&&!profileUid?cachedModeFeed('recommended'):null;offlineMode=false;cursor=null;if(warm?.posts.length){posts=warm.posts.slice();cursor=warm.cursor;renderFeed();}else{posts=[];renderFeed();root.insertAdjacentHTML('beforeend',`<div class="c-feed-status" role="status"><span class="c-feed-spinner" aria-hidden="true"></span><span>${tx('جارٍ تحميل المنشورات…')}</span></div>`);} }
     else if(reset&&quiet){offlineMode=false;cursor=null;}
     try {
       const result = await api('feed',{ mode, category, cursor, uid:profileUid || me.uid, sortPreference:'balanced', hiddenCategories:[...hiddenCategories] });
       if (g !== generation) return;
-      offlineMode=false;if(reset)posts=result.posts;else posts.push(...result.posts); cursor = result.cursor;storeFeedCache(posts);if(['recommended','following'].includes(mode))storeModeFeed(mode,posts,cursor);renderFeed();
+      offlineMode=false;let incoming=result.posts||[];
+      if(reset&&['recommended','following'].includes(mode)&&!profileUid){const own=posts.filter(p=>p.uid===me.uid&&p.id===justPublishedPostId),fromServer=incoming.find(p=>p.id===justPublishedPostId);if(fromServer)own.splice(0,own.length,fromServer);incoming=[...own,...incoming.filter(p=>p.uid!==me.uid)];if(own.length)justPublishedPostId='';}
+      if(reset)posts=incoming;else posts.push(...incoming); cursor = result.cursor;storeFeedCache(posts);if(['recommended','following'].includes(mode))storeModeFeed(mode,posts,cursor);renderFeed();
     } catch (e) { if (g === generation) { const cached=readFeedCache(me.uid);if(cached.length&&(!navigator.onLine||/تعذّر الاتصال|offline|unavailable/i.test(e.message))){offlineMode=true;if(reset&&!quiet)posts=cached.slice(0,12);else if(!reset){const seen=new Set(posts.map(p=>p.id));posts.push(...cached.filter(p=>!seen.has(p.id)).slice(0,12));}const seen=new Set(posts.map(p=>p.id));cursor=cached.some(p=>!seen.has(p.id))?'offline-more':null;renderFeed();return;}if(reset&&!quiet)renderFeed();if(quiet)notice('تعذّر تحديث هذا الفلتر، ما زالت المنشورات السابقة ظاهرة.');else root.insertAdjacentHTML('beforeend',`<div class="c-state"><p>${esc(e.message)}</p>${btn('retryFeed','إعادة تحميل المنشورات','','c-primary')}</div>`); } }
     finally {refreshIndicator?.remove();feedRequestBusy.delete(requestMode);}
   }
@@ -385,7 +388,7 @@
       const knownIds=posts.map(p=>p.id),since=posts.length?Math.max(...posts.map(p=>Number(p.createdAt)||0)):0;
       const fresh=await api('newPosts',{since,knownIds,mode,category,hiddenCategories:[...hiddenCategories]});
       if(fresh.length&&screen==='feed'){
-        const seen=new Set(posts.map(p=>p.id));posts=[...fresh.filter(p=>!seen.has(p.id)),...posts];storeFeedCache(posts);renderFeed();root.scrollTop=0;
+        const seen=new Set(posts.map(p=>p.id));posts=[...fresh.filter(p=>!seen.has(p.id)&&(p.uid!==me.uid||p.id===justPublishedPostId)),...posts];storeFeedCache(posts);renderFeed();root.scrollTop=0;
       }
     }catch(_){}finally{indicator.remove();manualRefreshBusy=false;}
   }
@@ -398,7 +401,7 @@
       await window.CommunityFirebase.ready();
       if (!window.CommunityFirebase.signedIn()) { loginForm(); return; }
       if(window.CommunityFirebase.isEmailVerified && !window.CommunityFirebase.isEmailVerified()){verificationPage();return;}
-      const cachedUid=window.CommunityFirebase.currentUid?.()||'',cached=offlineProfile(cachedUid),cachedPosts=readFeedCache(cachedUid,'recommended','','');
+      const cachedUid=window.CommunityFirebase.currentUid?.()||'',cached=offlineProfile(cachedUid),cachedPosts=readFeedCache(cachedUid,'recommended','','').filter(p=>p.uid!==cachedUid||p.id===justPublishedPostId);
       const hasCachedFeed=!!(cached&&cachedPosts.length);
       if(hasCachedFeed){me=cached;resharedPosts=loadReshares(me.uid);isAdmin=false;mode='recommended';category='';profileUid='';offlineMode=!navigator.onLine;posts=cachedPosts.slice(0,12);cursor=cachedPosts.length>12?'offline-more':null;khatmaLinked=true;renderFeed();if(!navigator.onLine){loadCommunityPrefs();return;}}
       try { const r = await api('me'); me = r.profile; resharedPosts=loadReshares(me.uid); isAdmin = r.admin; storeProfile(me); offlineMode=false; }
@@ -505,17 +508,20 @@
     root._comments = comments;
   }
   async function profile(uid) {
-    loading('profile'); const p=await api('profile',{uid});
-    if(!p) throw new Error('الحساب غير موجود');
-    profileUid=uid; activeProfile=p; const own=uid===me.uid;
-    show(`<section class="c-profile-hero"><div class="c-profile-cover"></div><div class="c-profile-info">${own?avatarPicker(p):avatar(p)}<h2>${esc(p.name)}</h2><span dir="ltr">@${esc(p.username)}</span><p>${esc(p.bio||'لم تُضف نبذة بعد.')}</p>
+    const own=uid===me.uid;profileUid=uid;
+    const render=(p,items=[])=>show(`<section class="c-profile-hero"><div class="c-profile-cover"></div><div class="c-profile-info">${own?avatarPicker(p):avatar(p)}<h2>${esc(p.name)}</h2><span dir="ltr">@${esc(p.username)}</span><p>${esc(p.bio||'لم تُضف نبذة بعد.')}</p>
       <div class="c-profile-actions">${own?btn('editProfile','تعديل الملف')+btn('myActivity','نشاطي'):btn('follow',tx(p.isFollowing?'متابع':'متابعة'),uid,`c-profile-follow${p.isFollowing?' following':''}`)+btn('block','حظر',uid,'c-profile-block')}</div><small>انضم في ${date(p.createdAt)}</small></div></section>
       <div class="c-profile-stats"><span><b>${p.posts||0}</b> منشور</span>${own?`<button data-c-action="followers" data-id="${esc(uid)}">${p.followers||0} متابع · ${p.following||0} يتابع</button>`:''}</div>
-      <div class="c-section-title"><h3>المنشورات</h3>${btn('profilePosts','عرض الكل',uid)}</div>`, 'profile');
+      <div class="c-section-title"><h3>المنشورات</h3>${btn('profilePosts','عرض الكل',uid)}</div><div id="c-profile-posts">${items.length?items.map(card).join(''):own?'<div class="c-empty"><strong>لا توجد منشورات</strong></div>':'<div class="c-inline-loader" aria-label="جارٍ التحميل"></div>'}</div>`, 'profile');
+    const cached=own?me:offlineProfile(uid),cachedPosts=readFeedCache(me.uid,'profile','',uid);
+    if(cached)render(cached,cachedPosts.slice(0,12));else loading('profile');
+    const p=await api('profile',{uid});if(!p)throw new Error('الحساب غير موجود');
+    if(screen!=='profile'||profileUid!==uid)return;activeProfile=p;render(p,cachedPosts.slice(0,12));
     const [r,pin]=await Promise.all([api('feed',{mode:'profile',uid}),api('pinnedKhatma',{uid}).catch(()=>null)]);
+    if(own&&me?.uid===uid){const previousMode=mode,previousOwner=profileUid;mode='profile';profileUid=uid;storeFeedCache(r.posts);mode=previousMode;profileUid=previousOwner;}
     if(screen==='profile' && profileUid===uid && pin) root.querySelector('.c-section-title')?.insertAdjacentHTML('beforebegin',
       `<section class="c-pin-card"><small>ختمة مثبتة</small><strong>${esc(pin.khatma.title)}</strong>${btn('joinKhatma','عرض الختمة والانضمام',pin.khatma.code)}${own?btn('unpinKhatma','إلغاء التثبيت'):''}</section>`);
-    if(screen==='profile' && profileUid===uid) root.insertAdjacentHTML('beforeend',r.posts.map(card).join('')||'<div class="c-empty">لا توجد منشورات بعد.</div>');
+    if(screen==='profile' && profileUid===uid){const list=root.querySelector('#c-profile-posts');if(list)list.innerHTML=r.posts.map(card).join('')||'<div class="c-empty">لا توجد منشورات بعد.</div>';}
   }
   async function activityPage(){
     loading('activity'); const [mine,saved,pin]=await Promise.all([api('feed',{mode:'profile',uid:me.uid}),api('feed',{mode:'saved',uid:me.uid}),api('pinnedKhatma',{uid:me.uid}).catch(()=>null)]);
@@ -591,9 +597,7 @@
     if (a==='settings') return settingsPage();
     if (a==='regionSettings') {
       const region=await api('region');
-      show(`<section class="c-settings-intro"><div class="c-setting-icon">${icon('settings')}</div><div><h2>أولوية الموقع</h2><p>اختيار اختياري لترتيب المنشورات القريبة.</p></div></section>
-        <div class="c-card"><p>يُحفظ نطاق تقريبي بدقة درجة جغرافية، نحو 111 كم لخط العرض. النطاق التقريبي متاح لأعضاء المجتمع لترتيب المنشورات. يمكنك حذفه في أي وقت.</p>
-        ${btn(region?'disableRegion':'enableRegion',region?'إيقاف وحذف الموقع':'تفعيل الموقع التقريبي','','c-primary')}</div>${btn('settings','رجوع')}`, 'regionSettings'); return;
+      show(`<section class="c-region-page"><div class="c-region-heading"><span class="c-region-mark">${icon('settings')}</span><div><small>ترتيب الخلاصة</small><h2>أولوية الموقع</h2><p>استخدم نطاقًا تقريبيًا لإظهار المنشورات الأقرب أولًا.</p></div></div><div class="c-region-card"><span class="c-region-status ${region?'is-on':''}">${region?'مفعّل':'متوقف'}</span><strong>${region?'الموقع التقريبي مفعّل':'خلاصتك بدون موقع'}</strong><p>لا يظهر موقعك الدقيق للآخرين. يمكنك إيقاف هذه الميزة وحذف بياناتها في أي وقت.</p>${btn(region?'disableRegion':'enableRegion',region?'إيقاف وحذف الموقع':'تفعيل الموقع التقريبي','','c-primary')}</div>${btn('settings','العودة للإعدادات','', 'c-region-back')}</section>`, 'regionSettings'); return;
     }
     if (a==='enableRegion') {
       if(!navigator.geolocation) throw new Error('الموقع غير متاح على هذا الجهاز');
@@ -676,7 +680,7 @@
     if (a==='shareInternal' && activePost) { sharedPostId=activePost.id; sharedKhatma=null; compose(); return; }
     if (a==='shareExternal' && activePost) { const post=activePost;const url=postURL(post.id);const data={title:'مجتمع الأشرف',text:`${post.name}\n${post.content.slice(0,300)}`,url};if(navigator.share){try{await navigator.share(data);await api('recordShare',{postId:post.id});notice('تمت مشاركة المنشور');}catch(e){if(e.name!=='AbortError')throw e;}}else return copyPostLink(post.id);return; }
     if (a==='sharedPost') { activePost=await api('postGet',{id}); return details(id); }
-    if (a==='followers') { const r=await api('connections',{uid:me.uid}); show(`<h2>متابعوك</h2>${r.followers.map(x=>btn('profile',esc(x.name),x.uid)).join('')||'<p>لا يوجد متابعون بعد.</p>'}<h2>تتابعهم</h2>${r.following.map(x=>btn('profile',esc(x.name),x.uid)).join('')||'<p>لا تتابع حسابات بعد.</p>'}`, 'connections'); }
+    if (a==='followers') { const r=await api('connections',{uid:me.uid});const list=(items,empty)=>items.map(x=>`<button class="c-connection-row" type="button" data-c-action="profile" data-id="${esc(x.uid)}">${avatar(x)}<span><strong>${esc(x.name)}</strong><small dir="ltr">@${esc(x.username||'')}</small></span><b aria-hidden="true">›</b></button>`).join('')||`<p class="c-muted c-connection-empty">${empty}</p>`;show(`<section class="c-connections-page"><h2>المتابعون والمتابَعون</h2><section><h3>المتابعون <span>${r.followers.length}</span></h3>${list(r.followers,'لا يوجد متابعون بعد.')}</section><section><h3>تتابعهم <span>${r.following.length}</span></h3>${list(r.following,'لا تتابع حسابات بعد.')}</section></section>`, 'connections'); }
   }
   overlay.addEventListener('click', async e => {
     const photo=e.target.closest('.c-avatar[data-avatar-uid]');
@@ -764,7 +768,9 @@
         const result=await api(editing?'postEdit':'postCreate',{...data,media:[],id:editing,imagePath,sharedPostId,khatma:sharedKhatma});
         if(!editing) localStorage.removeItem(draftKey(me.uid));
         if(sharedKhatma && f.has('pin') && result?.id) {try {await api('pinKhatma',{postId:result.id}); notice('تم نشر الختمة وتثبيتها');} catch(e){notice('تم النشر، تعذّر التثبيت');}}
-        sharedPostId=''; sharedKhatma=null; mode='recommended'; await feed();
+        sharedPostId=''; sharedKhatma=null; mode='recommended';category='';profileUid='';
+        if(!editing&&result?.id){try{const created=await api('postGet',{id:result.id});justPublishedPostId=created.id;posts=[created,...posts.filter(post=>post.id!==created.id&&post.uid!==me.uid)];cursor=null;offlineMode=false;storeFeedCache(posts);storeModeFeed('recommended',posts,null);renderFeed();root.scrollTop=0;void feed(true,true);return;}catch(_){}}
+        await feed(true,!!posts.length);
       }
       else if(e.target.id==='c-comment-form') {const parentId=reply;if(parentId)expandReplyPath(parentId,root._comments||[]);await api('commentSave',{postId:activePost.id,content:f.get('content'),parentId});if(parentId)expandedReplyThreads.add(parentId);reply='';await details(activePost.id);}
       else if(e.target.id==='c-ban-form') { await api('adminBan',{uid:f.get('uid'),enabled:e.submitter.value==='yes'}); await dashboard(); }
