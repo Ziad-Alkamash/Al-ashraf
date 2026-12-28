@@ -1,52 +1,52 @@
 {
   "enabled": true,
-  "versionName": "6.1.18",
-  "versionCode": 161,
+  "versionName": "6.1.19",
+  "versionCode": 162,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.18",
+  "tagName": "v6.1.19",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "439549f59a192cb96ce437e8393acea1f9894bc6a67ca02e621d0854a8da6954",
+  "sha256": "9ea4871659dcc5d801bf56addf31d42b63aed2fb807d01a4310dc7a868f68ef1",
   "releaseNotes": [
-    "ترجمة شريط مجتمع الأشرف لكل لغات التطبيق وتصميمه ككبسولة عائمة.",
-    "إضافة طلبات متابعة للحسابات الخاصة مع القبول والرفض، والمتابعة الفورية للحسابات العامة."
+    "نقل إعداد خصوصية الحساب إلى تعديل الملف الشخصي وترتيب قسم الخصوصية قبل تفضيلات الخلاصة.",
+    "إصلاح تحميل طلبات المتابعة والتبديل بين الحساب الخاص والعام."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "ترجمة شريط مجتمع الأشرف لكل لغات التطبيق وتصميمه ككبسولة عائمة.",
-      "إضافة طلبات متابعة للحسابات الخاصة مع القبول والرفض، والمتابعة الفورية للحسابات العامة."
+      "نقل إعداد خصوصية الحساب إلى تعديل الملف الشخصي وترتيب قسم الخصوصية قبل تفضيلات الخلاصة.",
+      "إصلاح تحميل طلبات المتابعة والتبديل بين الحساب الخاص والعام."
     ],
     "en": [
-      "Translated the community navigation into every app language and styled it as a floating capsule.",
-      "Added approval-based follow requests for private accounts and instant follows for public accounts."
+      "Moved account privacy into Edit Profile and placed privacy settings before feed preferences.",
+      "Fixed follow request loading and switching between private and public accounts."
     ],
     "fa": [
-      "نوار جامعه به همه زبان‌های برنامه ترجمه و به شکل کپسول شناور طراحی شد.",
-      "درخواست دنبال‌کردن حساب‌های خصوصی با تأیید و دنبال‌کردن فوری حساب‌های عمومی اضافه شد."
+      "تنظیم حریم خصوصی حساب به ویرایش نمایه منتقل شد و پیش از ترجیحات خوراک قرار گرفت.",
+      "بارگذاری درخواست‌های دنبال‌کردن و تغییر حساب خصوصی و عمومی اصلاح شد."
     ],
     "fr": [
-      "La barre de la communauté est traduite dans toutes les langues et prend la forme d’une capsule flottante.",
-      "Les comptes privés peuvent approuver les demandes, tandis que les comptes publics sont suivis immédiatement."
+      "Le réglage de confidentialité est dans Modifier le profil, avant les préférences du fil.",
+      "Chargement des demandes et changement entre compte privé et public corrigés."
     ],
     "tr": [
-      "Topluluk çubuğu tüm uygulama dillerine çevrildi ve yüzen kapsül tasarımı eklendi.",
-      "Gizli hesaplar takip isteklerini onaylar; herkese açık hesaplar hemen takip edilir."
+      "Hesap gizliliği Profil düzenleme bölümüne taşındı ve akış tercihlerinden önce sıralandı.",
+      "Takip istekleri yükleme ve gizli/açık hesap geçişi düzeltildi."
     ],
     "ur": [
-      "کمیونٹی بار تمام ایپ زبانوں میں ترجمہ کرکے تیرتی ہوئی کیپسول شکل میں بنایا گیا۔",
-      "نجی اکاؤنٹس کے لیے فالو درخواست کی منظوری اور عوامی اکاؤنٹس کے لیے فوری فالو شامل کیا گیا۔"
+      "اکاؤنٹ کی رازداری پروفائل میں ترمیم کے اندر منتقل کی اور فیڈ ترجیحات سے پہلے رکھی۔",
+      "فالو درخواستوں کی لوڈنگ اور نجی و عوامی اکاؤنٹ کی تبدیلی درست کی گئی۔"
     ],
     "id": [
-      "Bilah komunitas diterjemahkan ke semua bahasa aplikasi dan dibuat sebagai kapsul mengambang.",
-      "Permintaan mengikuti akun privat kini perlu disetujui; akun publik dapat langsung diikuti."
+      "Privasi akun dipindahkan ke Edit Profil dan diletakkan sebelum preferensi feed.",
+      "Pemuatan permintaan mengikuti dan pergantian akun privat/publik diperbaiki."
     ],
     "ru": [
-      "Панель сообщества переведена на все языки приложения и оформлена плавающей капсулой.",
-      "Добавлены запросы на подписку для закрытых аккаунтов и мгновенная подписка на открытые."
+      "Настройка приватности перенесена в редактирование профиля и поставлена перед настройками ленты.",
+      "Исправлена загрузка запросов и переключение закрытого и открытого аккаунта."
     ],
     "es": [
-      "La barra de comunidad está traducida a todos los idiomas y tiene un diseño de cápsula flotante.",
-      "Las cuentas privadas aprueban solicitudes; las cuentas públicas se siguen al instante."
+      "La privacidad se movió a Editar perfil y se colocó antes de las preferencias del feed.",
+      "Se corrigió la carga de solicitudes y el cambio entre cuentas privadas y públicas."
     ]
   }
 }
