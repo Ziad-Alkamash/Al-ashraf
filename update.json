@@ -1,52 +1,52 @@
 {
   "enabled": true,
-  "versionName": "6.1.17",
-  "versionCode": 160,
+  "versionName": "6.1.18",
+  "versionCode": 161,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.17",
+  "tagName": "v6.1.18",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "838bd664ec8011402d7dde7354349e9865002d0ab04b0c12415ea53b5402ee57",
+  "sha256": "439549f59a192cb96ce437e8393acea1f9894bc6a67ca02e621d0854a8da6954",
   "releaseNotes": [
-    "إزالة المحفوظات من مجتمع الأشرف وإعادة ترتيب شريطه.",
-    "إصلاح فتح الملفات الشخصية وتوسيع المنشورات دون إرجاع الصفحة للأعلى."
+    "ترجمة شريط مجتمع الأشرف لكل لغات التطبيق وتصميمه ككبسولة عائمة.",
+    "إضافة طلبات متابعة للحسابات الخاصة مع القبول والرفض، والمتابعة الفورية للحسابات العامة."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "إزالة المحفوظات من مجتمع الأشرف وإعادة ترتيب شريطه.",
-      "إصلاح فتح الملفات الشخصية وتوسيع المنشورات دون إرجاع الصفحة للأعلى."
+      "ترجمة شريط مجتمع الأشرف لكل لغات التطبيق وتصميمه ككبسولة عائمة.",
+      "إضافة طلبات متابعة للحسابات الخاصة مع القبول والرفض، والمتابعة الفورية للحسابات العامة."
     ],
     "en": [
-      "Removed Saved from Al-Ashraf Community and adjusted its navigation bar.",
-      "Fixed profile opening and post expansion without scrolling back to the top."
+      "Translated the community navigation into every app language and styled it as a floating capsule.",
+      "Added approval-based follow requests for private accounts and instant follows for public accounts."
     ],
     "fa": [
-      "بخش موارد ذخیره‌شده از جامعه حذف و نوار آن مرتب شد.",
-      "باز شدن نمایه و گسترش پست‌ها بدون پرش صفحه اصلاح شد."
+      "نوار جامعه به همه زبان‌های برنامه ترجمه و به شکل کپسول شناور طراحی شد.",
+      "درخواست دنبال‌کردن حساب‌های خصوصی با تأیید و دنبال‌کردن فوری حساب‌های عمومی اضافه شد."
     ],
     "fr": [
-      "Les favoris ont été retirés de la communauté et sa barre réorganisée.",
-      "Ouverture des profils et développement des publications sans saut corrigés."
+      "La barre de la communauté est traduite dans toutes les langues et prend la forme d’une capsule flottante.",
+      "Les comptes privés peuvent approuver les demandes, tandis que les comptes publics sont suivis immédiatement."
     ],
     "tr": [
-      "Topluluktaki Kaydedilenler kaldırıldı ve gezinme çubuğu düzenlendi.",
-      "Profillerin açılması ve sayfa sıçramadan gönderi genişletme düzeltildi."
+      "Topluluk çubuğu tüm uygulama dillerine çevrildi ve yüzen kapsül tasarımı eklendi.",
+      "Gizli hesaplar takip isteklerini onaylar; herkese açık hesaplar hemen takip edilir."
     ],
     "ur": [
-      "کمیونٹی سے محفوظات ہٹا کر نیویگیشن بار کو ترتیب دیا گیا۔",
-      "پروفائل کھلنے اور صفحہ اوپر اچھلے بغیر پوسٹ پھیلانے کا مسئلہ درست کیا۔"
+      "کمیونٹی بار تمام ایپ زبانوں میں ترجمہ کرکے تیرتی ہوئی کیپسول شکل میں بنایا گیا۔",
+      "نجی اکاؤنٹس کے لیے فالو درخواست کی منظوری اور عوامی اکاؤنٹس کے لیے فوری فالو شامل کیا گیا۔"
     ],
     "id": [
-      "Tersimpan di komunitas dihapus dan bilah navigasi dirapikan.",
-      "Profil dan perluasan posting diperbaiki tanpa menggulir halaman ke atas."
+      "Bilah komunitas diterjemahkan ke semua bahasa aplikasi dan dibuat sebagai kapsul mengambang.",
+      "Permintaan mengikuti akun privat kini perlu disetujui; akun publik dapat langsung diikuti."
     ],
     "ru": [
-      "Сохранённое удалено из сообщества, панель навигации упорядочена.",
-      "Исправлено открытие профилей и раскрытие постов без скачка вверх."
+      "Панель сообщества переведена на все языки приложения и оформлена плавающей капсулой.",
+      "Добавлены запросы на подписку для закрытых аккаунтов и мгновенная подписка на открытые."
     ],
     "es": [
-      "Se quitó Guardados de la comunidad y se reorganizó la navegación.",
-      "Se corrigió la apertura de perfiles y la expansión sin saltar arriba."
+      "La barra de comunidad está traducida a todos los idiomas y tiene un diseño de cápsula flotante.",
+      "Las cuentas privadas aprueban solicitudes; las cuentas públicas se siguen al instante."
     ]
   }
 }
