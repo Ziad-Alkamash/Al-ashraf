@@ -1,29 +1,29 @@
 {
   "ar": [
-    "تحسينات مرئية وحركة أهدأ لعناصر رمضان، مع تعديلات على الصلاة والمجتمع."
+    "تحسين السحب بين خلاصات المجتمع، وإغلاق صفحات المجتمع بالسحب، وترتيب بطاقة مواقيت الصلاة."
   ],
   "en": [
-    "Refined Ramadan header decorations, with prayer and community improvements."
+    "Improved community feed swiping, live page dismissal, and prayer card layout."
   ],
   "fa": [
-    "تزئینات رمضان ظریف‌تر شدند و بهبودهایی در نماز و جامعه اعمال شد."
+    "جابجایی فید جامعه، بستن زنده صفحات و چیدمان کارت نماز بهبود یافت."
   ],
   "fr": [
-    "Décorations du Ramadan affinées, avec des améliorations pour la prière et la communauté."
+    "Amélioration du balayage du fil, de la fermeture interactive et de la carte de prière."
   ],
   "tr": [
-    "Ramazan süslemeleri inceltildi; namaz ve topluluk iyileştirmeleri yapıldı."
+    "Topluluk akışı kaydırması, canlı sayfa kapatma ve namaz kartı düzeni iyileştirildi."
   ],
   "ur": [
-    "رمضان کی سجاوٹ کو نرم کیا گیا، نماز اور کمیونٹی میں بہتری بھی شامل ہے۔"
+    "کمیونٹی فیڈ سوائپ، لائیو صفحہ بندش اور نماز کارڈ کی ترتیب بہتر کی گئی۔"
   ],
   "id": [
-    "Dekorasi Ramadan diperhalus, dengan peningkatan pada salat dan komunitas."
+    "Geser linimasa komunitas, penutupan halaman langsung, dan tata letak kartu salat ditingkatkan."
   ],
   "ru": [
-    "Украшения Рамадана стали тоньше; улучшены молитвы и сообщество."
+    "Улучшены перелистывание ленты сообщества, интерактивное закрытие страниц и карточка молитвы."
   ],
   "es": [
-    "Decoración de Ramadán más sutil, con mejoras en oración y comunidad."
+    "Se mejoraron el deslizamiento del feed, el cierre interactivo y la tarjeta de oración."
   ]
 }
