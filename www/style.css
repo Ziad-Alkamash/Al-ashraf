@@ -27342,3 +27342,52 @@ body.theme-night #view-tools .nav-explore-reference-layout img { filter:none !im
 #view-tools .nav-explore-reference-layout > .nav-cat-item[data-explore-cat="quran"] { grid-column:1/3 !important; }
 #view-tools .nav-explore-reference-layout > .nav-cat-item[data-explore-cat="azkar_duas"] { grid-column:3/5 !important; }
 #view-tools .nav-explore-reference-layout > .nav-cat-item[data-explore-cat="sunnah"] { grid-column:5/7 !important; }
+/* Fine alignment pass after device comparison: keep category copy intact and
+   separate it from its icon, and pin the avatar strip to the physical left. */
+#view-tools .nav-community-copy { flex-basis:48% !important; align-items:stretch !important; text-align:right !important; }
+#view-tools .nav-community-meta { display:flex !important; width:100% !important; justify-content:flex-start !important; }
+#view-tools .nav-community-avatars { left:16px !important; inset-inline-start:auto !important; width:112px !important; max-height:34px !important; }
+#view-tools .nav-explore-reference-layout > .nav-cat-item {
+  justify-content:space-between !important;
+  gap:4px !important;
+  padding-inline:7px !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-cat-item .nav-cat-copy {
+  display:flex !important; flex:1 1 auto !important; min-width:0 !important;
+  flex-direction:column !important; align-items:flex-start !important; justify-content:center !important;
+  gap:1px !important; overflow:hidden; text-align:right !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-cat-item .nav-cat-copy > span:first-child {
+  display:block !important; width:100%; overflow:visible !important; white-space:normal !important;
+  font-size:9.5px !important; font-weight:760 !important; line-height:1.18 !important;
+  text-align:right !important; overflow-wrap:normal !important;
+}
+#view-tools .nav-explore-reference-layout .nav-cat-count {
+  display:block !important; margin:0 !important; padding:0 !important; width:100%;
+  font-size:8px !important; line-height:1.15 !important; white-space:nowrap !important;
+  text-align:right !important; opacity:.78;
+}
+#view-tools .nav-explore-reference-layout > .nav-cat-item .nav-item-icon,
+#view-tools .nav-explore-reference-layout > .nav-cat-item .nav-item-icon img { width:31px !important; height:34px !important; }
+#view-tools .nav-explore-reference-layout > .nav-cat-item .nav-item-icon { overflow:visible !important; }
+#view-tools .nav-explore-reference-layout > .nav-cat-item .nav-cat-badge { display:none !important; }
+#view-tools .nav-explore-reference-layout > .nav-service-item .nav-item-icon img { filter:contrast(1.16) saturate(1.12) !important; }
+@media (max-width:370px) {
+  #view-tools .nav-explore-reference-layout > .nav-cat-item .nav-cat-copy > span:first-child { font-size:8.5px !important; }
+  #view-tools .nav-explore-reference-layout .nav-cat-count { font-size:7.5px !important; }
+  #view-tools .nav-community-avatars { left:12px !important; width:100px !important; }
+}
+/* Keep the feature copy on the inner/right side as in the reference; use a
+   higher contrast pass for the small raster illustrations on mobile. */
+#view-tools .nav-feature-copy { align-items:flex-start !important; text-align:right !important; }
+#view-tools .nav-explore-reference-layout img { image-rendering:auto; }
+#view-tools .nav-explore-reference-layout > .nav-cat-item .nav-item-icon img,
+#view-tools .nav-explore-reference-layout > .nav-service-item .nav-item-icon img,
+#view-tools .nav-community-art,
+#view-tools .nav-feature-art,
+#view-tools .nav-live-art { filter:contrast(1.2) saturate(1.1) !important; }
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item .nav-item-icon img,
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-item .nav-item-icon img,
+body.theme-night #view-tools .nav-community-art,
+body.theme-night #view-tools .nav-feature-art,
+body.theme-night #view-tools .nav-live-art { filter:contrast(1.18) saturate(1.12) !important; }
