@@ -797,19 +797,20 @@
       else if(e.target.id==='c-ban-form') { await api('adminBan',{uid:f.get('uid'),enabled:e.submitter.value==='yes'}); await dashboard(); }
     } catch(err) { error(err); } finally { if(submitButton?.isConnected){submitButton.disabled=false;submitButton.removeAttribute('aria-busy');submitButton.innerHTML=originalSubmitMarkup;} busy=false; }
   });
+  const communityShell=overlay.querySelector('.community-shell');
   let touchStart=null,refreshStartY=null,dismissStart=null,swipeLocked=false,swipeFrame=0,swipeDx=0,swipeWidth=1,swipeUnderlay=null;
   function swipeTarget(dx){const rtl=communityIsRTL();return dx>0?(rtl?'following':'recommended'):(rtl?'recommended':'following');}
   function isNestedCommunityPage(){return screen!=='feed'||['saved','profile'].includes(mode);}
-  function clearSwipeUnderlay(){swipeUnderlay?.remove();swipeUnderlay=null;const panel=root.querySelector('.c-feed-panel');panel?.classList.remove('is-swipe-foreground','is-dragging','is-turning','is-snapback');if(panel){panel.style.transform='';panel.style.transformOrigin='';panel.style.opacity='';}}
+  function clearSwipeUnderlay(){swipeUnderlay?.remove();swipeUnderlay=null;const panel=root.querySelector('.c-feed-panel');panel?.classList.remove('is-swipe-foreground','is-dragging','is-turning','is-snapback');if(panel){panel.style.transform='';panel.style.opacity='';}}
   function prepareSwipeUnderlay(targetMode){
     if(targetMode===mode){clearSwipeUnderlay();return;}
     if(swipeUnderlay?.dataset.feedMode===targetMode)return;
     clearSwipeUnderlay();
-    const hasSnapshot=feedModeCache.has(targetMode)||readFeedCache(me.uid,targetMode,'','').length>0,panel=root.querySelector('.c-feed-panel');
-    if(!panel||!hasSnapshot)return;
+    const panel=root.querySelector('.c-feed-panel');
+    if(!panel)return;
     const snapshot=cachedModeFeed(targetMode);
-    const layer=panel.cloneNode(true);layer.className='c-feed-swipe-underlay';layer.removeAttribute('id');layer.setAttribute('aria-hidden','true');layer.dataset.feedMode=targetMode;layer.style.top=`${root.scrollTop}px`;layer.style.minHeight=`${root.clientHeight}px`;layer.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
-    const list=layer.querySelector('.c-feed-list');if(list)list.innerHTML=snapshot.posts.map(card).join('');
+    const layer=panel.cloneNode(true);layer.className='c-feed-swipe-underlay';layer.removeAttribute('id');layer.setAttribute('aria-hidden','true');layer.dataset.feedMode=targetMode;layer.style.top=`${root.scrollTop}px`;layer.style.minHeight=`${root.clientHeight}px`;layer.style.transform=`translate3d(${swipeDx<0?swipeWidth:-swipeWidth}px,0,0)`;layer.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
+    const list=layer.querySelector('.c-feed-list');if(list)list.innerHTML=snapshot.posts.length?snapshot.posts.map(card).join(''):'<div class="c-empty"><strong>لا توجد منشورات هنا بعد</strong><p>يمكنك بدء الحوار بمنشور جديد.</p></div>';
     layer.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===targetMode;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});
     layer.querySelector('.c-feed-tab-indicator')?.classList.toggle('following',targetMode==='following');
     root.appendChild(layer);swipeUnderlay=layer;panel.classList.add('is-swipe-foreground');
@@ -825,7 +826,7 @@
   root.addEventListener('touchmove',e=>{
     if(dismissStart&&isNestedCommunityPage()){
       const t=e.changedTouches[0],dx=t.clientX-dismissStart.x,dy=t.clientY-dismissStart.y;
-      if(dy>8&&dy>Math.abs(dx)*1.08){e.preventDefault();root.classList.add('c-page-dragging');root.style.transform=`translate3d(0,${Math.min(240,dy)}px,0)`;root.style.opacity=String(Math.max(.55,1-dy/520));}
+      if(dy>5&&dy>Math.abs(dx)*1.08){e.preventDefault();communityShell?.classList.add('c-page-dragging');const offset=Math.min(overlay.clientHeight,Math.max(0,dy));if(communityShell){communityShell.style.transform=`translate3d(0,${offset}px,0)`;communityShell.style.opacity=String(Math.max(.72,1-offset/900));}}
       return;
     }
     if(!touchStart||screen!=='feed')return;
@@ -838,28 +839,28 @@
       swipeFrame=0;if(!swipeLocked||screen!=='feed')return;
       const rtl=communityIsRTL(),progress=Math.max(0,Math.min(1,(mode==='following'?1:0)+swipeDx/swipeWidth*(rtl?1:-1)));
       const indicator=root.querySelector('.c-feed-tab-indicator');if(indicator){indicator.style.transition='none';indicator.style.transform=`translateX(${(rtl?-1:1)*progress*((indicator.parentElement.clientWidth-6)/2)}px)`;const preview=progress>.5?'following':'recommended';root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===preview;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});}
-      const panel=root.querySelector('.c-feed-panel');if(panel){const bounded=Math.max(-swipeWidth,Math.min(swipWidth,swipeDx)),angle=Math.max(-86,Math.min(86,-(bounded/swipeWidth)*86));panel.classList.add('is-dragging');panel.style.transformOrigin=bounded>0?'left center':'right center';panel.style.transform=`perspective(1200px) rotateY(${angle}deg) translateZ(0)`;panel.style.opacity='1';}
+      const bounded=Math.max(-swipeWidth,Math.min(swipeWidth,swipeDx)),panel=root.querySelector('.c-feed-panel');if(panel){panel.classList.add('is-dragging');panel.style.transform=`translate3d(${bounded}px,0,0)`;}if(swipeUnderlay){const incomingX=(swipeDx<0?swipeWidth:-swipeWidth)+bounded;swipeUnderlay.style.transform=`translate3d(${incomingX}px,0,0)`;}
     });
   },{passive:false});
   root.addEventListener('touchend',e=>{
     const t=e.changedTouches[0],dx=touchStart?t.clientX-touchStart.x:0,dy=touchStart?t.clientY-touchStart.y:0;
     if(dismissStart&&isNestedCommunityPage()){
       const dismissDy=t.clientY-dismissStart.y;
-      root.classList.remove('c-page-dragging');root.classList.add(dismissDy>56?'c-page-dismissing':'c-page-snapback');root.style.transform=dismissDy>56?'translate3d(0,100%,0)':'translate3d(0,0,0)';root.style.opacity=dismissDy>56?'0':'1';
+      communityShell?.classList.remove('c-page-dragging');communityShell?.classList.add(dismissDy>56?'c-page-dismissing':'c-page-snapback');if(communityShell){communityShell.style.transform=dismissDy>56?'translate3d(0,100%,0)':'translate3d(0,0,0)';communityShell.style.opacity=dismissDy>56?'0':'1';}
       const shouldBack=dismissDy>56;
-      setTimeout(()=>{if(shouldBack){if(!window.CommunityBack())window.AppBridge.closeOverlay('#community-overlay');}else{root.style.transform='';root.style.opacity='';root.classList.remove('c-page-snapback');}},shouldBack?270:210);
+      setTimeout(()=>{if(shouldBack){if(!window.CommunityBack())window.AppBridge.closeOverlay('#community-overlay');}else if(communityShell){communityShell.style.transform='';communityShell.style.opacity='';communityShell.classList.remove('c-page-snapback');}},shouldBack?270:210);
       dismissStart=null;touchStart=null;refreshStartY=null;swipeLocked=false;return;
     }
     if(swipeFrame){cancelAnimationFrame(swipeFrame);swipeFrame=0;}
     let switched=false;
     if(swipeLocked&&Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.15&&!busy){
       const next=swipeTarget(dx);
-      if(next!==mode&&swipeUnderlay?.dataset.feedMode===next){const previous=mode,panel=root.querySelector('.c-feed-panel'),button=root.querySelector(`.c-feed-tab[data-id="${next}"]`),indicator=root.querySelector('.c-feed-tab-indicator'),rtl=communityIsRTL(),angle=dx>0?-88:88;if(panel){panel.classList.remove('is-dragging');panel.classList.add('is-turning');panel.style.transformOrigin=dx>0?'left center':'right center';panel.style.transform=`perspective(1200px) rotateY(${angle}deg) translateZ(0)`;panel.style.opacity='1';}if(indicator){const progress=next==='following'?1:0;indicator.style.transition='';indicator.style.transform=`translateX(${(rtl?-1:1)*progress*((indicator.parentElement.clientWidth-6)/2)}px)`;}root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===next;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});setTimeout(()=>{clearSwipeUnderlay();if(screen==='feed'&&mode===previous){useSwipeTransition=true;button?.click();}},245);switched=true;}
+      if(next!==mode&&swipeUnderlay?.dataset.feedMode===next){const previous=mode,panel=root.querySelector('.c-feed-panel'),button=root.querySelector(`.c-feed-tab[data-id="${next}"]`),indicator=root.querySelector('.c-feed-tab-indicator'),rtl=communityIsRTL(),finishX=dx<0?-swipeWidth:swipeWidth;if(panel){panel.classList.remove('is-dragging');panel.classList.add('is-turning');panel.style.transform=`translate3d(${finishX}px,0,0)`;}swipeUnderlay.classList.add('is-settling');swipeUnderlay.style.transform='translate3d(0,0,0)';if(indicator){const progress=next==='following'?1:0;indicator.style.transition='';indicator.style.transform=`translateX(${(rtl?-1:1)*progress*((indicator.parentElement.clientWidth-6)/2)}px)`;}root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===next;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});setTimeout(()=>{clearSwipeUnderlay();if(screen==='feed'&&mode===previous){useSwipeTransition=true;button?.click();}},190);switched=true;}
     }else if(!swipeLocked&&screen==='feed'&&refreshStartY!==null&&t.clientY-refreshStartY>64&&!busy)pullToRefreshFeed();
-    if(swipeLocked){const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');if(panel&&!switched){panel.classList.remove('is-dragging');panel.classList.add('is-snapback');panel.style.transform='';panel.style.opacity='';setTimeout(()=>panel.classList.remove('is-snapback'),220);}if(indicator&&!switched){indicator.style.transition='';indicator.style.transform='';}if(!switched&&swipeUnderlay)setTimeout(clearSwipeUnderlay,220);}
+    if(swipeLocked){const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');if(panel&&!switched){panel.classList.remove('is-dragging');panel.classList.add('is-snapback');panel.style.transform='';panel.style.opacity='';setTimeout(()=>panel.classList.remove('is-snapback'),220);}if(indicator&&!switched){indicator.style.transition='';indicator.style.transform='';}if(!switched&&swipeUnderlay){swipeUnderlay.classList.add('is-settling');swipeUnderlay.style.transform=`translate3d(${swipeDx<0?swipeWidth:-swipeWidth}px,0,0)`;setTimeout(clearSwipeUnderlay,220);}}
     touchStart=null;refreshStartY=null;swipeLocked=false;
   },{passive:true});
-  root.addEventListener('touchcancel',()=>{if(swipeFrame){cancelAnimationFrame(swipeFrame);swipeFrame=0;}const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');root.classList.remove('c-page-dragging','c-page-snapback','c-page-dismissing');root.style.transform='';root.style.opacity='';panel?.classList.remove('is-dragging');if(panel){panel.classList.add('is-snapback');panel.style.transform='';panel.style.opacity='';setTimeout(()=>panel.classList.remove('is-snapback'),220);}if(indicator){indicator.style.transition='';indicator.style.transform='';}clearSwipeUnderlay();root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===mode;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});dismissStart=null;touchStart=null;refreshStartY=null;swipeLocked=false;},{passive:true});
+  root.addEventListener('touchcancel',()=>{if(swipeFrame){cancelAnimationFrame(swipeFrame);swipeFrame=0;}const panel=root.querySelector('.c-feed-panel'),indicator=root.querySelector('.c-feed-tab-indicator');communityShell?.classList.remove('c-page-dragging','c-page-snapback','c-page-dismissing');if(communityShell){communityShell.style.transform='';communityShell.style.opacity='';}panel?.classList.remove('is-dragging');if(panel){panel.classList.add('is-snapback');panel.style.transform='';panel.style.opacity='';setTimeout(()=>panel.classList.remove('is-snapback'),220);}if(indicator){indicator.style.transition='';indicator.style.transform='';}clearSwipeUnderlay();root.querySelectorAll('.c-feed-tab').forEach(tab=>{const selected=tab.dataset.id===mode;tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));});dismissStart=null;touchStart=null;refreshStartY=null;swipeLocked=false;},{passive:true});
   let lastContentScroll=0,scrollDirectionTimer=0,suppressNavScrollUntil=0;
   root.addEventListener('scroll',()=>{
     const current=root.scrollTop,shell=overlay.querySelector('.community-shell');
