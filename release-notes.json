@@ -1,11 +1,11 @@
 {
-  "ar": ["إصلاح مشكلة تعديل الملف الشخصي."],
-  "en": ["Fixed a profile editing error."],
-  "fa": ["خطای ویرایش نمایه برطرف شد."],
-  "fr": ["Correction d’une erreur lors de la modification du profil."],
-  "tr": ["Profil düzenleme hatası düzeltildi."],
-  "ur": ["پروفائل میں ترمیم کی خرابی درست کر دی گئی۔"],
-  "id": ["Memperbaiki kesalahan saat mengedit profil."],
-  "ru": ["Исправлена ошибка редактирования профиля."],
-  "es": ["Se corrigió un error al editar el perfil."]
+  "ar": ["تحسين سرعة تأكيد حفظ الملف الشخصي والخصوصية."],
+  "en": ["Improved profile and privacy save feedback."],
+  "fa": ["بازخورد ذخیره نمایه و حریم خصوصی سریع‌تر شد."],
+  "fr": ["Amélioration du retour lors de l’enregistrement du profil et de la confidentialité."],
+  "tr": ["Profil ve gizlilik kaydetme geri bildirimi iyileştirildi."],
+  "ur": ["پروفائل اور رازداری محفوظ کرنے کا فوری فیڈبیک بہتر کیا گیا۔"],
+  "id": ["Umpan balik penyimpanan profil dan privasi ditingkatkan."],
+  "ru": ["Улучшена обратная связь при сохранении профиля и настроек приватности."],
+  "es": ["Se mejoró la confirmación al guardar el perfil y la privacidad."]
 }

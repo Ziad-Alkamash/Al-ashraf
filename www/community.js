@@ -943,10 +943,20 @@
   });
   overlay.addEventListener('submit', async e => {
     e.preventDefault(); if(busy) return; busy=true;
+    const submittedForm=e.target,profileSubmit=submittedForm.id==='c-profile-form'?submittedForm.querySelector('button[type="submit"]'):null,profileSubmitLabel=profileSubmit?.textContent||'';
+    if(profileSubmit){profileSubmit.disabled=true;profileSubmit.textContent=tx('جارٍ الحفظ…');profileSubmit.setAttribute('aria-busy','true');}
     try {
       const f=new FormData(e.target);
       if(e.target.id==='c-login-form') { const registering=f.get('register')==='yes';const result=await authenticate(f.get('email'),f.get('password'),registering); await open(); if(registering&&result?.verificationSent===false)notice('تم إنشاء الحساب بنجاح، لكن تعذّر إرسال رسالة التحقق الآن. اضغط «إعادة إرسال رسالة التحقق» بعد قليل.'); }
-      else if(e.target.id==='c-profile-form') { const form=e.target,data=Object.fromEntries(f),makePrivate=data.privacy==='private',wasPrivate=form.dataset.currentPrivate==='true',existing=form.dataset.existing==='true';delete data.privacy;if(existing){me=await api('profileSave',{...data,private:wasPrivate});if(makePrivate!==wasPrivate){const updated=await api('profilePrivacy',{private:makePrivate});me={...me,private:updated.private};}}else me=await api('profileSave',{...data,private:makePrivate});storeProfile(me);await open(); }
+      else if(e.target.id==='c-profile-form') {
+        const form=e.target,data=Object.fromEntries(f),makePrivate=data.privacy==='private',wasPrivate=form.dataset.currentPrivate==='true',existing=form.dataset.existing==='true';
+        delete data.privacy;
+        if(existing){
+          me=await api('profileSave',{...data,private:wasPrivate});
+          if(makePrivate!==wasPrivate){const updated=await api('profilePrivacy',{private:makePrivate});me={...me,private:updated.private};}
+        } else me=await api('profileSave',{...data,private:makePrivate});
+        storeProfile(me);notice(tx('تم حفظ الملف الشخصي'));void profile(me.uid).catch(()=>{});
+      }
       else if(e.target.id==='c-post-form') {
         const data=Object.fromEntries(f); data.tags=f.getAll('tags');
         if(!String(data.content||'').trim()&&!sharedPostId)throw new Error('اكتب نص المنشور');
@@ -962,7 +972,7 @@
       }
       else if(e.target.id==='c-comment-form') {const parentId=reply;if(parentId)expandReplyPath(parentId,root._comments||[]);await api('commentSave',{postId:activePost.id,content:f.get('content'),parentId});if(parentId)expandedReplyThreads.add(parentId);reply='';await details(activePost.id);}
       else if(e.target.id==='c-ban-form') { await api('adminBan',{uid:f.get('uid'),enabled:e.submitter.value==='yes'}); await dashboard(); }
-    } catch(err) { error(err); } finally { busy=false; }
+    } catch(err) { error(err); } finally { busy=false;if(profileSubmit?.isConnected){profileSubmit.disabled=false;profileSubmit.textContent=profileSubmitLabel;profileSubmit.removeAttribute('aria-busy');} }
   });
   let touchStart=null,refreshStartY=null,swipeLocked=false,swipeFrame=0,swipeDx=0,swipeWidth=1,swipeUnderlay=null;
   function swipeTarget(dx){const rtl=communityIsRTL();return dx>0?(rtl?'following':'recommended'):(rtl?'recommended':'following');}
