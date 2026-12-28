@@ -1,0 +1,1262 @@
+/* =========================================================================
+   الصفحة الرئيسية (#view-tools) — تصميم إبداعي جديد كليًا
+   "Islamic Editorial Bento + Living Day Dashboard"
+   بنية مكانية مختلفة تمامًا عن الترتيب السابق:
+   1) شريط علوي تحريري هادئ مع كبسولة أدوات موحّدة.
+   2) بطاقة هيرو عميقة وكبيرة (متابعة القراءة) بإطار هندسي خفيف وحلقة تقدّم ذهبية.
+   3) شريط أفقي حي للصلاة القادمة بإحساس دافئ واضح للعين.
+   4) بطاقتان متجاورتان متباينتان (اختبر حفظك الداكنة + ختمتي المضيئة).
+   5) قسم الاستكشف: بطاقة مجتمع مميّزة + صف مباشر/ختمة + ثلاث بطاقات لونية متناغمة
+      + شريط خدمات إسلامية أفقي موحّد من ٤ أيقونات.
+   ========================================================================= */
+
+#view-tools {
+  --ed-bg: #FAF8F3;
+  --ed-surface: #FFFFFF;
+  --ed-surface-alt: #F3F0E8;
+  --ed-ink: #171A15;
+  --ed-ink-2: #52574C;
+  --ed-ink-3: #83887B;
+  --ed-line: rgba(23, 26, 21, .07);
+  --ed-line-strong: rgba(23, 26, 21, .12);
+
+  --ed-emerald: #264738;
+  --ed-emerald-deep: #14261E;
+  --ed-emerald-soft: #E8F0EB;
+  --ed-sage-card: linear-gradient(155deg, #EDF4EF 0%, #DFECE4 100%);
+
+  --ed-gold: #C69333;
+  --ed-gold-bright: #E4B962;
+  --ed-gold-soft: #F9F1DF;
+  --ed-sand-card: linear-gradient(155deg, #FCF5E6 0%, #F5E8CE 100%);
+
+  --ed-stone-card: linear-gradient(155deg, #F3F2EE 0%, #E9E6DE 100%);
+  --ed-prayer-bg: linear-gradient(125deg, #FFFDF8 0%, #F9F1DF 60%, #F3E5C8 100%);
+  --ed-quiz-bg: linear-gradient(152deg, #1E2421 0%, #141816 100%);
+  --ed-live-bg: linear-gradient(135deg, #471A21 0%, #2C1015 100%);
+  --ed-live-accent: #FF6B7B;
+
+  --ed-shadow: 0 4px 18px rgba(20, 26, 20, .05), 0 1px 2px rgba(20, 26, 20, .03);
+  --ed-hero-shadow: 0 20px 40px rgba(20, 38, 30, .24), 0 4px 10px rgba(20, 38, 30, .10);
+  --ed-r-xl: 28px;
+  --ed-r-lg: 22px;
+  --ed-r-md: 18px;
+  --ed-font: var(--ap-font, 'Tajawal', sans-serif);
+
+  background: var(--ed-bg) !important;
+  color: var(--ed-ink) !important;
+  font-family: var(--ed-font) !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow-x: hidden !important;
+}
+
+body.theme-night #view-tools {
+  --ed-bg: #0B0F0D;
+  --ed-surface: #141916;
+  --ed-surface-alt: #1C221E;
+  --ed-ink: #F4F2EC;
+  --ed-ink-2: #B2B8AE;
+  --ed-ink-3: #7A8277;
+  --ed-line: rgba(255, 255, 255, .07);
+  --ed-line-strong: rgba(255, 255, 255, .13);
+
+  --ed-emerald: #6FA088;
+  --ed-emerald-deep: #0F1D17;
+  --ed-emerald-soft: #1B2922;
+  --ed-sage-card: linear-gradient(155deg, #16241D 0%, #111C16 100%);
+
+  --ed-gold: #E4B962;
+  --ed-gold-bright: #F0CA7A;
+  --ed-gold-soft: rgba(228, 185, 98, .14);
+  --ed-sand-card: linear-gradient(155deg, #241F14 0%, #1B170F 100%);
+
+  --ed-stone-card: linear-gradient(155deg, #1B1E1C 0%, #151715 100%);
+  --ed-prayer-bg: linear-gradient(125deg, #1B1912 0%, #241E12 65%, #2B2213 100%);
+  --ed-quiz-bg: linear-gradient(152deg, #1E2723 0%, #131916 100%);
+  --ed-live-bg: linear-gradient(135deg, #3A151B 0%, #220D11 100%);
+  --ed-live-accent: #FF7F8E;
+
+  --ed-shadow: 0 4px 18px rgba(0, 0, 0, .34);
+  --ed-hero-shadow: 0 22px 44px rgba(0, 0, 0, .52);
+  background: var(--ed-bg) !important;
+  color: var(--ed-ink) !important;
+}
+
+body.theme-night.oled-true-black #view-tools {
+  --ed-bg: #000000;
+  --ed-surface: #0E110F;
+  --ed-surface-alt: #161A17;
+}
+
+#view-tools,
+#view-tools *,
+#view-tools *::before,
+#view-tools *::after {
+  box-sizing: border-box;
+}
+
+#view-tools button { font-family: var(--ed-font); }
+
+/* ============================== 1. الشريط العلوي التحريري ============================== */
+#view-tools .tools-page-title,
+body:not(.theme-night) #view-tools .tools-page-title,
+body.theme-night #view-tools .tools-page-title,
+body.theme-night.oled-true-black #view-tools .tools-page-title {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 720px !important;
+  min-height: 48px !important;
+  margin: 0 auto !important;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 10px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  flex-shrink: 0 !important;
+}
+
+#view-tools .tools-page-title-text,
+body:not(.theme-night) #view-tools .tools-page-title-text,
+body.theme-night #view-tools .tools-page-title-text {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  margin-inline-end: auto !important;
+  padding: 0 !important;
+  color: var(--ed-ink) !important;
+  -webkit-text-fill-color: var(--ed-ink) !important;
+  font: 900 26px/1.15 var(--ed-font) !important;
+  letter-spacing: -.02em !important;
+  background: none !important;
+}
+#view-tools .tools-page-title-text::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ed-gold);
+  box-shadow: 0 0 0 4px var(--ed-gold-soft);
+  transform: translateY(2px);
+}
+
+#view-tools .home-cards-toggle,
+#view-tools .home-theme-switch {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 50% !important;
+  background: var(--ed-surface) !important;
+  color: var(--ed-ink) !important;
+  box-shadow: var(--ed-shadow) !important;
+  cursor: pointer !important;
+  transition: transform .15s ease !important;
+}
+#view-tools .home-cards-toggle:active,
+#view-tools .home-theme-switch:active { transform: scale(.92) !important; }
+#view-tools .home-cards-toggle svg {
+  width: 17px !important;
+  height: 17px !important;
+  color: var(--ed-ink-2) !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 2.1 !important;
+  transition: transform .22s ease !important;
+}
+#view-tools .home-cards-toggle[aria-expanded="false"] svg { transform: rotate(180deg) !important; }
+#view-tools .home-theme-switch .theme-switch-glint { display: none !important; }
+#view-tools .home-theme-switch .theme-switch-icon {
+  position: static !important;
+  width: 18px !important;
+  height: 18px !important;
+  color: var(--ed-gold) !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.9 !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+body:not(.theme-night) #view-tools .home-theme-switch .theme-switch-moon { display: none !important; }
+body:not(.theme-night) #view-tools .home-theme-switch .theme-switch-sun { display: block !important; }
+body.theme-night #view-tools .home-theme-switch .theme-switch-sun { display: none !important; }
+body.theme-night #view-tools .home-theme-switch .theme-switch-moon { display: block !important; }
+
+/* ============================== الحاوية الرئيسية ============================== */
+#view-tools .list-page.tools-page {
+  width: 100% !important;
+  max-width: 720px !important;
+  margin: 0 auto !important;
+  padding: 2px 16px calc(108px + env(safe-area-inset-bottom, 0px)) !important;
+  background: transparent !important;
+  overflow-x: hidden !important;
+}
+
+/* إعادة ترتيب هندسية مبتكرة بالكامل عبر CSS Grid */
+#view-tools .home-cards-group {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr) !important;
+  grid-template-areas:
+    "occ    occ"
+    "resume resume"
+    "prayer prayer"
+    "quiz   khatma" !important;
+  gap: 12px !important;
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+  width: 100% !important;
+  align-items: stretch !important;
+}
+#view-tools .home-cards-group.is-collapsed {
+  gap: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+#view-tools .home-square-row,
+#view-tools .home-square-row.home-row-60-40 {
+  display: contents !important;
+}
+
+#view-tools .home-occ-card:not(.hidden) {
+  grid-area: occ !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: var(--ed-r-md) !important;
+  background: var(--ed-surface) !important;
+  box-shadow: var(--ed-shadow) !important;
+  margin: 0 !important;
+}
+
+/* ============================== 2. بطاقة الهيرو التحريرية (متابعة القراءة) ============================== */
+#view-tools #btn-resume-reading.resume-card {
+  grid-area: resume !important;
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  grid-template-areas:
+    "main ring"
+    "main go" !important;
+  align-items: center !important;
+  gap: 14px 16px !important;
+  width: 100% !important;
+  min-height: 158px !important;
+  margin: 0 !important;
+  padding: 22px 22px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(228, 185, 98, .20) !important;
+  border-radius: var(--ed-r-xl) !important;
+  background: linear-gradient(138deg, #274A3A 0%, #193126 55%, #101F18 100%) !important;
+  box-shadow: var(--ed-hero-shadow) !important;
+  color: #FAF9F4 !important;
+  text-align: start !important;
+  cursor: pointer !important;
+  transition: transform .16s ease !important;
+}
+body.theme-night #view-tools #btn-resume-reading.resume-card {
+  background: linear-gradient(138deg, #1E382C 0%, #14261E 58%, #0E1914 100%) !important;
+}
+#view-tools #btn-resume-reading.resume-card:active { transform: scale(.985) !important; }
+
+/* زخرفة هندسية إسلامية خفيفة للغاية + توهّج ذهبي */
+#view-tools #btn-resume-reading.resume-card::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(228, 185, 98, .24) 0%, transparent 48%),
+    radial-gradient(circle at 90% 95%, rgba(111, 160, 136, .22) 0%, transparent 50%) !important;
+}
+#view-tools #btn-resume-reading.resume-card::after {
+  content: "" !important;
+  position: absolute !important;
+  top: -38px !important;
+  inset-inline-start: -38px !important;
+  width: 170px !important;
+  height: 170px !important;
+  border: 1px solid rgba(228, 185, 98, .13) !important;
+  border-radius: 34px !important;
+  transform: rotate(22deg) !important;
+  box-shadow: 0 0 0 18px rgba(228, 185, 98, .05) !important;
+  pointer-events: none !important;
+}
+#view-tools .resume-quran-mark { display: none !important; }
+
+#view-tools .resume-main {
+  grid-area: main !important;
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  text-align: start !important;
+}
+#view-tools .resume-label {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 24px !important;
+  padding: 0 10px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  background: rgba(228, 185, 98, .16) !important;
+  border: 1px solid rgba(228, 185, 98, .28) !important;
+  color: #F0CA7A !important;
+  font: 700 11px/1 var(--ed-font) !important;
+}
+#view-tools .resume-title {
+  margin: 0 !important;
+  color: #FFFFFF !important;
+  font: 900 30px/1.15 var(--ed-font) !important;
+  letter-spacing: -.015em !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+#view-tools .resume-sub {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: rgba(250, 249, 244, .74) !important;
+  font: 600 13px/1.3 var(--ed-font) !important;
+  background: none !important;
+}
+
+#view-tools .resume-ring {
+  grid-area: ring !important;
+  justify-self: end !important;
+  position: relative !important;
+  z-index: 1 !important;
+  width: 68px !important;
+  height: 68px !important;
+  display: grid !important;
+  place-items: center !important;
+  margin: 0 !important;
+}
+#view-tools .resume-ring svg {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: rotate(-90deg) !important;
+}
+#view-tools .resume-ring-bg {
+  fill: rgba(255, 255, 255, .06) !important;
+  stroke: rgba(255, 255, 255, .15) !important;
+  stroke-width: 3.4 !important;
+}
+#view-tools .resume-ring-fg {
+  fill: none !important;
+  stroke: #E4B962 !important;
+  stroke-width: 4 !important;
+  stroke-linecap: round !important;
+}
+#view-tools .resume-ring-num {
+  position: relative !important;
+  z-index: 1 !important;
+  color: #FFFFFF !important;
+  font: 800 16px/1 var(--ed-font) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+#view-tools .resume-go {
+  grid-area: go !important;
+  justify-self: end !important;
+  position: relative !important;
+  z-index: 1 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, #E8C06A 0%, #C28F2F 100%) !important;
+  color: #1A241B !important;
+  border: 0 !important;
+  box-shadow: 0 8px 18px rgba(198, 147, 51, .34) !important;
+}
+#view-tools .resume-go svg { width: 20px !important; height: 20px !important; stroke-width: 2.3 !important; }
+#view-tools[dir="ltr"] .resume-go svg { transform: scaleX(-1) !important; }
+
+/* ============================== 3. شريط الصلاة القادمة الأفقي الحي ============================== */
+#view-tools #btn-menu-prayer-widget.prayer-mini-card {
+  grid-area: prayer !important;
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 44px minmax(0, 1fr) auto !important;
+  grid-template-areas:
+    "icon top cd"
+    "icon mid cd" !important;
+  align-items: center !important;
+  gap: 2px 12px !important;
+  width: 100% !important;
+  aspect-ratio: auto !important;
+  min-height: 74px !important;
+  max-height: 92px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 13px 15px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(198, 147, 51, .22) !important;
+  border-radius: var(--ed-r-lg) !important;
+  background: var(--ed-prayer-bg) !important;
+  box-shadow: var(--ed-shadow) !important;
+  color: var(--ed-ink) !important;
+  text-align: start !important;
+  cursor: pointer !important;
+  transition: transform .15s ease !important;
+}
+#view-tools #btn-menu-prayer-widget.prayer-mini-card::before,
+#view-tools #btn-menu-prayer-widget.prayer-mini-card::after { display: none !important; content: none !important; }
+#view-tools #btn-menu-prayer-widget.prayer-mini-card:active { transform: scale(.985) !important; }
+
+#view-tools .prayer-mini-top { display: contents !important; }
+#view-tools .prayer-mini-icon {
+  grid-area: icon !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 15px !important;
+  background: linear-gradient(145deg, #D5A446 0%, #B48024 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 14px rgba(180, 128, 36, .26) !important;
+}
+#view-tools .prayer-mini-icon svg {
+  width: 21px !important;
+  height: 21px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+}
+#view-tools .prayer-mini-label {
+  grid-area: top !important;
+  align-self: end !important;
+  justify-self: start !important;
+  color: var(--ed-ink-2) !important;
+  font: 700 11px/1.2 var(--ed-font) !important;
+  margin: 0 !important;
+}
+#view-tools #btn-menu-prayer-widget.prayer-mini-card #home-mini-city-name,
+#view-tools #btn-menu-prayer-widget.prayer-mini-card .prayer-mini-city {
+  display: none !important;
+}
+#view-tools .prayer-mini-mid {
+  grid-area: mid !important;
+  align-self: start !important;
+  justify-self: start !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: baseline !important;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+#view-tools .prayer-mini-name {
+  color: var(--ed-ink) !important;
+  font: 900 18px/1.2 var(--ed-font) !important;
+}
+#view-tools .prayer-mini-time {
+  color: var(--ed-gold) !important;
+  font: 800 15px/1.2 var(--ed-font) !important;
+  font-variant-numeric: tabular-nums !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+#view-tools .prayer-mini-countdown {
+  grid-area: cd !important;
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 1px !important;
+  min-width: 78px !important;
+  height: 44px !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  border-radius: 14px !important;
+  background: var(--ed-surface) !important;
+  border: 1px solid var(--ed-line) !important;
+  color: var(--ed-ink) !important;
+  font: 800 12.5px/1.1 var(--ed-font) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+#view-tools .prayer-mini-countdown-label {
+  color: var(--ed-ink-3) !important;
+  font: 700 9.5px/1.1 var(--ed-font) !important;
+}
+#view-tools #home-mini-prayer-countdown {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  color: var(--ed-emerald) !important;
+}
+
+/* ============================== 4. بطاقتا التباين: اختبر حفظك (داكنة) + ختمتي (مضيئة) ============================== */
+#view-tools .home-quiz-card {
+  grid-area: quiz !important;
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 158px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 16px 15px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 255, 255, .07) !important;
+  border-radius: var(--ed-r-lg) !important;
+  background: var(--ed-quiz-bg) !important;
+  box-shadow: 0 12px 26px rgba(15, 22, 18, .18) !important;
+  color: #F6F5EF !important;
+  text-align: start !important;
+  cursor: pointer !important;
+  transition: transform .15s ease !important;
+}
+#view-tools .home-quiz-card:active { transform: scale(.98) !important; }
+#view-tools .home-quiz-card::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  background: radial-gradient(circle at 85% 15%, rgba(228, 185, 98, .20) 0%, transparent 55%) !important;
+}
+#view-tools .home-quiz-card::after,
+#view-tools .home-quiz-calligraphy,
+#view-tools .home-quiz-rays,
+#view-tools .home-quiz-image { display: none !important; content: none !important; }
+
+#view-tools .home-quiz-copy {
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 5px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#view-tools .home-quiz-heading {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+}
+#view-tools .home-quiz-brain {
+  display: grid !important;
+  place-items: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, .10) !important;
+  border: 1px solid rgba(255, 255, 255, .12) !important;
+  padding: 7px !important;
+}
+#view-tools .home-quiz-brain img {
+  width: 22px !important;
+  height: 22px !important;
+  object-fit: contain !important;
+  filter: brightness(0) invert(.95) !important;
+}
+#view-tools .home-quiz-heading strong {
+  color: #FFFFFF !important;
+  font: 800 16px/1.2 var(--ed-font) !important;
+  margin: 0 !important;
+}
+#view-tools .home-quiz-subtitle {
+  color: rgba(246, 245, 239, .62) !important;
+  font: 600 11px/1.45 var(--ed-font) !important;
+  margin: 0 !important;
+}
+#view-tools .home-quiz-cta {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  z-index: 1 !important;
+  align-self: flex-start !important;
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  flex-direction: row-reverse !important;
+  align-items: center !important;
+  gap: 5px !important;
+  height: 30px !important;
+  padding: 0 12px !important;
+  margin: 4px 0 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #E8C06A 0%, #C69333 100%) !important;
+  color: #191D16 !important;
+  font: 800 11px/1 var(--ed-font) !important;
+  box-shadow: none !important;
+}
+#view-tools .home-quiz-cta svg { width: 11px !important; height: 11px !important; fill: currentColor !important; }
+
+/* بطاقة الختمة (نصف العرض — مضيئة وأنيقة) */
+#view-tools #btn-menu-khatma-card.khatma-reference-card,
+body.theme-night #view-tools #btn-menu-khatma-card.khatma-reference-card {
+  grid-area: khatma !important;
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  gap: 9px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 158px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 16px 14px 14px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: var(--ed-r-lg) !important;
+  background: var(--ed-surface) !important;
+  background-image: none !important;
+  box-shadow: var(--ed-shadow) !important;
+  color: var(--ed-ink) !important;
+  cursor: pointer !important;
+  transition: transform .15s ease !important;
+}
+#view-tools #btn-menu-khatma-card.khatma-reference-card:active { transform: scale(.98) !important; }
+#view-tools #btn-menu-khatma-card.khatma-reference-card::before,
+#view-tools #btn-menu-khatma-card.khatma-reference-card::after,
+body.theme-night #view-tools #btn-menu-khatma-card.khatma-reference-card::before,
+body.theme-night #view-tools #btn-menu-khatma-card.khatma-reference-card::after,
+#view-tools #btn-menu-khatma-card .khatma-reference-art,
+#view-tools #btn-menu-khatma-card .khatma-reference-ornament {
+  display: none !important;
+  content: none !important;
+  opacity: 0 !important;
+}
+
+#view-tools #btn-menu-khatma-card .khatma-reference-kind-badge {
+  order: 1 !important;
+  flex: 0 0 auto !important;
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  display: grid !important;
+  place-items: center !important;
+  align-self: flex-start !important;
+  width: 38px !important;
+  height: 38px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--ed-emerald-soft) !important;
+  box-shadow: none !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-kind-badge img {
+  position: static !important;
+  transform: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  object-fit: contain !important;
+}
+body:not(.theme-night) #view-tools #btn-menu-khatma-card .khatma-home-card-kind-dark { display: none !important; }
+body:not(.theme-night) #view-tools #btn-menu-khatma-card .khatma-home-card-kind-light { display: block !important; }
+body.theme-night #view-tools #btn-menu-khatma-card .khatma-home-card-kind-light { display: none !important; }
+body.theme-night #view-tools #btn-menu-khatma-card .khatma-home-card-kind-dark { display: block !important; filter: brightness(0) invert(.92) !important; }
+
+#view-tools #btn-menu-khatma-card .khatma-reference-text {
+  order: 2 !important;
+  flex: 0 0 auto !important;
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: start !important;
+  overflow: visible !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-name,
+#view-tools #btn-menu-khatma-card .khatma-reference-name.is-single-line,
+#view-tools #btn-menu-khatma-card #khatma-home-card-name {
+  display: block !important;
+  position: static !important;
+  height: auto !important;
+  max-height: none !important;
+  -webkit-line-clamp: unset !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--ed-ink) !important;
+  -webkit-text-fill-color: var(--ed-ink) !important;
+  font: 800 15.5px/1.25 var(--ed-font) !important;
+  text-align: start !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  width: 100% !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-sub,
+#view-tools #btn-menu-khatma-card #khatma-home-card-next {
+  display: block !important;
+  position: static !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--ed-ink-3) !important;
+  font: 600 11px/1.3 var(--ed-font) !important;
+  text-align: start !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  width: 100% !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-progress,
+body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-progress {
+  order: 3 !important;
+  flex: 0 0 auto !important;
+  position: static !important;
+  inset: auto !important;
+  top: auto !important;
+  transform: none !important;
+  width: 100% !important;
+  height: 6px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  background: var(--ed-surface-alt) !important;
+  overflow: hidden !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-progress-fill,
+body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-progress-fill {
+  position: static !important;
+  display: block !important;
+  height: 100% !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, var(--ed-emerald) 0%, var(--ed-gold) 100%) !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-meta {
+  order: 4 !important;
+  flex: 0 0 auto !important;
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-pct,
+#view-tools #btn-menu-khatma-card #khatma-home-card-pct-badge {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 24px !important;
+  padding: 0 8px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  background: var(--ed-emerald-soft) !important;
+  color: var(--ed-emerald) !important;
+  font: 800 11.5px/1 var(--ed-font) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-continue {
+  position: static !important;
+  display: inline-flex !important;
+  flex-direction: row-reverse !important;
+  align-items: center !important;
+  gap: 3px !important;
+  height: 26px !important;
+  padding: 0 9px !important;
+  margin: 0 !important;
+  border: 1px solid var(--ed-line-strong) !important;
+  border-radius: 999px !important;
+  background: var(--ed-surface-alt) !important;
+  background-image: none !important;
+  color: var(--ed-ink) !important;
+  font: 700 10.5px/1 var(--ed-font) !important;
+  box-shadow: none !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-continue svg { width: 12px !important; height: 12px !important; }
+#view-tools #btn-menu-khatma-card .khatma-reference-dots {
+  position: static !important;
+  justify-content: center !important;
+  margin: -2px 0 0 !important;
+}
+
+/* ============================== عنوان "استكشف التطبيق" ============================== */
+#view-tools .nav-section-title {
+  margin: 20px 4px 10px !important;
+  padding: 0 !important;
+  color: var(--ed-ink) !important;
+  font: 900 17px/1.25 var(--ed-font) !important;
+  text-align: start !important;
+  letter-spacing: -.01em !important;
+}
+#view-tools .nav-section-title::before,
+#view-tools .nav-section-title::after { display: none !important; }
+
+/* ============================== 5. قسم الاستكشف الإبداعي ============================== */
+html[dir="rtl"] #view-tools .nav-grid.nav-explore-reference-layout,
+#view-tools .nav-grid.nav-explore-reference-layout {
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+  grid-auto-flow: row !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  direction: inherit !important;
+  align-items: stretch !important;
+}
+
+html[dir="rtl"] #view-tools .nav-explore-reference-layout > .nav-explore-subheading,
+body:not(.theme-night) #view-tools .nav-explore-reference-layout > .nav-explore-subheading,
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-explore-subheading,
+#view-tools .nav-explore-reference-layout > .nav-explore-subheading {
+  grid-column: 1 / -1 !important;
+  grid-row: auto !important;
+  margin: 10px 4px 0 !important;
+  padding: 0 !important;
+  color: var(--ed-ink-3) !important;
+  font: 700 12px/1.3 var(--ed-font) !important;
+  text-align: start !important;
+  background: none !important;
+  border: 0 !important;
+}
+
+/* بطاقة المجتمع — طابع نادي فاخر */
+html[dir="rtl"] #view-tools .nav-explore-reference-layout > .nav-community-entry,
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-community-entry,
+#view-tools .nav-explore-reference-layout > .nav-community-entry {
+  grid-row: auto !important;
+  grid-column: 1 / -1 !important;
+  display: flex !important;
+  flex-direction: row-reverse !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  min-height: 86px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 15px 17px !important;
+  border: 1px solid rgba(198, 147, 51, .20) !important;
+  border-radius: var(--ed-r-lg) !important;
+  background: var(--ed-sand-card) !important;
+  box-shadow: var(--ed-shadow) !important;
+  text-align: start !important;
+  cursor: pointer !important;
+}
+#view-tools .nav-explore-reference-layout .nav-community-art {
+  flex: 0 0 54px !important;
+  width: 54px !important;
+  max-width: 54px !important;
+  height: 54px !important;
+  padding: 11px !important;
+  margin: 0 !important;
+  border-radius: 17px !important;
+  background: var(--ed-surface) !important;
+  border: 1px solid var(--ed-line) !important;
+  object-fit: contain !important;
+  position: static !important;
+  filter: none !important;
+}
+body.theme-night #view-tools .nav-explore-reference-layout .nav-community-art {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 6px !important;
+  filter: brightness(0) invert(.92) !important;
+}
+#view-tools .nav-explore-reference-layout .nav-community-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-align: start !important;
+}
+#view-tools .nav-explore-reference-layout .nav-community-copy strong,
+body.theme-night #view-tools .nav-explore-reference-layout .nav-community-copy strong {
+  color: var(--ed-ink) !important;
+  font: 900 16.5px/1.25 var(--ed-font) !important;
+  margin: 0 !important;
+}
+#view-tools .nav-explore-reference-layout .nav-community-copy small,
+body.theme-night #view-tools .nav-explore-reference-layout .nav-community-copy small {
+  color: var(--ed-ink-2) !important;
+  font: 600 12px/1.3 var(--ed-font) !important;
+  margin: 0 !important;
+}
+#view-tools .nav-explore-reference-layout .nav-community-meta {
+  display: inline-flex !important;
+  margin-top: 7px !important;
+}
+#view-tools .nav-explore-reference-layout .nav-community-join,
+body.theme-night #view-tools .nav-explore-reference-layout .nav-community-join {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 28px !important;
+  height: 28px !important;
+  padding: 0 14px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #1B241E !important;
+  color: #FAF9F4 !important;
+  font: 700 11px/1 var(--ed-font) !important;
+  box-shadow: none !important;
+}
+body.theme-night #view-tools .nav-explore-reference-layout .nav-community-join {
+  background: var(--ed-gold) !important;
+  color: #171A15 !important;
+}
+
+/* بطاقة مباشر (مخملية عميقة) + بطاقة الختمة (سماوية هادئة) */
+html[dir="rtl"] #view-tools .nav-explore-reference-layout > .nav-live-entry,
+#view-tools .nav-explore-reference-layout > .nav-live-entry,
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-live-entry {
+  grid-row: 3 !important;
+  grid-column: 8 / 13 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 74px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 12px !important;
+  border: 1px solid rgba(255, 107, 123, .22) !important;
+  border-radius: var(--ed-r-md) !important;
+  background: var(--ed-live-bg) !important;
+  box-shadow: 0 10px 22px rgba(71, 26, 33, .22) !important;
+  color: #FFFFFF !important;
+  cursor: pointer !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-live-entry .nav-live-badge,
+html[dir="rtl"] #view-tools .nav-explore-reference-layout > .nav-live-entry .nav-live-badge,
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-live-entry .nav-live-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #FFFFFF !important;
+  font: 800 15px/1 var(--ed-font) !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-live-entry .nav-live-art {
+  width: 24px !important;
+  height: 24px !important;
+  object-fit: contain !important;
+}
+
+html[dir="rtl"] #view-tools .nav-explore-reference-layout > .nav-khatma-entry,
+#view-tools .nav-explore-reference-layout > .nav-khatma-entry,
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-khatma-entry {
+  grid-row: 3 !important;
+  grid-column: 1 / 8 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 11px !important;
+  min-height: 74px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 12px 13px !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: var(--ed-r-md) !important;
+  background: var(--ed-sage-card) !important;
+  box-shadow: var(--ed-shadow) !important;
+  color: var(--ed-ink) !important;
+  text-align: start !important;
+  cursor: pointer !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-khatma-entry .nav-feature-art {
+  position: static !important;
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 42px !important;
+  width: 42px !important;
+  height: 42px !important;
+  margin: 0 !important;
+  border-radius: 13px !important;
+  background: var(--ed-surface) !important;
+  color: var(--ed-emerald) !important;
+  border: 1px solid var(--ed-line) !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-khatma-entry .nav-feature-art svg { width: 22px !important; height: 22px !important; }
+#view-tools .nav-explore-reference-layout > .nav-khatma-entry .nav-feature-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-khatma-entry .nav-feature-copy strong,
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-khatma-entry .nav-feature-copy strong {
+  color: var(--ed-ink) !important;
+  font: 800 15px/1.2 var(--ed-font) !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-khatma-entry .nav-feature-copy small,
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-khatma-entry .nav-feature-copy small {
+  color: var(--ed-ink-2) !important;
+  font: 600 10.5px/1.3 var(--ed-font) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-khatma-entry .nav-feature-copy i { display: none !important; }
+
+/* الثلاث بطاقات اللونية المتمايزة (في ظلال القرآن / الأذكار / السُنّة) */
+html[dir="rtl"] #view-tools .nav-explore-reference-layout > .nav-cat-item,
+#view-tools .nav-explore-reference-layout > .nav-cat-item,
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item {
+  grid-row: auto !important;
+  grid-column: span 4 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 108px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 14px 8px 12px !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: var(--ed-r-md) !important;
+  box-shadow: var(--ed-shadow) !important;
+  text-align: center !important;
+  cursor: pointer !important;
+  transition: transform .15s ease !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-cat-item[data-explore-cat="quran"],
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item[data-explore-cat="quran"] {
+  grid-column: 1 / 5 !important;
+  background: var(--ed-sage-card) !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-cat-item[data-explore-cat="azkar_duas"],
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item[data-explore-cat="azkar_duas"] {
+  grid-column: 5 / 9 !important;
+  background: var(--ed-sand-card) !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-cat-item[data-explore-cat="sunnah"],
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item[data-explore-cat="sunnah"] {
+  grid-column: 9 / 13 !important;
+  background: var(--ed-stone-card) !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-cat-item:active { transform: scale(.97) !important; }
+#view-tools .nav-explore-reference-layout > .nav-cat-item .nav-item-icon {
+  position: static !important;
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 15px !important;
+  background: var(--ed-surface) !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .04) !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-cat-item .nav-item-icon img {
+  width: 22px !important;
+  height: 22px !important;
+  object-fit: contain !important;
+  filter: none !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-cat-item .nav-quran-logo,
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item .nav-quran-logo {
+  display: block !important;
+  width: 24px !important;
+  min-width: 24px !important;
+  max-width: 24px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: var(--ed-emerald) !important;
+  -webkit-mask-image: url("quran-logo-mark.png") !important;
+  mask-image: url("quran-logo-mark.png") !important;
+  -webkit-mask-size: contain !important;
+  mask-size: contain !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-cat-item .nav-cat-badge { display: none !important; }
+#view-tools .nav-explore-reference-layout > .nav-cat-item .nav-cat-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 3px !important;
+  width: 100% !important;
+  text-align: center !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-cat-item .nav-cat-copy > span:first-child,
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item .nav-cat-copy > span:first-child {
+  display: block !important;
+  width: 100% !important;
+  color: var(--ed-ink) !important;
+  font: 800 12px/1.25 var(--ed-font) !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-cat-item .nav-cat-count {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .62) !important;
+  color: var(--ed-ink-2) !important;
+  font: 700 10px/1.2 var(--ed-font) !important;
+  opacity: 1 !important;
+}
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item .nav-cat-count {
+  background: rgba(255, 255, 255, .07) !important;
+}
+
+/* شريط الخدمات الإسلامية الأفقي الموحّد (4 في صف واحد — إبداع وبساطة!) */
+html[dir="rtl"] #view-tools .nav-explore-reference-layout > .nav-service-item,
+#view-tools .nav-explore-reference-layout > .nav-service-item,
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-item {
+  grid-row: auto !important;
+  grid-column: span 3 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 7px !important;
+  min-height: 88px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 12px 6px 10px !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: var(--ed-r-md) !important;
+  background: var(--ed-surface) !important;
+  box-shadow: var(--ed-shadow) !important;
+  text-align: center !important;
+  cursor: pointer !important;
+  transition: transform .15s ease !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-service-qadaa { grid-column: 1 / 4 !important; }
+#view-tools .nav-explore-reference-layout > .nav-service-zakat { grid-column: 4 / 7 !important; }
+#view-tools .nav-explore-reference-layout > .nav-service-occasions { grid-column: 7 / 10 !important; }
+#view-tools .nav-explore-reference-layout > .nav-service-stats { grid-column: 10 / 13 !important; }
+#view-tools .nav-explore-reference-layout > .nav-service-item:active { transform: scale(.96) !important; }
+#view-tools .nav-explore-reference-layout > .nav-service-item .nav-item-icon {
+  position: static !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 13px !important;
+  background: var(--ed-surface-alt) !important;
+  box-shadow: none !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-service-item .nav-item-icon img {
+  width: 21px !important;
+  height: 21px !important;
+  object-fit: contain !important;
+  filter: none !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-service-item > span:last-child,
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-item > span:last-child {
+  color: var(--ed-ink) !important;
+  font: 700 11px/1.25 var(--ed-font) !important;
+  text-align: center !important;
+}
+
+/* ============================== شريط التنقل السفلي العائم ============================== */
+#view-tools > .tools-bottom-bar {
+  position: fixed !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+  top: auto !important;
+  transform: translateX(-50%) !important;
+  width: min(430px, calc(100vw - 28px)) !important;
+  height: 60px !important;
+  min-height: 60px !important;
+  padding: 5px 6px !important;
+  border: 1px solid var(--ed-line-strong) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .94) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  box-shadow: 0 14px 36px rgba(20, 26, 20, .14) !important;
+  z-index: 90 !important;
+}
+body.theme-night #view-tools > .tools-bottom-bar {
+  background: rgba(20, 25, 22, .92) !important;
+  border-color: rgba(255, 255, 255, .10) !important;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .54) !important;
+}
+#view-tools > .tools-bottom-bar .tools-bar-btn {
+  border-radius: 999px !important;
+  color: var(--ed-ink-3) !important;
+  font: 700 10.5px/1.1 var(--ed-font) !important;
+}
+#view-tools > .tools-bottom-bar .tools-bar-btn.active {
+  background: var(--ed-emerald-soft) !important;
+  color: var(--ed-emerald) !important;
+}
+#view-tools > .tools-bottom-bar .tools-bar-btn.active .tools-bar-icon {
+  color: var(--ed-emerald) !important;
+}
+
+/* ============================== شاشات صغيرة ============================== */
+@media (max-width: 360px) {
+  #view-tools .list-page.tools-page,
+  #view-tools .tools-page-title { padding-inline: 12px !important; }
+  #view-tools #btn-resume-reading.resume-card { padding: 18px 16px !important; min-height: 142px !important; }
+  #view-tools .resume-title { font-size: 25px !important; }
+  #view-tools .nav-explore-reference-layout > .nav-service-item > span:last-child { font-size: 10px !important; }
+}
+
+/* ============================== تابلت / ديسكتوب ============================== */
+@media (min-width: 720px) {
+  #view-tools .tools-page-title { padding: calc(24px + env(safe-area-inset-top, 0px)) 28px 12px !important; }
+  #view-tools .tools-page-title-text { font-size: 30px !important; }
+  #view-tools .list-page.tools-page { padding: 6px 28px 116px !important; }
+  #view-tools #btn-resume-reading.resume-card { min-height: 180px !important; padding: 28px !important; }
+  #view-tools .resume-title { font-size: 36px !important; }
+}

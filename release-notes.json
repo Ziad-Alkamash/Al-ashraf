@@ -1,47 +1,47 @@
 {
   "ar": [
-    "إعادة تصميم صفحة مواقيت الصلاة بالكامل بشكل عصري وبسيط وهادئ في الوضعين الفاتح والداكن.",
-    "إضافة بطاقة رئيسية للصلاة القادمة مع شريط تقدّم حي وبطاقتين سريعتين لاتجاه القبلة والشروق.",
-    "تنظيم مواقيت اليوم بأزرار جرس واضحة للأذان وتمييز الصلاة القادمة والسابقة، مع تحديث تصميم الإعدادات."
+    "إعادة تصميم الصفحة الرئيسية بالكامل بطابع تحريري عصري وغني في الوضعين الفاتح والداكن.",
+    "بطاقة هيرو جديدة لمتابعة القراءة، شريط أفقي حي للصلاة القادمة، وبطاقتا تباين لاختبار الحفظ والختمة.",
+    "ترتيب جديد لقسم استكشف التطبيق مع بطاقات لونية متناسقة وشريط أفقي موحّد للخدمات الإسلامية."
   ],
   "en": [
-    "Completely redesigned the Prayer Times page with a clean, simple, modern layout in light and dark modes.",
-    "Added a next-prayer focus card with a live progress bar plus quick Bento cards for Qibla and Sunrise.",
-    "Refined the daily schedule with clear Adhan bell toggles, passed/next indicators, and matching flat settings."
+    "Completely redesigned the Home screen with a rich, modern editorial layout in light and dark modes.",
+    "Added a bold Continue Reading hero card, live horizontal Prayer ribbon, and contrasting Quiz & Khatma cards.",
+    "Reimagined Explore with tonal color-blocked category cards and a sleek 4-icon Islamic Services dock."
   ],
   "fa": [
-    "طراحی دوباره و کامل صفحه اوقات نماز با ظاهری ساده، مدرن و آرام در حالت‌های روشن و تیره.",
-    "افزودن کارت اصلی نماز بعدی با نوار پیشرفت زنده و دو کارت سریع برای قبله و طلوع آفتاب.",
-    "مرتب‌سازی برنامه روزانه با دکمه‌های زنگ اذان، نمایش نماز قبلی و بعدی، و طراحی هماهنگ بخش تنظیمات."
+    "طراحی دوباره و کامل صفحه اصلی با ظاهری مدرن، ساده و غنی در حالت‌های روشن و تیره.",
+    "کارت هیر جدید ادامه خواندن، نوار افقی زنده نماز بعدی، و دو کارت متمایز آزمون حفظ و ختم.",
+    "چیدمان تازه بخش کاوش با کارت‌های رنگی هماهنگ و نوار افقی یکپارچه برای خدمات اسلامی."
   ],
   "fr": [
-    "Refonte complète de la page des horaires de prière avec un design simple et moderne en modes clair et sombre.",
-    "Ajout d'une carte principale pour la prochaine prière avec barre de progression en direct et raccourcis Qibla et lever.",
-    "Liste quotidienne claire avec boutons cloche pour l'Adhan, état des prières et paramètres assortis."
+    "Refonte complète de l'écran d'accueil avec un style éditorial moderne et riche en modes clair et sombre.",
+    "Nouvelle carte principale Reprendre la lecture, bandeau Prière en direct et cartes contrastées Quiz et Khatma.",
+    "Section Explorer repensée avec cartes colorées harmonieuses et barre horizontale pour les services islamiques."
   ],
   "tr": [
-    "Namaz Vakitleri sayfası açık ve koyu temada sade, modern ve ferah bir tasarımla baştan yenilendi.",
-    "Canlı ilerleme çubuklu sıradaki namaz kartı ile Kıble ve Güneş doğuşu için hızlı kartlar eklendi.",
-    "Günlük liste net ezan zil düğmeleri, geçen/sıradaki göstergeleri ve uyumlu ayarlar ekranıyla yenilendi."
+    "Ana ekran açık ve koyu temada sade, modern ve zengin bir editoryal tasarımla baştan yenilendi.",
+    "Yeni Okumaya Devam hero kartı, canlı yatay Namaz şeridi ve kontrastlı Test ile Hatim kartları eklendi.",
+    "Keşfet bölümü uyumlu renkli kategori kartları ve tek satırlı İslami Hizmetler çubuğuyla düzenlendi."
   ],
   "ur": [
-    "نماز کے اوقات کا صفحہ لائٹ اور ڈارک موڈ میں مکمل طور پر سادہ اور جدید انداز میں دوبارہ ڈیزائن کیا گیا۔",
-    "اگلی نماز کے لیے لائیو پروگریس بار کے ساتھ نمایاں کارڈ اور قبلہ و طلوع آفتاب کے تیز کارڈز شامل کیے گئے۔",
-    "اذان کے واضح گھنٹی بٹن، گزری اور اگلی نماز کی نشاندہی، اور ہم آہنگ سادہ سیٹنگز متعارف کرائی گئیں۔"
+    "ہوم اسکرین کو لائٹ اور ڈارک موڈ میں مکمل طور پر سادہ، جدید اور دیدہ زیب انداز میں دوبارہ ڈیزائن کیا گیا۔",
+    "تلاوت جاری رکھنے کا نیا ہیرو کارڈ، نماز کا لائیو افقی ربن، اور حفظ ٹیسٹ و ختمہ کے نمایاں کارڈز شامل کیے گئے۔",
+    "ایکسپلور سیکشن کو ہم آہنگ رنگین کارڈز اور چار اسلامی خدمات کی منظم پٹی کے ساتھ نیا روپ دیا گیا۔"
   ],
   "id": [
-    "Halaman Waktu Salat didesain ulang total dengan tampilan sederhana dan modern di mode terang dan gelap.",
-    "Menambahkan kartu fokus salat berikutnya dengan bilah progres langsung serta kartu cepat Kiblat dan Terbit.",
-    "Jadwal harian lebih rapi dengan tombol lonceng adzan yang jelas, penanda status salat, dan pengaturan senada."
+    "Tampilan Beranda didesain ulang total dengan gaya editorial modern dan kaya di mode terang dan gelap.",
+    "Kartu utama Lanjut Baca baru, pita Salat langsung horizontal, serta kartu Kuis & Khatam yang kontras.",
+    "Bagian Jelajahi ditata ulang dengan kartu kategori bernuansa warna dan deretan 4 ikon Layanan Islami."
   ],
   "ru": [
-    "Страница времени молитв полностью переработана в простом и современном стиле для светлой и тёмной тем.",
-    "Добавлена карточка следующей молитвы с живой шкалой прогресса и быстрые карточки киблы и восхода.",
-    "Обновлён список дня с понятными кнопками колокольчика азана, отметками статусов и единым стилем настроек."
+    "Главный экран полностью переработан в современном журнальном стиле для светлой и тёмной тем.",
+    "Новая карточка продолжения чтения, живая лента следующей молитвы и контрастные карточки теста и хатма.",
+    "Обновлён раздел «Обзор» с гармоничными цветными карточками и единой панелью исламских сервисов."
   ],
   "es": [
-    "Rediseño completo de la página de horarios de oración con un estilo simple y moderno en modos claro y oscuro.",
-    "Nueva tarjeta principal para la próxima oración con barra de progreso en vivo y accesos rápidos a Qibla y amanecer.",
-    "Lista diaria renovada con botones de campana claros para el Adhan, indicadores de estado y ajustes a juego."
+    "Pantalla de inicio rediseñada por completo con un estilo editorial moderno y rico en modos claro y oscuro.",
+    "Nueva tarjeta principal de Seguir leyendo, banda horizontal de oración en vivo y tarjetas de Test y Jatam.",
+    "Sección Explorar renovada con tarjetas tonales y barra horizontal unificada para los servicios islámicos."
   ]
 }
