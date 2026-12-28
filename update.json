@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.1.9",
-  "versionCode": 152,
+  "versionName": "6.1.10",
+  "versionCode": 153,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.9",
+  "tagName": "v6.1.10",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "06ec3d07d4fecb61d02d3c8f3de650baca1aa6f8c30721fb68640e14b75ba03d",
+  "sha256": "87b0c3a30dd96e6fcae96b74a725146db6e506e26775376a8ca4ea8b0e7e0747",
   "releaseNotes": [
-    "تحسين فتح صفحات المجتمع والملف الشخصي."
+    "تحسين سحب وإغلاق صفحات المجتمع والملف الشخصي."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تحسين فتح صفحات المجتمع والملف الشخصي."
+      "تحسين سحب وإغلاق صفحات المجتمع والملف الشخصي."
     ],
     "en": [
-      "Faster community screens and an updated profile."
+      "Fixed community swipe close and improved profile tabs."
     ],
     "fa": [
-      "باز شدن سریع‌تر صفحات انجمن و نمایهٔ به‌روزشده."
+      "بستن صفحات انجمن با کشیدن و زبانه‌های نمایه بهبود یافت."
     ],
     "fr": [
-      "Ouverture plus rapide des pages communautaires et profil actualisé."
+      "Fermeture par glissement et onglets du profil améliorés."
     ],
     "tr": [
-      "Topluluk sayfaları daha hızlı açılır, profil yenilendi."
+      "Topluluk sayfalarında kaydırarak kapatma ve profil sekmeleri düzeltildi."
     ],
     "ur": [
-      "کمیونٹی صفحات کی تیز رفتار اور نیا پروفائل۔"
+      "کمیونٹی صفحات کی سوائپ بندش اور پروفائل ٹیبز بہتر کیے گئے۔"
     ],
     "id": [
-      "Halaman komunitas lebih cepat dan profil diperbarui."
+      "Penutupan geser komunitas dan tab profil diperbaiki."
     ],
     "ru": [
-      "Страницы сообщества открываются быстрее, профиль обновлён."
+      "Исправлено закрытие страниц сообщества свайпом и вкладки профиля."
     ],
     "es": [
-      "Páginas de comunidad más rápidas y perfil actualizado."
+      "Se corrigieron el cierre por deslizamiento y las pestañas del perfil."
     ]
   }
 }
