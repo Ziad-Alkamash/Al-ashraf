@@ -1,38 +1,47 @@
 {
   "ar": [
-    "تحسين إغلاق صفحات المجتمع بالسحب مع تثبيت الخلاصة أسفل الصفحة.",
-    "تصغير عناصر الملف الشخصي وتحسين التنقل بين تبويبات المنشورات وإعادات النشر."
+    "ثبّت حركة إغلاق صفحات المجتمع ومنع الإغلاق العرضي للملف الشخصي.",
+    "عرض أعداد المتابعين والمتابَعين من البيانات المحفوظة فورًا.",
+    "تغطية كاملة لشاشة البدء وصفحة فحص التحديث لمنع ظهور الصفحة الخلفية."
   ],
   "en": [
-    "Community pages now slide down independently while the feed stays fixed underneath.",
-    "Compact profile controls and improved post and repost tab navigation."
+    "Fixed community page dismissal and prevented accidental profile closing.",
+    "Show cached follower and following counts immediately.",
+    "Made the startup and update check screens fully cover the underlying page."
   ],
   "fa": [
-    "صفحه‌های جامعه هنگام بستن به‌تنهایی پایین می‌روند و فهرست زیرین ثابت می‌ماند.",
-    "کنترل‌های نمایه جمع‌وجورتر و جابه‌جایی میان نوشته‌ها و بازنشرها بهتر شد."
+    "حرکت بستن صفحات جامعه اصلاح شد و از بسته‌شدن ناخواسته نمایه جلوگیری شد.",
+    "تعداد دنبال‌کنندگان و دنبال‌شوندگان ذخیره‌شده فوراً نمایش داده می‌شود.",
+    "صفحه آغاز و بررسی به‌روزرسانی، صفحه زیرین را کامل می‌پوشانند."
   ],
   "fr": [
-    "Les pages de la communauté glissent seules vers le bas, tandis que le fil reste fixe.",
-    "Commandes du profil compactées et navigation entre publications et republications améliorée."
+    "Fermeture des pages de la communauté corrigée et fermeture accidentelle du profil évitée.",
+    "Les nombres d’abonnés et d’abonnements en cache s’affichent immédiatement.",
+    "Les écrans de démarrage et de mise à jour couvrent entièrement la page arrière."
   ],
   "tr": [
-    "Topluluk sayfaları kapanırken yalnızca kendileri aşağı kayar; akış sabit kalır.",
-    "Profil denetimleri küçültüldü ve gönderi/yeniden paylaşım sekmeleri iyileştirildi."
+    "Topluluk sayfalarının kapanışı düzeltildi ve profilin yanlışlıkla kapanması önlendi.",
+    "Önbellekteki takipçi ve takip edilen sayıları anında gösterilir.",
+    "Açılış ve güncelleme ekranları alttaki sayfayı tamamen kapatır."
   ],
   "ur": [
-    "کمیونٹی صفحات بند ہوتے وقت خود نیچے سرکتے ہیں جبکہ فیڈ اپنی جگہ قائم رہتی ہے۔",
-    "پروفائل کنٹرولز کو مختصر اور پوسٹس و ری پوسٹس ٹیب نیویگیشن کو بہتر کیا گیا۔"
+    "کمیونٹی صفحات کی بندش درست کی اور پروفائل کے غیر ارادی طور پر بند ہونے سے بچایا۔",
+    "محفوظ شدہ فالوورز اور فالوونگ کی تعداد فوراً دکھائی جاتی ہے۔",
+    "اسٹارٹ اور اپ ڈیٹ اسکرین اب نیچے والے صفحے کو مکمل ڈھانپتی ہیں۔"
   ],
   "id": [
-    "Halaman komunitas kini bergeser ke bawah sendiri saat ditutup, sementara feed tetap diam.",
-    "Kontrol profil diringkas dan navigasi tab postingan serta posting ulang ditingkatkan."
+    "Penutupan halaman komunitas diperbaiki dan profil tidak lagi tertutup tanpa sengaja.",
+    "Jumlah pengikut dan mengikuti yang tersimpan langsung ditampilkan.",
+    "Layar awal dan pemeriksaan pembaruan menutupi halaman di belakang sepenuhnya."
   ],
   "ru": [
-    "Страницы сообщества закрываются вниз отдельно, а лента остаётся неподвижной.",
-    "Элементы профиля компактнее, переходы между публикациями и репостами улучшены."
+    "Исправлено закрытие страниц сообщества и предотвращено случайное закрытие профиля.",
+    "Сохранённое число подписчиков и подписок отображается сразу.",
+    "Экраны запуска и проверки обновлений полностью закрывают фоновые страницы."
   ],
   "es": [
-    "Las páginas de la comunidad se deslizan hacia abajo al cerrarse y el feed permanece fijo.",
-    "Controles del perfil más compactos y navegación entre publicaciones y republicaciones mejorada."
+    "Se corrigió el cierre de páginas de la comunidad y se evitó cerrar el perfil por accidente.",
+    "Los recuentos guardados de seguidores y seguidos aparecen de inmediato.",
+    "Las pantallas de inicio y actualización cubren por completo la página de fondo."
   ]
 }

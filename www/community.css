@@ -10,6 +10,7 @@ body.theme-night #community-overlay { --c-bg:var(--paper,#121212); --c-ink:var(-
 #community-overlay .community-content { isolation:isolate; }
 #community-overlay .c-screen-foreground { position:relative; z-index:1; min-height:100%; background:var(--c-bg); }
 #community-overlay .c-screen-underlay { position:absolute; z-index:0; inset:0; width:100%; min-height:100%; overflow:hidden; pointer-events:none; background:var(--c-bg); }
+#community-overlay .c-screen-underlay, #community-overlay .c-screen-underlay * { animation:none!important; transition:none!important; }
 #community-overlay .c-screen-underlay .community-content { overflow:hidden; }
 #community-overlay .community-nav { display:flex; justify-content:space-around; border-top:1px solid var(--c-line); padding:8px 12px calc(8px + env(safe-area-inset-bottom)); flex:0 0 auto; }
 #community-overlay .community-nav button { width:46px; height:40px; color:var(--c-muted); border-radius:12px; }
