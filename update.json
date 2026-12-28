@@ -1,42 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.24",
-  "versionCode": 167,
+  "versionName": "6.1.25",
+  "versionCode": 168,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.24",
+  "tagName": "v6.1.25",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "dd55d742c7d02d00773b1370951d85fbe105c6381225989026d154a0fccfa3da",
+  "sha256": "6382b591a82408aae4d8b67394e721f92bc7c9801135e019071b9647f2985b18",
   "releaseNotes": [
-    "تطابق قسم استكشف الأشرف مع التصميم المرجعي باستخدام الرسومات نفسها وترتيب البطاقات في صفوف ثابتة."
+    "إعادة تصميم استكشف التطبيق حسب الصورة المرجعية، برسوماتها وترتيب البطاقات نفسه.",
+    "تحديث بطاقة مجتمع الأشرف وإضافة كبسولة انضم الآن.",
+    "إظهار شارة الحساب العام أو الخاص أسفل الاسم واسم المستخدم، مع تحسين تبديل الخصوصية والوضع الداكن."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تطابق قسم استكشف الأشرف مع التصميم المرجعي باستخدام الرسومات نفسها وترتيب البطاقات في صفوف ثابتة."
+      "إعادة تصميم استكشف التطبيق حسب الصورة المرجعية، برسوماتها وترتيب البطاقات نفسه.",
+      "تحديث بطاقة مجتمع الأشرف وإضافة كبسولة انضم الآن.",
+      "إظهار شارة الحساب العام أو الخاص أسفل الاسم واسم المستخدم، مع تحسين تبديل الخصوصية والوضع الداكن."
     ],
     "en": [
-      "Explore Al-Ashraf now follows the reference design, using its illustrations and a fixed card layout."
+      "Rebuilt Explore to match the supplied reference, including its artwork and card arrangement.",
+      "Updated the Al-Ashraf Community card and added a Join now pill.",
+      "Moved the public or private account badge below the name and username, and improved privacy switching and dark mode."
     ],
     "fa": [
-      "بخش کاوش الأشرف اکنون با استفاده از تصویرسازی‌ها و چیدمان ثابت کارت‌ها با طرح مرجع هماهنگ است."
+      "بخش کاوش برنامه مطابق تصویر مرجع، با همان تصویرها و چیدمان کارت‌ها بازطراحی شد.",
+      "کارت جامعه الأشرف به‌روزرسانی و دکمه پیوستن اضافه شد.",
+      "نشان عمومی یا خصوصی زیر نام و نام کاربری قرار گرفت و تغییر حریم خصوصی و حالت تاریک بهبود یافت."
     ],
     "fr": [
-      "La section Explorer Al-Ashraf reprend le design de référence, ses illustrations et une grille de cartes fixe."
+      "La page Explorer a été repensée selon l’image de référence, avec ses illustrations et la même disposition.",
+      "La carte Communauté Al-Ashraf a été mise à jour avec un bouton Rejoindre.",
+      "Le statut public ou privé apparaît sous le nom et le nom d’utilisateur, avec une amélioration du changement de confidentialité et du mode sombre."
     ],
     "tr": [
-      "Al-Ashraf’ı Keşfet bölümü, referans tasarımdaki çizimler ve sabit kart düzeniyle yenilendi."
+      "Keşfet sayfası, referans görseldeki çizimler ve kart düzeniyle yeniden tasarlandı.",
+      "Al-Ashraf Topluluğu kartı güncellendi ve Şimdi katıl düğmesi eklendi.",
+      "Herkese açık veya gizli hesap rozeti adın ve kullanıcı adının altına taşındı; gizlilik geçişi ve koyu tema iyileştirildi."
     ],
     "ur": [
-      "Explore Al-Ashraf کو حوالہ ڈیزائن کی اصل تصویروں اور مقررہ کارڈ ترتیب کے مطابق کیا گیا۔"
+      "Explore صفحے کو حوالہ تصویر کی تصویروں اور کارڈ ترتیب کے مطابق نئے سرے سے بنایا گیا۔",
+      "الاشرف کمیونٹی کارڈ اپ ڈیٹ کیا اور ابھی شامل ہوں کا بٹن شامل کیا۔",
+      "عوامی یا نجی اکاؤنٹ کا نشان نام اور صارف نام کے نیچے منتقل کیا، اور رازداری کی تبدیلی اور ڈارک موڈ بہتر کیے۔"
     ],
     "id": [
-      "Jelajahi Al-Ashraf kini mengikuti desain referensi dengan ilustrasi yang sama dan susunan kartu tetap."
+      "Halaman Jelajahi didesain ulang mengikuti ilustrasi dan susunan kartu pada gambar referensi.",
+      "Kartu Komunitas Al-Ashraf diperbarui dan tombol Gabung sekarang ditambahkan.",
+      "Lencana akun publik atau privat dipindahkan ke bawah nama dan nama pengguna, serta pergantian privasi dan mode gelap ditingkatkan."
     ],
     "ru": [
-      "Раздел «Откройте Аль-Ашраф» приведён к референсному дизайну с теми же иллюстрациями и фиксированной сеткой карточек."
+      "Страница «Обзор» переработана по референсу с теми же иллюстрациями и расположением карточек.",
+      "Карточка сообщества Аль-Ашраф обновлена, добавлена кнопка «Присоединиться».",
+      "Метка публичного или закрытого аккаунта перемещена под имя и имя пользователя; улучшены переключение приватности и тёмная тема."
     ],
     "es": [
-      "Explorar Al-Ashraf ahora sigue el diseño de referencia con sus ilustraciones y una cuadrícula fija de tarjetas."
+      "La página Explorar se rediseñó según la referencia, con sus ilustraciones y distribución de tarjetas.",
+      "Se actualizó la tarjeta de la Comunidad Al-Ashraf y se añadió el botón Unirse ahora.",
+      "La insignia de cuenta pública o privada aparece debajo del nombre y usuario; también se mejoraron la privacidad y el modo oscuro."
     ]
   }
 }
