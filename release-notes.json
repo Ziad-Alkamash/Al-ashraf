@@ -1,47 +1,47 @@
 {
   "ar": [
-    "إعادة تصميم استكشف التطبيق حسب الصورة المرجعية، برسوماتها وترتيب البطاقات نفسه.",
-    "تحديث بطاقة مجتمع الأشرف وإضافة كبسولة انضم الآن.",
-    "إظهار شارة الحساب العام أو الخاص أسفل الاسم واسم المستخدم، مع تحسين تبديل الخصوصية والوضع الداكن."
+    "تحسين وضوح رسومات صفحة استكشف التطبيق مع تكبيرها وشحذ تفاصيلها.",
+    "تصحيح ترتيب كبسولات التصنيفات وفصل نصوصها عن الرسومات لتظهر كاملة.",
+    "ضبط موضع صور أعضاء المجتمع، وجعل عناوين الأقسام والبطاقات بالزيتوني."
   ],
   "en": [
-    "Rebuilt Explore to match the supplied reference, including its artwork and card arrangement.",
-    "Updated the Al-Ashraf Community card and added a Join now pill.",
-    "Moved the public or private account badge below the name and username, and improved privacy switching and dark mode."
+    "Enhanced Explore artwork clarity with higher resolution and sharper details.",
+    "Fixed category pill alignment and separated labels from illustrations so text stays readable.",
+    "Corrected community avatar placement and set section and card headings to olive."
   ],
   "fa": [
-    "بخش کاوش برنامه مطابق تصویر مرجع، با همان تصویرها و چیدمان کارت‌ها بازطراحی شد.",
-    "کارت جامعه الأشرف به‌روزرسانی و دکمه پیوستن اضافه شد.",
-    "نشان عمومی یا خصوصی زیر نام و نام کاربری قرار گرفت و تغییر حریم خصوصی و حالت تاریک بهبود یافت."
+    "وضوح تصویرهای صفحه کاوش برنامه با وضوح بیشتر و جزئیات شارپ‌تر بهبود یافت.",
+    "چیدمان دسته‌ها اصلاح شد تا متن از تصویر جدا و کامل نمایش داده شود.",
+    "جای آواتارهای جامعه اصلاح شد و عنوان بخش‌ها و کارت‌ها زیتونی شد."
   ],
   "fr": [
-    "La page Explorer a été repensée selon l’image de référence, avec ses illustrations et la même disposition.",
-    "La carte Communauté Al-Ashraf a été mise à jour avec un bouton Rejoindre.",
-    "Le statut public ou privé apparaît sous le nom et le nom d’utilisateur, avec une amélioration du changement de confidentialité et du mode sombre."
+    "Les illustrations de la page Explorer sont plus nettes et affichées en meilleure résolution.",
+    "Les pastilles de catégories ont été réalignées pour afficher les libellés en entier.",
+    "La position des avatars a été corrigée et les titres sont désormais olive."
   ],
   "tr": [
-    "Keşfet sayfası, referans görseldeki çizimler ve kart düzeniyle yeniden tasarlandı.",
-    "Al-Ashraf Topluluğu kartı güncellendi ve Şimdi katıl düğmesi eklendi.",
-    "Herkese açık veya gizli hesap rozeti adın ve kullanıcı adının altına taşındı; gizlilik geçişi ve koyu tema iyileştirildi."
+    "Keşfet çizimleri daha yüksek çözünürlük ve keskin ayrıntılarla iyileştirildi.",
+    "Kategori kapsülleri düzeltildi; metinlerin tam görünmesi için resimlerden ayrıldı.",
+    "Topluluk avatarlarının konumu düzeltildi ve başlıklar zeytin yeşiline çevrildi."
   ],
   "ur": [
-    "Explore صفحے کو حوالہ تصویر کی تصویروں اور کارڈ ترتیب کے مطابق نئے سرے سے بنایا گیا۔",
-    "الاشرف کمیونٹی کارڈ اپ ڈیٹ کیا اور ابھی شامل ہوں کا بٹن شامل کیا۔",
-    "عوامی یا نجی اکاؤنٹ کا نشان نام اور صارف نام کے نیچے منتقل کیا، اور رازداری کی تبدیلی اور ڈارک موڈ بہتر کیے۔"
+    "Explore صفحے کی تصویروں کو زیادہ واضح اور تیز تفصیلات کے ساتھ بہتر کیا گیا۔",
+    "زمرہ کیپسول درست کیے اور متن کو تصویروں سے الگ کیا تاکہ پورا نظر آئے۔",
+    "کمیونٹی اوتار کی جگہ درست کی اور عنوانات کو زیتونی رنگ دیا۔"
   ],
   "id": [
-    "Halaman Jelajahi didesain ulang mengikuti ilustrasi dan susunan kartu pada gambar referensi.",
-    "Kartu Komunitas Al-Ashraf diperbarui dan tombol Gabung sekarang ditambahkan.",
-    "Lencana akun publik atau privat dipindahkan ke bawah nama dan nama pengguna, serta pergantian privasi dan mode gelap ditingkatkan."
+    "Ilustrasi halaman Jelajahi ditingkatkan agar lebih tajam dan beresolusi tinggi.",
+    "Kapsul kategori dirapikan dan teks dipisahkan dari ilustrasi agar terbaca utuh.",
+    "Posisi avatar komunitas diperbaiki dan judul memakai warna zaitun."
   ],
   "ru": [
-    "Страница «Обзор» переработана по референсу с теми же иллюстрациями и расположением карточек.",
-    "Карточка сообщества Аль-Ашраф обновлена, добавлена кнопка «Присоединиться».",
-    "Метка публичного или закрытого аккаунта перемещена под имя и имя пользователя; улучшены переключение приватности и тёмная тема."
+    "Иллюстрации на странице «Обзор» стали чётче благодаря увеличению разрешения и резкости.",
+    "Исправлено расположение категорий, чтобы подписи отображались полностью отдельно от иллюстраций.",
+    "Исправлено положение аватаров сообщества, заголовки переведены в оливковый цвет."
   ],
   "es": [
-    "La página Explorar se rediseñó según la referencia, con sus ilustraciones y distribución de tarjetas.",
-    "Se actualizó la tarjeta de la Comunidad Al-Ashraf y se añadió el botón Unirse ahora.",
-    "La insignia de cuenta pública o privada aparece debajo del nombre y usuario; también se mejoraron la privacidad y el modo oscuro."
+    "Se mejoró la claridad de las ilustraciones de Explorar con mayor resolución y nitidez.",
+    "Se ajustaron las cápsulas de categorías para que el texto aparezca completo y separado de los dibujos.",
+    "Se corrigió la posición de los avatares y los títulos ahora usan color oliva."
   ]
 }

@@ -27391,3 +27391,21 @@ body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-item .
 body.theme-night #view-tools .nav-community-art,
 body.theme-night #view-tools .nav-feature-art,
 body.theme-night #view-tools .nav-live-art { filter:contrast(1.18) saturate(1.12) !important; }
+/* Olive text hierarchy and stronger crisp artwork. */
+#view-tools .nav-explore-reference-layout > .nav-explore-subheading,
+#view-tools .nav-explore-reference-layout .nav-community-copy strong,
+#view-tools .nav-explore-reference-layout .nav-feature-copy strong,
+#view-tools .nav-explore-reference-layout .nav-live-label,
+#view-tools .nav-explore-reference-layout .nav-cat-copy > span:first-child,
+#view-tools .nav-explore-reference-layout > .nav-service-item > span:last-child { color:#59643d !important; }
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-explore-subheading,
+body.theme-night #view-tools .nav-explore-reference-layout .nav-community-copy strong,
+body.theme-night #view-tools .nav-explore-reference-layout .nav-feature-copy strong,
+body.theme-night #view-tools .nav-explore-reference-layout .nav-live-label,
+body.theme-night #view-tools .nav-explore-reference-layout .nav-cat-copy > span:first-child,
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-item > span:last-child { color:#c6d17d !important; }
+#view-tools .nav-explore-reference-layout > .nav-cat-item .nav-item-icon img,
+#view-tools .nav-explore-reference-layout > .nav-service-item .nav-item-icon img,
+#view-tools .nav-community-art,
+#view-tools .nav-feature-art,
+#view-tools .nav-live-art { filter:contrast(1.28) saturate(1.2) !important; }
