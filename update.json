@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.14",
-  "versionCode": 157,
+  "versionName": "6.1.16",
+  "versionCode": 159,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.14",
+  "tagName": "v6.1.16",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "d6cd693994aeda4dca41381eb8767ba8cc85ec66d19c6987ec61aeee34d20fdb",
+  "sha256": "47f742405685cc16ae573871541019d3ebf59e787af7253a594709c16093ccde",
   "releaseNotes": [
-    "تحسين عرض صفحات المجتمع ومنع ظهور الصفحة الخلفية في الإشعارات والمحفوظات والإعدادات.",
-    "إضافة مساحة أسفل إعدادات المجتمع وإخفاء زر النشر خارج الخلاصة.",
-    "عرض بيانات الملف الشخصي المحفوظة فورًا وتحديث أيقونات شريط المجتمع."
+    "تحسين ظهور المحفوظات فور فتحها وإزالة صندوق النشر منها.",
+    "تحديث أيقونات المجتمع لتكون أوضح في حالتي التحديد وعدم التحديد.",
+    "إضافة منشورات سؤال وجواب بخيارات متعددة ونتائج التصويت."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تحسين عرض صفحات المجتمع ومنع ظهور الصفحة الخلفية في الإشعارات والمحفوظات والإعدادات.",
-      "إضافة مساحة أسفل إعدادات المجتمع وإخفاء زر النشر خارج الخلاصة.",
-      "عرض بيانات الملف الشخصي المحفوظة فورًا وتحديث أيقونات شريط المجتمع."
+      "تحسين ظهور المحفوظات فور فتحها وإزالة صندوق النشر منها.",
+      "تحديث أيقونات المجتمع لتكون أوضح في حالتي التحديد وعدم التحديد.",
+      "إضافة منشورات سؤال وجواب بخيارات متعددة ونتائج التصويت."
     ],
     "en": [
-      "Fixed the background page showing through notifications, saved posts, and settings.",
-      "Added bottom spacing to settings and hid the post button outside the feed.",
-      "Show cached profile counts immediately and refreshed the community navigation icons."
+      "Saved posts now appear immediately, and the composer is removed from Saved.",
+      "Updated community icons with clear selected and unselected states.",
+      "Added multiple-choice Q&A posts with voting results."
     ],
     "fa": [
-      "نمایش صفحه زیرین در اعلان‌ها، ذخیره‌شده‌ها و تنظیمات جامعه اصلاح شد.",
-      "برای تنظیمات فضای پایین اضافه شد و دکمه پست بیرون از فید پنهان شد.",
-      "شمارنده‌های ذخیره‌شده نمایه فوری نمایش داده می‌شوند و نمادهای نوار جامعه به‌روز شدند."
+      "نمایش موارد ذخیره‌شده سریع‌تر شد و کادر انتشار از این صفحه حذف شد.",
+      "نمادهای جامعه با حالت انتخاب‌شده و انتخاب‌نشده واضح‌تر شدند.",
+      "پرسش‌های چندگزینه‌ای با نتیجه رأی‌گیری اضافه شدند."
     ],
     "fr": [
-      "Correction de l’arrière-plan visible dans les notifications, favoris et paramètres.",
-      "Ajout d’un espace inférieur aux paramètres et masquage du bouton hors du fil.",
-      "Affichage immédiat des statistiques en cache et icônes de navigation actualisées."
+      "Les favoris s’affichent plus vite et le formulaire est retiré de cette page.",
+      "Les icônes de la communauté distinguent mieux les états actifs et inactifs.",
+      "Ajout de questions à choix multiples avec résultats du vote."
     ],
     "tr": [
-      "Bildirim, kaydedilenler ve ayarlarda alttaki sayfanın görünmesi düzeltildi.",
-      "Ayarlara alt boşluk eklendi ve akış dışındaki gönderi düğmesi gizlendi.",
-      "Önbellekteki profil sayıları hemen gösterilir, topluluk simgeleri yenilendi."
+      "Kaydedilenler daha hızlı görünür ve paylaşım kutusu bu sayfadan kaldırıldı.",
+      "Topluluk simgelerinin seçili ve seçili olmayan durumları netleştirildi.",
+      "Oylama sonuçlarıyla çoktan seçmeli soru gönderileri eklendi."
     ],
     "ur": [
-      "اطلاعات، محفوظ شدہ پوسٹس اور ترتیبات میں پس منظر کا صفحہ نظر آنے کا مسئلہ درست کیا۔",
-      "ترتیبات کے نیچے جگہ بڑھائی اور فیڈ سے باہر پوسٹ بٹن چھپا دیا۔",
-      "محفوظ شدہ پروفائل اعداد فوراً دکھائے جاتے ہیں اور کمیونٹی آئیکنز تازہ کیے گئے۔"
+      "محفوظات فوراً دکھائے جاتے ہیں اور اس صفحے سے پوسٹ باکس ہٹا دیا گیا ہے۔",
+      "کمیونٹی آئیکنز کی منتخب اور غیر منتخب حالتیں واضح کی گئیں۔",
+      "ووٹ کے نتائج کے ساتھ متعدد انتخابی سوالات شامل کیے گئے۔"
     ],
     "id": [
-      "Memperbaiki halaman latar yang terlihat pada notifikasi, tersimpan, dan pengaturan.",
-      "Menambah ruang bawah pengaturan dan menyembunyikan tombol posting di luar feed.",
-      "Jumlah profil tersimpan tampil langsung dan ikon navigasi komunitas diperbarui."
+      "Posting tersimpan kini tampil lebih cepat dan kolom posting dihapus dari halaman ini.",
+      "Ikon komunitas kini membedakan status aktif dan nonaktif dengan jelas.",
+      "Posting tanya jawab pilihan ganda dengan hasil voting ditambahkan."
     ],
     "ru": [
-      "Исправлено просвечивание ленты на страницах уведомлений, сохранённого и настроек.",
-      "Добавлен нижний отступ настроек, кнопка публикации скрыта вне ленты.",
-      "Сохранённые счётчики профиля отображаются сразу, значки сообщества обновлены."
+      "Сохранённые публикации отображаются быстрее, поле публикации убрано с этой страницы.",
+      "Обновлены значки сообщества с ясными активным и неактивным состояниями.",
+      "Добавлены вопросы с вариантами ответа и результатами голосования."
     ],
     "es": [
-      "Se corrigió la vista de la página inferior en notificaciones, guardados y ajustes.",
-      "Se añadió espacio inferior a ajustes y se ocultó el botón fuera del feed.",
-      "Los contadores guardados del perfil aparecen al instante y se actualizaron los iconos."
+      "Las publicaciones guardadas aparecen antes y se quitó el cuadro de publicación de esta página.",
+      "Se actualizaron los iconos con estados activo e inactivo más claros.",
+      "Se añadieron preguntas de opción múltiple con resultados de votación."
     ]
   }
 }
