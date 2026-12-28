@@ -150,17 +150,19 @@ service cloud.firestore {
     match /communityProfiles/{uid} {
       allow read: if communitySigned();
       allow create: if mine() && uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid','name','username','bio','avatar','createdAt'])
+        && request.resource.data.keys().hasOnly(['uid','name','username','bio','avatar','createdAt','private'])
         && textField(request.resource.data.name,60) && textField(request.resource.data.username,24)
         && request.resource.data.username.matches('^[a-z0-9_]{3,24}$')
         && request.resource.data.bio is string && request.resource.data.bio.size() <= 200
         && request.resource.data.avatar is string && request.resource.data.avatar.size() <= 180000
+        && request.resource.data.get('private', false) is bool
         && getAfter(/databases/$(database)/documents/communityNames/$(request.resource.data.username)).data.uid == uid;
       allow update: if own() && uid == request.auth.uid
-        && changedOnly(['name','username','bio','avatar'])
+        && changedOnly(['name','username','bio','avatar','private'])
         && textField(request.resource.data.name,60) && request.resource.data.username.matches('^[a-z0-9_]{3,24}$')
         && request.resource.data.bio is string && request.resource.data.bio.size() <= 200
         && request.resource.data.avatar is string && request.resource.data.avatar.size() <= 180000
+        && request.resource.data.get('private', false) is bool
         && getAfter(/databases/$(database)/documents/communityNames/$(request.resource.data.username)).data.uid == uid;
     }
     match /communityPinnedKhatmas/{uid} {
@@ -270,8 +272,24 @@ service cloud.firestore {
     match /communityFollows/{edge} {
       allow get: if communitySigned() && (edge.matches('^' + request.auth.uid + '_.*') || resource.data.target == request.auth.uid);
       allow list: if communitySigned() && (resource.data.uid == request.auth.uid || resource.data.target == request.auth.uid);
-      allow create: if mine() && edge == request.auth.uid + '_' + request.resource.data.target && request.resource.data.target != request.auth.uid;
-      allow delete: if own();
+      allow create: if communitySigned() && edge == request.resource.data.uid + '_' + request.resource.data.target
+        && request.resource.data.uid != request.resource.data.target
+        && ((request.resource.data.uid == request.auth.uid
+          && get(/databases/$(database)/documents/communityProfiles/$(request.resource.data.target)).data.get('private', false) != true)
+          || (request.resource.data.target == request.auth.uid
+            && exists(/databases/$(database)/documents/communityFollowRequests/$(edge))
+            && get(/databases/$(database)/documents/communityFollowRequests/$(edge)).data.uid == request.resource.data.uid));
+      allow delete: if own() || (communitySigned() && resource.data.target == request.auth.uid);
+    }
+    match /communityFollowRequests/{edge} {
+      allow get: if communitySigned() && (resource.data.uid == request.auth.uid || resource.data.target == request.auth.uid);
+      allow list: if communitySigned() && (resource.data.uid == request.auth.uid || resource.data.target == request.auth.uid);
+      allow create: if mine() && edge == request.auth.uid + '_' + request.resource.data.target
+        && request.resource.data.target != request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid','target','createdAt'])
+        && get(/databases/$(database)/documents/communityProfiles/$(request.resource.data.target)).data.get('private', false) == true
+        && !exists(/databases/$(database)/documents/communityFollows/$(edge));
+      allow delete: if own() || (communitySigned() && resource.data.target == request.auth.uid);
     }
     match /communityRegions/{uid} {
       allow read: if communitySigned();
@@ -293,7 +311,8 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['uid','actor','type','postId','commentId','createdAt','read'])
         && request.resource.data.uid != request.auth.uid && request.resource.data.read == false
         && ((request.resource.data.type == 'follow'
-          && existsAfter(/databases/$(database)/documents/communityFollows/$(request.auth.uid + '_' + request.resource.data.uid)))
+          && (existsAfter(/databases/$(database)/documents/communityFollows/$(request.auth.uid + '_' + request.resource.data.uid))
+            || existsAfter(/databases/$(database)/documents/communityFollows/$(request.resource.data.uid + '_' + request.auth.uid))))
           || (request.resource.data.type == 'newPost'
           && exists(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId))
           && get(/databases/$(database)/documents/communityPosts/$(request.resource.data.postId)).data.uid == request.auth.uid
