@@ -1179,8 +1179,11 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
       <div class="prayer-ap-heading">
         <h1 data-i18n="prayer.title">مواقيت الصلاة</h1>
         <div class="prayer-ap-heading-actions" data-i18n-aria="prayer.shortcuts" aria-label="اختصارات مواقيت الصلاة">
-          <button type="button" class="prayer-ap-action" id="btn-prayer-open-qibla" data-i18n-aria="nav.item.qibla" aria-label="القبلة" title="القبلة">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.4 5.2-5.2 2.4 2.4-5.2z"/></svg>
+          <button type="button" class="prayer-ap-action" id="btn-prayer-open-qibla" data-i18n-aria="nav.item.qibla" aria-label="اتجاه القبلة" title="اتجاه القبلة">
+            <img src="images/explore-svg/qibla.svg" alt="" aria-hidden="true">
+          </button>
+          <button type="button" class="prayer-ap-action" id="btn-prayer-open-mosque" data-i18n-aria="nav.item.mosque" aria-label="أقرب مسجد" title="أقرب مسجد">
+            <img src="images/mosque-prayer-times.svg" alt="" aria-hidden="true">
           </button>
           <button type="button" class="prayer-ap-action" id="btn-prayer-open-settings" data-i18n-aria="prayer.tab_settings" aria-label="الإعدادات" title="الإعدادات">
             <svg viewBox="0 0 24 24"><use href="#icon-gear-flower"></use></svg>
@@ -1801,71 +1804,62 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
       <div class="nav-grid nav-cat-grid nav-explore-reference-layout">
         <button type="button" class="nav-item nav-community-entry" data-action="community" aria-label="مجتمع الأشرف">
           <span class="nav-community-copy"><strong data-i18n="bar.community">مجتمع الأشرف</strong><small data-i18n="nav.community_subtitle">تواصل وتفاعل مع الآخرين</small><span class="nav-community-meta"><span class="nav-community-join" data-i18n="nav.community_join">انضم الآن</span></span></span>
-          <img class="nav-community-art" src="images/explore-community-art.png" alt="" aria-hidden="true">
-          <img class="nav-community-avatars" src="images/explore-community-avatars.png" alt="" aria-hidden="true">
+          <img class="nav-community-art" src="images/explore-svg/community.svg" alt="" aria-hidden="true">
         </button>
         <h5 class="nav-explore-subheading nav-explore-worship" data-i18n="nav.explore_worship">ابدأ يومك بالعبادة</h5>
         <button type="button" class="nav-item nav-khatma-entry" id="khatma-entry" data-action="group-khatma">
-          <img class="nav-feature-art" src="images/explore-group-khatma-art.png" alt="" aria-hidden="true">
+          <span class="nav-feature-art nav-feature-art-svg" aria-hidden="true"><svg viewBox="0 0 76 56"><use href="#icon-khatma-emblem"></use></svg></span>
           <span class="nav-feature-copy"><strong data-i18n="nav.explore_khatma">الختمة</strong><small data-i18n="nav.explore_khatma_sub">الختمة الجماعية • وردك اليومي</small><i aria-hidden="true"><b></b></i></span>
         </button>
         <button class="nav-item nav-live-entry" data-tab="live">
-          <img class="nav-live-art" src="images/explore-live-art.png" alt="" aria-hidden="true">
+          <img class="nav-live-art" src="images/explore-svg/radio-tower.svg" alt="" aria-hidden="true">
           <span class="nav-live-label" data-i18n="nav.explore_live">البث المباشر</span>
           <span class="nav-live-badge"><i aria-hidden="true"></i><span data-i18n="nav.explore_live_badge">مباشر</span></span>
         </button>
         <h5 class="nav-explore-subheading nav-explore-daily" data-i18n="nav.explore_daily">الأذكار والأدعية اليومية</h5>
         <button class="nav-item nav-cat-item" data-explore-cat="quran">
           <span class="nav-item-icon clr-6">
-            <img src="images/explore-quran-art.png" alt="" aria-hidden="true">
+            <span class="tools-bar-icon-logo nav-quran-logo" aria-hidden="true"></span>
             <span class="nav-cat-badge" aria-hidden="true"><svg><use href="#icon-chevron-left"></use></svg></span>
           </span>
           <span class="nav-cat-copy"><span data-i18n="nav.section.quran">في ظلال القرآن</span><span class="nav-cat-count" data-cat-count="quran"></span></span>
         </button>
         <button class="nav-item nav-cat-item" data-explore-cat="azkar_duas">
           <span class="nav-item-icon clr-3">
-            <img src="images/explore-azkar-art.png" alt="" aria-hidden="true">
+            <img src="images/explore-svg/azkar.svg" alt="" aria-hidden="true">
             <span class="nav-cat-badge" aria-hidden="true"><svg><use href="#icon-chevron-left"></use></svg></span>
           </span>
           <span class="nav-cat-copy"><span data-i18n="nav.section.azkar_duas">الأذكار والأدعية</span><span class="nav-cat-count" data-cat-count="azkar_duas"></span></span>
         </button>
         <button class="nav-item nav-cat-item" data-explore-cat="sunnah">
           <span class="nav-item-icon clr-8">
-            <img src="images/explore-sunnah-art.png" alt="" aria-hidden="true">
+            <img src="images/explore-svg/book-check.svg" alt="" aria-hidden="true">
             <span class="nav-cat-badge" aria-hidden="true"><svg><use href="#icon-chevron-left"></use></svg></span>
           </span>
           <span class="nav-cat-copy"><span data-i18n="nav.section.sunnah">السُنّة</span><span class="nav-cat-count" data-cat-count="sunnah"></span></span>
         </button>
         <h5 class="nav-explore-subheading nav-explore-services" data-i18n="nav.explore_services">خدمات إسلامية</h5>
-        <button class="nav-item nav-service-item nav-service-qibla" data-tab="qibla">
-          <span class="nav-item-icon clr-7"><img src="images/explore-qibla-art.png" alt="" aria-hidden="true"></span>
-          <span data-i18n="nav.item.qibla">اتجاه القبلة</span>
-        </button>
-        <button class="nav-item nav-service-item nav-service-mosque" data-tab="mosque">
-          <span class="nav-item-icon clr-7"><img src="images/explore-mosque-art.png" alt="" aria-hidden="true"></span>
-          <span data-i18n="nav.item.mosque">أقرب مسجد</span>
-        </button>
         <button class="nav-item nav-service-item nav-service-qadaa" data-action="qadaa">
           <span class="nav-item-icon nav-item-icon-img clr-10">
-            <img src="images/explore-qadaa-art.png" alt="" aria-hidden="true">
+            <img src="images/qadaa.svg" alt="" aria-hidden="true">
           </span>
           <span data-i18n="nav.item.qadaa">قضاء رمضان</span>
         </button>
         <button class="nav-item nav-service-item nav-service-zakat" data-action="zakat">
           <span class="nav-item-icon nav-item-icon-img clr-2">
-            <img src="images/explore-zakat-art.png" alt="" width="26" height="26" draggable="false">
+            <img src="images/explore-svg/hand-coins.svg" alt="" width="26" height="26" draggable="false">
           </span>
           <span data-i18n="nav.item.zakat">حاسبة الزكاة</span>
         </button>
         <button class="nav-item nav-service-item nav-service-occasions" data-action="islamic-occasions">
           <span class="nav-item-icon clr-8 occ-nav-icon">
-            <img src="images/explore-occasions-art.png" alt="" aria-hidden="true">
+            <img src="images/explore-svg/calendar-days.svg" alt="" aria-hidden="true">
           </span>
           <span data-i18n="nav.item.islamic_occasions">المناسبات الإسلامية</span>
         </button>
         <button class="nav-item nav-service-item nav-service-stats" data-action="stats">
           <span class="nav-item-icon nav-item-icon-img clr-9">
-            <img src="images/explore-stats-art.png" alt="" aria-hidden="true">
+            <img src="images/explore-svg/chart-no-axes-column-increasing.svg" alt="" aria-hidden="true">
           </span>
           <span data-i18n="nav.item.stats">إحصائيات</span>
         </button>

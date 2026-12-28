@@ -10485,6 +10485,8 @@
     );
     const qiblaShortcut = $('#btn-prayer-open-qibla');
     if (qiblaShortcut) qiblaShortcut.addEventListener('click', () => switchToTab('qibla'));
+    const mosqueShortcut = $('#btn-prayer-open-mosque');
+    if (mosqueShortcut) mosqueShortcut.addEventListener('click', () => switchToTab('mosque'));
   }
 
   function initMuezzinSettings() {

@@ -1,0 +1,1 @@
+Source icons in this folder are based on Lucide icons (ISC License): radio-tower, book-check, calendar-check, calendar-days, hand-coins, chart-no-axes-column-increasing, and users-round (basis for community.svg). Source: https://github.com/lucide-icons/lucide

@@ -8,7 +8,7 @@
 // 'install' يجيب كل الملفات من جديد بمحتواها المحدَّث
 // Keep the shell cache suffix aligned with versionCode in version.properties.
 // MainActivity uses that value to clear only old app-shell caches on APK upgrade.
-const CACHE_NAME = 'mushaf-ashraf-v162';
+const CACHE_NAME = 'mushaf-ashraf-v170';
 
 // طبقة تخزين منفصلة لبيانات القرآن المجلوبة من الإنترنت (صفحات المصحف، التفسير، الصوتيات، معاني الكلمات)
 // تبقى هذه البيانات محفوظة دائمًا حتى بعد تحديث التطبيق، ولا تُمسح إلا يدويًا من إعدادات المتصفح
@@ -45,6 +45,16 @@ const ASSETS_TO_CACHE = [
   './images/khatma/quran-rehal.png',
   './images/zakat.webp',
   './images/qadaa.svg',
+  './images/quran-logo-mark.png',
+  './images/mosque-prayer-times.svg',
+  './images/explore-svg/community.svg',
+  './images/explore-svg/radio-tower.svg',
+  './images/explore-svg/azkar.svg',
+  './images/explore-svg/book-check.svg',
+  './images/explore-svg/qibla.svg',
+  './images/explore-svg/hand-coins.svg',
+  './images/explore-svg/calendar-days.svg',
+  './images/explore-svg/chart-no-axes-column-increasing.svg',
   './images/stats.webp',
   './images/tasbih.webp',
   './images/azkar-tasbih-hero.jpg',
