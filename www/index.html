@@ -168,13 +168,13 @@
         if (oldSplash) oldSplash.remove();
         return;
       }
-      // Keep a generous fallback, but do not race the normal app-shell exit.
+      // Keep a short fallback in case app initialization is delayed.
       window.__splashWatchdogTimer = setTimeout(function () {
         var splash = document.getElementById('splash');
         if (!splash) return;
         splash.classList.add('fade-out');
         setTimeout(function () { splash.remove(); }, 540);
-      }, 9000);
+      }, 3800);
     })();
   </script>
 </div>
@@ -1661,7 +1661,7 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
   <!-- تبويب "أدوات المسلم": صفحة كاملة فيها مواقيت الصلاة أعلاها ثم كل أدوات
        التطبيق، ولها بار سفلي خاص بها لأهم الوجهات (المصحف / التنبيهات / الصوتيات / الإعدادات) -->
   <section id="view-tools" class="view">
-    <h2 class="tools-page-title"><span class="tools-page-title-text" data-i18n="nav.tools_title">الرئيسية</span><span class="ramadan-header-decor" aria-hidden="true"><span class="ramadan-crescent">☾</span><svg class="ramadan-lantern" viewBox="0 0 24 30"><path d="M9 2h6m-3 0v3m-6 2h12l-1.5 3v12l-1.5 3h-6l-1.5-3V10zM9 12h6v8H9z"/></svg><svg class="ramadan-lantern ramadan-lantern-small" viewBox="0 0 24 30"><path d="M9 2h6m-3 0v3m-6 2h12l-1.5 3v12l-1.5 3h-6l-1.5-3V10zM9 12h6v8H9z"/></svg></span><button type="button" id="btn-home-cards-toggle" class="home-cards-toggle" aria-label="إخفاء بطاقات الرئيسية" aria-expanded="true" aria-controls="home-cards-group"><svg><use href="#icon-chevron-down"></use></svg></button><button type="button" id="btn-theme-switch" class="home-theme-switch" aria-label="التبديل إلى الوضع الداكن" title="تبديل الوضع"><svg class="theme-switch-icon theme-switch-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-switch-icon theme-switch-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.7 8.7 0 1 0 20.4 15.2Z"/><path d="M16.5 3.5v4m-2-2h4"/></svg><span class="theme-switch-glint" aria-hidden="true"></span></button></h2>
+    <h2 class="tools-page-title"><span class="tools-page-title-text" data-i18n="nav.tools_title">الرئيسية</span><button type="button" id="btn-home-cards-toggle" class="home-cards-toggle" aria-label="إخفاء بطاقات الرئيسية" aria-expanded="true" aria-controls="home-cards-group"><svg><use href="#icon-chevron-down"></use></svg></button><button type="button" id="btn-theme-switch" class="home-theme-switch" aria-label="التبديل إلى الوضع الداكن" title="تبديل الوضع"><svg class="theme-switch-icon theme-switch-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-switch-icon theme-switch-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.7 8.7 0 1 0 20.4 15.2Z"/><path d="M16.5 3.5v4m-2-2h4"/></svg><span class="theme-switch-glint" aria-hidden="true"></span></button></h2>
     <div class="list-page tools-page">
 
       <div class="home-cards-group" id="home-cards-group">
@@ -3836,7 +3836,10 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
       <button class="icon-btn qadaa-close-btn" id="btn-close-qadaa" data-i18n-aria="common.close" aria-label="إغلاق"><svg><use href="#icon-close"></use></svg></button>
       <h3 class="qadaa-title" data-i18n="nav.item.qadaa">قضاء رمضان</h3>
       <div class="qadaa-year-dropdown">
-        <div class="qadaa-year-panel qadaa-year-strip" id="qadaa-year-panel" role="tablist" data-i18n-aria="qadaa.year_aria" aria-label="اختر السنة الهجرية"></div>
+        <button type="button" class="prayer-icon-btn qadaa-year-trigger" id="btn-qadaa-year" data-i18n-aria="qadaa.year_aria" aria-label="اختر السنة" aria-haspopup="listbox" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4" stroke-linecap="round"/></svg>
+        </button>
+        <div class="qadaa-year-panel hidden" id="qadaa-year-panel" role="listbox"></div>
       </div>
     </div>
 
@@ -5596,7 +5599,7 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
 <script src="community.js" defer></script>
 <div id="community-overlay" class="overlay overlay-fullpage" dir="rtl" role="dialog" aria-modal="true" aria-label="مجتمع الأشرف">
   <div class="overlay-sheet fullpage-shell community-shell">
-    <header class="community-header"><button type="button" data-c-action="back" aria-label="رجوع">✕</button><strong>مجتمع الأشرف</strong><span class="ramadan-header-decor" aria-hidden="true"><span class="ramadan-crescent">☾</span><svg class="ramadan-lantern" viewBox="0 0 24 30"><path d="M9 2h6m-3 0v3m-6 2h12l-1.5 3v12l-1.5 3h-6l-1.5-3V10zM9 12h6v8H9z"/></svg><svg class="ramadan-lantern ramadan-lantern-small" viewBox="0 0 24 30"><path d="M9 2h6m-3 0v3m-6 2h12l-1.5 3v12l-1.5 3h-6l-1.5-3V10zM9 12h6v8H9z"/></svg></span><div class="community-header-actions"><button type="button" data-c-action="userSearch" aria-label="البحث عن مستخدم">⌕</button><button type="button" data-c-action="settings" aria-label="الإعدادات">☰</button></div></header>
+    <header class="community-header"><button type="button" data-c-action="back" aria-label="رجوع">✕</button><strong>مجتمع الأشرف</strong><div class="community-header-actions"><button type="button" data-c-action="userSearch" aria-label="البحث عن مستخدم">⌕</button><button type="button" data-c-action="settings" aria-label="الإعدادات">☰</button></div></header>
     <main id="community-content" class="community-content" aria-live="polite"></main>
     <nav class="community-nav" aria-label="المجتمع"><button data-c-action="home">المنشورات</button><button data-c-action="saved">المحفوظات</button><button class="community-compose-nav" data-c-action="compose">إنشاء منشور</button><button data-c-action="notifications">الإشعارات</button><button data-c-action="me">حسابي</button></nav>
   </div>
