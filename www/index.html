@@ -1800,11 +1800,15 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
            لكود الربط (شوف openExploreCategory في app.js) -->
       <div class="nav-grid nav-cat-grid">
         <button type="button" class="nav-item nav-community-entry" data-action="community" aria-label="مجتمع الأشرف">
-          <span class="nav-item-icon nav-community-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M2.5 20v-2a6.5 6.5 0 0 1 13 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3.5 5v1"/></svg><i></i></span>
-          <span data-i18n="bar.community">مجتمع الأشرف</span>
+          <span class="nav-item-icon nav-community-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="15" r="7"/><path d="M4.5 38v-3.5a12.5 12.5 0 0 1 25 0V38M32 11a7 7 0 0 1 0 13m2.5 5A10 10 0 0 1 42 38"/><path d="m34 5 1.8 3.5L39.5 10l-3.7 1.5L34 15l-1.8-3.5L28.5 10l3.7-1.5L34 5Z" fill="currentColor" stroke="none"/></svg><i></i></span>
+          <span class="nav-community-copy"><strong data-i18n="bar.community">مجتمع الأشرف</strong><small data-i18n="nav.community_subtitle">تواصل وتفاعل مع الإخوة</small></span>
+          <span class="nav-community-avatars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </button>
-        <button type="button" class="nav-item" id="khatma-entry" data-tab="home"><span class="nav-item-icon clr-1"><svg><use href="#icon-khatma-emblem"></use></svg></span><span data-i18n="nav.item.khatma">الختمة</span></button>
-        <button class="nav-item" data-tab="live">
+        <button type="button" class="nav-item nav-khatma-entry" id="khatma-entry" data-action="group-khatma">
+          <span class="nav-item-icon clr-1"><svg><use href="#icon-group-khatma"></use></svg></span>
+          <span class="nav-feature-copy"><strong data-i18n="khatma_group.hub_title">الختمة الجماعية</strong><small data-i18n="khatma_group.type_group_desc">مع الأصدقاء أو أفراد الأسرة، وليقرأ كل مشارك جزءًا</small><i aria-hidden="true"><b></b></i></span>
+        </button>
+        <button class="nav-item nav-live-entry" data-tab="live">
           <span class="nav-item-icon clr-live">
             <span class="nav-item-live-dot"></span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.4" fill="var(--olive-soft)"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9.2 9.2 0 0 0 0 12.8M18.4 5.6a9.2 9.2 0 0 1 0 12.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>

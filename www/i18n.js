@@ -108,6 +108,7 @@
 
       'bar.khatma': 'الختمة',
       'bar.community': 'مجتمع الأشرف',
+      'nav.community_subtitle': 'تواصل وتفاعل مع الإخوة',
       'perm.title': "خلّينا نجهّز التطبيق لك",
       'perm.sub': "خطوات بسيطة لضبط اللغة والمواقيت والتنبيهات",
       'perm.setup_label': 'الإعداد الأول',
@@ -1140,6 +1141,7 @@
 
       'bar.khatma': 'ختم قرآن',
       'bar.community': 'جامعه الاشرف',
+      'nav.community_subtitle': 'با برادران در ارتباط باشید و تعامل کنید',
       'perm.title': "بیایید برنامه را برای شما آماده کنیم",
       'perm.sub': "چند گام ساده برای تنظیم زبان، اوقات نماز و اعلان‌ها",
       'perm.setup_label': 'راه\u200cاندازی اولیه',
@@ -1996,6 +1998,7 @@
 
       'bar.khatma': 'Khatma',
       'bar.community': 'Al-Ashraf Community',
+      'nav.community_subtitle': 'Connect and engage with the community',
       'perm.title': "Let’s set things up for you",
       'perm.sub': "A few quick steps for language, prayer times, and alerts",
       'perm.setup_label': 'First setup',
@@ -2993,6 +2996,7 @@
 
       'bar.khatma': 'Khatma',
       'bar.community': 'Communauté Al-Ashraf',
+      'nav.community_subtitle': 'Échangez et participez avec la communauté',
       'perm.title': "Personnalisons votre application",
       'perm.sub': "Quelques étapes pour la langue, les horaires et les alertes",
       'perm.setup_label': 'Configuration initiale',
@@ -3857,6 +3861,7 @@
 
       'bar.khatma': 'Hatim',
       'bar.community': 'Al-Ashraf Topluluğu',
+      'nav.community_subtitle': 'Toplulukla iletişim kurun ve etkileşime geçin',
       'perm.title': "Uygulamayı size göre ayarlayalım",
       'perm.sub': "Dil, namaz vakitleri ve bildirimler için birkaç kolay adım",
       'perm.setup_label': 'İlk kurulum',
@@ -4707,6 +4712,7 @@
 
       'bar.khatma': 'ختم قرآن',
       'bar.community': 'Al-Ashraf Community',
+      'nav.community_subtitle': 'کمیونٹی کے ساتھ رابطہ کریں اور تعامل کریں',
       'perm.title': "آئیے ایپ کو آپ کے لیے ترتیب دیں",
       'perm.sub': "زبان، نماز کے اوقات اور اطلاعات کے لیے چند آسان مراحل",
       'perm.setup_label': 'ابتدائی سیٹ اپ',
@@ -5557,6 +5563,7 @@
 
       'bar.khatma': 'Khatam Quran',
       'bar.community': 'Komunitas Al-Ashraf',
+      'nav.community_subtitle': 'Terhubung dan berinteraksi dengan komunitas',
       'perm.title': "Mari atur aplikasi untuk Anda",
       'perm.sub': "Beberapa langkah mudah untuk bahasa, waktu salat, dan notifikasi",
       'perm.setup_label': 'Pengaturan awal',
@@ -6407,6 +6414,7 @@
 
       'bar.khatma': 'Хатм Корана',
       'bar.community': 'Сообщество Аль-Ашраф',
+      'nav.community_subtitle': 'Общайтесь и взаимодействуйте с сообществом',
       'perm.title': "Настроим приложение для вас",
       'perm.sub': "Несколько простых шагов для языка, времени молитв и уведомлений",
       'perm.setup_label': 'Первичная настройка',
@@ -7257,6 +7265,7 @@
 
       'bar.khatma': 'Jatmah',
       'bar.community': 'Comunidad Al-Ashraf',
+      'nav.community_subtitle': 'Conecta e interactúa con la comunidad',
       'perm.title': "Preparemos la aplicación para ti",
       'perm.sub': "Unos pasos sencillos para el idioma, los horarios y los avisos",
       'perm.setup_label': 'Configuración inicial',

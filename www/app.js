@@ -1826,6 +1826,8 @@
         } else if (action === 'community') {
           communityOverlayReturnBarKey = bottomBarKeyForTab(currentTab) || 'tools';
           if (window.openIslamicCommunity) window.openIslamicCommunity();
+        } else if (action === 'group-khatma') {
+          if (window.AppBridge && typeof window.AppBridge.kgOpenHub === 'function') window.AppBridge.kgOpenHub();
         } else if (action === 'tasmee') {
           openTasmeeOverlay();
         } else if (action === 'qadaa') {
