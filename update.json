@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.27",
-  "versionCode": 170,
+  "versionName": "6.1.28",
+  "versionCode": 171,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.27",
+  "tagName": "v6.1.28",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "6f48e4ec5f10fcabf8f14d1b2c0787f485fbc56c06de46b8fc688a0a62058ea9",
+  "sha256": "64012bfaf24b9b1c5fca0468b908b7c3500fa86fe7c8d16a4a7fd7930eca8c42",
   "releaseNotes": [
-    "استبدال رسومات الاستكشاف برسومات SVG حادة وواضحة، وإزالة الصور المقصوصة من لقطات الشاشة.",
-    "استخدام شعار القرآن نفسه من البوتومبار وبطاقة متابعة القراءة، وشعار المصحف الموجود في البوتومبار للختمة.",
-    "نقل اختصاري القبلة وأقرب مسجد إلى صفحة مواقيت الصلاة، وضبط البث المباشر يمينًا بالعربية ومسافات كبسولات الأذكار."
+    "عناوين الأقسام بالزيتوني في الوضع الفاتح والرمادي في الداكن، مثل عنوان استكشف الأشرف.",
+    "تثبيت عناوين كبسولات الأذكار في سطر واحد، وإزالة عبارة البث المباشر والاكتفاء بعلامة بث حمراء وكلمة مباشر.",
+    "إضافة تدرج بني لزر انضم الآن في بطاقة مجتمع الأشرف."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "استبدال رسومات الاستكشاف برسومات SVG حادة وواضحة، وإزالة الصور المقصوصة من لقطات الشاشة.",
-      "استخدام شعار القرآن نفسه من البوتومبار وبطاقة متابعة القراءة، وشعار المصحف الموجود في البوتومبار للختمة.",
-      "نقل اختصاري القبلة وأقرب مسجد إلى صفحة مواقيت الصلاة، وضبط البث المباشر يمينًا بالعربية ومسافات كبسولات الأذكار."
+      "عناوين الأقسام بالزيتوني في الوضع الفاتح والرمادي في الداكن، مثل عنوان استكشف الأشرف.",
+      "تثبيت عناوين كبسولات الأذكار في سطر واحد، وإزالة عبارة البث المباشر والاكتفاء بعلامة بث حمراء وكلمة مباشر.",
+      "إضافة تدرج بني لزر انضم الآن في بطاقة مجتمع الأشرف."
     ],
     "en": [
-      "Replaced Explore artwork with crisp SVGs and removed images cropped from screenshots.",
-      "Reused the exact Quran mark from the bottom bar and Continue Reading card, plus the Khatma Mushaf emblem.",
-      "Moved Qibla and Nearest Mosque shortcuts into Prayer Times and refined Arabic live label and category pill spacing."
+      "Explore section headings now use olive in light mode and gray in dark mode.",
+      "Category names stay on one line; the extra live-broadcast title was removed in favor of a red live signal and label.",
+      "Added a brown gradient to the Join Now button on the Ashraf Community card."
     ],
     "fa": [
-      "تصویرهای بخش کاوش با SVGهای واضح جایگزین شدند و تصاویر بریده‌شده از اسکرین‌شات‌ها حذف شدند.",
-      "همان نشان قرآن از نوار پایین و کارت ادامه مطالعه و نشان مصحف ختم گروهی دوباره استفاده شد.",
-      "میانبرهای قبله و نزدیک‌ترین مسجد به صفحه اوقات نماز منتقل شدند و چیدمان RTL و کپسول‌ها اصلاح شد."
+      "عنوان بخش‌های کاوش در حالت روشن زیتونی و در حالت تیره خاکستری است.",
+      "نام دسته‌ها در یک خط می‌ماند و عنوان اضافی پخش زنده با نشان قرمز و واژه زنده جایگزین شد.",
+      "برای دکمه پیوستن در کارت جامعه الأشرف طیف قهوه‌ای اضافه شد."
     ],
     "fr": [
-      "Les illustrations Explorer ont été remplacées par des SVG nets et les images recadrées depuis des captures supprimées.",
-      "Le logo du Coran du bandeau inférieur et de la carte de lecture est réutilisé, avec l’emblème du Mushaf pour la Khatma.",
-      "Les raccourcis Qibla et Mosquée proche ont été déplacés dans Horaires de prière et les espacements arabes ajustés."
+      "Les titres Explorer sont olive en mode clair et gris en mode sombre.",
+      "Les noms de catégories restent sur une ligne et le titre du direct est remplacé par un signal rouge et son libellé.",
+      "Un dégradé brun a été ajouté au bouton Rejoindre la communauté."
     ],
     "tr": [
-      "Keşfet görselleri net SVG çizimlerle değiştirildi ve ekran görüntülerinden kırpılan resimler kaldırıldı.",
-      "Alt çubuk ve Okumaya Devam kartındaki aynı Kur’an işareti ile Hatim Mushaf amblemi kullanıldı.",
-      "Kıble ve Yakındaki Cami kısayolları Namaz Vakitleri’ne taşındı; Arapça canlı etiketi ve kapsül aralıkları düzenlendi."
+      "Keşfet başlıkları açık temada zeytin, koyu temada gri gösterilir.",
+      "Kategori adları tek satırda kalır; canlı yayın başlığı kaldırılıp kırmızı canlı işareti ve etiketi bırakıldı.",
+      "Topluluk kartındaki Şimdi Katıl düğmesine kahverengi geçiş eklendi."
     ],
     "ur": [
-      "Explore کی تصویروں کو واضح SVG سے بدل دیا گیا اور اسکرین شاٹس سے کاٹی گئی تصاویر ہٹا دی گئیں۔",
-      "نیچے والے بار اور مطالعہ جاری رکھیں کارڈ کا وہی قرآن نشان اور ختم کے مصحف کا نشان استعمال کیا گیا۔",
-      "قبلہ اور قریب ترین مسجد کے شارٹ کٹ نماز کے اوقات میں منتقل کیے اور عربی براہ راست لیبل اور کیپسول کی جگہ درست کی۔"
+      "Explore کے عنوانات لائٹ موڈ میں زیتونی اور ڈارک موڈ میں سرمئی ہیں۔",
+      "زمرہ کے نام ایک سطر میں رہتے ہیں؛ اضافی لائیو عنوان ہٹا کر سرخ لائیو نشان اور لفظ رکھا گیا۔",
+      "کمیونٹی کارڈ کے شامل ہوں بٹن میں بھورا گریڈینٹ شامل کیا گیا۔"
     ],
     "id": [
-      "Ilustrasi Jelajahi diganti dengan SVG yang tajam dan gambar hasil potongan tangkapan layar dihapus.",
-      "Tanda Quran yang sama dari bilah bawah dan kartu Lanjutkan Membaca dipakai kembali bersama lambang Mushaf Khatam.",
-      "Pintasan Kiblat dan Masjid Terdekat dipindahkan ke Waktu Salat, serta label siaran langsung dan jarak kapsul diperbaiki."
+      "Judul bagian Jelajahi berwarna zaitun dalam mode terang dan abu-abu dalam mode gelap.",
+      "Nama kategori tetap satu baris; judul siaran langsung tambahan dihapus dan diganti tanda serta label Live merah.",
+      "Tombol Gabung Sekarang pada kartu Komunitas Ashraf kini memakai gradasi cokelat."
     ],
     "ru": [
-      "Иллюстрации на странице «Обзор» заменены чёткими SVG, изображения из обрезанных скриншотов удалены.",
-      "Использован тот же знак Корана, что в нижней панели и карточке чтения, а для хатма — эмблема мусхафа.",
-      "Ярлыки киблы и ближайшей мечети перенесены в раздел времени молитв, исправлены арабская подпись эфира и отступы."
+      "Заголовки разделов «Обзор» теперь оливковые в светлой теме и серые в тёмной.",
+      "Названия категорий остаются в одной строке; лишний заголовок эфира заменён красным значком и словом «Эфир».",
+      "Кнопка вступления в карточке сообщества получила коричневый градиент."
     ],
     "es": [
-      "Las ilustraciones de Explorar se cambiaron por SVG nítidos y se eliminaron imágenes recortadas de capturas.",
-      "Se reutilizó el mismo símbolo del Corán de la barra inferior y la tarjeta de lectura, junto con el emblema del Mushaf para la Khatma.",
-      "Los accesos a la Qibla y la mezquita cercana se movieron a Horarios de oración y se ajustaron la etiqueta árabe y las cápsulas."
+      "Los títulos de Explorar ahora son oliva en modo claro y grises en modo oscuro.",
+      "Los nombres de categoría quedan en una sola línea; se quitó el título extra del directo y se dejó un indicador rojo con su etiqueta.",
+      "El botón Unirse ahora de la tarjeta de comunidad tiene un degradado marrón."
     ]
   }
 }
