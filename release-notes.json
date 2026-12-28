@@ -1,11 +1,11 @@
 {
-  "ar": ["تحسين سحب وإغلاق صفحات المجتمع والملف الشخصي."],
-  "en": ["Fixed community swipe close and improved profile tabs."],
-  "fa": ["بستن صفحات انجمن با کشیدن و زبانه‌های نمایه بهبود یافت."],
-  "fr": ["Fermeture par glissement et onglets du profil améliorés."],
-  "tr": ["Topluluk sayfalarında kaydırarak kapatma ve profil sekmeleri düzeltildi."],
-  "ur": ["کمیونٹی صفحات کی سوائپ بندش اور پروفائل ٹیبز بہتر کیے گئے۔"],
-  "id": ["Penutupan geser komunitas dan tab profil diperbaiki."],
-  "ru": ["Исправлено закрытие страниц сообщества свайпом и вкладки профиля."],
-  "es": ["Se corrigieron el cierre por deslizamiento y las pestañas del perfil."]
+  "ar": ["تحسين تخطيط الملف الشخصي والتنقل بين تبويباته."],
+  "en": ["Refined profile layout and tab navigation."],
+  "fa": ["چیدمان نمایه و جابه‌جایی میان زبانه‌ها بهبود یافت."],
+  "fr": ["Disposition du profil et navigation entre onglets améliorées."],
+  "tr": ["Profil düzeni ve sekmeler arası geçiş iyileştirildi."],
+  "ur": ["پروفائل کی ترتیب اور ٹیبز کے درمیان سوائپ بہتر کیا گیا۔"],
+  "id": ["Tata letak profil dan navigasi tab disempurnakan."],
+  "ru": ["Обновлены профиль и переключение вкладок."],
+  "es": ["Se mejoraron el perfil y la navegación entre pestañas."]
 }

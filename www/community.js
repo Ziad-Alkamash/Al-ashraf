@@ -549,8 +549,9 @@
         ${p.bio?`<p class="c-profile-bio">${esc(p.bio)}</p>`:''}<p class="c-profile-recommendation">${own?'مجتمع الأشرف · حسابك الشخصي':'عضو في مجتمع الأشرف'}</p>
         <div class="c-profile-stats"><span><b>${p.posts||0}</b> منشور</span>${own?`<button type="button" data-c-action="followers" data-id="${esc(uid)}" aria-label="فتح قائمة المتابعين والمتابَعين"><b>${p.followers||0}</b> متابعون <span aria-hidden="true">·</span> <b>${p.following||0}</b> يتابعهم</button>`:`<span><b>${p.followers||0}</b> متابعون</span>`}</div>
         <div class="c-profile-actions">${own?btn('editProfile','تعديل الملف')+btn('shareProfile','مشاركة الملف'):btn('follow',tx(p.isFollowing?'متابع':'متابعة'),uid,`c-profile-follow${p.isFollowing?' following':''}`)+btn('shareProfile','مشاركة الملف')+btn('block','حظر',uid,'c-profile-block')}</div>
-      </section>${own?`<button type="button" class="c-profile-compose" data-c-action="compose">${avatar(p)}<span>ما الذي تود مشاركته؟</span><b aria-hidden="true">＋</b></button>`:''}
+      </section>
       <nav class="c-profile-tabs" role="tablist" aria-label="منشورات الحساب"><button type="button" data-c-action="profileTab" data-id="posts" class="${profileTab==='posts'?'active':''}" role="tab" aria-selected="${profileTab==='posts'}">المنشورات</button><button type="button" data-c-action="profileTab" data-id="reshares" class="${profileTab==='reshares'?'active':''}" role="tab" aria-selected="${profileTab==='reshares'}">إعادات النشر</button></nav>
+      ${own?`<button type="button" class="c-profile-compose" data-c-action="compose">${avatar(p)}<span>ما الذي تود مشاركته؟</span><b aria-hidden="true">＋</b></button>`:''}
       <div id="c-profile-posts" class="c-profile-posts">${items.length?items.map(card).join(''):own?'<div class="c-empty"><strong>لا توجد منشورات بعد.</strong></div>':'<div class="c-inline-loader" aria-label="جارٍ التحميل"></div>'}</div>`, 'profile');
     };
     const cached=own?me:offlineProfile(uid),cachedPosts=readFeedCache(me.uid,'profile','',uid);
@@ -910,7 +911,7 @@
   },{passive:false});
   root.addEventListener('touchend',()=>{
     if(!profileSwipe)return;const drag=profileSwipe;profileSwipe=null;if(!drag.engaged){clearProfileSwipe();return;}
-    const dx=drag.lastX-drag.x,rtl=communityIsRTL(),logical=dx*(rtl?-1:1),next=logical<0?'posts':'reshares',current=profileTab,list=root.querySelector('#c-profile-posts');
+    const dx=drag.lastX-drag.x,rtl=communityIsRTL(),logical=dx*(rtl?-1:1),next=logical<0?'reshares':'posts',current=profileTab,list=root.querySelector('#c-profile-posts');
     const shouldSwitch=Math.abs(dx)>48&&Math.abs(dx)>24;
     if(shouldSwitch&&next!==current){
       if(list){list.style.transition='transform .14s cubic-bezier(.2,.75,.25,1)';list.style.transform=`translate3d(${dx<0?'-100%':'100%'},0,0)`;}
