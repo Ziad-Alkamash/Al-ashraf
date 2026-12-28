@@ -356,12 +356,13 @@ body.theme-night #community-overlay { --c-gold:var(--gold-soft,#eac96c); }
 #community-overlay .c-feed-tab.active { gap:7px; color:var(--c-accent); background:var(--c-bg); border-color:color-mix(in srgb,var(--c-line) 75%,transparent); box-shadow:0 2px 7px #0000000c; }
 #community-overlay .c-feed-tab.active .c-feed-tab-label { max-width:130px; margin-inline-start:1px; opacity:1; }
 #community-overlay .c-feed-tab:focus-visible { outline:2px solid var(--c-accent); outline-offset:1px; }
-#community-overlay .c-feed-panel { position:relative; z-index:1; min-height:100%; background:var(--c-bg); transform:translate3d(0,0,0); opacity:1; will-change:transform; }
+#community-overlay .c-feed-panel { position:relative; z-index:1; min-height:100%; background:var(--c-bg); transform:translate3d(0,0,0); transform-style:preserve-3d; backface-visibility:hidden; opacity:1; will-change:transform; }
 #community-overlay .c-feed-panel.is-dragging { transition:none!important; }
 #community-overlay .c-feed-panel.is-swipe-foreground { z-index:1; }
-#community-overlay .c-feed-panel.is-snapback { transition:transform .2s cubic-bezier(.2,.75,.25,1); }
-#community-overlay .c-feed-panel.is-turning { transition:transform .23s cubic-bezier(.22,.72,.18,1); }
-#community-overlay .c-feed-swipe-underlay { position:absolute; z-index:0; inset-inline:0; width:100%; box-sizing:border-box; overflow:hidden; pointer-events:none; background:var(--c-bg); }
+#community-overlay .c-feed-panel.is-snapback { transition:transform .22s cubic-bezier(.2,.75,.25,1),box-shadow .22s ease; }
+#community-overlay .c-feed-panel.is-turning { transition:transform .27s cubic-bezier(.22,.72,.18,1),box-shadow .27s ease; box-shadow:0 0 22px #0003; }
+#community-overlay .c-feed-swipe-underlay { position:absolute; z-index:0; inset-inline:0; width:100%; box-sizing:border-box; overflow:hidden; pointer-events:none; background:var(--c-bg); transform:translateZ(-1px); }
+#community-content { perspective:1400px; perspective-origin:50% 50%; }
 #community-overlay .c-feed-panel-enter { transition:transform .19s cubic-bezier(.2,.75,.25,1),opacity .19s ease; }
 #community-overlay .c-feed-panel-enter.from-right { transform:translate3d(24px,0,0); opacity:.68; }
 #community-overlay .c-feed-panel-enter.from-left { transform:translate3d(-24px,0,0); opacity:.68; }

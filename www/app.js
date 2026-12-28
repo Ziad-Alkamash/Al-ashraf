@@ -20437,7 +20437,14 @@
     // ولا تنبيه أصلًا
     const exact = await hasExactAlarmPermission(ln);
     const today = todayMidnight();
-    const upcoming = islamicOccasionsCache.list
+    const currentHijriYear = estimateHijriYMDCalibrated(today).year;
+    const currentDates = islamicOccasionsCache?.hijriYear === currentHijriYear && !islamicOccasionsCache.offline
+      ? islamicOccasionsCache.list
+      : buildIslamicOccasionsForYearOffline(currentHijriYear);
+    // جدولة السنة الحالية والقادمة معًا حتى لا تتوقف التذكيرات عند عبور
+    // رأس السنة الهجرية أو إذا لم تُفتح صفحة المناسبات لتحديث الكاش.
+    const allDates = [...currentDates, ...buildIslamicOccasionsForYearOffline(currentHijriYear + 1)];
+    const upcoming = allDates
       .filter((o) => daysBetween(today, o.startDate) > 0)
       .sort((a, b) => a.startDate - b.startDate)
       .slice(0, 20);
@@ -20448,6 +20455,9 @@
       const at = new Date(o.startDate);
       at.setDate(at.getDate() - 1);
       at.setHours(9, 0, 0, 0);
+      // إذا فُتح التطبيق بعد وقت التذكير في اليوم السابق، لا تترك تنبيهًا
+      // بتاريخ مضى؛ أرسل التذكير فورًا تقريبًا بدل أن يبدو أن الجدولة فشلت.
+      if (at.getTime() <= Date.now()) at.setTime(Date.now() + 30_000);
       try {
         await cancelOsNotification(id);
         await ln.schedule({
@@ -20458,7 +20468,7 @@
             extra: { kind: 'occasion-reminder' }
           }]
         });
-      } catch (e) { /* تجاهل */ }
+      } catch (e) { console.warn('[notifications] تعذرت جدولة تذكير مناسبة:', occName(o), e); }
     }
   }
 
@@ -26850,6 +26860,7 @@
         btn.disabled = true;
         await initNotificationChannel();
         scheduleAllOsNotifications(); // جدولة الإشعارات على مستوى النظام عند فتح التطبيق (الإذن ممنوح من قبل)
+        await scheduleOccasionReminders(); // إعادة بناء تذكيرات المناسبات تلقائيًا عند كل تشغيل
       }
     });
 
