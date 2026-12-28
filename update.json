@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.13",
-  "versionCode": 156,
+  "versionName": "6.1.14",
+  "versionCode": 157,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.13",
+  "tagName": "v6.1.14",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "c751c1993cb23aacd015a23dea9a81fbc214e26059b8c09f2789301b6eac6e95",
+  "sha256": "d6cd693994aeda4dca41381eb8767ba8cc85ec66d19c6987ec61aeee34d20fdb",
   "releaseNotes": [
-    "ثبّت حركة إغلاق صفحات المجتمع ومنع الإغلاق العرضي للملف الشخصي.",
-    "عرض أعداد المتابعين والمتابَعين من البيانات المحفوظة فورًا.",
-    "تغطية كاملة لشاشة البدء وصفحة فحص التحديث لمنع ظهور الصفحة الخلفية."
+    "تحسين عرض صفحات المجتمع ومنع ظهور الصفحة الخلفية في الإشعارات والمحفوظات والإعدادات.",
+    "إضافة مساحة أسفل إعدادات المجتمع وإخفاء زر النشر خارج الخلاصة.",
+    "عرض بيانات الملف الشخصي المحفوظة فورًا وتحديث أيقونات شريط المجتمع."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "ثبّت حركة إغلاق صفحات المجتمع ومنع الإغلاق العرضي للملف الشخصي.",
-      "عرض أعداد المتابعين والمتابَعين من البيانات المحفوظة فورًا.",
-      "تغطية كاملة لشاشة البدء وصفحة فحص التحديث لمنع ظهور الصفحة الخلفية."
+      "تحسين عرض صفحات المجتمع ومنع ظهور الصفحة الخلفية في الإشعارات والمحفوظات والإعدادات.",
+      "إضافة مساحة أسفل إعدادات المجتمع وإخفاء زر النشر خارج الخلاصة.",
+      "عرض بيانات الملف الشخصي المحفوظة فورًا وتحديث أيقونات شريط المجتمع."
     ],
     "en": [
-      "Fixed community page dismissal and prevented accidental profile closing.",
-      "Show cached follower and following counts immediately.",
-      "Made the startup and update check screens fully cover the underlying page."
+      "Fixed the background page showing through notifications, saved posts, and settings.",
+      "Added bottom spacing to settings and hid the post button outside the feed.",
+      "Show cached profile counts immediately and refreshed the community navigation icons."
     ],
     "fa": [
-      "حرکت بستن صفحات جامعه اصلاح شد و از بسته‌شدن ناخواسته نمایه جلوگیری شد.",
-      "تعداد دنبال‌کنندگان و دنبال‌شوندگان ذخیره‌شده فوراً نمایش داده می‌شود.",
-      "صفحه آغاز و بررسی به‌روزرسانی، صفحه زیرین را کامل می‌پوشانند."
+      "نمایش صفحه زیرین در اعلان‌ها، ذخیره‌شده‌ها و تنظیمات جامعه اصلاح شد.",
+      "برای تنظیمات فضای پایین اضافه شد و دکمه پست بیرون از فید پنهان شد.",
+      "شمارنده‌های ذخیره‌شده نمایه فوری نمایش داده می‌شوند و نمادهای نوار جامعه به‌روز شدند."
     ],
     "fr": [
-      "Fermeture des pages de la communauté corrigée et fermeture accidentelle du profil évitée.",
-      "Les nombres d’abonnés et d’abonnements en cache s’affichent immédiatement.",
-      "Les écrans de démarrage et de mise à jour couvrent entièrement la page arrière."
+      "Correction de l’arrière-plan visible dans les notifications, favoris et paramètres.",
+      "Ajout d’un espace inférieur aux paramètres et masquage du bouton hors du fil.",
+      "Affichage immédiat des statistiques en cache et icônes de navigation actualisées."
     ],
     "tr": [
-      "Topluluk sayfalarının kapanışı düzeltildi ve profilin yanlışlıkla kapanması önlendi.",
-      "Önbellekteki takipçi ve takip edilen sayıları anında gösterilir.",
-      "Açılış ve güncelleme ekranları alttaki sayfayı tamamen kapatır."
+      "Bildirim, kaydedilenler ve ayarlarda alttaki sayfanın görünmesi düzeltildi.",
+      "Ayarlara alt boşluk eklendi ve akış dışındaki gönderi düğmesi gizlendi.",
+      "Önbellekteki profil sayıları hemen gösterilir, topluluk simgeleri yenilendi."
     ],
     "ur": [
-      "کمیونٹی صفحات کی بندش درست کی اور پروفائل کے غیر ارادی طور پر بند ہونے سے بچایا۔",
-      "محفوظ شدہ فالوورز اور فالوونگ کی تعداد فوراً دکھائی جاتی ہے۔",
-      "اسٹارٹ اور اپ ڈیٹ اسکرین اب نیچے والے صفحے کو مکمل ڈھانپتی ہیں۔"
+      "اطلاعات، محفوظ شدہ پوسٹس اور ترتیبات میں پس منظر کا صفحہ نظر آنے کا مسئلہ درست کیا۔",
+      "ترتیبات کے نیچے جگہ بڑھائی اور فیڈ سے باہر پوسٹ بٹن چھپا دیا۔",
+      "محفوظ شدہ پروفائل اعداد فوراً دکھائے جاتے ہیں اور کمیونٹی آئیکنز تازہ کیے گئے۔"
     ],
     "id": [
-      "Penutupan halaman komunitas diperbaiki dan profil tidak lagi tertutup tanpa sengaja.",
-      "Jumlah pengikut dan mengikuti yang tersimpan langsung ditampilkan.",
-      "Layar awal dan pemeriksaan pembaruan menutupi halaman di belakang sepenuhnya."
+      "Memperbaiki halaman latar yang terlihat pada notifikasi, tersimpan, dan pengaturan.",
+      "Menambah ruang bawah pengaturan dan menyembunyikan tombol posting di luar feed.",
+      "Jumlah profil tersimpan tampil langsung dan ikon navigasi komunitas diperbarui."
     ],
     "ru": [
-      "Исправлено закрытие страниц сообщества и предотвращено случайное закрытие профиля.",
-      "Сохранённое число подписчиков и подписок отображается сразу.",
-      "Экраны запуска и проверки обновлений полностью закрывают фоновые страницы."
+      "Исправлено просвечивание ленты на страницах уведомлений, сохранённого и настроек.",
+      "Добавлен нижний отступ настроек, кнопка публикации скрыта вне ленты.",
+      "Сохранённые счётчики профиля отображаются сразу, значки сообщества обновлены."
     ],
     "es": [
-      "Se corrigió el cierre de páginas de la comunidad y se evitó cerrar el perfil por accidente.",
-      "Los recuentos guardados de seguidores y seguidos aparecen de inmediato.",
-      "Las pantallas de inicio y actualización cubren por completo la página de fondo."
+      "Se corrigió la vista de la página inferior en notificaciones, guardados y ajustes.",
+      "Se añadió espacio inferior a ajustes y se ocultó el botón fuera del feed.",
+      "Los contadores guardados del perfil aparecen al instante y se actualizaron los iconos."
     ]
   }
 }
