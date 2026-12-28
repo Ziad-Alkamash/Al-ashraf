@@ -1,52 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.1.19",
-  "versionCode": 162,
+  "versionName": "6.1.20",
+  "versionCode": 163,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.19",
+  "tagName": "v6.1.20",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "9ea4871659dcc5d801bf56addf31d42b63aed2fb807d01a4310dc7a868f68ef1",
+  "sha256": "0f8eb41295e0f5d89bbcffb634cc1307ef8d2a5c60bc0b6e1502b88d9053a836",
   "releaseNotes": [
-    "نقل إعداد خصوصية الحساب إلى تعديل الملف الشخصي وترتيب قسم الخصوصية قبل تفضيلات الخلاصة.",
-    "إصلاح تحميل طلبات المتابعة والتبديل بين الحساب الخاص والعام."
+    "إصلاح مشكلة تعديل الملف الشخصي."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "نقل إعداد خصوصية الحساب إلى تعديل الملف الشخصي وترتيب قسم الخصوصية قبل تفضيلات الخلاصة.",
-      "إصلاح تحميل طلبات المتابعة والتبديل بين الحساب الخاص والعام."
+      "إصلاح مشكلة تعديل الملف الشخصي."
     ],
     "en": [
-      "Moved account privacy into Edit Profile and placed privacy settings before feed preferences.",
-      "Fixed follow request loading and switching between private and public accounts."
+      "Fixed a profile editing error."
     ],
     "fa": [
-      "تنظیم حریم خصوصی حساب به ویرایش نمایه منتقل شد و پیش از ترجیحات خوراک قرار گرفت.",
-      "بارگذاری درخواست‌های دنبال‌کردن و تغییر حساب خصوصی و عمومی اصلاح شد."
+      "خطای ویرایش نمایه برطرف شد."
     ],
     "fr": [
-      "Le réglage de confidentialité est dans Modifier le profil, avant les préférences du fil.",
-      "Chargement des demandes et changement entre compte privé et public corrigés."
+      "Correction d’une erreur lors de la modification du profil."
     ],
     "tr": [
-      "Hesap gizliliği Profil düzenleme bölümüne taşındı ve akış tercihlerinden önce sıralandı.",
-      "Takip istekleri yükleme ve gizli/açık hesap geçişi düzeltildi."
+      "Profil düzenleme hatası düzeltildi."
     ],
     "ur": [
-      "اکاؤنٹ کی رازداری پروفائل میں ترمیم کے اندر منتقل کی اور فیڈ ترجیحات سے پہلے رکھی۔",
-      "فالو درخواستوں کی لوڈنگ اور نجی و عوامی اکاؤنٹ کی تبدیلی درست کی گئی۔"
+      "پروفائل میں ترمیم کی خرابی درست کر دی گئی۔"
     ],
     "id": [
-      "Privasi akun dipindahkan ke Edit Profil dan diletakkan sebelum preferensi feed.",
-      "Pemuatan permintaan mengikuti dan pergantian akun privat/publik diperbaiki."
+      "Memperbaiki kesalahan saat mengedit profil."
     ],
     "ru": [
-      "Настройка приватности перенесена в редактирование профиля и поставлена перед настройками ленты.",
-      "Исправлена загрузка запросов и переключение закрытого и открытого аккаунта."
+      "Исправлена ошибка редактирования профиля."
     ],
     "es": [
-      "La privacidad se movió a Editar perfil y se colocó antes de las preferencias del feed.",
-      "Se corrigió la carga de solicitudes y el cambio entre cuentas privadas y públicas."
+      "Se corrigió un error al editar el perfil."
     ]
   }
 }
