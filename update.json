@@ -1,42 +1,52 @@
 {
   "enabled": true,
-  "versionName": "6.1.11",
-  "versionCode": 154,
+  "versionName": "6.1.12",
+  "versionCode": 155,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.11",
+  "tagName": "v6.1.12",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "3da04e9bbaced4e1290d029b677c54c29d6b82c42d4560be12c68d42e083fa89",
+  "sha256": "1a9a409d2444dd3415140bbbc01d574c1f32b6fb97737d209190f49f51adbe23",
   "releaseNotes": [
-    "تحسين تخطيط الملف الشخصي والتنقل بين تبويباته."
+    "تحسين إغلاق صفحات المجتمع بالسحب مع تثبيت الخلاصة أسفل الصفحة.",
+    "تصغير عناصر الملف الشخصي وتحسين التنقل بين تبويبات المنشورات وإعادات النشر."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تحسين تخطيط الملف الشخصي والتنقل بين تبويباته."
+      "تحسين إغلاق صفحات المجتمع بالسحب مع تثبيت الخلاصة أسفل الصفحة.",
+      "تصغير عناصر الملف الشخصي وتحسين التنقل بين تبويبات المنشورات وإعادات النشر."
     ],
     "en": [
-      "Refined profile layout and tab navigation."
+      "Community pages now slide down independently while the feed stays fixed underneath.",
+      "Compact profile controls and improved post and repost tab navigation."
     ],
     "fa": [
-      "چیدمان نمایه و جابه‌جایی میان زبانه‌ها بهبود یافت."
+      "صفحه‌های جامعه هنگام بستن به‌تنهایی پایین می‌روند و فهرست زیرین ثابت می‌ماند.",
+      "کنترل‌های نمایه جمع‌وجورتر و جابه‌جایی میان نوشته‌ها و بازنشرها بهتر شد."
     ],
     "fr": [
-      "Disposition du profil et navigation entre onglets améliorées."
+      "Les pages de la communauté glissent seules vers le bas, tandis que le fil reste fixe.",
+      "Commandes du profil compactées et navigation entre publications et republications améliorée."
     ],
     "tr": [
-      "Profil düzeni ve sekmeler arası geçiş iyileştirildi."
+      "Topluluk sayfaları kapanırken yalnızca kendileri aşağı kayar; akış sabit kalır.",
+      "Profil denetimleri küçültüldü ve gönderi/yeniden paylaşım sekmeleri iyileştirildi."
     ],
     "ur": [
-      "پروفائل کی ترتیب اور ٹیبز کے درمیان سوائپ بہتر کیا گیا۔"
+      "کمیونٹی صفحات بند ہوتے وقت خود نیچے سرکتے ہیں جبکہ فیڈ اپنی جگہ قائم رہتی ہے۔",
+      "پروفائل کنٹرولز کو مختصر اور پوسٹس و ری پوسٹس ٹیب نیویگیشن کو بہتر کیا گیا۔"
     ],
     "id": [
-      "Tata letak profil dan navigasi tab disempurnakan."
+      "Halaman komunitas kini bergeser ke bawah sendiri saat ditutup, sementara feed tetap diam.",
+      "Kontrol profil diringkas dan navigasi tab postingan serta posting ulang ditingkatkan."
     ],
     "ru": [
-      "Обновлены профиль и переключение вкладок."
+      "Страницы сообщества закрываются вниз отдельно, а лента остаётся неподвижной.",
+      "Элементы профиля компактнее, переходы между публикациями и репостами улучшены."
     ],
     "es": [
-      "Se mejoraron el perfil y la navegación entre pestañas."
+      "Las páginas de la comunidad se deslizan hacia abajo al cerrarse y el feed permanece fijo.",
+      "Controles del perfil más compactos y navegación entre publicaciones y republicaciones mejorada."
     ]
   }
 }
