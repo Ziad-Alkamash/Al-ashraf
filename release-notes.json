@@ -1,11 +1,29 @@
 {
-  "ar": ["تحسين مساحة واجهة الرئيسية، وتصميم مواقيت الصلاة، وسرعة انتقال صفحات المجتمع."],
-  "en": ["Improved home spacing, the prayer times layout, and community page responsiveness."],
-  "fa": ["فاصله صفحه اصلی، چیدمان اوقات نماز و پاسخ‌گویی صفحات جامعه بهبود یافت."],
-  "fr": ["Amélioration de l’accueil, des horaires de prière et de la réactivité de la communauté."],
-  "tr": ["Ana sayfa boşluğu, namaz vakitleri düzeni ve topluluk sayfalarının yanıtı iyileştirildi."],
-  "ur": ["ہوم اسکرین کی جگہ، نماز کے اوقات کی ترتیب اور کمیونٹی صفحات کی رفتار بہتر کی گئی۔"],
-  "id": ["Jarak halaman utama, tampilan waktu salat, dan respons halaman komunitas ditingkatkan."],
-  "ru": ["Улучшены отступы главной страницы, расписание молитв и скорость страниц сообщества."],
-  "es": ["Se mejoraron el espacio de inicio, el diseño de horarios de oración y la respuesta de comunidad."]
+  "ar": [
+    "تحسينات مرئية وحركة أهدأ لعناصر رمضان، مع تعديلات على الصلاة والمجتمع."
+  ],
+  "en": [
+    "Refined Ramadan header decorations, with prayer and community improvements."
+  ],
+  "fa": [
+    "تزئینات رمضان ظریف‌تر شدند و بهبودهایی در نماز و جامعه اعمال شد."
+  ],
+  "fr": [
+    "Décorations du Ramadan affinées, avec des améliorations pour la prière et la communauté."
+  ],
+  "tr": [
+    "Ramazan süslemeleri inceltildi; namaz ve topluluk iyileştirmeleri yapıldı."
+  ],
+  "ur": [
+    "رمضان کی سجاوٹ کو نرم کیا گیا، نماز اور کمیونٹی میں بہتری بھی شامل ہے۔"
+  ],
+  "id": [
+    "Dekorasi Ramadan diperhalus, dengan peningkatan pada salat dan komunitas."
+  ],
+  "ru": [
+    "Украшения Рамадана стали тоньше; улучшены молитвы и сообщество."
+  ],
+  "es": [
+    "Decoración de Ramadán más sutil, con mejoras en oración y comunidad."
+  ]
 }
