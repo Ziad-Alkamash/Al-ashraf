@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.31",
-  "versionCode": 174,
+  "versionName": "6.1.32",
+  "versionCode": 175,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.31",
+  "tagName": "v6.1.32",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "7745a92699be83ce50365f2aa3446163489547b349de9dcc3e51c9bdc6f6923d",
+  "sha256": "968fe0c98b842f6a9889d7f38ce4e713a8901986acc0e281cbef1d972900e530",
   "releaseNotes": [
-    "إعادة تصميم الصفحة الرئيسية بالكامل بطابع تحريري عصري وغني في الوضعين الفاتح والداكن.",
-    "بطاقة هيرو جديدة لمتابعة القراءة، شريط أفقي حي للصلاة القادمة، وبطاقتا تباين لاختبار الحفظ والختمة.",
-    "ترتيب جديد لقسم استكشف التطبيق مع بطاقات لونية متناسقة وشريط أفقي موحّد للخدمات الإسلامية."
+    "تصميم جديد للرئيسية خالٍ من الكروت، هادئ وبألوان متقاربة مريحة للعين في الفاتح والداكن.",
+    "إبراز عبارة «القرآن الكريم» بمتابعة القراءة، وعبارة «ورتل القرآن ترتيلا» والمصحف باختبر حفظك.",
+    "خلفية متحركة لمجتمع الأشرف تعكس التفاعل، مع رمز بث مباشر متحرك وقوائم مفتوحة سلسة."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "إعادة تصميم الصفحة الرئيسية بالكامل بطابع تحريري عصري وغني في الوضعين الفاتح والداكن.",
-      "بطاقة هيرو جديدة لمتابعة القراءة، شريط أفقي حي للصلاة القادمة، وبطاقتا تباين لاختبار الحفظ والختمة.",
-      "ترتيب جديد لقسم استكشف التطبيق مع بطاقات لونية متناسقة وشريط أفقي موحّد للخدمات الإسلامية."
+      "تصميم جديد للرئيسية خالٍ من الكروت، هادئ وبألوان متقاربة مريحة للعين في الفاتح والداكن.",
+      "إبراز عبارة «القرآن الكريم» بمتابعة القراءة، وعبارة «ورتل القرآن ترتيلا» والمصحف باختبر حفظك.",
+      "خلفية متحركة لمجتمع الأشرف تعكس التفاعل، مع رمز بث مباشر متحرك وقوائم مفتوحة سلسة."
     ],
     "en": [
-      "Completely redesigned the Home screen with a rich, modern editorial layout in light and dark modes.",
-      "Added a bold Continue Reading hero card, live horizontal Prayer ribbon, and contrasting Quiz & Khatma cards.",
-      "Reimagined Explore with tonal color-blocked category cards and a sleek 4-icon Islamic Services dock."
+      "New cardless Home screen design with calm, harmonious tonal colors across light and dark modes.",
+      "Restored 'Al-Quran Al-Kareem' in Continue Reading and 'Wa Rattil' calligraphy in Memorization Quiz.",
+      "Added animated Asharf Community background and animated Live broadcast signal with clean index rows."
     ],
     "fa": [
-      "طراحی دوباره و کامل صفحه اصلی با ظاهری مدرن، ساده و غنی در حالت‌های روشن و تیره.",
-      "کارت هیر جدید ادامه خواندن، نوار افقی زنده نماز بعدی، و دو کارت متمایز آزمون حفظ و ختم.",
-      "چیدمان تازه بخش کاوش با کارت‌های رنگی هماهنگ و نوار افقی یکپارچه برای خدمات اسلامی."
+      "طراحی جدید و ساده صفحه اصلی بدون کارت، با رنگ‌های ملایم و هماهنگ در حالت روشن و تاریک.",
+      "نمایش خوشنویسی «القرآن الكريم» در ادامه خواندن و «ورتل القرآن ترتيلا» در بخش آزمون حفظ.",
+      "پس‌زمینه متحرک برای جامعه الأشرف و نماد پخش زنده متحرک با فهرست‌های باز و روان."
     ],
     "fr": [
-      "Refonte complète de l'écran d'accueil avec un style éditorial moderne et riche en modes clair et sombre.",
-      "Nouvelle carte principale Reprendre la lecture, bandeau Prière en direct et cartes contrastées Quiz et Khatma.",
-      "Section Explorer repensée avec cartes colorées harmonieuses et barre horizontale pour les services islamiques."
+      "Nouveau design d'accueil sans cartes, épuré avec des tons doux et harmonieux en mode clair et sombre.",
+      "Calligraphies « Al-Quran Al-Kareem » et « Wa Rattil » restaurées dans Lecture et Quiz de mémorisation.",
+      "Arrière-plan animé pour la Communauté Asharf et icône Direct animée dans une présentation ouverte."
     ],
     "tr": [
-      "Ana ekran açık ve koyu temada sade, modern ve zengin bir editoryal tasarımla baştan yenilendi.",
-      "Yeni Okumaya Devam hero kartı, canlı yatay Namaz şeridi ve kontrastlı Test ile Hatim kartları eklendi.",
-      "Keşfet bölümü uyumlu renkli kategori kartları ve tek satırlı İslami Hizmetler çubuğuyla düzenlendi."
+      "Açık ve koyu modda kartsız, sade ve uyumlu yakın tonlara sahip yeni Ana ekran tasarımı.",
+      "Okumaya Devam'da 'El-Kur'an' ve Test bölümünde 'Ve Rettil' hat yazısı yeniden vurgulandı.",
+      "Eşref Topluluğu için hareketli arka plan ve Canlı yayın simgesi için akıcı animasyon eklendi."
     ],
     "ur": [
-      "ہوم اسکرین کو لائٹ اور ڈارک موڈ میں مکمل طور پر سادہ، جدید اور دیدہ زیب انداز میں دوبارہ ڈیزائن کیا گیا۔",
-      "تلاوت جاری رکھنے کا نیا ہیرو کارڈ، نماز کا لائیو افقی ربن، اور حفظ ٹیسٹ و ختمہ کے نمایاں کارڈز شامل کیے گئے۔",
-      "ایکسپلور سیکشن کو ہم آہنگ رنگین کارڈز اور چار اسلامی خدمات کی منظم پٹی کے ساتھ نیا روپ دیا گیا۔"
+      "لائٹ اور ڈارک موڈ میں کارڈز کے بغیر سادہ، ہلکا اور ہم آہنگ رنگوں والا نیا ہوم اسکرین ڈیزائن۔",
+      "تلاوت جاری رکھیں میں «القرآن الكريم» اور حفظ ٹیسٹ میں «ورتل القرآن ترتيلا» کی خطاطی شامل کی گئی۔",
+      "اشرف کمیونٹی کے لیے متحرک پس منظر اور لائیو نشریات کے لیے اینیمیٹڈ آئیکن کا اضافہ کیا گیا۔"
     ],
     "id": [
-      "Tampilan Beranda didesain ulang total dengan gaya editorial modern dan kaya di mode terang dan gelap.",
-      "Kartu utama Lanjut Baca baru, pita Salat langsung horizontal, serta kartu Kuis & Khatam yang kontras.",
-      "Bagian Jelajahi ditata ulang dengan kartu kategori bernuansa warna dan deretan 4 ikon Layanan Islami."
+      "Desain Beranda baru tanpa kartu yang ringan dan harmonis dengan warna senada di mode terang dan gelap.",
+      "Menghadirkan kembali kaligrafi 'Al-Quran Al-Kareem' di Lanjut Baca dan 'Wa Rattil' di Tes Hafalan.",
+      "Latar belakang beranimasi untuk Komunitas Asharf serta ikon siaran Langsung yang bergerak dinamis."
     ],
     "ru": [
-      "Главный экран полностью переработан в современном журнальном стиле для светлой и тёмной тем.",
-      "Новая карточка продолжения чтения, живая лента следующей молитвы и контрастные карточки теста и хатма.",
-      "Обновлён раздел «Обзор» с гармоничными цветными карточками и единой панелью исламских сервисов."
+      "Новый лёгкий дизайн главного экрана без карточек со спокойной палитрой для светлой и тёмной тем.",
+      "Возвращена каллиграфия «Коран» в продолжении чтения и «Ва Раттиль» в разделе проверки запоминания.",
+      "Добавлен анимированный фон для Сообщества и живая анимация значка прямого эфира."
     ],
     "es": [
-      "Pantalla de inicio rediseñada por completo con un estilo editorial moderno y rico en modos claro y oscuro.",
-      "Nueva tarjeta principal de Seguir leyendo, banda horizontal de oración en vivo y tarjetas de Test y Jatam.",
-      "Sección Explorar renovada con tarjetas tonales y barra horizontal unificada para los servicios islámicos."
+      "Nuevo diseño de Inicio sin tarjetas, ligero y con tonos suaves y armónicos en modos claro y oscuro.",
+      "Restaurada la caligrafía «Al-Quran Al-Kareem» en Seguir leyendo y «Wa Rattil» en el Quiz.",
+      "Fondo animado para la Comunidad Asharf e icono animado de transmisión En directo."
     ]
   }
 }
