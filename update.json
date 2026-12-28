@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.1.2",
-  "versionCode": 145,
+  "versionName": "6.1.3",
+  "versionCode": 146,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.2",
+  "tagName": "v6.1.3",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "fb71842b52742d201a91e8fb98fe2b0d6ea66fe772c0da44d2aaf6bdb04825c6",
+  "sha256": "457686b4177079f1252f1152accd43982fcf87de881495b50d15783d6803370e",
   "releaseNotes": [
-    "متابعة أسرع لقضاء رمضان، وزينة رمضانية خفيفة، وحركات تنقل ونشر أكثر سلاسة في المجتمع."
+    "إصلاح شاشة البدء لتظهر بثبات، مع تحسينات للسلاسة في الإقلاع والتنقل."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "متابعة أسرع لقضاء رمضان، وزينة رمضانية خفيفة، وحركات تنقل ونشر أكثر سلاسة في المجتمع."
+      "إصلاح شاشة البدء لتظهر بثبات، مع تحسينات للسلاسة في الإقلاع والتنقل."
     ],
     "en": [
-      "Track missed Ramadan fasts by Hijri year, enjoy seasonal Ramadan details, and use smoother community navigation and posting."
+      "Fixed startup screen flicker and improved launch and navigation smoothness."
     ],
     "fa": [
-      "پیگیری روزهای قضای رمضان بر اساس سال هجری، جزئیات رمضانی و ناوبری و انتشار روان‌تر در جامعه."
+      "لرزش صفحه شروع برطرف شد و روانی اجرا و ناوبری بهتر شد."
     ],
     "fr": [
-      "Suivi des jours de jeûne à rattraper par année hégirienne, touches du Ramadan et navigation communautaire plus fluide."
+      "Correction du scintillement au démarrage et amélioration de la fluidité."
     ],
     "tr": [
-      "Ramazan kaza oruçlarını Hicri yıla göre takip edin; Ramazan ayrıntıları ve daha akıcı topluluk geçişleri."
+      "Başlangıç ekranındaki titreme giderildi; açılış ve gezinme akıcılığı iyileştirildi."
     ],
     "ur": [
-      "رمضان کے قضا روزوں کی ہجری سال کے حساب سے پیروی، رمضان کی جھلکیاں اور کمیونٹی میں ہموار نیویگیشن۔"
+      "آغاز کی اسکرین کا جھٹکا درست کیا اور ایپ کے آغاز و نیویگیشن کو ہموار کیا۔"
     ],
     "id": [
-      "Lacak puasa Ramadan yang perlu diganti per tahun Hijriah, nikmati sentuhan Ramadan, serta navigasi komunitas yang lebih lancar."
+      "Kedipan layar pembuka diperbaiki dan kelancaran awal aplikasi serta navigasi ditingkatkan."
     ],
     "ru": [
-      "Учет пропущенных постов по годам хиджры, оформление Рамадана и более плавная навигация сообщества."
+      "Исправлено мерцание стартового экрана и улучшена плавность запуска и навигации."
     ],
     "es": [
-      "Seguimiento de ayunos pendientes por año hijri, detalles de Ramadán y navegación más fluida en la comunidad."
+      "Se corrigió el parpadeo inicial y se mejoró la fluidez al abrir y navegar por la app."
     ]
   }
 }
