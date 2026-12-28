@@ -27428,7 +27428,29 @@ html[dir="rtl"] #view-tools .nav-explore-reference-layout > .nav-live-entry {
 }
 html[dir="rtl"] #view-tools .nav-live-entry .nav-live-art { grid-column:2 !important; grid-row:1 !important; justify-self:end !important; }
 html[dir="rtl"] #view-tools .nav-live-entry .nav-live-badge { grid-column:1 !important; grid-row:1 !important; justify-self:start !important; }
-html[dir="rtl"] #view-tools .nav-live-entry .nav-live-label { grid-column:1/-1 !important; grid-row:2 !important; justify-self:end !important; text-align:right !important; }
+#view-tools .nav-explore-reference-layout > .nav-live-entry { justify-content:center !important; }
+#view-tools .nav-live-entry .nav-live-badge {
+  display:inline-flex !important; flex-direction:row !important; align-items:center !important; justify-content:center !important;
+  gap:7px !important; padding:7px 13px !important; border:0 !important; border-radius:999px !important;
+  background:rgba(255,255,255,.78) !important; color:#c94f58 !important; font-size:13px !important; font-weight:800 !important;
+}
+#view-tools .nav-live-entry .nav-live-art { display:block !important; flex:0 0 25px !important; width:25px !important; height:25px !important; }
+html[dir="rtl"] #view-tools .nav-live-entry .nav-live-badge { grid-column:1/-1 !important; grid-row:1/-1 !important; justify-self:center !important; }
+#view-tools .nav-explore-reference-layout > .nav-cat-item .nav-cat-copy > span:first-child {
+  white-space:nowrap !important; overflow:hidden !important; text-overflow:ellipsis !important;
+}
+#view-tools .nav-community-join {
+  border-color:transparent !important;
+  background:linear-gradient(135deg,#a77543 0%,#80552f 52%,#63432d 100%) !important;
+  color:#fffaf2 !important; box-shadow:0 2px 7px rgba(101,68,43,.18) !important;
+}
+body.theme-night #view-tools .nav-live-entry .nav-live-badge { background:rgba(255,255,255,.08) !important; color:#ef9b9f !important; }
+body.theme-night #view-tools .nav-community-join {
+  background:linear-gradient(135deg,#b7824d 0%,#91633b 52%,#6d4b34 100%) !important;
+  color:#fffaf2 !important;
+}
+body:not(.theme-night) #view-tools .nav-explore-reference-layout > .nav-explore-subheading { color:#59643d !important; }
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-explore-subheading { color:#aaa9a2 !important; }
 #view-tools .nav-explore-reference-layout > .nav-service-item { grid-column:span 3 !important; }
 #view-tools .nav-service-qadaa,#view-tools .nav-service-zakat { grid-row:7 !important; }
 #view-tools .nav-service-occasions,#view-tools .nav-service-stats { grid-row:8 !important; }
