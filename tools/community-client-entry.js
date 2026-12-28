@@ -117,8 +117,26 @@ async function api(action,b={}) {
       if(claim.exists()&&claim.data().uid!==u) throw new Error('اسم المستخدم مستخدم');
       if(old.exists()&&old.data().username!==username) tx.delete(ref('Names',old.data().username));
       tx.set(ref('Names',username),{uid:u});
-      tx.set(ref('Profiles',u),{...(old.data()||{}),uid:u,name,username,bio:String(b.bio||'').slice(0,200),avatar:old.data()?.avatar||'',createdAt:old.data()?.createdAt||stamp()});
+      tx.set(ref('Profiles',u),{...(old.data()||{}),uid:u,name,username,bio:String(b.bio||'').slice(0,200),avatar:old.data()?.avatar||'',createdAt:old.data()?.createdAt||stamp(),private:typeof b.private==='boolean'?b.private:old.data()?.private===true});
     }); return {...(await read('Profiles',u)),uid:u};
+  }
+  if(action==='profilePrivacy') {
+    const makePrivate=b.private===true, current=await read('Profiles',u);
+    if(!current) throw new Error('أنشئ ملف المجتمع أولًا');
+    await updateDoc(ref('Profiles',u),{private:makePrivate});
+    if(!makePrivate) {
+      const pending=await list('FollowRequests',where('target','==',u),limit(400));
+      for(let i=0;i<pending.length;i+=200) {
+        const batch=writeBatch(db);
+        for(const request of pending.slice(i,i+200)) {
+          if(!request.uid) continue;
+          batch.set(ref('Follows',pair(request.uid,u)),{uid:request.uid,target:u,createdAt:stamp()});
+          batch.delete(ref('FollowRequests',request.id));
+        }
+        await batch.commit();
+      }
+    }
+    return {...(await read('Profiles',u)),uid:u,private:makePrivate};
   }
   if(action==='me') {
     const p=await read('Profiles',u);

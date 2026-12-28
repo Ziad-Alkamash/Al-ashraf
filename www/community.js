@@ -618,7 +618,7 @@
     };
     const render=(p,items=[])=>{
       profilePostRows=items;
-      show(`<section class="c-profile-page"><header class="c-profile-summary"><div class="c-profile-identity"><h2 class="c-profile-title">${esc(p.name)} <small class="c-profile-account-type ${p.private?'is-private':'is-public'}">${tx(p.private?'حساب خاص':'حساب عام')}</small></h2><span dir="ltr">@${esc(p.username)}</span></div>${own?avatarPicker(p):avatar(p)}</header>
+      show(`<section class="c-profile-page"><header class="c-profile-summary"><div class="c-profile-identity"><h2 class="c-profile-title">${esc(p.name)}</h2><span dir="ltr">@${esc(p.username)}</span><small class="c-profile-account-type ${p.private?'is-private':'is-public'}">${tx(p.private?'حساب خاص':'حساب عام')}</small></div>${own?avatarPicker(p):avatar(p)}</header>
         ${p.bio?`<p class="c-profile-bio">${esc(p.bio)}</p>`:''}<p class="c-profile-recommendation">${own?'مجتمع الأشرف · حسابك الشخصي':'عضو في مجتمع الأشرف'}</p>
         <div class="c-profile-stats"><span><b>${p.posts??'—'}</b> منشور</span>${own?`<button type="button" data-c-action="followers" data-id="${esc(uid)}" aria-label="فتح قائمة المتابعين والمتابَعين"><b data-profile-followers>${p.followers??'—'}</b> متابعون <span aria-hidden="true">·</span> <b data-profile-following>${p.following??'—'}</b> يتابعهم</button>`:p.private?`<span class="c-profile-private-count">قوائم المتابعة خاصة</span>`:`<span><b>${p.followers??'—'}</b> متابعون</span>`}</div>
         <div class="c-profile-actions">${own?btn('editProfile','تعديل الملف')+btn('shareProfile','مشاركة الملف'):`<button type="button" class="c-profile-follow${p.isFollowing?' following':''}${p.followRequestedByMe?' requested':''}" data-c-action="follow" data-id="${esc(uid)}" aria-pressed="${!!(p.isFollowing||p.followRequestedByMe)}">${tx(p.isFollowing?'متابع':p.followRequestedByMe?'تم إرسال الطلب':'متابعة')}</button>`+btn('shareProfile','مشاركة الملف')+btn('block','حظر',uid,'c-profile-block')}</div>
@@ -958,8 +958,16 @@
         const form=e.target,data=Object.fromEntries(f),makePrivate=data.privacy==='private',wasPrivate=form.dataset.currentPrivate==='true',existing=form.dataset.existing==='true';
         delete data.privacy;
         if(existing){
-          me=await api('profileSave',{...data,private:wasPrivate});
-          if(makePrivate!==wasPrivate){const updated=await api('profilePrivacy',{private:makePrivate});me={...me,private:updated.private};}
+          me=await api('profileSave',{...data,private:makePrivate});
+          if(makePrivate!==wasPrivate){
+            const privacyUid=me.uid;
+            // Persist account visibility with the profile first. Reconcile any
+            // pending requests after returning to the profile, so a batch
+            // issue cannot block the community UI.
+            void api('profilePrivacy',{private:makePrivate}).catch(err=>console.warn('Could not reconcile follow requests after privacy change',err?.code||err?.message||'unknown'));
+            storeProfile(me);notice(tx('تم حفظ الملف الشخصي'));void profile(privacyUid).catch(()=>{});
+            return;
+          }
         } else me=await api('profileSave',{...data,private:makePrivate});
         storeProfile(me);notice(tx('تم حفظ الملف الشخصي'));void profile(me.uid).catch(()=>{});
       }
