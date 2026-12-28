@@ -20577,19 +20577,95 @@
     }
   }
 
-  // كارت المناسبات الكبيرة في أعلى الصفحة الرئيسية (فوق كارت "متابعة
-  // القراءة" مباشرة): بيعرض بس أقرب مناسبة من المناسبات الكبرى الست
-  // (رمضان/عيد الفطر/عيد الأضحى/عشر ذي الحجة/يوم عرفة/عاشوراء) — نفس شكل
-  // صف المناسبة في صفحة "المناسبات الإسلامية" نفسها لكن بحشو رأسي أقل جدًا
+  let homeOccasionTargetMs = 0;
+  let homeOccasionTimerId = null;
+
+  function homeOccasionDayLabel(days) {
+    if (days <= 0) return '';
+    const lang = (window.appI18n && window.appI18n.getSavedLang) ? window.appI18n.getSavedLang() : 'ar';
+    const unit = { ar: 'يوم', fa: 'روز', ur: 'دن', en: 'd', fr: 'j', tr: 'g', id: 'h', ru: 'д', es: 'd' }[lang] || 'd';
+    return lang === 'ar' || lang === 'fa' || lang === 'ur' ? `${days} ${unit}` : `${days}${unit}`;
+  }
+
+  function computeHomeOccasionParts(targetMs) {
+    if (!targetMs) return { dayLabel: '', clock: '--:--:--' };
+    const diff = Math.max(0, targetMs - Date.now());
+    const days = Math.floor(diff / 86400000);
+    const hrs = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+    return {
+      dayLabel: homeOccasionDayLabel(days),
+      clock: `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
+    };
+  }
+
+  function updateHomeOccasionCountdown() {
+    const clockEl = $('#home-occ-live-clock');
+    const daysEl = $('#home-occ-live-days');
+    if (!clockEl || !homeOccasionTargetMs) return;
+    if (Date.now() >= homeOccasionTargetMs) {
+      renderHomeOccasionCard();
+      return;
+    }
+    const { dayLabel, clock } = computeHomeOccasionParts(homeOccasionTargetMs);
+    if (daysEl) {
+      daysEl.textContent = dayLabel;
+      daysEl.hidden = !dayLabel;
+    }
+    clockEl.textContent = clock;
+  }
+
+  function startHomeOccasionCountdownLoop() {
+    if (homeOccasionTimerId) return;
+    homeOccasionTimerId = setInterval(updateHomeOccasionCountdown, 1000);
+  }
+
+  // كارت المناسبات الكبيرة في الصفحة الرئيسية (مربع متجاور مع مربع مواقيت
+  // الصلاة): يعرض أقرب مناسبة من المناسبات الكبرى مع عدّاد حي بالثواني
   function renderHomeOccasionCard() {
     const card = $('#home-occasion-card');
-    if (!card || !islamicOccasionsCache) return;
+    if (!card) return;
+    ensureIslamicOccasionsCacheInstant();
+    if (!islamicOccasionsCache) return;
     const today = todayMidnight();
     const bigOnes = islamicOccasionsCache.list.filter((o) => o.big);
-    const next = nextIslamicOccasion(bigOnes, today);
-    if (!next) { card.classList.add('hidden'); card.innerHTML = ''; return; }
+    let next = nextIslamicOccasion(bigOnes, today);
+    if (!next && Number.isFinite(islamicOccasionsCache.hijriYear)) {
+      const nextYearBig = buildIslamicOccasionsForYearOffline(islamicOccasionsCache.hijriYear + 1).filter((o) => o.big);
+      next = nextIslamicOccasion(nextYearBig, today);
+    }
+    if (!next) {
+      homeOccasionTargetMs = 0;
+      card.classList.add('hidden');
+      card.innerHTML = '';
+      return;
+    }
+    const startDiff = daysBetween(today, next.startDate);
+    homeOccasionTargetMs = startDiff > 0
+      ? next.startDate.getTime()
+      : next.endDate.getTime() + 86400000;
+    const { text: badgeText, state } = occCountdownText(next, today);
+    const hijriText = occHijriRangeText(next);
+    const { dayLabel, clock } = computeHomeOccasionParts(homeOccasionTargetMs);
     card.classList.remove('hidden');
-    card.innerHTML = occNextCardHTML(next, today);
+    card.innerHTML = `
+      <div class="occ-next-row home-occ-square-inner" data-occ="${next.id}">
+        <span class="home-occ-top">
+          <span class="occ-next-icon occ-icon-${next.icon}">${occIconHTML(next)}</span>
+          <span class="occ-next-label">${tUI('occ.next_label', 'المناسبة القادمة')}</span>
+        </span>
+        <span class="occ-next-info">
+          <span class="occ-next-name">${escapeHTML(occName(next))}</span>
+          <span class="occ-next-date">${escapeHTML(hijriText)} · ${escapeHTML(badgeText)}</span>
+        </span>
+        <span class="occ-next-badge occ-status-${state} home-occ-live-pill">
+          <span class="home-occ-live-dot" aria-hidden="true"></span>
+          <span class="home-occ-cd-days" id="home-occ-live-days"${dayLabel ? '' : ' hidden'}>${escapeHTML(dayLabel)}</span>
+          <span class="home-occ-cd-clock" id="home-occ-live-clock" dir="ltr">${clock}</span>
+        </span>
+      </div>`;
+    startHomeOccasionCountdownLoop();
   }
 
   function initHomeOccasionCard() {

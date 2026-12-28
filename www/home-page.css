@@ -128,6 +128,11 @@ body.theme-night.oled-true-black #view-tools {
   0%, 100% { transform: scale(.94); opacity: .82; }
   50%      { transform: scale(1.12); opacity: 1; }
 }
+@keyframes hmLiveRingExpand {
+  0%   { transform: scale(.76); opacity: .48; }
+  75%  { transform: scale(1.26); opacity: 0; }
+  100% { transform: scale(1.26); opacity: 0; }
+}
 
 #view-tools.view-enter-active .home-cards-group > *,
 #view-tools.view-enter-active .nav-explore-reference-layout > * {
@@ -165,9 +170,8 @@ body:not(.theme-night) #view-tools .tools-page-title-text,
 body.theme-night #view-tools .tools-page-title-text {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 8px !important;
+  gap: 0 !important;
   margin: 0 !important;
-  margin-inline-end: auto !important;
   padding: 0 !important;
   color: var(--hm-ink) !important;
   -webkit-text-fill-color: var(--hm-ink) !important;
@@ -176,64 +180,140 @@ body.theme-night #view-tools .tools-page-title-text {
   background: none !important;
 }
 #view-tools .tools-page-title-text::after {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--hm-olive);
-  opacity: .75;
+  display: none !important;
+  content: none !important;
 }
 
+/* سهم الطويّ بجانب كلمة «الرئيسية» مباشرة بدل النقطة */
 #view-tools .home-cards-toggle,
-#view-tools .home-theme-switch {
+body:not(.theme-night) #view-tools .home-cards-toggle,
+body.theme-night #view-tools .home-cards-toggle {
   position: static !important;
   inset: auto !important;
   transform: none !important;
   display: grid !important;
   place-items: center !important;
-  flex: 0 0 36px !important;
-  width: 36px !important;
-  height: 36px !important;
-  margin: 0 !important;
+  flex: 0 0 26px !important;
+  width: 26px !important;
+  height: 26px !important;
+  margin: 2px 0 0 !important;
+  margin-inline-end: auto !important;
   padding: 0 !important;
-  border: 1px solid var(--hm-line) !important;
+  border: 0 !important;
   border-radius: 50% !important;
-  background: var(--hm-wash) !important;
-  color: var(--hm-ink-2) !important;
+  background: var(--hm-olive-soft) !important;
+  color: var(--hm-olive) !important;
   box-shadow: none !important;
   cursor: pointer !important;
-  transition: transform .15s ease !important;
+  transition: transform .15s ease, background .2s ease !important;
 }
-#view-tools .home-cards-toggle:active,
-#view-tools .home-theme-switch:active { transform: scale(.92) !important; }
+#view-tools .home-cards-toggle:active { transform: scale(.88) !important; }
 #view-tools .home-cards-toggle svg {
-  width: 16px !important;
-  height: 16px !important;
+  width: 14px !important;
+  height: 14px !important;
+  color: currentColor !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 2.3 !important;
+  transition: transform .26s cubic-bezier(.22, 1, .36, 1) !important;
+}
+#view-tools .home-cards-toggle[aria-expanded="false"] svg { transform: rotate(180deg) !important; }
+
+/* مبدّل الوضع النهاري والليلي: كبسولة عصرية ثنائية الرمز (شمس / هلال) */
+#view-tools .home-theme-switch,
+body:not(.theme-night) #view-tools .home-theme-switch,
+body.theme-night #view-tools .home-theme-switch {
+  direction: ltr !important;
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  display: inline-grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  align-items: center !important;
+  justify-items: center !important;
+  flex: 0 0 62px !important;
+  width: 62px !important;
+  height: 32px !important;
+  margin: 0 !important;
+  padding: 2px !important;
+  border: 1px solid var(--hm-line) !important;
+  border-radius: 999px !important;
+  background: rgba(48, 56, 36, .065) !important;
   color: var(--hm-ink-2) !important;
+  box-shadow: inset 0 1px 2px rgba(48, 56, 36, .05) !important;
+  cursor: pointer !important;
+  transition: transform .15s ease, background .25s ease, border-color .25s ease !important;
+}
+body.theme-night #view-tools .home-theme-switch {
+  background: rgba(255, 255, 255, .075) !important;
+  border-color: rgba(255, 255, 255, .11) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .35) !important;
+}
+#view-tools .home-theme-switch:active { transform: scale(.94) !important; }
+#view-tools .home-theme-switch::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 2px !important;
+  left: 2px !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(48, 56, 36, .14), 0 1px 2px rgba(48, 56, 36, .08) !important;
+  transform: translateX(0) !important;
+  transition: transform .32s cubic-bezier(.22, 1, .36, 1), background .25s ease, box-shadow .25s ease !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+body.theme-night #view-tools .home-theme-switch::before,
+#view-tools .home-theme-switch[data-night="true"]::before {
+  transform: translateX(30px) !important;
+  background: #252B1F !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(212, 177, 97, .28) !important;
+}
+#view-tools .home-theme-switch .theme-switch-glint { display: none !important; }
+#view-tools .home-theme-switch .theme-switch-icon {
+  position: relative !important;
+  z-index: 2 !important;
+  display: block !important;
+  width: 15px !important;
+  height: 15px !important;
   fill: none !important;
   stroke: currentColor !important;
   stroke-width: 2 !important;
-  transition: transform .24s ease !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  transition: opacity .25s ease, transform .3s ease, color .25s ease !important;
+  pointer-events: none !important;
 }
-#view-tools .home-cards-toggle[aria-expanded="false"] svg { transform: rotate(180deg) !important; }
-#view-tools .home-theme-switch .theme-switch-glint { display: none !important; }
-#view-tools .home-theme-switch .theme-switch-icon {
-  position: static !important;
-  width: 17px !important;
-  height: 17px !important;
-  color: var(--hm-olive) !important;
-  fill: none !important;
-  stroke: currentColor !important;
-  stroke-width: 1.9 !important;
+body:not(.theme-night) #view-tools .home-theme-switch .theme-switch-sun,
+#view-tools .home-theme-switch[data-night="false"] .theme-switch-sun {
+  display: block !important;
   opacity: 1 !important;
-  transform: none !important;
-  transition: transform .3s ease !important;
+  transform: scale(1) !important;
+  color: var(--hm-gold) !important;
 }
-#view-tools .home-theme-switch:active .theme-switch-icon { transform: rotate(25deg) !important; }
-body:not(.theme-night) #view-tools .home-theme-switch .theme-switch-moon { display: none !important; }
-body:not(.theme-night) #view-tools .home-theme-switch .theme-switch-sun { display: block !important; }
-body.theme-night #view-tools .home-theme-switch .theme-switch-sun { display: none !important; }
-body.theme-night #view-tools .home-theme-switch .theme-switch-moon { display: block !important; }
+body:not(.theme-night) #view-tools .home-theme-switch .theme-switch-moon,
+#view-tools .home-theme-switch[data-night="false"] .theme-switch-moon {
+  display: block !important;
+  opacity: .42 !important;
+  transform: scale(.9) !important;
+  color: var(--hm-ink-2) !important;
+}
+body.theme-night #view-tools .home-theme-switch .theme-switch-sun,
+#view-tools .home-theme-switch[data-night="true"] .theme-switch-sun {
+  display: block !important;
+  opacity: .52 !important;
+  transform: scale(.9) !important;
+  color: var(--hm-ink-2) !important;
+}
+body.theme-night #view-tools .home-theme-switch .theme-switch-moon,
+#view-tools .home-theme-switch[data-night="true"] .theme-switch-moon {
+  display: block !important;
+  opacity: 1 !important;
+  transform: scale(1) !important;
+  color: var(--hm-gold) !important;
+}
 
 /* ============================== الحاوية الرئيسية ============================== */
 #view-tools.view.active {
@@ -260,7 +340,7 @@ body.theme-night #view-tools .list-page.tools-page {
 #view-tools .home-cards-group {
   display: flex !important;
   flex-direction: column !important;
-  gap: 8px !important;
+  gap: 10px !important;
   margin: 0 !important;
   padding: 0 !important;
   width: 100% !important;
@@ -270,170 +350,354 @@ body.theme-night #view-tools .list-page.tools-page {
   margin: 0 !important;
   overflow: hidden !important;
 }
+/* صف المربعين العلوي: المناسبات + مواقيت الصلاة (1:1 لكل منهما) */
+#view-tools .home-top-square-row {
+  order: 1 !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#view-tools .home-top-square-row:has(> #home-occasion-card.hidden) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+/* صف المربعين السفلي: اختبر حفظك + مباشر (1:1 لكل منهما) */
 #view-tools .home-square-row,
 #view-tools .home-square-row.home-row-60-40 {
-  display: contents !important;
-}
-
-#view-tools .home-occ-card:not(.hidden) {
-  border: 0 !important;
-  border-bottom: 1px solid var(--hm-line) !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+  order: 3 !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-auto-rows: auto !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  width: 100% !important;
   margin: 0 !important;
+  padding: 0 !important;
 }
 
-/* ============================== 2. شريط الصلاة الحي في الأعلى (مفتوح بلا كارت) ============================== */
-#view-tools #btn-menu-prayer-widget.prayer-mini-card,
-#view-tools .home-row-60-40 .prayer-mini-card {
-  order: 1 !important;
+/* ============================== 1.5 مربع المناسبات الإسلامية + العداد ============================== */
+html body #view-tools .home-top-square-row > #home-occasion-card.home-occ-card:not(.hidden),
+html body:not(.theme-night) #view-tools .home-top-square-row > #home-occasion-card.home-occ-card:not(.hidden),
+html body.theme-night #view-tools .home-top-square-row > #home-occasion-card.home-occ-card:not(.hidden) {
   position: relative !important;
   isolation: isolate !important;
-  display: grid !important;
-  grid-template-columns: 34px auto minmax(0, 1fr) auto !important;
-  grid-template-areas:
-    "icon label city cd"
-    "icon mid   mid  cd" !important;
-  align-items: center !important;
-  gap: 2px 9px !important;
+  display: flex !important;
+  flex-direction: column !important;
   width: 100% !important;
-  aspect-ratio: auto !important;
-  min-height: 58px !important;
-  max-height: 74px !important;
+  aspect-ratio: 1 / 1 !important;
+  min-height: 0 !important;
   height: auto !important;
   margin: 0 !important;
-  padding: 8px 4px 12px !important;
+  padding: 0 !important;
   overflow: hidden !important;
+  border: 1px solid rgba(174, 135, 56, .18) !important;
+  border-radius: 22px !important;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(174, 135, 56, .14) 0%, transparent 56%),
+    linear-gradient(155deg, rgba(174, 135, 56, .085) 0%, rgba(92, 107, 65, .06) 100%) !important;
+  box-shadow: 0 6px 18px rgba(48, 56, 36, .04) !important;
+  color: var(--hm-ink) !important;
+  cursor: pointer !important;
+  transition: transform .15s ease, opacity .15s ease !important;
+}
+body.theme-night #view-tools .home-top-square-row > #home-occasion-card.home-occ-card:not(.hidden) {
+  border-color: rgba(212, 177, 97, .2) !important;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(212, 177, 97, .16) 0%, transparent 56%),
+    linear-gradient(155deg, rgba(212, 177, 97, .11) 0%, rgba(166, 182, 130, .06) 100%) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .24) !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:active { transform: scale(.975) !important; }
+#view-tools .home-top-square-row > #home-occasion-card .occ-next-row.home-occ-square-inner {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: clamp(4px, 1.5vw, 8px) !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: clamp(10px, 2.8vw, 15px) clamp(8px, 2.4vw, 12px) clamp(9px, 2.4vw, 13px) !important;
   border: 0 !important;
-  border-bottom: 1px solid var(--hm-line) !important;
   border-radius: 0 !important;
   background: transparent !important;
-  background-image: none !important;
   box-shadow: none !important;
-  color: var(--hm-ink) !important;
-  text-align: start !important;
-  cursor: pointer !important;
-  transition: opacity .15s ease !important;
+  text-align: center !important;
 }
-#view-tools #btn-menu-prayer-widget.prayer-mini-card:active { opacity: .65 !important; transform: none !important; }
+#view-tools .home-top-square-row > #home-occasion-card .home-occ-top {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card .occ-next-icon {
+  flex: 0 0 clamp(22px, 5.5vw, 27px) !important;
+  width: clamp(22px, 5.5vw, 27px) !important;
+  height: clamp(22px, 5.5vw, 27px) !important;
+  border-radius: 8px !important;
+  background: var(--hm-gold-soft) !important;
+  color: var(--hm-gold) !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card .occ-next-icon svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card .occ-next-label {
+  color: var(--hm-ink-3) !important;
+  font: 700 clamp(10px, 2.6vw, 11.5px)/1.2 var(--hm-font) !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card .occ-next-info {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  width: 100% !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  text-align: center !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card .occ-next-name {
+  color: var(--hm-ink) !important;
+  font: 800 clamp(14px, 3.8vw, 18px)/1.22 var(--hm-font) !important;
+  text-align: center !important;
+  max-width: 100% !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card .occ-next-date {
+  color: var(--hm-ink-2) !important;
+  font: 600 clamp(10px, 2.5vw, 11.5px)/1.25 var(--hm-font) !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card .home-occ-live-pill {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: clamp(24px, 6.4vw, 28px) !important;
+  max-width: 100% !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(174, 135, 56, .22) !important;
+  background: var(--hm-surface) !important;
+  color: var(--hm-gold) !important;
+  font: 800 clamp(10.5px, 2.7vw, 12px)/1 var(--hm-font) !important;
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+body.theme-night #view-tools .home-top-square-row > #home-occasion-card .home-occ-live-pill {
+  border-color: rgba(212, 177, 97, .26) !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card .home-occ-live-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: var(--hm-gold) !important;
+  flex-shrink: 0 !important;
+  animation: hmPulseDot 2.2s ease-in-out infinite !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card .home-occ-cd-days {
+  display: inline-block !important;
+  font-weight: 800 !important;
+  opacity: .92 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card .home-occ-cd-days:not([hidden])::after {
+  content: " ·";
+  opacity: .55;
+  margin-inline-start: 4px;
+}
+#view-tools .home-top-square-row > #home-occasion-card .home-occ-cd-clock,
+#view-tools .home-top-square-row > #home-occasion-card #home-occ-live-clock {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  font-weight: 800 !important;
+}
+
+/* ============================== 2. مربع مواقيت الصلاة بجانب المناسبات ============================== */
+html body #view-tools #btn-menu-prayer-widget.prayer-mini-card,
+html body:not(.theme-night) #view-tools #btn-menu-prayer-widget.prayer-mini-card,
+html body.theme-night #view-tools #btn-menu-prayer-widget.prayer-mini-card {
+  order: 0 !important;
+  position: relative !important;
+  isolation: isolate !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: clamp(4px, 1.5vw, 8px) !important;
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: clamp(10px, 2.8vw, 15px) clamp(8px, 2.4vw, 12px) clamp(9px, 2.4vw, 13px) !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(92, 107, 65, .14) !important;
+  border-radius: 22px !important;
+  background:
+    radial-gradient(circle at 82% 20%, rgba(92, 107, 65, .10) 0%, transparent 56%),
+    linear-gradient(155deg, rgba(92, 107, 65, .075) 0%, rgba(174, 135, 56, .045) 100%) !important;
+  box-shadow: 0 6px 18px rgba(48, 56, 36, .04) !important;
+  color: var(--hm-ink) !important;
+  text-align: center !important;
+  cursor: pointer !important;
+  transition: transform .15s ease, opacity .15s ease !important;
+}
+body.theme-night #view-tools #btn-menu-prayer-widget.prayer-mini-card {
+  border-color: rgba(166, 182, 130, .16) !important;
+  background:
+    radial-gradient(circle at 82% 20%, rgba(166, 182, 130, .12) 0%, transparent 56%),
+    linear-gradient(155deg, rgba(166, 182, 130, .095) 0%, rgba(212, 177, 97, .05) 100%) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .24) !important;
+}
+#view-tools #btn-menu-prayer-widget.prayer-mini-card:active { transform: scale(.975) !important; }
 #view-tools #btn-menu-prayer-widget.prayer-mini-card::before {
   content: "" !important;
   position: absolute !important;
   z-index: -1 !important;
-  inset: 0 auto 0 0 !important;
-  width: 38% !important;
-  background: url("images/home/prayer-mosque.png") left center / auto 110% no-repeat !important;
-  opacity: .065 !important;
+  inset: auto 0 0 auto !important;
+  width: 68% !important;
+  height: 55% !important;
+  background: url("images/home/prayer-mosque.png") left bottom / contain no-repeat !important;
+  opacity: .06 !important;
   mix-blend-mode: multiply !important;
-  -webkit-mask-image: radial-gradient(ellipse 90% 95% at 15% 52%, #000 0%, rgba(0,0,0,.45) 45%, transparent 78%) !important;
-  mask-image: radial-gradient(ellipse 90% 95% at 15% 52%, #000 0%, rgba(0,0,0,.45) 45%, transparent 78%) !important;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.85) 100%) !important;
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.85) 100%) !important;
   pointer-events: none !important;
 }
 body.theme-night #view-tools #btn-menu-prayer-widget.prayer-mini-card::before {
   opacity: .08 !important;
   mix-blend-mode: screen !important;
 }
-:is(html[dir="ltr"], #view-tools[dir="ltr"]) #btn-menu-prayer-widget.prayer-mini-card::before {
-  inset: 0 0 0 auto !important;
-  background-position: right center !important;
-  -webkit-mask-image: radial-gradient(ellipse 90% 95% at 85% 52%, #000 0%, rgba(0,0,0,.45) 45%, transparent 78%) !important;
-  mask-image: radial-gradient(ellipse 90% 95% at 85% 52%, #000 0%, rgba(0,0,0,.45) 45%, transparent 78%) !important;
-}
 #view-tools #btn-menu-prayer-widget.prayer-mini-card::after { display: none !important; content: none !important; }
 
-#view-tools .prayer-mini-top { display: contents !important; }
-#view-tools .prayer-mini-icon {
-  grid-area: icon !important;
+#view-tools .home-top-square-row > .prayer-mini-card .prayer-mini-top {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+#view-tools .home-top-square-row > .prayer-mini-card .prayer-mini-icon {
   position: relative !important;
   display: grid !important;
   place-items: center !important;
-  width: 34px !important;
-  height: 34px !important;
+  flex: 0 0 clamp(22px, 5.5vw, 27px) !important;
+  width: clamp(22px, 5.5vw, 27px) !important;
+  height: clamp(22px, 5.5vw, 27px) !important;
   margin: 0 !important;
-  border-radius: 11px !important;
+  border-radius: 8px !important;
   background: var(--hm-olive-soft) !important;
   color: var(--hm-olive) !important;
 }
-#view-tools .prayer-mini-icon::after {
+#view-tools .home-top-square-row > .prayer-mini-card .prayer-mini-icon::after {
   content: "";
   position: absolute;
   top: -2px;
   inset-inline-start: -2px;
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--hm-olive);
   border: 1.5px solid var(--hm-bg);
   animation: hmPulseDot 2.4s ease-in-out infinite;
 }
-#view-tools .prayer-mini-icon svg { width: 17px !important; height: 17px !important; fill: none !important; stroke: currentColor !important; }
-#view-tools .prayer-mini-label {
-  grid-area: label !important;
-  align-self: end !important;
-  justify-self: start !important;
+#view-tools .home-top-square-row > .prayer-mini-card .prayer-mini-icon svg { width: 14px !important; height: 14px !important; fill: none !important; stroke: currentColor !important; }
+#view-tools .home-top-square-row > .prayer-mini-card .prayer-mini-label {
   color: var(--hm-ink-3) !important;
-  font: 700 11px/1.2 var(--hm-font) !important;
+  font: 700 clamp(10px, 2.6vw, 11.5px)/1.2 var(--hm-font) !important;
   margin: 0 !important;
+  white-space: nowrap !important;
 }
-#view-tools #btn-menu-prayer-widget.prayer-mini-card .prayer-mini-city,
-#view-tools #btn-menu-prayer-widget .prayer-mini-city {
+#view-tools #btn-menu-prayer-widget #home-mini-city-name.prayer-mini-city,
+#view-tools #btn-menu-prayer-widget.prayer-mini-card .prayer-mini-city {
   display: inline-block !important;
-  grid-area: city !important;
-  align-self: end !important;
-  justify-self: start !important;
-  text-align: start !important;
-  width: auto !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  background: none !important;
-  color: var(--hm-olive) !important;
-  font: 700 11px/1.2 var(--hm-font) !important;
+  align-self: center !important;
+  text-align: center !important;
+  width: fit-content !important;
   max-width: 100% !important;
+  margin: -1px auto 0 !important;
+  padding: 2.5px 10px !important;
+  border-radius: 999px !important;
+  background: var(--hm-olive-soft) !important;
+  color: var(--hm-olive-deep) !important;
+  font: 700 clamp(9.5px, 2.4vw, 10.5px)/1.25 var(--hm-font) !important;
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
 }
-#view-tools #btn-menu-prayer-widget .prayer-mini-city::before {
-  content: "• ";
-  opacity: .55;
-}
-#view-tools .prayer-mini-mid {
-  grid-area: mid !important;
-  align-self: start !important;
-  justify-self: start !important;
+#view-tools #btn-menu-prayer-widget .prayer-mini-city::before { content: none !important; }
+#view-tools .home-top-square-row > .prayer-mini-card .prayer-mini-mid {
   display: flex !important;
-  flex-direction: row !important;
-  align-items: baseline !important;
-  gap: 7px !important;
-  margin: 0 !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 1px !important;
+  margin: auto 0 !important;
+  padding: 0 !important;
 }
-#view-tools .prayer-mini-name { color: var(--hm-ink) !important; font: 800 16px/1.2 var(--hm-font) !important; }
-#view-tools .prayer-mini-time {
+#view-tools .home-top-square-row > .prayer-mini-card .prayer-mini-name {
+  color: var(--hm-ink) !important;
+  font: 800 clamp(15px, 4vw, 19px)/1.15 var(--hm-font) !important;
+}
+#view-tools .home-top-square-row > .prayer-mini-card .prayer-mini-time {
   color: var(--hm-gold) !important;
-  font: 800 14px/1.2 var(--hm-font) !important;
+  font: 800 clamp(12.5px, 3.3vw, 15px)/1.2 var(--hm-font) !important;
   font-variant-numeric: tabular-nums !important;
   direction: inherit !important;
   unicode-bidi: embed !important;
 }
-#view-tools .prayer-mini-countdown {
-  grid-area: cd !important;
+#view-tools .home-top-square-row > .prayer-mini-card .prayer-mini-countdown {
   display: inline-flex !important;
   align-items: center !important;
+  justify-content: center !important;
   gap: 5px !important;
-  height: 29px !important;
+  height: clamp(24px, 6.4vw, 28px) !important;
+  max-width: 100% !important;
   padding: 0 11px !important;
   margin: 0 !important;
   border-radius: 999px !important;
-  background: var(--hm-olive-soft) !important;
-  color: var(--hm-olive-deep) !important;
-  font: 700 11.5px/1 var(--hm-font) !important;
+  background: var(--hm-olive) !important;
+  color: #FFFFFF !important;
+  font: 700 clamp(10.5px, 2.7vw, 11.5px)/1 var(--hm-font) !important;
   font-variant-numeric: tabular-nums !important;
+  white-space: nowrap !important;
 }
-#view-tools .prayer-mini-countdown-label { font-weight: 600 !important; opacity: .82 !important; }
-#view-tools #home-mini-prayer-countdown { direction: ltr !important; unicode-bidi: isolate !important; font-weight: 800 !important; }
+body.theme-night #view-tools .home-top-square-row > .prayer-mini-card .prayer-mini-countdown {
+  color: #121510 !important;
+}
+#view-tools .home-top-square-row > .prayer-mini-card .prayer-mini-countdown-label { font-weight: 600 !important; opacity: .9 !important; }
+#view-tools .home-top-square-row > .prayer-mini-card #home-mini-prayer-countdown { direction: ltr !important; unicode-bidi: isolate !important; font-weight: 800 !important; }
 
-/* ============================== 3. متابعة القراءة — هيرو مفتوح بلا كارت مع شعار «القرآن الكريم» ============================== */
+/* إذا كانت بطاقة المناسبات مخفية نُظهر الصلاة كشريط علوي رفيع متناسق */
+#view-tools .home-top-square-row:has(> #home-occasion-card.hidden) > #btn-menu-prayer-widget.prayer-mini-card {
+  aspect-ratio: auto !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  min-height: 60px !important;
+}
+
+/* ============================== 3. متابعة القراءة — هيرو مفتوح مع شعار «القرآن الكريم» ============================== */
 #view-tools #btn-resume-reading.resume-card,
 body:not(.theme-night) #view-tools #btn-resume-reading.resume-card,
 body.theme-night #view-tools #btn-resume-reading.resume-card {
@@ -446,13 +710,12 @@ body.theme-night #view-tools #btn-resume-reading.resume-card {
   justify-content: flex-start !important;
   gap: 13px !important;
   width: 100% !important;
-  min-height: 102px !important;
+  min-height: 98px !important;
   margin: 0 !important;
-  padding: 15px 4px 17px !important;
+  padding: 14px 14px !important;
   overflow: hidden !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--hm-line) !important;
-  border-radius: 0 !important;
+  border: 1px solid rgba(92, 107, 65, .13) !important;
+  border-radius: 22px !important;
   background: radial-gradient(ellipse 68% 95% at 72% 52%, var(--hm-wash-sage) 0%, transparent 74%) !important;
   box-shadow: none !important;
   color: var(--hm-ink) !important;
@@ -579,219 +842,407 @@ body.theme-night.oled-true-black #view-tools .resume-quran-mark {
 #view-tools .resume-go svg { width: 17px !important; height: 17px !important; }
 :is(html[dir="ltr"], #view-tools[dir="ltr"]) .resume-go svg { transform: scaleX(-1) !important; }
 
-/* ============================== 4. اختبر حفظك — مساحة مفتوحة بلا كارت مع «ورتل القرآن ترتيلا» ============================== */
-#view-tools .home-quiz-card,
-body:not(.theme-night) #view-tools .home-quiz-card,
-body.theme-night #view-tools .home-quiz-card {
-  order: 3 !important;
+/* ============================== 4. صف المربعين: «اختبر حفظك» وبجانبه «مباشر» ============================== */
+html body #view-tools .home-square-row > .home-quiz-card,
+html body:not(.theme-night) #view-tools .home-square-row > .home-quiz-card,
+html body.theme-night #view-tools .home-square-row > .home-quiz-card {
+  order: 0 !important;
   position: relative !important;
   isolation: isolate !important;
+  container-type: normal !important;
   display: grid !important;
-  grid-template-columns: minmax(0, 1.15fr) minmax(130px, .85fr) !important;
-  grid-template-rows: auto auto !important;
-  grid-template-areas:
-    "copy stage"
-    "cta  stage" !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto minmax(0, 1fr) auto !important;
+  justify-items: center !important;
   align-items: center !important;
-  gap: 8px 10px !important;
+  gap: 4px !important;
   width: 100% !important;
-  min-height: 138px !important;
+  aspect-ratio: 1 / 1 !important;
+  min-height: 0 !important;
   height: auto !important;
   margin: 0 !important;
-  padding: 14px 6px 16px !important;
+  padding: clamp(10px, 2.8vw, 15px) clamp(8px, 2.4vw, 12px) clamp(9px, 2.4vw, 13px) !important;
   overflow: hidden !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--hm-line) !important;
-  border-radius: 0 !important;
-  background: radial-gradient(ellipse 52% 95% at 18% 58%, var(--hm-gold-soft) 0%, transparent 72%) !important;
-  box-shadow: none !important;
+  border: 1px solid rgba(92, 107, 65, .13) !important;
+  border-radius: 22px !important;
+  background: linear-gradient(155deg, rgba(92, 107, 65, .095) 0%, rgba(174, 135, 56, .065) 100%) !important;
+  box-shadow: 0 6px 18px rgba(48, 56, 36, .04) !important;
   color: var(--hm-ink) !important;
-  text-align: start !important;
+  text-align: center !important;
   cursor: pointer !important;
-  transition: opacity .15s ease !important;
+  transition: transform .15s ease, opacity .15s ease !important;
 }
-:is(html[dir="ltr"], #view-tools[dir="ltr"]) .home-quiz-card {
-  background: radial-gradient(ellipse 52% 95% at 82% 58%, var(--hm-gold-soft) 0%, transparent 72%) !important;
+body.theme-night #view-tools .home-square-row > .home-quiz-card {
+  border-color: rgba(166, 182, 130, .14) !important;
+  background: linear-gradient(155deg, rgba(166, 182, 130, .11) 0%, rgba(212, 177, 97, .07) 100%) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .24) !important;
 }
-#view-tools .home-quiz-card:active { opacity: .72 !important; transform: none !important; }
-#view-tools .home-quiz-card::before,
-#view-tools .home-quiz-card::after { display: none !important; content: none !important; }
+#view-tools .home-square-row > .home-quiz-card:active { transform: scale(.975) !important; }
+#view-tools .home-square-row > .home-quiz-card::before,
+#view-tools .home-square-row > .home-quiz-card::after { display: none !important; content: none !important; }
 
-#view-tools .home-quiz-copy {
-  grid-area: copy !important;
-  position: relative !important;
+html body #view-tools .home-square-row .home-quiz-copy {
+  grid-area: 1 / 1 !important;
+  position: static !important;
+  inset: auto !important;
   z-index: 2 !important;
   display: flex !important;
   flex-direction: column !important;
-  align-items: flex-start !important;
-  gap: 4px !important;
+  align-items: center !important;
+  gap: 2px !important;
+  width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
 }
-#view-tools .home-quiz-heading {
+html body #view-tools .home-square-row .home-quiz-heading {
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
-  gap: 8px !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  max-width: 100% !important;
 }
-#view-tools .home-quiz-brain {
+html body #view-tools .home-square-row .home-quiz-brain {
   display: grid !important;
   place-items: center !important;
-  flex: 0 0 32px !important;
-  width: 32px !important;
-  height: 32px !important;
-  border-radius: 10px !important;
+  flex: 0 0 clamp(22px, 5.5vw, 27px) !important;
+  width: clamp(22px, 5.5vw, 27px) !important;
+  height: clamp(22px, 5.5vw, 27px) !important;
+  border-radius: 8px !important;
   background: var(--hm-olive-soft) !important;
-  padding: 6px !important;
+  padding: 4px !important;
 }
-#view-tools .home-quiz-brain img { width: 19px !important; height: 19px !important; object-fit: contain !important; }
-body.theme-night #view-tools .home-quiz-brain img { filter: invert(.86) sepia(.12) hue-rotate(42deg) contrast(.92) !important; }
-#view-tools .home-quiz-heading strong {
+html body #view-tools .home-square-row .home-quiz-brain img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+body.theme-night #view-tools .home-square-row .home-quiz-brain img {
+  filter: invert(.86) sepia(.12) hue-rotate(42deg) contrast(.92) !important;
+}
+html body #view-tools .home-square-row .home-quiz-heading strong {
   color: var(--hm-ink) !important;
-  font: 800 17px/1.2 var(--hm-font) !important;
+  font: 800 clamp(13px, 3.6vw, 16px)/1.2 var(--hm-font) !important;
+  white-space: nowrap !important;
   margin: 0 !important;
 }
-#view-tools .home-quiz-card .home-quiz-subtitle,
-#view-tools .home-row-60-40 .home-quiz-subtitle,
-#view-tools .home-quiz-subtitle {
+html body #view-tools:is([dir="rtl"], [dir="ltr"], :not([dir])) .home-row-60-40 .home-quiz-subtitle,
+html body #view-tools .home-square-row .home-quiz-subtitle {
+  display: block !important;
   position: static !important;
   transform: none !important;
-  color: var(--hm-ink-2) !important;
-  font: 600 11.5px/1.42 var(--hm-font) !important;
-  text-align: start !important;
   width: 100% !important;
   max-width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
+  color: var(--hm-ink-2) !important;
+  font: 600 clamp(9.5px, 2.45vw, 11px)/1.25 var(--hm-font) !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
-#view-tools .home-quiz-cta {
-  grid-area: cta !important;
-  position: relative !important;
-  inset: auto !important;
-  transform: none !important;
-  z-index: 2 !important;
-  justify-self: start !important;
-  display: inline-flex !important;
-  flex-direction: row-reverse !important;
-  align-items: center !important;
-  gap: 5px !important;
-  height: 29px !important;
-  padding: 0 13px !important;
-  margin: 2px 0 0 !important;
-  border: 0 !important;
-  border-radius: 999px !important;
-  background: var(--hm-olive) !important;
-  color: #FFFFFF !important;
-  font: 700 11.5px/1 var(--hm-font) !important;
-  box-shadow: none !important;
-}
-body.theme-night #view-tools .home-quiz-cta { color: #121510 !important; }
-#view-tools .home-quiz-cta svg { width: 11px !important; height: 11px !important; fill: currentColor !important; }
-:is(html[dir="ltr"], #view-tools[dir="ltr"]) .home-quiz-cta svg { transform: scaleX(-1) !important; }
 
-/* عبارة «ورتل القرآن ترتيلا» + المصحف + الأشعة الهادئة */
-#view-tools .home-quiz-calligraphy {
+/* عبارة «ورتل القرآن ترتيلا» + الأشعة + المصحف داخل منتصف المربع */
+html body #view-tools .home-square-row .home-quiz-calligraphy {
   display: block !important;
-  grid-area: stage !important;
+  grid-area: 2 / 1 !important;
   align-self: start !important;
   justify-self: center !important;
   position: relative !important;
   inset: auto !important;
   z-index: 2 !important;
-  width: 100% !important;
-  max-width: 152px !important;
-  height: 48px !important;
-  margin: -3px 0 0 !important;
+  width: 84% !important;
+  max-width: 132px !important;
+  height: clamp(28px, 8.2vw, 44px) !important;
+  margin: 0 !important;
   object-fit: contain !important;
-  opacity: .76 !important;
+  opacity: .84 !important;
   transform: none !important;
   filter: invert(36%) sepia(18%) saturate(750%) hue-rotate(40deg) brightness(86%) !important;
   pointer-events: none !important;
 }
-body.theme-night #view-tools .home-quiz-calligraphy {
+body.theme-night #view-tools .home-square-row .home-quiz-calligraphy {
   opacity: .84 !important;
-  filter: brightness(0) invert(.90) sepia(.28) saturate(1.8) hue-rotate(8deg) !important;
+  filter: invert(84%) sepia(24%) saturate(640%) hue-rotate(6deg) brightness(98%) contrast(94%) !important;
 }
-#view-tools .home-quiz-rays {
+html body #view-tools .home-square-row .home-quiz-rays {
   display: block !important;
-  grid-area: stage !important;
+  grid-area: 2 / 1 !important;
   align-self: end !important;
   justify-self: center !important;
   position: relative !important;
   inset: auto !important;
   z-index: 1 !important;
-  width: 82px !important;
-  height: 52px !important;
-  margin-bottom: 30px !important;
+  width: clamp(54px, 16vw, 76px) !important;
+  height: clamp(32px, 9.5vw, 48px) !important;
+  margin-bottom: clamp(16px, 5vw, 28px) !important;
   color: var(--hm-gold) !important;
   animation: hmRays 4.4s ease-in-out infinite !important;
   pointer-events: none !important;
 }
-#view-tools .home-quiz-image {
+html body #view-tools .home-square-row .home-quiz-image {
   display: block !important;
-  grid-area: stage !important;
+  grid-area: 2 / 1 !important;
   align-self: end !important;
   justify-self: center !important;
   position: relative !important;
   inset: auto !important;
   z-index: 2 !important;
-  width: 96px !important;
+  width: clamp(52px, 16.5vw, 82px) !important;
   height: auto !important;
-  margin-top: 38px !important;
-  margin-bottom: -4px !important;
+  max-height: clamp(44px, 14vw, 70px) !important;
+  margin: 0 !important;
   object-fit: contain !important;
   animation: hmFloat 6s ease-in-out infinite !important;
   pointer-events: none !important;
 }
+html body #view-tools .home-square-row .home-quiz-cta {
+  grid-area: 3 / 1 !important;
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  z-index: 2 !important;
+  justify-self: center !important;
+  display: inline-flex !important;
+  flex-direction: row-reverse !important;
+  align-items: center !important;
+  gap: 5px !important;
+  height: clamp(24px, 6.4vw, 28px) !important;
+  max-width: 100% !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--hm-olive) !important;
+  color: #FFFFFF !important;
+  font: 700 clamp(10.5px, 2.7vw, 11.5px)/1 var(--hm-font) !important;
+  box-shadow: none !important;
+}
+body.theme-night #view-tools .home-square-row .home-quiz-cta { color: #121510 !important; }
+html body #view-tools .home-square-row .home-quiz-cta svg { width: 10px !important; height: 10px !important; fill: currentColor !important; }
+:is(html[dir="ltr"], #view-tools[dir="ltr"]) .home-square-row .home-quiz-cta svg { transform: scaleX(-1) !important; }
 
-/* ============================== 5. ختمتي — سطر تحريري مفتوح بلا كارت ============================== */
-#view-tools #btn-menu-khatma-card.khatma-reference-card,
-body.theme-night #view-tools #btn-menu-khatma-card.khatma-reference-card {
+/* مربع «مباشر» بجانب مربع «اختبر حفظك» */
+html body #view-tools .home-square-row > .nav-live-entry,
+html body:not(.theme-night) #view-tools .home-square-row > .nav-live-entry,
+html body.theme-night #view-tools .home-square-row > .nav-live-entry {
+  order: 0 !important;
+  position: relative !important;
+  isolation: isolate !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: clamp(10px, 2.8vw, 15px) clamp(8px, 2.4vw, 12px) clamp(9px, 2.4vw, 13px) !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(176, 91, 88, .15) !important;
+  border-radius: 22px !important;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(176, 91, 88, .09) 0%, transparent 62%),
+    linear-gradient(155deg, rgba(176, 91, 88, .085) 0%, rgba(174, 135, 56, .06) 58%, rgba(92, 107, 65, .04) 100%) !important;
+  box-shadow: 0 6px 18px rgba(48, 56, 36, .04) !important;
+  color: var(--hm-live) !important;
+  cursor: pointer !important;
+  transition: transform .15s ease, opacity .15s ease !important;
+}
+body.theme-night #view-tools .home-square-row > .nav-live-entry {
+  border-color: rgba(212, 126, 122, .18) !important;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(212, 126, 122, .11) 0%, transparent 62%),
+    linear-gradient(155deg, rgba(212, 126, 122, .11) 0%, rgba(212, 177, 97, .065) 60%, rgba(166, 182, 130, .05) 100%) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .24) !important;
+}
+#view-tools .home-square-row > .nav-live-entry:active { transform: scale(.975) !important; }
+/* موجات بث دائرية ناعمة متحركة في خلفية مربع مباشر */
+#view-tools .home-square-row > .nav-live-entry::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  margin: auto !important;
+  width: 64% !important;
+  height: 64% !important;
+  z-index: -1 !important;
+  border-radius: 50% !important;
+  border: 1.5px solid rgba(176, 91, 88, .22) !important;
+  box-shadow: 0 0 0 18px rgba(176, 91, 88, .055), inset 0 0 22px rgba(176, 91, 88, .05) !important;
+  animation: hmLiveRingExpand 2.8s cubic-bezier(.16, .8, .3, 1) infinite !important;
+  pointer-events: none !important;
+}
+/* طيف موجي صوتي هادئ في أعلى مربع مباشر */
+#view-tools .home-square-row > .nav-live-entry::after {
+  content: "" !important;
+  position: absolute !important;
+  top: clamp(11px, 3vw, 15px) !important;
+  bottom: auto !important;
+  left: 50% !important;
+  right: auto !important;
+  width: 58px !important;
+  height: 16px !important;
+  transform: translateX(-50%) !important;
+  z-index: 0 !important;
+  opacity: .55 !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: contain !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 18' fill='none'%3E%3Crect x='4' y='7' width='3' height='6' rx='1.5' fill='%23B05B58' fill-opacity='.45'/%3E%3Crect x='11' y='4' width='3' height='12' rx='1.5' fill='%23B05B58' fill-opacity='.7'/%3E%3Crect x='18' y='2' width='3' height='15' rx='1.5' fill='%23B05B58'/%3E%3Crect x='25' y='5' width='3' height='10' rx='1.5' fill='%23AE8738' fill-opacity='.75'/%3E%3Crect x='32' y='1' width='3' height='16' rx='1.5' fill='%23B05B58'/%3E%3Crect x='39' y='5' width='3' height='10' rx='1.5' fill='%23AE8738' fill-opacity='.75'/%3E%3Crect x='46' y='2' width='3' height='15' rx='1.5' fill='%23B05B58'/%3E%3Crect x='53' y='4' width='3' height='12' rx='1.5' fill='%23B05B58' fill-opacity='.7'/%3E%3Crect x='60' y='7' width='3' height='6' rx='1.5' fill='%23B05B58' fill-opacity='.45'/%3E%3C/svg%3E") !important;
+  animation: hmAuraBreath 2.6s ease-in-out infinite !important;
+  pointer-events: none !important;
+}
+#view-tools .home-square-row > .nav-live-entry.live-radio-playing {
+  border-color: rgba(176, 91, 88, .44) !important;
+}
+#view-tools .home-square-row > .nav-live-entry .nav-live-badge,
+html[dir="rtl"] #view-tools .home-square-row > .nav-live-entry .nav-live-badge,
+body.theme-night #view-tools .home-square-row > .nav-live-entry .nav-live-badge {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  width: 100% !important;
+  height: 100% !important;
+  gap: clamp(10px, 2.8vw, 16px) !important;
+  padding: clamp(18px, 5vw, 24px) 0 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--hm-ink) !important;
+  font: 800 clamp(14px, 3.8vw, 17px)/1.2 var(--hm-font) !important;
+}
+#view-tools .home-square-row > .nav-live-entry .nav-live-art {
+  width: clamp(50px, 14vw, 66px) !important;
+  height: clamp(50px, 14vw, 66px) !important;
+  margin: auto 0 !important;
+  padding: clamp(10px, 2.8vw, 13px) !important;
+  border-radius: 50% !important;
+  background: rgba(176, 91, 88, .13) !important;
+  border: 1.5px solid rgba(176, 91, 88, .22) !important;
+  box-shadow: 0 0 0 7px rgba(176, 91, 88, .055) !important;
+  object-fit: contain !important;
+  animation: hmLiveBroadcast 1.8s ease-in-out infinite !important;
+  transform-origin: center !important;
+}
+body.theme-night #view-tools .home-square-row > .nav-live-entry .nav-live-art {
+  background: rgba(212, 126, 122, .16) !important;
+  border-color: rgba(212, 126, 122, .28) !important;
+  box-shadow: 0 0 0 7px rgba(212, 126, 122, .06) !important;
+}
+#view-tools .home-square-row > .nav-live-entry .nav-live-badge > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: clamp(24px, 6.4vw, 28px) !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  background: var(--hm-live) !important;
+  color: #FFFFFF !important;
+  font: 700 clamp(10.5px, 2.7vw, 11.5px)/1 var(--hm-font) !important;
+  box-shadow: none !important;
+}
+body.theme-night #view-tools .home-square-row > .nav-live-entry .nav-live-badge > span {
+  color: #161111 !important;
+}
+#view-tools .home-square-row > .nav-live-entry .nav-live-badge > span::before {
+  content: "" !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: currentColor !important;
+  opacity: .92 !important;
+  animation: hmPulseDot 1.8s ease-in-out infinite !important;
+}
+
+/* ============================== 5. مستطيل الختمة — ديزاين جذاب بجرادينت خفيف ============================== */
+html body #view-tools #btn-menu-khatma-card.khatma-reference-card,
+html body:not(.theme-night) #view-tools #btn-menu-khatma-card.khatma-reference-card,
+html body.theme-night #view-tools #btn-menu-khatma-card.khatma-reference-card {
   order: 4 !important;
   position: relative !important;
+  isolation: isolate !important;
   display: grid !important;
-  grid-template-columns: minmax(0, 1fr) 74px !important;
+  grid-template-columns: minmax(0, 1fr) 82px !important;
   grid-template-rows: auto auto auto !important;
   grid-template-areas:
     "head art"
     "prog art"
     "meta art" !important;
   align-items: center !important;
-  gap: 8px 12px !important;
+  gap: 9px 14px !important;
   width: 100% !important;
-  min-height: 0 !important;
+  min-height: 118px !important;
   height: auto !important;
   margin: 0 !important;
-  padding: 12px 4px 14px !important;
+  padding: 15px 16px 14px !important;
   overflow: hidden !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--hm-line) !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  background-image: none !important;
-  box-shadow: none !important;
+  border: 1px solid rgba(92, 107, 65, .15) !important;
+  border-radius: 22px !important;
+  background:
+    radial-gradient(circle at 12% 55%, rgba(174, 135, 56, .16) 0%, transparent 52%),
+    linear-gradient(128deg, #F3F6EB 0%, #E7EDE0 48%, #F3EAD6 100%) !important;
+  box-shadow: 0 8px 24px rgba(48, 56, 36, .055), inset 0 1px 0 rgba(255, 255, 255, .7) !important;
   color: var(--hm-ink) !important;
   cursor: pointer !important;
-  transition: opacity .15s ease !important;
+  transition: transform .15s ease, opacity .15s ease !important;
 }
-#view-tools #btn-menu-khatma-card.khatma-reference-card:active { opacity: .68 !important; }
+:is(html[dir="ltr"], #view-tools[dir="ltr"]) #btn-menu-khatma-card.khatma-reference-card {
+  background:
+    radial-gradient(circle at 88% 55%, rgba(174, 135, 56, .16) 0%, transparent 52%),
+    linear-gradient(232deg, #F3F6EB 0%, #E7EDE0 48%, #F3EAD6 100%) !important;
+}
+html body.theme-night #view-tools #btn-menu-khatma-card.khatma-reference-card {
+  border-color: rgba(166, 182, 130, .17) !important;
+  background:
+    radial-gradient(circle at 12% 55%, rgba(212, 177, 97, .16) 0%, transparent 54%),
+    linear-gradient(128deg, #1A1F16 0%, #22291B 52%, #2B2518 100%) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+}
+html body.theme-night :is(html[dir="ltr"], #view-tools[dir="ltr"]) #btn-menu-khatma-card.khatma-reference-card {
+  background:
+    radial-gradient(circle at 88% 55%, rgba(212, 177, 97, .16) 0%, transparent 54%),
+    linear-gradient(232deg, #1A1F16 0%, #22291B 52%, #2B2518 100%) !important;
+}
+#view-tools #btn-menu-khatma-card.khatma-reference-card:active { transform: scale(.985) !important; }
 #view-tools #btn-menu-khatma-card.khatma-reference-card::before,
 #view-tools #btn-menu-khatma-card.khatma-reference-card::after,
 body.theme-night #view-tools #btn-menu-khatma-card.khatma-reference-card::before,
-body.theme-night #view-tools #btn-menu-khatma-card.khatma-reference-card::after,
-#view-tools #btn-menu-khatma-card .khatma-reference-ornament {
+body.theme-night #view-tools #btn-menu-khatma-card.khatma-reference-card::after {
   display: none !important;
   content: none !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-ornament {
+  display: block !important;
+  position: absolute !important;
+  inset-block-end: -10px !important;
+  inset-inline-end: -8px !important;
+  width: 120px !important;
+  height: 96px !important;
+  color: var(--hm-olive) !important;
+  opacity: .11 !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-ornament {
+  color: var(--hm-gold) !important;
+  opacity: .13 !important;
 }
 
 #view-tools #btn-menu-khatma-card .khatma-reference-art {
   grid-area: art !important;
   position: relative !important;
+  z-index: 1 !important;
   display: grid !important;
   place-items: center !important;
-  width: 74px !important;
-  height: 84px !important;
+  width: 82px !important;
+  height: 92px !important;
   margin: 0 !important;
+  border-radius: 46px 46px 14px 14px !important;
+  background: radial-gradient(circle at 50% 62%, rgba(174, 135, 56, .16) 0%, rgba(92, 107, 65, .06) 65%, transparent 100%) !important;
   pointer-events: none !important;
 }
 #view-tools #btn-menu-khatma-card .khatma-reference-mihrab {
@@ -800,9 +1251,9 @@ body.theme-night #view-tools #btn-menu-khatma-card.khatma-reference-card::after,
   width: 100% !important;
   height: 100% !important;
   object-fit: contain !important;
-  opacity: .5 !important;
-  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%) !important;
-  mask-image: linear-gradient(180deg, #000 72%, transparent 100%) !important;
+  opacity: .68 !important;
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%) !important;
+  mask-image: linear-gradient(180deg, #000 78%, transparent 100%) !important;
 }
 #view-tools #btn-menu-khatma-card .khatma-reference-quran {
   position: relative !important;
@@ -832,14 +1283,14 @@ body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-quran-dark 
   max-height: none !important;
   margin: 0 !important;
   padding: 0 !important;
-  padding-inline-start: 38px !important;
+  padding-inline-start: 40px !important;
   text-align: start !important;
   overflow: visible !important;
 }
 #view-tools #btn-menu-khatma-card .khatma-reference-kind-badge {
   position: absolute !important;
-  top: 13px !important;
-  inset-inline-start: 4px !important;
+  top: 17px !important;
+  inset-inline-start: 16px !important;
   inset-inline-end: auto !important;
   transform: none !important;
   display: grid !important;
@@ -848,9 +1299,9 @@ body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-quran-dark 
   height: 30px !important;
   margin: 0 !important;
   padding: 0 !important;
-  border: 0 !important;
-  border-radius: 9px !important;
-  background: var(--hm-olive-soft) !important;
+  border: 1px solid rgba(92, 107, 65, .14) !important;
+  border-radius: 10px !important;
+  background: var(--hm-surface) !important;
   box-shadow: none !important;
 }
 #view-tools #btn-menu-khatma-card .khatma-reference-kind-badge img { width: 16px !important; height: 16px !important; object-fit: contain !important; }
@@ -897,10 +1348,10 @@ body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-progress {
   top: auto !important;
   transform: none !important;
   width: 100% !important;
-  height: 5px !important;
+  height: 6px !important;
   margin: 2px 0 0 !important;
   border-radius: 999px !important;
-  background: var(--hm-olive-soft) !important;
+  background: rgba(92, 107, 65, .13) !important;
   overflow: hidden !important;
 }
 #view-tools #btn-menu-khatma-card .khatma-reference-progress-fill,
@@ -909,14 +1360,14 @@ body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-progress-fi
   display: block !important;
   height: 100% !important;
   border-radius: 999px !important;
-  background: var(--hm-olive) !important;
+  background: linear-gradient(90deg, var(--hm-olive) 0%, var(--hm-gold) 100%) !important;
   overflow: hidden !important;
 }
 #view-tools #btn-menu-khatma-card .khatma-reference-progress-fill::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .38), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .42), transparent);
   animation: hmSheen 3.2s ease-in-out infinite;
 }
 #view-tools #btn-menu-khatma-card .khatma-reference-meta {
@@ -936,12 +1387,13 @@ body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-progress-fi
   position: static !important;
   display: inline-flex !important;
   align-items: center !important;
-  height: 22px !important;
-  padding: 0 8px !important;
+  height: 24px !important;
+  padding: 0 9px !important;
   margin: 0 !important;
   border-radius: 999px !important;
-  background: var(--hm-olive-soft) !important;
-  color: var(--hm-olive) !important;
+  background: var(--hm-surface) !important;
+  border: 1px solid rgba(92, 107, 65, .14) !important;
+  color: var(--hm-olive-deep) !important;
   font: 700 11.5px/1 var(--hm-font) !important;
   font-variant-numeric: tabular-nums !important;
 }
@@ -950,16 +1402,20 @@ body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-progress-fi
   display: inline-flex !important;
   flex-direction: row-reverse !important;
   align-items: center !important;
-  gap: 4px !important;
-  height: auto !important;
-  padding: 2px 0 !important;
+  gap: 5px !important;
+  height: 26px !important;
+  padding: 0 11px !important;
   margin: 0 !important;
   border: 0 !important;
-  background: transparent !important;
+  border-radius: 999px !important;
+  background: var(--hm-olive) !important;
   background-image: none !important;
-  color: var(--hm-olive) !important;
-  font: 700 12px/1 var(--hm-font) !important;
+  color: #FFFFFF !important;
+  font: 700 11.5px/1 var(--hm-font) !important;
   box-shadow: none !important;
+}
+body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-continue {
+  color: #121510 !important;
 }
 #view-tools #btn-menu-khatma-card .khatma-reference-continue svg { width: 13px !important; height: 13px !important; color: currentColor !important; }
 :is(html[dir="ltr"], #view-tools[dir="ltr"]) #btn-menu-khatma-card .khatma-reference-continue svg { transform: scaleX(-1) !important; }
@@ -1160,128 +1616,90 @@ body.theme-night #view-tools .nav-explore-reference-layout .nav-community-join {
 }
 body.theme-night #view-tools .nav-explore-reference-layout .nav-community-join { color: #121510 !important; }
 
-/* الختمة الجماعية + مباشر: صف منقسم مفتوح بلا كروت */
+/* الختمة الجماعية: صف مفتوح كامل العرض أسفل «ابدأ يومك بالعبادة» */
 html[dir="rtl"] #view-tools .nav-explore-reference-layout > .nav-khatma-entry,
 #view-tools .nav-explore-reference-layout > .nav-khatma-entry,
 body.theme-night #view-tools .nav-explore-reference-layout > .nav-khatma-entry {
   grid-row: 3 !important;
-  grid-column: 1 / 8 !important;
+  grid-column: 1 / -1 !important;
+  position: relative !important;
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
-  gap: 10px !important;
+  gap: 11px !important;
   min-height: 54px !important;
   margin: 0 !important;
-  padding: 11px 6px !important;
+  padding: 10px 6px !important;
   border: 0 !important;
   border-bottom: 1px solid var(--hm-line) !important;
-  border-inline-end: 1px solid var(--hm-line) !important;
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
   text-align: start !important;
   cursor: pointer !important;
 }
+#view-tools .nav-explore-reference-layout > .nav-khatma-entry::before {
+  display: none !important;
+  content: none !important;
+}
+#view-tools .nav-explore-reference-layout > .nav-khatma-entry::after {
+  content: "" !important;
+  position: static !important;
+  inset: auto !important;
+  display: block !important;
+  width: 7px !important;
+  height: 7px !important;
+  margin: 0 !important;
+  margin-inline-start: auto !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-left: 1.8px solid var(--hm-ink-3) !important;
+  border-bottom: 1.8px solid var(--hm-ink-3) !important;
+  transform: rotate(45deg) !important;
+  opacity: .7 !important;
+  flex-shrink: 0 !important;
+  animation: none !important;
+}
+:is(html[dir="ltr"], #view-tools[dir="ltr"]) .nav-explore-reference-layout > .nav-khatma-entry::after {
+  transform: rotate(-135deg) !important;
+}
 #view-tools .nav-explore-reference-layout > .nav-khatma-entry .nav-feature-art {
   position: static !important;
   display: grid !important;
   place-items: center !important;
-  flex: 0 0 34px !important;
-  width: 34px !important;
-  height: 34px !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  height: 36px !important;
   margin: 0 !important;
-  border-radius: 10px !important;
+  border-radius: 11px !important;
   background: var(--hm-olive-soft) !important;
   color: var(--hm-olive) !important;
 }
-#view-tools .nav-explore-reference-layout > .nav-khatma-entry .nav-feature-art svg { width: 19px !important; height: 19px !important; }
+#view-tools .nav-explore-reference-layout > .nav-khatma-entry .nav-feature-art svg { width: 20px !important; height: 20px !important; }
 #view-tools .nav-explore-reference-layout > .nav-khatma-entry .nav-feature-copy {
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important;
-  gap: 1px !important;
+  gap: 2px !important;
   min-width: 0 !important;
   flex: 1 1 auto !important;
 }
 #view-tools .nav-explore-reference-layout > .nav-khatma-entry .nav-feature-copy strong,
 body.theme-night #view-tools .nav-explore-reference-layout > .nav-khatma-entry .nav-feature-copy strong {
   color: var(--hm-ink) !important;
-  font: 800 13.5px/1.2 var(--hm-font) !important;
+  font: 800 14px/1.2 var(--hm-font) !important;
 }
 #view-tools .nav-explore-reference-layout > .nav-khatma-entry .nav-feature-copy small,
 body.theme-night #view-tools .nav-explore-reference-layout > .nav-khatma-entry .nav-feature-copy small {
   color: var(--hm-ink-3) !important;
-  font: 600 10px/1.3 var(--hm-font) !important;
+  font: 600 11px/1.3 var(--hm-font) !important;
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   max-width: 100% !important;
 }
 #view-tools .nav-explore-reference-layout > .nav-khatma-entry .nav-feature-copy i { display: none !important; }
-
-html[dir="rtl"] #view-tools .nav-explore-reference-layout > .nav-live-entry,
-#view-tools .nav-explore-reference-layout > .nav-live-entry,
-body.theme-night #view-tools .nav-explore-reference-layout > .nav-live-entry {
-  grid-row: 3 !important;
-  grid-column: 8 / 13 !important;
-  position: relative !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  min-height: 54px !important;
-  margin: 0 !important;
-  padding: 11px 6px !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--hm-line) !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: var(--hm-live) !important;
-  cursor: pointer !important;
-}
-#view-tools .nav-explore-reference-layout > .nav-live-entry .nav-live-badge,
-html[dir="rtl"] #view-tools .nav-explore-reference-layout > .nav-live-entry .nav-live-badge,
-body.theme-night #view-tools .nav-explore-reference-layout > .nav-live-entry .nav-live-badge {
-  position: relative !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 7px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
-  color: var(--hm-live) !important;
-  font: 800 13.5px/1 var(--hm-font) !important;
-}
-#view-tools .nav-explore-reference-layout > .nav-live-entry .nav-live-badge::before {
-  content: "" !important;
-  width: 7px !important;
-  height: 7px !important;
-  border-radius: 50% !important;
-  background: var(--hm-live) !important;
-  box-shadow: 0 0 0 0 rgba(176, 91, 88, .45) !important;
-  animation: hmPulseDot 1.9s ease-in-out infinite !important;
-}
-#view-tools .nav-explore-reference-layout > .nav-live-entry .nav-live-badge::after {
-  content: "" !important;
-  position: absolute !important;
-  top: 50% !important;
-  inset-inline-start: 10px !important;
-  width: 14px !important;
-  height: 14px !important;
-  margin-top: -7px !important;
-  border-radius: 50% !important;
-  border: 1.5px solid var(--hm-live) !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  animation: hmLiveWave 2.1s ease-out infinite !important;
-}
-#view-tools .nav-explore-reference-layout > .nav-live-entry .nav-live-art {
-  width: 22px !important;
-  height: 22px !important;
-  object-fit: contain !important;
-  animation: hmLiveBroadcast 1.8s ease-in-out infinite !important;
-  transform-origin: center !important;
-}
 
 /* ============================== الأذكار والأدعية اليومية — قائمة مجمّعة نظيفة (بلا كروت منفصلة) ============================== */
 html #view-tools .nav-explore-reference-layout > .nav-cat-item[data-explore-cat],
@@ -1482,8 +1900,10 @@ body.theme-night #view-tools > .tools-bottom-bar {
   #view-tools .list-page.tools-page,
   #view-tools .tools-page-title { padding-inline: 14px !important; }
   #view-tools .resume-quran-mark { width: 58px !important; height: 58px !important; }
-  #view-tools .home-quiz-card { grid-template-columns: minmax(0, 1fr) 112px !important; padding: 14px !important; }
-  #view-tools .home-quiz-image { width: 84px !important; }
+  #view-tools .home-square-row > .home-quiz-card,
+  #view-tools .home-square-row > .nav-live-entry { border-radius: 18px !important; }
+  #view-tools #btn-menu-khatma-card.khatma-reference-card { grid-template-columns: minmax(0, 1fr) 72px !important; padding: 14px !important; }
+  #view-tools #btn-menu-khatma-card .khatma-reference-art { width: 72px !important; height: 82px !important; }
   #view-tools .nav-explore-reference-layout > .nav-service-item > span:last-child { font-size: 10px !important; }
 }
 @media (min-width: 720px) {

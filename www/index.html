@@ -1697,15 +1697,28 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
 
       <div class="home-cards-group" id="home-cards-group">
 
-      <!-- كارت المناسبات الإسلامية الكبرى (رمضان/العيدين/عشر ذي الحجة/عرفة/
-           عاشوراء): أول عنصر في الصفحة الرئيسية فوق كارت "متابعة القراءة"
-           مباشرة، بيعرض بس أقرب مناسبة كبرى قادمة، وبحشو رأسي قليل جدًا حتى
-           لا ياخد مساحة عمودية محسوسة من الصفحة — نفس تصميم صف المناسبة في
-           صفحة "المناسبات الإسلامية" (renderHomeOccasionCard في app.js) -->
-      <button type="button" class="home-occ-card hidden" id="home-occasion-card"></button>
+      <!-- صف المربعين العلوي: مربع المناسبات الإسلامية + العداد وبجانبه مربع مواقيت الصلاة -->
+      <div class="home-top-square-row">
+        <button type="button" class="home-occ-card hidden" id="home-occasion-card"></button>
 
-      <!-- كارت "متابعة القراءة": أول كارت في الصفحة الرئيسية، بيفتح المصحف
-           عند آخر صفحة وقف المستخدم عندها -->
+        <button type="button" class="prayer-mini-card" id="btn-menu-prayer-widget" data-tab="prayer">
+          <span class="prayer-mini-top">
+            <span class="prayer-mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-mosque"></use></svg></span>
+            <span class="prayer-mini-label" data-i18n="prayer.next_label">الصلاة القادمة</span>
+          </span>
+          <span class="prayer-mini-city" id="home-mini-city-name">موقعي</span>
+          <span class="prayer-mini-mid">
+            <span class="prayer-mini-name" id="home-mini-prayer-name">--</span>
+            <span class="prayer-mini-time" id="home-mini-prayer-time">--:--</span>
+          </span>
+          <span class="prayer-mini-countdown">
+            <span class="prayer-mini-countdown-label" data-i18n="prayer.remaining_label">متبقي</span>
+            <span id="home-mini-prayer-countdown">--:--:--</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- كارت "متابعة القراءة": أسفل صف المناسبات والصلاة -->
       <button type="button" class="resume-card" id="btn-resume-reading">
         <span class="resume-ring">
           <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -1731,7 +1744,7 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
         </span>
       </button>
 
-      <!-- صف كارت اختبار الحفظ ومواقيت الصلاة المصغّر -->
+      <!-- صف المربعين المتجاورين: مربع اختبر حفظك وبجانبه مربع مباشر -->
       <div class="home-square-row home-row-60-40">
         <button type="button" class="home-quiz-card nav-item" data-action="memorization-mode" data-i18n-aria="home.quiz_title" aria-label="اختبر حفظك">
           <span class="home-quiz-copy">
@@ -1744,24 +1757,8 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
           <img class="home-quiz-image" src="images/home/memorization-quran.png" alt="" aria-hidden="true">
         </button>
 
-        <!-- كارت مواقيت الصلاة المصغّر: يعرض بس اسم الصلاة القادمة ومعادها
-             والعدّاد التنازلي، والضغط عليه (زي القديم بالظبط) بيودّي لصفحة
-             مواقيت الصلاة الكاملة — نفس الـ id القديم عشان يفضل الاستماع
-             الحالي في app.js شغّال من غير أي تعديل -->
-        <button type="button" class="prayer-mini-card" id="btn-menu-prayer-widget" data-tab="prayer">
-          <span class="prayer-mini-top">
-            <span class="prayer-mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-mosque"></use></svg></span>
-            <span class="prayer-mini-label" data-i18n="prayer.next_label">الصلاة القادمة</span>
-          </span>
-          <span class="prayer-mini-city" id="home-mini-city-name">موقعي</span>
-          <span class="prayer-mini-mid">
-            <span class="prayer-mini-name" id="home-mini-prayer-name">--</span>
-            <span class="prayer-mini-time" id="home-mini-prayer-time">--:--</span>
-          </span>
-          <span class="prayer-mini-countdown">
-            <span class="prayer-mini-countdown-label" data-i18n="prayer.remaining_label">متبقي</span>
-            <span id="home-mini-prayer-countdown">--:--:--</span>
-          </span>
+        <button class="nav-item nav-live-entry" data-tab="live">
+          <span class="nav-live-badge"><img class="nav-live-art" src="images/explore-svg/live-signal.svg" alt="" aria-hidden="true"><span data-i18n="nav.explore_live_badge">مباشر</span></span>
         </button>
       </div>
 
@@ -1835,9 +1832,6 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
         <button type="button" class="nav-item nav-khatma-entry" id="khatma-entry" data-action="group-khatma">
           <span class="nav-feature-art nav-feature-art-svg" aria-hidden="true"><svg viewBox="0 0 76 56"><use href="#icon-khatma-emblem"></use></svg></span>
           <span class="nav-feature-copy"><strong data-i18n="nav.explore_khatma">الختمة</strong><small data-i18n="nav.explore_khatma_sub">الختمة الجماعية • وردك اليومي</small><i aria-hidden="true"><b></b></i></span>
-        </button>
-        <button class="nav-item nav-live-entry" data-tab="live">
-          <span class="nav-live-badge"><img class="nav-live-art" src="images/explore-svg/live-signal.svg" alt="" aria-hidden="true"><span data-i18n="nav.explore_live_badge">مباشر</span></span>
         </button>
         <h5 class="nav-explore-subheading nav-explore-daily" data-i18n="nav.explore_daily">الأذكار والأدعية اليومية</h5>
         <button class="nav-item nav-cat-item" data-explore-cat="quran">
