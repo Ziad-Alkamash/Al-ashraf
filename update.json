@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.1.8",
-  "versionCode": 151,
+  "versionName": "6.1.9",
+  "versionCode": 152,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.8",
+  "tagName": "v6.1.9",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "86addc0a3c11dd598de2bc7c393359539e22293749b732ffab2f1e330e3a7ac9",
+  "sha256": "06ec3d07d4fecb61d02d3c8f3de650baca1aa6f8c30721fb68640e14b75ba03d",
   "releaseNotes": [
-    "Smooth swipe-back and faster feedback across community pages."
+    "تحسين فتح صفحات المجتمع والملف الشخصي."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "Smooth swipe-back and faster feedback across community pages."
+      "تحسين فتح صفحات المجتمع والملف الشخصي."
     ],
     "en": [
-      "Smooth swipe-back and faster feedback across community pages."
+      "Faster community screens and an updated profile."
     ],
     "fa": [
-      "Smooth swipe-back and faster feedback across community pages."
+      "باز شدن سریع‌تر صفحات انجمن و نمایهٔ به‌روزشده."
     ],
     "fr": [
-      "Smooth swipe-back and faster feedback across community pages."
+      "Ouverture plus rapide des pages communautaires et profil actualisé."
     ],
     "tr": [
-      "Smooth swipe-back and faster feedback across community pages."
+      "Topluluk sayfaları daha hızlı açılır, profil yenilendi."
     ],
     "ur": [
-      "Smooth swipe-back and faster feedback across community pages."
+      "کمیونٹی صفحات کی تیز رفتار اور نیا پروفائل۔"
     ],
     "id": [
-      "Smooth swipe-back and faster feedback across community pages."
+      "Halaman komunitas lebih cepat dan profil diperbarui."
     ],
     "ru": [
-      "Smooth swipe-back and faster feedback across community pages."
+      "Страницы сообщества открываются быстрее, профиль обновлён."
     ],
     "es": [
-      "Smooth swipe-back and faster feedback across community pages."
+      "Páginas de comunidad más rápidas y perfil actualizado."
     ]
   }
 }
