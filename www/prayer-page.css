@@ -1,183 +1,1052 @@
 /* =========================================================================
-   صفحة "مواقيت الصلاة" — تصميم جديد كليًا بنفس طابع وألوان صفحة "الصوتيات"
-   (متغيرات --ap-* المعرّفة في style.css). كل الأصناف بادئة prayer-ap-
-   ولا تشارك أي قاعدة مع التصميم القديم (كارت السماء المتحركة + الشبكة).
+   صفحة "مواقيت الصلاة" — تصميم عصري، بسيط وهادئ، مختلف كليًا عن التصميم السابق
+   يعتمد على مساحات بيضاء/داكنة مريحة، بطاقة تركيز واحدة للصلاة القادمة مع
+   شريط تقدّم حي، بطاقتي وصول سريع (القبلة والشروق)، وقائمة صلوات نظيفة.
    ========================================================================= */
 
-.prayer-ap-page {
+#view-prayer .prayer-ap-page {
+  --pt-bg: #F6F6F2;
+  --pt-surface: #FFFFFF;
+  --pt-surface-soft: #F0F1EB;
+  --pt-line: rgba(25, 28, 22, .07);
+  --pt-line-strong: rgba(25, 28, 22, .12);
+  --pt-ink: #171915;
+  --pt-ink-2: #585B52;
+  --pt-ink-3: #898D82;
+  --pt-accent: #4E5B34;
+  --pt-accent-soft: #ECEFE4;
+  --pt-gold: #C89B3C;
+  --pt-hero-bg: linear-gradient(148deg, #252E1E 0%, #313D27 48%, #1C2317 100%);
+  --pt-hero-border: rgba(255, 255, 255, .06);
+  --pt-hero-ink: #F8F7F2;
+  --pt-hero-muted: rgba(248, 247, 242, .68);
+  --pt-hero-chip: rgba(255, 255, 255, .12);
+  --pt-shadow: 0 2px 10px rgba(20, 24, 16, .04), 0 1px 2px rgba(20, 24, 16, .03);
+  --pt-hero-shadow: 0 16px 36px rgba(24, 31, 18, .18);
+  --pt-radius-lg: 26px;
+  --pt-radius-md: 20px;
+  --pt-radius-sm: 14px;
+  --pt-font: var(--ap-font, 'Tajawal', sans-serif);
+
+  position: relative;
   height: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: none;
   touch-action: pan-y;
-  padding: 0 16px calc(30px + env(safe-area-inset-bottom));
-  background: var(--ap-bg);
-  color: var(--ap-ink);
-  font-family: var(--ap-font);
+  box-sizing: border-box;
+  padding: 0 0 calc(28px + env(safe-area-inset-bottom, 0px));
+  background: var(--pt-bg) !important;
+  background-image: none !important;
+  color: var(--pt-ink);
+  font-family: var(--pt-font);
 }
-.prayer-ap-page button,
-.prayer-ap-page select { font-family: var(--ap-font); }
+
+body.theme-night #view-prayer .prayer-ap-page {
+  --pt-bg: #0E0F0D;
+  --pt-surface: #181A16;
+  --pt-surface-soft: #21241E;
+  --pt-line: rgba(255, 255, 255, .07);
+  --pt-line-strong: rgba(255, 255, 255, .13);
+  --pt-ink: #F2F1EA;
+  --pt-ink-2: #B1B3A8;
+  --pt-ink-3: #7A7D72;
+  --pt-accent: #A5B37E;
+  --pt-accent-soft: #22261C;
+  --pt-gold: #DEB963;
+  --pt-hero-bg: linear-gradient(150deg, #21281B 0%, #171B14 62%, #131611 100%);
+  --pt-hero-border: rgba(165, 179, 126, .18);
+  --pt-hero-ink: #F5F4EE;
+  --pt-hero-muted: rgba(245, 244, 238, .62);
+  --pt-hero-chip: rgba(165, 179, 126, .16);
+  --pt-shadow: 0 2px 12px rgba(0, 0, 0, .28);
+  --pt-hero-shadow: 0 18px 40px rgba(0, 0, 0, .42);
+  background: var(--pt-bg) !important;
+  background-image: none !important;
+  color: var(--pt-ink);
+}
+
+body.theme-night.oled-true-black #view-prayer .prayer-ap-page {
+  --pt-bg: #000000;
+  --pt-surface: #111210;
+  --pt-surface-soft: #1A1C18;
+}
+
+#view-prayer .prayer-ap-page button,
+#view-prayer .prayer-ap-page select {
+  font-family: var(--pt-font);
+}
+
+#view-prayer #prayer-main-content.pt-shell {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  box-sizing: border-box;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
 
 /* ------------------------------ الشريط العلوي ------------------------------ */
-.prayer-ap-topbar { margin: 0 -16px; padding-inline: 16px; }
-.prayer-ap-loc {
-  display: inline-flex;
+#view-prayer .prayer-ap-heading.pt-topbar {
+  position: static;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  max-width: min(160px, 100%);
-  min-width: 0;
-  min-height: 38px;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 2px;
+  padding: 2px 2px 0;
   height: auto;
-  padding: 5px 14px;
-  border: 1px solid var(--ap-line);
-  border-radius: 999px;
-  background: var(--ap-card);
-  color: var(--ap-ink-2);
-  font-size: 12.5px;
-  font-weight: 700;
-  box-shadow: var(--ap-shadow);
+  pointer-events: auto;
 }
-.prayer-ap-loc:active { transform: scale(.96); }
-.prayer-ap-location-copy { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; line-height: 1.2; }
-.prayer-ap-loc .current-city-label { max-width: 100%; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.prayer-ap-loc .current-city-context { max-width: 100%; overflow: hidden; color: var(--ap-ink-3); font-size: 9px; font-weight: 500; line-height: 1.15; white-space: nowrap; text-overflow: ellipsis; }
-.prayer-ap-loc svg { width: 15px; height: 15px; flex: 0 0 15px; color: var(--ap-gold); fill: none !important; stroke: currentColor; }
-.prayer-ap-loc svg path, .prayer-ap-loc svg circle { fill: none !important; stroke: currentColor; }
-.prayer-ap-close { color: var(--ap-ink); }
 
-/* ------------------------------ الهيرو ------------------------------ */
-.prayer-ap-hero {
-  min-height: 0;
-  padding-top: calc(10px + env(safe-area-inset-top));
-  margin: 0 -16px 14px;
-  padding-inline: 20px;
-}
-.prayer-ap-hero-text {
-  max-width: 100%;
-  /* كل عناصر الهيرو (الصلاة القادمة ← الوقت ← العدّاد ← الشروق) متوسّطة
-     رأسيًا فوق بعض في النص */
+#view-prayer .pt-brand {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 auto;
 }
-.prayer-ap-eyebrow {
-  margin: 0 0 6px;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--ap-gold);
+
+#view-prayer .prayer-ap-heading h1 {
+  display: block;
+  margin: 0;
+  color: var(--pt-ink);
+  font: 800 22px/1.2 var(--pt-font);
+  letter-spacing: -.01em;
 }
-.prayer-ap-nextname {
-  margin: 0 0 10px;
-  font-size: 32px;
-}
-.prayer-ap-time-row {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-.prayer-ap-bigtime {
-  font-size: 26px;
-  font-weight: 900;
-  color: var(--ap-ink);
-  direction: ltr;
-}
-.prayer-ap-countdown-pill {
+
+#view-prayer .prayer-ap-loc.pt-city-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background: var(--ap-olive-soft);
-  color: var(--ap-olive);
-  font-size: 13.5px;
-  font-weight: 800;
-  direction: ltr;
-}
-.prayer-ap-countdown-pill {
-  /* العدّاد تحت الوقت في النص (كان margin-left:auto بيرميه على الشمال) */
+  gap: 5px;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 26px;
+  height: auto;
+  padding: 2px 0;
   margin: 0;
-}
-/* أيقونة الساعة: قاعدة svg العامة (fill: currentColor + عرض ٢٢px) كانت
-   بتحوّلها لدايرة معبّأة كبيرة شبه "نقطة". نفس علاج .countdown-pill
-   في كارت المواقيت بالصفحة الرئيسية: خطوط بس من غير تعبئة وحجم ١٥px */
-.prayer-ap-countdown-pill svg {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-  fill: none !important;
-}
-.prayer-ap-sunrise-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--pt-ink-2);
   font-size: 13px;
   font-weight: 600;
-  color: var(--ap-ink-2);
-  /* الشروق تحت العدّاد في النص */
-  justify-content: center;
+  cursor: pointer;
+  transition: opacity .15s ease;
 }
-.prayer-ap-sunrise-row svg { color: var(--ap-gold); flex-shrink: 0; }
-.prayer-ap-sunrise-time { color: var(--ap-ink); font-weight: 800; direction: ltr; }
+#view-prayer .prayer-ap-loc.pt-city-btn:active { opacity: .65; }
+#view-prayer .prayer-ap-loc.pt-city-btn > svg:first-child {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  color: var(--pt-gold);
+  fill: none !important;
+  stroke: currentColor;
+}
+#view-prayer .prayer-ap-loc.pt-city-btn > svg:first-child path,
+#view-prayer .prayer-ap-loc.pt-city-btn > svg:first-child circle {
+  fill: none !important;
+  stroke: currentColor;
+}
+#view-prayer .pt-city-chevron {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  color: var(--pt-ink-3);
+}
+#view-prayer .prayer-ap-location-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  line-height: 1.25;
+}
+#view-prayer .prayer-ap-loc .current-city-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--pt-ink-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+#view-prayer .prayer-ap-loc .current-city-context {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--pt-ink-3);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+#view-prayer .prayer-ap-loc .current-city-context.hidden { display: none; }
 
-/* ------------------------------ بطاقة التاريخ ------------------------------ */
-.prayer-ap-date-card {
+#view-prayer .prayer-ap-heading-actions.pt-actions {
   display: flex;
   align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
   gap: 8px;
-  padding: 12px 16px;
-  margin-bottom: 16px;
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  pointer-events: auto;
+}
+
+#view-prayer .prayer-ap-action.pt-icon-btn {
+  position: static;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--pt-line);
+  border-radius: 13px;
+  background: var(--pt-surface);
+  color: var(--pt-ink);
+  box-shadow: var(--pt-shadow);
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+}
+#view-prayer .prayer-ap-action.pt-icon-btn:active {
+  transform: scale(.93);
+  background: var(--pt-surface-soft);
+}
+#view-prayer .prayer-ap-action.pt-icon-btn svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+}
+#view-prayer #btn-prayer-open-settings svg {
+  fill: currentColor;
+  stroke: none;
+}
+#view-prayer .prayer-ap-close-action svg {
+  fill: none !important;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+#view-prayer #btn-prayer-open-mosque img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+body.theme-night #view-prayer #btn-prayer-open-mosque img {
+  filter: brightness(0) invert(.92);
+  opacity: .9;
+}
+
+/* ------------------------------ بطاقة الصلاة القادمة (الهيرو) ------------------------------ */
+#view-prayer .prayer-ap-hero.pt-hero-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 20px 20px 18px;
+  overflow: hidden;
+  border: 1px solid var(--pt-hero-border);
+  border-radius: var(--pt-radius-lg);
+  background: var(--pt-hero-bg);
+  color: var(--pt-hero-ink);
+  box-shadow: var(--pt-hero-shadow);
+}
+
+#view-prayer .pt-hero-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(222, 185, 99, .16) 0%, transparent 46%),
+    radial-gradient(circle at 92% 95%, rgba(165, 179, 126, .16) 0%, transparent 50%);
+}
+#view-prayer .pt-hero-decor::before,
+#view-prayer .pt-hero-decor::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .055);
+}
+#view-prayer .pt-hero-decor::before {
+  width: 220px;
+  height: 220px;
+  top: -115px;
+  inset-inline-end: -70px;
+}
+#view-prayer .pt-hero-decor::after {
+  width: 150px;
+  height: 150px;
+  top: -80px;
+  inset-inline-end: -35px;
+}
+
+#view-prayer .pt-hero-top,
+#view-prayer .pt-hero-main,
+#view-prayer .pt-progress,
+#view-prayer .pt-hero-meta {
+  position: relative;
+  z-index: 1;
+}
+
+#view-prayer .pt-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#view-prayer .prayer-ap-eyebrow.pt-hero-label {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  color: var(--pt-hero-muted);
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--ap-ink-2);
-  text-align: center;
 }
-.prayer-ap-date-item.prayer-ap-date-day { color: var(--ap-ink); }
-.prayer-ap-dot { color: var(--ap-ink-3); }
 
-/* ------------------------------ قائمة الصلوات ------------------------------ */
-.prayer-ap-list { padding: 4px 14px; margin-bottom: 4px; }
-.prayer-ap-row { gap: 14px; }
-.prayer-ap-avatar { width: 46px; height: 46px; }
-.prayer-ap-avatar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; }
-.prayer-ap-time {
-  font-size: 16px;
-  font-weight: 900;
-  color: var(--ap-ink);
+#view-prayer .prayer-ap-countdown-pill.pt-countdown-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--pt-hero-chip);
+  color: var(--pt-gold);
+  font-size: 12.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
   direction: ltr;
+  backdrop-filter: blur(6px);
+}
+#view-prayer .prayer-ap-countdown-pill.pt-countdown-chip svg {
+  width: 13px;
+  height: 13px;
   flex-shrink: 0;
+  fill: none !important;
+  stroke: currentColor;
 }
 
-/* صف "مدة الليل": القيمة بقت جملة كاملة ("10 ساعات و 25 دقيقة") مش وقت
-   قصير زي باقي الصفوف، فمحتاجة خط أصغر. الجملة بتتلف في سطر واحد دايمًا
-   (كل رقم وكلمة عنصر flex مستقل شوف fmtDuration في app.js) عشان ترتيبها
-   ميتلخبطش ولا تنكسر لسطرين */
-#night-length-time {
+#view-prayer .prayer-ap-hero-text.pt-hero-main {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  width: 100%;
+  max-width: 100%;
+  text-align: start;
+}
+
+#view-prayer .pt-hero-main { align-items: baseline; }
+#view-prayer .prayer-ap-nextname.pt-next-name {
+  margin: 0;
+  color: var(--pt-hero-ink);
+  font: 900 clamp(30px, 8.2vw, 40px)/1.12 var(--pt-font);
+  letter-spacing: -.015em;
+}
+
+#view-prayer .prayer-ap-bigtime.pt-next-time {
+  margin: 0;
+  color: var(--pt-hero-ink);
+  font: 800 clamp(22px, 5.8vw, 28px)/1.15 var(--pt-font);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+  opacity: .94;
+}
+
+/* شريط التقدّم الحي */
+#view-prayer .pt-progress {
+  width: 100%;
+  margin-top: -2px;
+}
+#view-prayer .pt-progress-track {
+  position: relative;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .14);
+  overflow: visible;
+}
+#view-prayer .pt-progress-fill {
+  position: relative;
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #B5C28F 0%, #DEB963 100%);
+  transition: width .6s cubic-bezier(.22, .61, .36, 1);
+}
+#view-prayer .pt-progress-fill::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  inset-inline-end: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: #F4D88A;
+  box-shadow: 0 0 0 3px rgba(222, 185, 99, .28);
+}
+
+#view-prayer .pt-hero-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, .09);
+}
+
+#view-prayer .prayer-ap-date-card.pt-date-line {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--pt-hero-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: start;
+}
+#view-prayer .pt-date-line .prayer-ap-date-day {
+  color: var(--pt-hero-ink);
+  font-weight: 700;
+}
+#view-prayer .pt-date-line .prayer-ap-dot {
+  color: rgba(255, 255, 255, .34);
+  font-size: 11px;
+}
+
+#view-prayer .pt-method-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  color: rgba(248, 247, 242, .78);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ------------------------------ بطاقتا الوصول السريع (بنتو) ------------------------------ */
+#view-prayer .pt-bento-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+#view-prayer .pt-bento-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid var(--pt-line);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-surface);
+  color: var(--pt-ink);
+  box-shadow: var(--pt-shadow);
+  text-align: start;
+  cursor: default;
+}
+#view-prayer .pt-bento-qibla {
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+#view-prayer .pt-bento-qibla:active {
+  transform: scale(.98);
+  background: var(--pt-surface-soft);
+}
+
+#view-prayer .pt-bento-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--pt-accent-soft);
+  color: var(--pt-accent);
+}
+#view-prayer .pt-bento-icon-sun {
+  background: rgba(200, 155, 60, .13);
+  color: var(--pt-gold);
+}
+#view-prayer .pt-bento-icon svg {
+  width: 19px;
+  height: 19px;
+}
+#view-prayer .pt-mini-arrow {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: var(--pt-accent);
+  transform: rotate(var(--prayer-qibla-rotation, 45deg));
+  transition: transform .25s ease-out;
+}
+#view-prayer .pt-mini-arrow svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+#view-prayer .pt-bento-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+#view-prayer .pt-bento-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--pt-ink);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#view-prayer .pt-bento-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--pt-ink-3);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#view-prayer .pt-bento-time {
+  color: var(--pt-ink-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+  align-self: flex-start;
+  text-align: right;
+}
+#view-prayer[dir="ltr"] .pt-bento-time { text-align: left; }
+#view-prayer .pt-bento-go {
+  display: grid;
+  place-items: center;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  color: var(--pt-ink-3);
+}
+#view-prayer .pt-bento-go svg { width: 16px; height: 16px; }
+#view-prayer[dir="ltr"] .pt-bento-go svg { transform: scaleX(-1); }
+
+#view-prayer .pt-sr-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------ قائمة مواقيت اليوم ------------------------------ */
+#view-prayer #prayer-tab-panel-times.pt-schedule-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin: 2px 0 0;
+}
+
+#view-prayer .pt-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-inline: 6px;
+  margin: 4px 0 0;
+}
+#view-prayer .pt-section-head .prayer-times-heading {
+  display: block;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--pt-ink);
+  font: 800 15px/1.3 var(--pt-font);
+}
+#view-prayer .pt-section-note {
+  margin: 0;
+  padding: 0;
+  color: var(--pt-ink-3);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+#view-prayer #prayer-grid.pt-prayer-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 2px;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 7px !important;
+  box-sizing: border-box;
+  border: 1px solid var(--pt-line) !important;
+  border-radius: var(--pt-radius-lg) !important;
+  background: var(--pt-surface) !important;
+  box-shadow: var(--pt-shadow) !important;
+}
+
+#view-prayer #prayer-grid .p-card {
+  position: relative;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 58px !important;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  box-sizing: border-box;
+  border: 1px solid transparent !important;
+  border-radius: 17px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  color: var(--pt-ink);
+  direction: inherit !important;
+  transition: background .18s ease, border-color .18s ease, opacity .18s ease;
+}
+#view-prayer #prayer-grid .p-card::before {
+  content: none !important;
+  display: none !important;
+}
+#view-prayer #prayer-grid .p-card + .p-card::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  inset-inline: 14px;
+  height: 1px;
+  background: var(--pt-line);
+  pointer-events: none;
+}
+#view-prayer #prayer-grid .p-card.active::after,
+#view-prayer #prayer-grid .p-card.active + .p-card::after {
+  opacity: 0;
+}
+
+/* الأيقونة */
+#view-prayer #prayer-grid .prayer-ap-avatar {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 12px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: var(--pt-surface-soft) !important;
+  color: var(--pt-ink-2) !important;
+  transition: background .18s ease, color .18s ease;
+}
+#view-prayer #prayer-grid .prayer-ap-avatar svg {
+  width: 19px !important;
+  height: 19px !important;
+  fill: none;
+  stroke: currentColor;
+}
+
+/* الاسم */
+#view-prayer #prayer-grid .prayer-ap-row-text {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px;
+  flex: 1 1 auto !important;
+  min-width: 0;
+  width: auto !important;
+  text-align: start !important;
+  direction: inherit !important;
+}
+#view-prayer #prayer-grid .ap-row-name {
+  font-size: 15.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.3;
+  color: var(--pt-ink) !important;
+  text-align: start !important;
+  white-space: nowrap;
+}
+
+/* شارة صغيرة "القادمة" تظهر تلقائيًا بجانب الصلاة التالية */
+#view-prayer #prayer-grid .p-card.active .prayer-ap-row-text::after {
+  content: "القادمة";
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--pt-accent);
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+body.theme-night #view-prayer #prayer-grid .p-card.active .prayer-ap-row-text::after {
+  color: #10130B;
+}
+#view-prayer[dir="ltr"] #prayer-grid .p-card.active .prayer-ap-row-text::after {
+  content: "Next";
+}
+
+/* الوقت */
+#view-prayer #prayer-grid .prayer-ap-time {
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  color: var(--pt-ink) !important;
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums;
+  text-align: end !important;
+  direction: ltr !important;
+  white-space: nowrap;
+}
+
+/* مفتاح الأذان (جرس أنيق) */
+#view-prayer #prayer-grid .prayer-ap-inline-toggle {
+  position: relative !important;
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+  margin: 0 !important;
+  border-radius: 11px;
+  background: var(--pt-accent-soft);
+  color: var(--pt-accent);
+  cursor: pointer;
+  transition: background .16s ease, color .16s ease, transform .14s ease;
+}
+#view-prayer #prayer-grid .prayer-ap-inline-toggle:active { transform: scale(.92); }
+#view-prayer #prayer-grid .prayer-ap-inline-toggle input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+#view-prayer #prayer-grid .prayer-ap-inline-toggle .switch-track,
+#view-prayer #prayer-grid .prayer-ap-inline-toggle::after {
+  display: none !important;
+  content: none !important;
+}
+#view-prayer #prayer-grid .prayer-ap-inline-toggle .prayer-ap-audio-icon {
+  display: grid !important;
+  place-items: center;
+  width: 18px !important;
+  height: 18px !important;
+  color: inherit !important;
+  pointer-events: none;
+}
+#view-prayer #prayer-grid .prayer-ap-inline-toggle .prayer-ap-audio-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#view-prayer #prayer-grid .prayer-ap-inline-toggle .pt-ico-off { display: none; }
+#view-prayer #prayer-grid .prayer-ap-inline-toggle input:not(:checked) + .prayer-ap-audio-icon .pt-ico-on { display: none; }
+#view-prayer #prayer-grid .prayer-ap-inline-toggle input:not(:checked) + .prayer-ap-audio-icon .pt-ico-off { display: block; }
+#view-prayer #prayer-grid .prayer-ap-inline-toggle:has(input:not(:checked)) {
+  background: var(--pt-surface-soft);
+  color: var(--pt-ink-3);
+}
+
+/* حالة الصلاة القادمة */
+#view-prayer #prayer-grid .p-card.active {
+  background: var(--pt-accent-soft) !important;
+  border-color: rgba(78, 91, 52, .22) !important;
+}
+body.theme-night #view-prayer #prayer-grid .p-card.active {
+  border-color: rgba(165, 179, 126, .28) !important;
+}
+#view-prayer #prayer-grid .p-card.active .prayer-ap-avatar {
+  background: var(--pt-accent) !important;
+  color: #FFFFFF !important;
+}
+body.theme-night #view-prayer #prayer-grid .p-card.active .prayer-ap-avatar {
+  color: #10130B !important;
+}
+#view-prayer #prayer-grid .p-card.active .ap-row-name,
+#view-prayer #prayer-grid .p-card.active .prayer-ap-time {
+  color: var(--pt-accent) !important;
+}
+body.theme-night #view-prayer #prayer-grid .p-card.active .ap-row-name,
+body.theme-night #view-prayer #prayer-grid .p-card.active .prayer-ap-time {
+  color: var(--pt-ink) !important;
+}
+
+/* صف الشروق الثانوي */
+#view-prayer #prayer-grid .p-card.prayer-sunrise-row {
+  min-height: 48px !important;
+  padding-block: 6px !important;
+}
+#view-prayer #prayer-grid .p-card.prayer-sunrise-row .prayer-ap-avatar.pt-sunrise-avatar {
+  width: 34px !important;
+  height: 34px !important;
+  flex-basis: 34px !important;
+  margin-inline: 2px;
+  background: rgba(200, 155, 60, .12) !important;
+  color: var(--pt-gold) !important;
+}
+#view-prayer #prayer-grid .p-card.prayer-sunrise-row .ap-row-name {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--pt-ink-2) !important;
+}
+#view-prayer #prayer-grid .p-card.prayer-sunrise-row .prayer-ap-time {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--pt-ink-2) !important;
+}
+#view-prayer #prayer-grid .pt-sunrise-spacer {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  color: var(--pt-ink-3);
   font-size: 13px;
+  opacity: .45;
+}
+
+/* الصلوات التي مرّ وقتها */
+#view-prayer #prayer-grid .p-card.is-passed:not(.active) .prayer-ap-avatar,
+#view-prayer #prayer-grid .p-card.is-passed:not(.active) .ap-row-name,
+#view-prayer #prayer-grid .p-card.is-passed:not(.active) .prayer-ap-time {
+  opacity: .68;
+}
+
+/* الأذان مغلق */
+#view-prayer #prayer-grid .p-card.adhan-disabled:not(.active) .prayer-ap-time {
+  color: var(--pt-ink-3) !important;
+}
+
+/* ------------------------------ بطاقة "أوقات أخرى" القابلة للطي ------------------------------ */
+#view-prayer .pt-extra-card {
+  margin-top: 2px;
+  border: 1px solid var(--pt-line);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-surface);
+  box-shadow: var(--pt-shadow);
+  overflow: hidden;
+}
+
+#view-prayer .prayer-ap-night-title.pt-extra-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pt-ink);
+  text-align: start;
+  cursor: pointer;
+  transform: none;
+  transition: background .15s ease;
+}
+#view-prayer .prayer-ap-night-title.pt-extra-toggle:active {
+  background: var(--pt-surface-soft);
+}
+#view-prayer .prayer-ap-night-title.pt-extra-toggle::before,
+#view-prayer .prayer-ap-night-title.pt-extra-toggle::after {
+  content: none !important;
+  display: none !important;
+}
+
+#view-prayer .pt-extra-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+#view-prayer .prayer-ap-night-label {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--pt-ink);
+  line-height: 1.3;
+}
+#view-prayer .pt-extra-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--pt-ink-3);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#view-prayer .prayer-ap-other-chevron.pt-extra-chevron {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--pt-surface-soft);
+  color: var(--pt-ink-2);
+  transition: transform .22s ease;
+}
+#view-prayer .pt-extra-chevron svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+#view-prayer .pt-extra-toggle[aria-expanded="true"] .pt-extra-chevron {
+  transform: rotate(180deg);
+}
+
+#view-prayer .prayer-ap-night-list.pt-extra-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0 12px 10px;
+  box-sizing: border-box;
+  border: 0;
+  border-top: 1px solid var(--pt-line);
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: height .25s ease;
+}
+#view-prayer .prayer-ap-night-list.pt-extra-list.hidden {
+  display: none !important;
+}
+
+#view-prayer .prayer-ap-night-list.pt-extra-list .prayer-ap-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 11px;
+  min-height: 52px;
+  height: auto;
+  padding: 8px 4px;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--pt-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#view-prayer .prayer-ap-night-list.pt-extra-list .prayer-ap-row:last-child {
+  border-bottom: 0;
+}
+#view-prayer .prayer-ap-night-list.pt-extra-list .prayer-ap-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--pt-surface-soft);
+  color: var(--pt-accent);
+  box-shadow: none;
+}
+#view-prayer .prayer-ap-night-list.pt-extra-list .prayer-ap-avatar svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+}
+#view-prayer .prayer-ap-night-list.pt-extra-list .prayer-ap-row-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+#view-prayer .prayer-ap-night-list.pt-extra-list .ap-row-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--pt-ink);
+}
+#view-prayer .prayer-ap-night-list.pt-extra-list .prayer-ap-time {
+  flex: 0 0 auto;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--pt-ink-2);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  white-space: nowrap;
+}
+
+#view-prayer .prayer-ap-night-list.pt-extra-list .prayer-ap-row-night {
+  display: flex;
+  flex-wrap: wrap;
+}
+#night-length-time {
+  font-size: 12.5px !important;
   line-height: 1.35;
   white-space: nowrap;
   text-align: end;
 }
-/* صف مدة الليل: سطر "كل ثلث" ينزل تحت الصف كله وفي المنتصف */
-.prayer-ap-row-night { flex-wrap: wrap; }
 #night-third-sub {
   flex: 0 0 100%;
   order: 10;
   text-align: center;
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.5;
+  color: var(--pt-ink-3);
   white-space: nowrap;
-  margin-top: -4px;
+  margin-top: 2px;
 }
 #night-third-sub:empty { display: none; }
-/* الجملة نفسها: كل جزء (رقم / كلمة) عنصر flex مستقل، فالترتيب البصري بيتحدد
-   بـ dir الحاوية (rtl/ltr حسب لغة القالب) مش بخوارزمية Bidi اللي كانت بتلخبطه */
 .dur {
   display: inline-flex;
   flex-wrap: nowrap;
@@ -192,179 +1061,138 @@
   font-variant-numeric: tabular-nums;
 }
 .dur-word { unicode-bidi: isolate; }
-@media (max-width: 380px) {
-  #night-length-time { font-size: 12px; }
-  #night-third-sub { font-size: 10px; }
+
+#view-prayer .pt-footnote {
+  margin: 0 4px 2px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--pt-ink-3);
+  line-height: 1.6;
 }
 
-/* Final layout corrections: keep prayer columns spread across the page and
-   restore the two curved compass labels from the reference screen. */
-#view-prayer #prayer-main-content { padding-inline: 22px !important; }
-#view-prayer #prayer-tab-panel-times { width: 100% !important; }
-#view-prayer #prayer-grid.prayer-ap-list { display: flex !important; align-items: stretch !important; width: 100% !important; }
-#view-prayer #prayer-grid .p-card {
-  display: grid !important; direction: ltr !important;
-  grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr) !important;
-  width: 100% !important; min-width: 100% !important; box-sizing: border-box !important;
-  align-items: center !important; justify-content: stretch !important; flex-direction: initial !important;
+/* ------------------------------ شاشة الإعدادات ------------------------------ */
+#view-prayer #prayer-tab-panel-settings {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px calc(28px + env(safe-area-inset-bottom, 0px));
+  color: var(--pt-ink);
+  background: var(--pt-bg) !important;
+  background-image: none !important;
 }
-#view-prayer #prayer-grid .prayer-ap-row-text { grid-column: 3 !important; grid-row: 1 !important; justify-self: end !important; align-items: flex-end !important; text-align: right !important; direction: rtl !important; }
-#view-prayer #prayer-grid .ap-row-name { font-size: 17px !important; text-align: right !important; }
-#view-prayer #prayer-grid .prayer-ap-time { grid-column: 1 !important; grid-row: 1 !important; justify-self: start !important; text-align: left !important; direction: rtl !important; font-size: 17px !important; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle { grid-column: 2 !important; grid-row: 1 !important; justify-self: center !important; position: relative !important; display: grid !important; place-items: center !important; width: 38px !important; height: 38px !important; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle::after { content: none !important; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle .prayer-ap-audio-icon { display: block !important; width: 26px !important; height: 26px !important; color: var(--ap-ink) !important; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle .prayer-ap-audio-icon svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle input:not(:checked) + .prayer-ap-audio-icon { opacity: .38; }
-#view-prayer #prayer-grid .prayer-sunrise-row .prayer-ap-row-text { grid-column: 3 !important; justify-self: end !important; }
-#view-prayer #prayer-grid .prayer-sunrise-row .prayer-ap-time { grid-column: 1 !important; justify-self: start !important; }
-#view-prayer #prayer-grid .prayer-ap-sound-mark { grid-column: 2 !important; grid-row: 1 !important; font-size: 0 !important; width: 26px; height: 26px; }
-#view-prayer #prayer-grid .prayer-ap-sound-mark::before { content: ""; display: block; width: 26px; height: 26px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10v4h4l5 4V6l-5 4H4Z'/%3E%3Cpath d='M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10v4h4l5 4V6l-5 4H4Z'/%3E%3Cpath d='M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12'/%3E%3C/svg%3E") center/contain no-repeat; }
-#view-prayer .nusuk-compass { overflow: visible !important; }
-#view-prayer .nusuk-compass-side {
-  position: absolute; top: 50%; z-index: 3; width: 152px; color: #282a24;
-  font: 700 15px/1.25 var(--ap-font); white-space: nowrap; text-align: center;
-}
-#view-prayer .nusuk-compass-side-left { left: -42px; right: auto; transform: translateY(-50%) rotate(-66deg); }
-#view-prayer .nusuk-compass-side-right { right: -42px; left: auto; transform: translateY(-50%) rotate(66deg); }
-@media (max-width: 390px) {
-  #view-prayer #prayer-main-content { padding-inline: 16px !important; }
-  #view-prayer .nusuk-compass-side { width: 132px; font-size: 12px; }
-  #view-prayer .nusuk-compass-side-left { left: -36px; }
-  #view-prayer .nusuk-compass-side-right { right: -36px; }
-}
-
-/* مساحة أوضح للصلاة القادمة: اسم ووقت أكبر، والعدّاد يأخذ مساحة مريحة. */
-#view-prayer .prayer-ap-hero { min-height: 280px; }
-#view-prayer .prayer-ap-hero-text { gap: 6px; justify-content: space-evenly; }
-#view-prayer .prayer-ap-eyebrow { font-size: clamp(14px, 3.8vw, 17px); margin-bottom: 2px; }
-#view-prayer .prayer-ap-nextname { font-size: clamp(28px, 7vw, 38px); line-height: 1.2; margin: 0 0 2px; }
-#view-prayer .prayer-ap-bigtime { font-size: clamp(30px, 7.5vw, 42px); line-height: 1.2; }
-#view-prayer .prayer-ap-countdown-row { margin-top: 8px; }
-#view-prayer .prayer-ap-countdown-pill { min-height: 40px; height: auto; padding-inline: 18px; font-size: 15px; }
-@media (max-width: 380px) {
-  #view-prayer .prayer-ap-hero { min-height: 260px; }
-  #view-prayer .prayer-ap-nextname { font-size: 27px; }
-  #view-prayer .prayer-ap-bigtime { font-size: 30px; }
-}
-
-/* أضف مساحة تنفّس أعلى عنوان مواقيت الصلاة على الهاتف مع احترام النوتش. */
-@media (max-width: 699px) {
-  #view-prayer .prayer-ap-page { padding-top: calc(18px + env(safe-area-inset-top, 0px)); }
-  #view-prayer .prayer-ap-heading { margin-top: 0; }
-}
-
-/* ------------------------------ الصلوات الخمس: أعمدة جنب بعض ------------------------------
-   بدل قائمة صفوف طويلة: 5 أعمدة متساوية في كارت واحد قليل الارتفاع
-   (أيقونة صغيرة فوق، الاسم تحتها، ثم الوقت). الـ selectors فيها
-   #view-prayer #prayer-grid عشان تغلب قواعد .p-card القديمة في style.css
-   و style.css في الوضعين الفاتح والداكن. */
-#view-prayer #prayer-grid.prayer-ap-list {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 4px;
-  padding: 6px;
-}
-#view-prayer #prayer-grid .p-card {
-  flex-direction: column;
-  justify-content: center;
+#view-prayer #prayer-tab-panel-settings.hidden { display: none !important; }
+#view-prayer .prayer-ap-settings-header {
+  display: flex;
   align-items: center;
-  gap: 3px;
-  width: auto;
-  min-width: 0;
+  gap: 12px;
+  max-width: 720px;
+  min-height: 52px;
+  margin: 0 auto 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--pt-line);
+}
+#view-prayer .prayer-ap-settings-header h2 {
   margin: 0;
-  padding: 7px 2px 6px;
-  border: 1px solid transparent;
-  border-radius: 16px;
-  background: none;
-  box-shadow: none;
-  transform: none;
-  text-align: center;
+  color: var(--pt-ink);
+  font: 800 19px/1.3 var(--pt-font);
 }
-#view-prayer #prayer-grid .p-card:active { transform: scale(.96); }
-#view-prayer #prayer-grid .prayer-ap-avatar { width: 34px; height: 34px; }
-#view-prayer #prayer-grid .prayer-ap-avatar svg { width: 18px; height: 18px; }
-#view-prayer #prayer-grid .prayer-ap-row-text { flex: 0 0 auto; width: 100%; align-items: center; gap: 0; }
-#view-prayer #prayer-grid .ap-row-name {
-  max-width: 100%;
-  font-size: 12.5px;
-  line-height: 1.5;
-  text-align: center;
+#view-prayer .prayer-ap-settings-back {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--pt-ink);
+  background: var(--pt-surface);
+  border: 1px solid var(--pt-line);
+  border-radius: 13px;
+  box-shadow: var(--pt-shadow);
+  cursor: pointer;
 }
-#view-prayer #prayer-grid .prayer-ap-time {
-  font-size: 12.5px;
-  line-height: 1.3;
-  white-space: nowrap;
+#view-prayer .prayer-ap-settings-back svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transform: scaleX(-1);
 }
-
-/* الفرض القادم: تمييز هادي بخلفية + إطار زيتوني رفيع، من غير ما يتحرك الكارت */
-#view-prayer #prayer-grid .p-card.active {
-  background: var(--ap-hl);
-  border-color: #6F7752;
-  box-shadow: none;
-  transform: none;
+#view-prayer #prayer-tab-panel-settings > .ap-section-title {
+  max-width: 720px;
+  margin: 18px auto 8px;
+  padding-inline: 4px;
+  color: var(--pt-ink-2);
+  font-size: 13px;
+  font-weight: 800;
 }
-body.theme-night #view-prayer #prayer-grid .p-card.active { border-color: #98A278; }
-#prayer-grid .p-card.active .prayer-ap-avatar { background: var(--ap-olive); color: #fff; }
-body.theme-night #prayer-grid .p-card.active .prayer-ap-avatar { color: #15160f; }
-#prayer-grid .p-card.active .ap-row-name,
-#prayer-grid .p-card.active .prayer-ap-time { color: var(--ap-gold); }
-
-@media (max-width: 360px) {
-  #view-prayer #prayer-grid.prayer-ap-list { gap: 2px; padding: 6px 4px; }
-  #view-prayer #prayer-grid .ap-row-name,
-  #view-prayer #prayer-grid .prayer-ap-time { font-size: 11.5px; }
-  #view-prayer #prayer-grid .prayer-ap-avatar { width: 30px; height: 30px; }
-  #view-prayer #prayer-grid .prayer-ap-avatar svg { width: 16px; height: 16px; }
+#view-prayer .prayer-ap-settings-card {
+  max-width: 720px;
+  margin: 0 auto 6px;
+  padding: 16px;
+  border: 1px solid var(--pt-line);
+  border-radius: var(--pt-radius-md);
+  background: var(--pt-surface);
+  box-shadow: var(--pt-shadow);
 }
-
-/* ------------------------------ كروت الإعدادات ------------------------------ */
-.prayer-ap-settings-card { padding: 16px; margin-bottom: 4px; }
-.prayer-ap-field { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--ap-line); }
+.prayer-ap-field {
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--pt-line);
+}
 .prayer-ap-field:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
 .prayer-ap-field-label {
   display: block;
   margin-bottom: 10px;
   font-size: 13.5px;
   font-weight: 700;
-  color: var(--ap-ink);
+  color: var(--pt-ink);
 }
 .prayer-ap-select-row { display: flex; gap: 8px; align-items: center; }
 .prayer-ap-select {
   flex: 1;
-  height: 46px;
+  height: 44px;
   padding: 0 34px 0 14px;
-  border-radius: 14px;
-  border: 1px solid var(--ap-line);
-  background-color: var(--ap-bg);
-  color: var(--ap-ink);
+  border-radius: var(--pt-radius-sm);
+  border: 1px solid var(--pt-line-strong);
+  background-color: var(--pt-bg);
+  color: var(--pt-ink);
   font-size: 13.5px;
   font-weight: 700;
   appearance: none;
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8892B' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C89B3C' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: left 12px center;
   background-size: 16px;
   transition: border-color .15s ease;
 }
-.prayer-ap-select:focus { outline: none; border-color: var(--ap-olive); }
+.prayer-ap-select:focus { outline: none; border-color: var(--pt-accent); }
 .prayer-ap-preview-btn { flex-shrink: 0; }
-
 .prayer-ap-row-inline {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 13px 0;
-  border-top: 1px solid var(--ap-line);
+  border-top: 1px solid var(--pt-line);
 }
 .prayer-ap-field + .prayer-ap-row-inline { border-top: none; }
 .prayer-ap-row-inline:first-child { border-top: none; padding-top: 0; }
 .prayer-ap-row-inline .prayer-ap-field-label { margin: 0; flex: 1; min-width: 0; }
+.prayer-ap-flip-note { margin: -4px 0 10px; padding-inline: 2px; color: var(--pt-ink-3); font-size: 12px; }
+.prayer-ap-volume-row { padding-block: 12px; }
 
-/* أزرار مقسّمة (كامل/قصير، المذهب) بألوان صفحة الصوتيات */
+/* أزرار مقسّمة */
 .prayer-ap-segmented {
-  background: var(--ap-olive-soft);
+  background: var(--ap-olive-soft, #ECEFE4);
   border: none;
   border-radius: 999px;
   padding: 3px;
@@ -377,7 +1205,7 @@ body.theme-night #prayer-grid .p-card.active .prayer-ap-avatar { color: #15160f;
   font-family: var(--ap-font);
 }
 .prayer-ap-segmented .segmented-btn.active {
-  background: var(--ap-olive);
+  background: var(--ap-olive, #4E5B34);
   color: #fff;
   box-shadow: none;
 }
@@ -385,7 +1213,7 @@ body.theme-night .prayer-ap-segmented .segmented-btn.active { color: #15160f; }
 .prayer-ap-segmented-wrap { flex-wrap: wrap; width: 100%; }
 .prayer-ap-segmented-wrap .segmented-btn { flex: 1 1 auto; }
 
-/* مفتاح تبديل (Switch) بلون الزيتوني بدل الذهبي/الأخضر الافتراضي */
+/* مفتاح تبديل (Switch) */
 .prayer-ap-switch .switch-track { background: var(--ap-line); }
 .prayer-ap-switch input:checked + .switch-track { background: var(--ap-olive); }
 .prayer-ap-switch input:checked + .switch-track .switch-thumb { background: #fff; }
@@ -397,115 +1225,53 @@ body.theme-night .prayer-ap-segmented .segmented-btn.active { color: #15160f; }
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  height: 46px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid var(--ap-line);
-  background: var(--ap-bg);
-  color: var(--ap-ink);
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--pt-radius-sm);
+  border: 1px solid var(--pt-line-strong);
+  background: var(--pt-bg);
+  color: var(--pt-ink);
   font-size: 13.5px;
   font-weight: 700;
 }
-.prayer-ap-calc-btn svg { color: var(--ap-ink-3); flex-shrink: 0; }
+.prayer-ap-calc-btn svg { color: var(--pt-ink-3); flex-shrink: 0; }
 
-/* تحديث واجهة المواقيت: عنوان واضح واختصارات سريعة، ثم قائمة أوقات
-   سهلة القراءة مع مفتاح الأذان بجوار كل فرض. */
-.prayer-ap-heading {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  direction: rtl;
-  margin: 5px 0 14px;
-}
-.prayer-ap-heading h1 { margin: 0; color: var(--ap-ink); font: 900 24px/1.2 var(--ap-font); }
-.prayer-ap-heading-actions { display: flex; align-items: center; gap: 9px; }
-.prayer-ap-action {
-  display: grid; place-items: center; width: 42px; height: 42px; padding: 10px;
-  color: var(--ap-olive); background: var(--ap-card); border: 1px solid var(--ap-line);
-  border-radius: 15px; box-shadow: var(--ap-shadow); transition: transform .15s ease, background .15s ease;
-}
-.prayer-ap-action:active { transform: scale(.94); background: var(--ap-olive-soft); }
-.prayer-ap-action svg { width: 21px; height: 21px; fill: none; }
-.prayer-ap-action#btn-prayer-open-settings svg { fill: currentColor; stroke: none; }
-.prayer-ap-close-action svg { fill: none !important; stroke: currentColor; stroke-width: 2; }
-.prayer-ap-hero {
-  display: flex; flex-direction: column; direction: rtl; align-items: center; gap: 5px;
-  min-height: 0; padding: 12px 12px; margin: 0 0 13px; border: 1px solid var(--ap-line);
-  border-radius: 25px; background: linear-gradient(135deg, var(--ap-card), color-mix(in srgb, var(--ap-olive-soft) 54%, var(--ap-card)));
-  box-shadow: var(--ap-shadow);
-}
-.prayer-ap-left { order: 2; display: flex; width: 100%; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 4px; direction: rtl; }
-.prayer-ap-hero-text { order: 1; width: 100%; min-width: 0; max-width: none; display: flex; flex-direction: column; align-items: center; text-align: center; direction: rtl; gap: 2px; }
-.prayer-ap-eyebrow { margin: 0 0 2px; font-size: 11px; }
-.prayer-ap-nextname { max-width: 100%; margin: 0; font-size: 21px; line-height: 1.2; }
-.prayer-ap-bigtime { display: block; font-size: 19px; line-height: 1.2; }
-.prayer-ap-countdown-row { display: flex; width: 100%; justify-content: center; margin-top: 4px; }
-.prayer-ap-countdown-pill { height: 26px; padding-inline: 10px; font-size: 11px; }
-.prayer-ap-sunrise-row { justify-content: center; flex-wrap: nowrap; margin: 0; font-size: 11px; white-space: nowrap; }
-.prayer-ap-loc { align-self: center; min-height: 30px; height: auto; padding: 4px 10px; font-size: 11px; }
-.prayer-ap-date-card { min-height: 48px; margin-bottom: 13px; border: 1px solid var(--ap-line); border-radius: 17px; background: var(--ap-card); box-shadow: var(--ap-shadow); }
-#view-prayer #prayer-tab-panel-times > .ap-section-title { margin: 18px 2px 10px; font-size: 16px; }
-#view-prayer .prayer-ap-settings-header {
-  display: flex; align-items: center; gap: 13px; min-height: 54px;
-  margin: 4px 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--ap-line);
-}
-#view-prayer #prayer-tab-panel-settings {
-  position: fixed; z-index: 1000; inset: 0; box-sizing: border-box;
-  width: 100%; height: 100vh; height: 100dvh; overflow-x: hidden; overflow-y: auto;
-  overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
-  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
-  color: var(--ap-ink);
-  background: linear-gradient(to bottom, #78815a 0%, #929a73 15%, #c4c8ad 34%, #eeeee7 58%, #f7f7f4 100%);
-}
-#view-prayer #prayer-tab-panel-settings.hidden { display: none !important; }
-#view-prayer .prayer-ap-settings-header h2 { margin: 0; color: var(--ap-ink); font: 850 20px/1.3 var(--ap-font); }
-#view-prayer #prayer-tab-panel-settings > .ap-section-title { color: var(--ap-ink); }
-#view-prayer .prayer-ap-settings-back {
-  display: grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px; padding: 10px;
-  color: var(--ap-olive); background: var(--ap-card); border: 1px solid var(--ap-line);
-  border-radius: 15px; box-shadow: var(--ap-shadow);
-}
-#view-prayer .prayer-ap-settings-back svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; transform: scaleX(-1); }
-.prayer-ap-flip-note { margin: -4px 0 10px; padding-inline: 2px; }
-#view-prayer #prayer-grid.prayer-ap-list { grid-template-columns: 1fr; gap: 7px; padding: 0; border: 0; background: transparent; box-shadow: none; }
-#view-prayer #prayer-grid .p-card {
-  display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 11px;
-  min-height: 66px; padding: 10px 13px; border: 1px solid var(--ap-line); border-radius: 18px;
-  background: var(--ap-card); box-shadow: var(--ap-shadow); text-align: start;
-}
-#view-prayer #prayer-grid .prayer-ap-avatar { width: 38px; height: 38px; }
-#view-prayer #prayer-grid .prayer-ap-row-text { flex: 1 1 auto; width: auto; align-items: flex-start; }
-#view-prayer #prayer-grid .ap-row-name { font-size: 14px; font-weight: 750; text-align: start; }
-#view-prayer #prayer-grid .prayer-ap-time { margin-inline-start: auto; font-size: 15px; }
-#view-prayer #prayer-grid .p-card.active { border-color: color-mix(in srgb, var(--ap-olive) 46%, var(--ap-line)); background: var(--ap-hl); }
-#view-prayer #prayer-grid .p-card.active .ap-row-name { color: var(--ap-ink); }
-.prayer-ap-inline-toggle { flex: 0 0 auto; margin: 0; }
-.prayer-ap-inline-toggle .switch-track { width: 40px; height: 23px; }
-.prayer-ap-inline-toggle .switch-thumb { width: 17px; height: 17px; }
-.prayer-ap-inline-toggle input:checked + .switch-track .switch-thumb { transform: translateX(-17px); }
-.prayer-ap-card-note { margin: 0 0 8px; color: var(--ap-ink-3); font-size: 12px; line-height: 1.65; }
-.prayer-ap-per-prayer-card { padding-top: 10px; }
-.prayer-ap-prayer-toggles { display: grid; }
-.prayer-ap-prayer-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 53px; border-bottom: 1px solid var(--ap-line); cursor: pointer; }
-.prayer-ap-prayer-toggle:last-child { border-bottom: 0; }
-.prayer-ap-prayer-toggle.is-disabled .prayer-ap-prayer-name { color: var(--ap-ink-3); }
-.prayer-ap-prayer-toggle.is-disabled .prayer-ap-prayer-name svg { opacity: .55; }
-.prayer-ap-prayer-name { display: inline-flex; align-items: center; gap: 10px; color: var(--ap-ink); font-size: 13.5px; font-weight: 750; }
-.prayer-ap-prayer-name svg { width: 21px; height: 21px; color: var(--ap-olive); fill: none; stroke: currentColor; }
-.prayer-ap-volume-row { padding-block: 12px; }
-#view-prayer #prayer-grid .p-card.adhan-disabled .ap-row-name,
-#view-prayer #prayer-grid .p-card.adhan-disabled .prayer-ap-time { color: var(--ap-ink-3); opacity: .72; }
-body.theme-night .prayer-ap-action { background: var(--ap-card); }
+/* ------------------------------ شاشات صغيرة ------------------------------ */
 @media (max-width: 360px) {
-  .prayer-ap-heading h1 { font-size: 21px; }
-  .prayer-ap-heading-actions { gap: 6px; }
-  .prayer-ap-action { width: 38px; height: 38px; padding: 9px; }
-  #view-prayer #prayer-grid .p-card { gap: 8px; padding-inline: 10px; }
-  .prayer-ap-hero { gap: 4px; padding: 10px 9px; }
-  .prayer-ap-loc { min-height: 34px; height: auto; gap: 4px; padding: 4px 8px; font-size: 11px; }
-  .prayer-ap-loc svg { width: 13px; height: 13px; flex-basis: 13px; }
-  .prayer-ap-nextname { font-size: 19px; }
-  .prayer-ap-bigtime { font-size: 18px; }
+  #view-prayer #prayer-main-content.pt-shell { padding-inline: 12px; gap: 12px; }
+  #view-prayer .prayer-ap-heading h1 { font-size: 20px; }
+  #view-prayer .prayer-ap-action.pt-icon-btn { width: 37px; min-width: 37px; height: 37px; border-radius: 12px; }
+  #view-prayer .prayer-ap-hero.pt-hero-card { padding: 17px 16px 15px; border-radius: 22px; }
+  #view-prayer .pt-bento-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+  #view-prayer .pt-bento-card { padding: 11px 10px; gap: 8px; }
+  #view-prayer .pt-bento-icon { flex-basis: 33px; width: 33px; height: 33px; }
+  #view-prayer .pt-bento-go { display: none; }
+  #view-prayer #prayer-grid .p-card { gap: 9px !important; padding-inline: 9px !important; }
+  #view-prayer #prayer-grid .ap-row-name,
+  #view-prayer #prayer-grid .prayer-ap-time { font-size: 14.5px !important; }
 }
-body.theme-night .prayer-ap-loc .current-city-label { color: var(--ap-gold); }
+
+/* ------------------------------ تابلت / ديسكتوب ------------------------------ */
+@media (min-width: 720px) {
+  #view-prayer #prayer-main-content.pt-shell {
+    padding: calc(28px + env(safe-area-inset-top, 0px)) 28px 40px;
+    gap: 16px;
+  }
+  #view-prayer .prayer-ap-heading h1 { font-size: 26px; }
+  #view-prayer .prayer-ap-hero.pt-hero-card {
+    padding: 26px 28px 22px;
+    gap: 20px;
+  }
+  #view-prayer .prayer-ap-nextname.pt-next-name { font-size: 42px; }
+  #view-prayer .prayer-ap-bigtime.pt-next-time { font-size: 30px; }
+  #view-prayer .pt-bento-row { gap: 14px; }
+  #view-prayer .pt-bento-card { padding: 15px 18px; }
+  #view-prayer #prayer-grid .p-card { min-height: 62px !important; padding-inline: 16px !important; }
+}
+
+/* =========================================================================
+   قواعد مشتركة خارج صفحة مواقيت الصلاة (محتفظ بها كما هي دون تغيير)
+   ========================================================================= */
 
 /* توحيد حالة الختمة النشطة مع بقية أزرار البوتوم بار: الاسم زيتوني
    والرمز ذهبي في الوضع الداكن. */
@@ -634,386 +1400,3 @@ body.theme-night #dhikr-list-overlay .overlay-head h3 {
   transform: translateX(-50%) !important;
   z-index: 250 !important;
 }
-
-/* Responsive tablet sizing. This file is loaded after style.css. */
-@media (min-width: 700px) {
-  #view-prayer .prayer-ap-page { width: min(100%, 1120px); min-height: 100%; margin-inline: auto; padding: 26px clamp(24px, 4vw, 50px) calc(110px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; }
-  #view-prayer .prayer-ap-heading { margin-bottom: 18px; }
-  #view-prayer .prayer-ap-heading h1 { font-size: clamp(28px, 3.6vw, 40px); }
-  #view-prayer .prayer-ap-hero { min-height: clamp(230px, 26vw, 310px); padding: clamp(24px, 4vw, 42px); border-radius: 28px; }
-  #view-prayer .prayer-ap-nextname { font-size: clamp(30px, 4vw, 44px); }
-  #view-prayer .prayer-ap-bigtime { font-size: clamp(38px, 5vw, 56px); }
-  #view-prayer .prayer-ap-date-card { min-height: 66px; margin-block: 18px; padding-inline: 22px; font-size: 14px; }
-  #view-prayer #prayer-grid.prayer-ap-list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 18px); padding: 12px; }
-  #view-prayer #prayer-grid .p-card { flex-direction: column; justify-content: center; min-height: 105px; padding: 14px 8px; gap: 7px; border-radius: 18px; text-align: center; }
-  #view-prayer #prayer-grid .prayer-ap-avatar,
-  #view-prayer #prayer-grid .prayer-ap-avatar svg { width: 38px; height: 38px; }
-  #view-prayer #prayer-grid .prayer-ap-row-text { flex: 0 0 auto; width: 100%; align-items: center; }
-  #view-prayer #prayer-grid .ap-row-name { font-size: 14px; text-align: center; }
-  #view-prayer #prayer-grid .prayer-ap-time { min-width: 0; margin: 0; font-size: 16px; }
-  #view-prayer #prayer-grid .prayer-ap-inline-toggle { margin-top: 3px; }
-}
-@media (min-width: 1040px) { #view-prayer .prayer-ap-page { padding-top: 34px; } }
-
-/* Prayer page: Nusuk-inspired composition with the app's olive palette. */
-#view-prayer .prayer-ap-page {
-  --nusuk-olive-top: #78815a;
-  --nusuk-olive-mid: #a8ad8b;
-  --nusuk-olive-pale: #f4f2e8;
-  padding: 0 0 calc(28px + env(safe-area-inset-bottom, 0px));
-  background: #f7f7f7;
-  overflow-x: hidden;
-}
-#view-prayer #prayer-main-content { padding: 0 22px 28px; }
-#view-prayer .prayer-ap-heading {
-  position: absolute; inset: max(12px, env(safe-area-inset-top, 0px)) 16px auto;
-  z-index: 6; margin: 0; pointer-events: none;
-}
-#view-prayer .prayer-ap-heading h1 { display: none; }
-#view-prayer .prayer-ap-heading-actions { position: relative; width: 100%; justify-content: space-between; pointer-events: none; }
-#view-prayer .prayer-ap-action {
-  width: 52px; height: 52px; border: 0; border-radius: 50%; color: #25271f;
-  background: #fff; box-shadow: none; pointer-events: auto;
-}
-#view-prayer .prayer-ap-action:first-child { visibility: hidden; }
-#view-prayer .prayer-ap-action:nth-child(2) { margin-inline-start: auto; margin-inline-end: 10px; }
-#view-prayer #btn-prayer-open-settings { position: absolute; top: 0; left: 0; margin: 0; }
-#view-prayer .prayer-ap-action:last-child { order: -1; }
-#view-prayer .prayer-ap-hero {
-  position: relative; display: flex; flex-direction: column; align-items: center;
-  min-height: clamp(410px, 49vh, 560px); height: auto; margin: 0 -22px 0;
-  padding: calc(68px + env(safe-area-inset-top, 0px)) 22px 34px;
-  border: 0; border-radius: 0; overflow: hidden; color: #292b23;
-  background:
-    radial-gradient(ellipse 72% 34% at 50% -5%, rgba(212, 216, 190, .22), transparent 70%),
-    linear-gradient(180deg, var(--nusuk-olive-top) 0%, var(--nusuk-olive-mid) 39%, #dedfce 74%, #f7f7f7 100%);
-  box-shadow: none;
-}
-#view-prayer .prayer-ap-hero::before {
-  content: ""; position: absolute; top: -140px; left: 50%; width: min(72vw, 420px); aspect-ratio: 1;
-  border-radius: 50%; transform: translateX(-50%); background: rgba(241, 241, 222, .08); pointer-events: none;
-}
-#view-prayer .nusuk-location-button {
-  position: relative; z-index: 1; order: 0; display: flex; flex-direction: column; align-items: center;
-  max-width: min(92%, 360px); padding: 0; margin: 8px auto 18px; border: 0; background: transparent;
-  color: #fff; text-align: center; box-shadow: none;
-}
-#view-prayer .nusuk-location-button > svg { display: none; }
-#view-prayer .nusuk-location-button .prayer-ap-location-copy { align-items: center; gap: 5px; line-height: 1.4; }
-#view-prayer .nusuk-location-button .current-city-label { font-size: 21px; font-weight: 700; }
-#view-prayer .nusuk-location-button .current-city-context { display: block !important; color: rgba(255,255,255,.86); font-size: 14px; }
-#view-prayer .nusuk-sunrise-hidden,
-#view-prayer .prayer-ap-hero-text { display: none !important; }
-#view-prayer .nusuk-qibla-block { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; width: 100%; }
-#view-prayer .nusuk-location-title { display: none; }
-#view-prayer .nusuk-compass {
-  position: relative; display: grid; place-items: center; width: min(68vw, 330px); aspect-ratio: 1;
-  padding: 0; margin: 0; overflow: visible; border: 0; border-radius: 50%; background: transparent; color: #22251f;
-}
-#view-prayer .nusuk-compass-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-#view-prayer .nusuk-compass-ring circle { fill: rgba(255,255,255,.08); stroke: rgba(255,255,255,.38); stroke-width: 2; }
-#view-prayer .nusuk-compass-ring .nusuk-qibla-arc { fill: none; stroke: rgba(255,255,255,.9); stroke-width: 4; stroke-linecap: round; }
-#view-prayer .nusuk-kaaba-badge {
-  position: absolute; top: -9%; left: 50%; z-index: 2; display: grid; place-items: center;
-  width: 18%; aspect-ratio: 1; border-radius: 50%; transform: translateX(-50%); background: #fff;
-  color: #25271f; box-shadow: 0 2px 8px rgba(0,0,0,.06);
-}
-#view-prayer .nusuk-kaaba-badge svg { width: 58%; height: 58%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
-#view-prayer .nusuk-compass-pointer {
-  display: block; color: #fff; font-size: 68px; line-height: 1;
-  transform: rotate(var(--prayer-qibla-rotation, 225deg)); transition: transform .2s ease-out;
-  text-shadow: 0 1px 4px rgba(0,0,0,.08);
-}
-#view-prayer .nusuk-bearing-dot { position: absolute; top: 59%; left: 4%; width: 16px; height: 16px; border: 2px solid #fff; border-radius: 50%; background: #d2923d; }
-#view-prayer .nusuk-qibla-hint { position: absolute; bottom: 14%; color: #8c7138; font-size: 17px; font-weight: 800; }
-#view-prayer .nusuk-enable-compass { display: none; }
-#view-prayer .prayer-ap-date-card {
-  display: flex; flex-direction: column; gap: 2px; padding: 22px 0 18px; margin: 0;
-  border: 0; border-radius: 0; background: transparent; box-shadow: none; font-size: 16px; font-weight: 500;
-}
-#view-prayer .prayer-ap-date-card #gregorian-date { order: 0; color: var(--ap-ink); font-size: 19px; }
-#view-prayer .prayer-ap-date-card #hijri-date { order: 1; color: var(--ap-ink-2); font-size: 15px; }
-#view-prayer .prayer-ap-date-card #day-name-date,
-#view-prayer .prayer-ap-date-card .prayer-ap-dot { display: none; }
-#view-prayer .prayer-times-heading { display: none; }
-#view-prayer #prayer-tab-panel-times { max-width: 720px; margin: 0 auto; }
-#view-prayer #prayer-grid.prayer-ap-list { display: flex; flex-direction: column; gap: 0; padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-#view-prayer #prayer-grid .p-card {
-  position: relative; display: grid; grid-template-columns: 1fr 48px 1fr; align-items: center;
-  min-height: 76px; gap: 0; padding: 8px 18px; border: 0; border-radius: 999px;
-  background: transparent; box-shadow: none; color: #252525;
-}
-#view-prayer #prayer-grid .p-card.active { background: #fff; }
-#view-prayer #prayer-grid .prayer-ap-avatar { display: none; }
-#view-prayer #prayer-grid .prayer-ap-row-text { grid-column: 3; grid-row: 1; width: auto; align-items: flex-start; }
-#view-prayer #prayer-grid .ap-row-name { font-size: 17px; font-weight: 500; }
-#view-prayer #prayer-grid .prayer-ap-time { grid-column: 1; grid-row: 1; min-width: 0; margin: 0; font-size: 17px; font-weight: 500; text-align: start; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle { grid-column: 2; grid-row: 1; justify-self: center; margin: 0; width: 34px; height: 34px; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle input { opacity: 0; position: absolute; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle .switch-track { display: none; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle::after { content: "◖))"; color: #292a28; font: 700 18px/1 Arial, sans-serif; }
-#view-prayer #prayer-grid .prayer-sunrise-row .prayer-ap-row-text { grid-column: 3; }
-#view-prayer #prayer-grid .prayer-sunrise-row .prayer-ap-time { grid-column: 1; }
-#view-prayer #prayer-grid .prayer-ap-sound-mark { grid-column: 2; grid-row: 1; justify-self: center; font: 700 18px/1 Arial, sans-serif; }
-#view-prayer .prayer-ap-night-title { width: 100%; display: flex; align-items: center; gap: 14px; margin: 14px 0 8px; padding: 8px 0; border: 0; background: transparent; color: var(--ap-ink-2); font: 500 14px var(--ap-font); }
-#view-prayer .prayer-ap-night-title::before,
-#view-prayer .prayer-ap-night-title::after { content: ""; height: 1px; flex: 1; background: #c9c9c9; }
-#view-prayer .prayer-ap-other-chevron { order: 1; color: #666; font: 24px/1 Arial, sans-serif; transform: rotate(0deg); transition: transform .18s ease; }
-#view-prayer .prayer-ap-night-title[aria-expanded="true"] .prayer-ap-other-chevron { transform: rotate(180deg); }
-#view-prayer .prayer-ap-night-list { padding: 0; border: 0; background: transparent; box-shadow: none; }
-#view-prayer .prayer-ap-night-list .prayer-ap-row { min-height: 70px; padding: 8px 18px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-#view-prayer .prayer-ap-night-list .prayer-ap-avatar { display: none; }
-#view-prayer .prayer-ap-night-list .prayer-ap-row-text { flex: 1; }
-#view-prayer .prayer-ap-night-list .ap-row-name { font-size: 16px; font-weight: 500; }
-#view-prayer .prayer-ap-night-list .prayer-ap-time { font-size: 16px; font-weight: 500; }
-#view-prayer .prayer-ap-night-list .prayer-ap-row-night { display: none; }
-#view-prayer .prayer-ap-night-list + .ap-note { text-align: center; }
-body.theme-night #view-prayer .prayer-ap-page { background: #171812; }
-body.theme-night #view-prayer .prayer-ap-hero { color: #25271f; background: linear-gradient(180deg, #59613f 0%, #858b69 40%, #26271f 100%); }
-body.theme-night #view-prayer .prayer-ap-date-card #gregorian-date,
-body.theme-night #view-prayer .prayer-ap-date-card #hijri-date { color: var(--ap-ink); }
-body.theme-night #view-prayer #prayer-grid .p-card { color: var(--ap-ink); }
-body.theme-night #view-prayer #prayer-grid .p-card.active { background: #292a24; }
-body.theme-night #view-prayer #prayer-grid .prayer-ap-inline-toggle::after { color: var(--ap-ink); }
-@media (max-width: 390px) {
-  #view-prayer .prayer-ap-hero { min-height: 410px; padding-top: calc(58px + env(safe-area-inset-top, 0px)); }
-  #view-prayer .nusuk-compass { width: min(70vw, 290px); }
-  #view-prayer #prayer-main-content { padding-inline: 14px; }
-  #view-prayer #prayer-grid .p-card { min-height: 68px; padding-inline: 10px; }
-}
-@media (min-width: 700px) {
-  #view-prayer .prayer-ap-hero { min-height: 700px; height: 700px; padding-top: 145px; }
-  #view-prayer .nusuk-compass { width: 360px; }
-}
-
-/* ترتيب هيرو الصلاة: اسم الصلاة ووقتها والعدّاد أولًا، ثم الشروق يمينًا
-   والموقع يسارًا على سطر واحد، مع مساحة تنفّس تمنع ضغط عنوان الصفحة. */
-#view-prayer .prayer-ap-hero {
-  min-height: 260px;
-  padding: clamp(20px, 3vw, 34px) clamp(18px, 3.2vw, 38px) 18px;
-  gap: 0;
-}
-#view-prayer .prayer-ap-hero-text { flex: 1 1 auto; justify-content: center; }
-#view-prayer .prayer-ap-left {
-  order: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  width: 100%;
-  margin-top: auto;
-  padding-top: 18px;
-  direction: rtl;
-}
-#view-prayer .prayer-ap-sunrise-row { justify-self: start; margin: 0; }
-#view-prayer .prayer-ap-loc { justify-self: end; align-self: center; max-width: min(48%, 240px); }
-@media (max-width: 380px) {
-  #view-prayer .prayer-ap-hero { min-height: 240px; padding-inline: 14px; }
-  #view-prayer .prayer-ap-sunrise-row,
-  #view-prayer .prayer-ap-loc { font-size: 10px; }
-  #view-prayer .prayer-ap-loc { gap: 4px; padding-inline: 8px; }
-}
-
-/* Highest-priority prayer page layout fixes, after legacy responsive rules. */
-#view-prayer #prayer-main-content { padding-inline: 22px !important; }
-#view-prayer #prayer-tab-panel-times { width: 100% !important; }
-#view-prayer #prayer-grid.prayer-ap-list { display: flex !important; flex-direction: column !important; align-items: stretch !important; width: 100% !important; }
-#view-prayer #prayer-grid .p-card {
-  display: grid !important; direction: ltr !important;
-  grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr) !important;
-  width: 100% !important; min-width: 100% !important; box-sizing: border-box !important;
-  align-items: center !important; justify-content: stretch !important;
-}
-#view-prayer #prayer-grid .prayer-ap-row-text { grid-column: 3 !important; grid-row: 1 !important; justify-self: end !important; align-items: flex-end !important; text-align: right !important; direction: rtl !important; }
-#view-prayer #prayer-grid .ap-row-name { font-size: 17px !important; text-align: right !important; }
-#view-prayer #prayer-grid .prayer-ap-time { grid-column: 1 !important; grid-row: 1 !important; justify-self: start !important; text-align: left !important; direction: rtl !important; font-size: 17px !important; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle { grid-column: 2 !important; grid-row: 1 !important; justify-self: center !important; position: relative !important; display: grid !important; place-items: center !important; width: 38px !important; height: 38px !important; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle::after { content: none !important; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle .prayer-ap-audio-icon { display: block !important; width: 26px !important; height: 26px !important; color: var(--ap-ink) !important; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle .prayer-ap-audio-icon svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle input:not(:checked) + .prayer-ap-audio-icon { opacity: .38; }
-#view-prayer #prayer-grid .prayer-sunrise-row .prayer-ap-row-text { grid-column: 3 !important; justify-self: end !important; }
-#view-prayer #prayer-grid .prayer-sunrise-row .prayer-ap-time { grid-column: 1 !important; justify-self: start !important; }
-#view-prayer .nusuk-compass { overflow: visible !important; }
-@media (max-width: 390px) { #view-prayer #prayer-main-content { padding-inline: 16px !important; } }
-#view-prayer .nusuk-location-button .current-city-context { display: none !important; }
-#view-prayer .nusuk-location-button .nusuk-calc-method-name { display: block; color: rgba(255,255,255,.9); font-size: 14px; font-weight: 500; line-height: 1.45; }
-#view-prayer .nusuk-compass-labels { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; pointer-events: none; }
-#view-prayer .nusuk-curved-label { fill: #292b25; font-family: var(--ap-font); font-size: 18px; font-weight: 800; letter-spacing: .15px; }
-#view-prayer .nusuk-curved-label tspan { font-variant-numeric: tabular-nums; }
-#view-prayer .nusuk-side-kaaba-icon,
-#view-prayer .nusuk-side-wave-icon { color: #292b25; }
-#view-prayer .nusuk-qibla-hint {
-  z-index: 4; width: 80%; bottom: 16%; text-align: center; line-height: 1.2;
-  font-size: clamp(9px, 2.4vw, 10px); white-space: normal;
-}
-@media (max-width: 390px) {
-  #view-prayer .nusuk-location-button .current-city-label { font-size: 19px; }
-  #view-prayer .nusuk-location-button .nusuk-calc-method-name { font-size: 12px; }
-  #view-prayer .nusuk-curved-label { font-size: 17px; }
-}
-
-/* Prayer and Qibla page — Nusuk reference composition */
-#view-prayer .prayer-ap-page {
-  --prayer-amber: #d98a28;
-  --prayer-ink: #2a2a2a;
-  --prayer-muted: #555;
-  position: relative;
-  min-height: 100dvh;
-  overflow-x: clip;
-  color: var(--prayer-ink);
-  background-color: #f6f6f6 !important;
-  background-image: linear-gradient(to bottom,
-    #78815a 0%, #8f9870 13%, #a8ad8b 30%, #c8cbb5 43%,
-    #dedfce 52%, #f0f0e9 65%, #f7f7f7 100%) !important;
-  background-repeat: no-repeat !important;
-  font-family: var(--ap-font, "Tajawal", sans-serif);
-  padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
-}
-#view-prayer #prayer-main-content { padding: 0 19px 24px !important; }
-#view-prayer .prayer-ap-heading { position: absolute; z-index: 15; inset: calc(26px + env(safe-area-inset-top, 0px)) 18px auto; height: 43px; pointer-events: none; }
-#view-prayer .prayer-ap-heading h1 { display: none !important; }
-#view-prayer .prayer-ap-heading-actions { display: flex; justify-content: space-between; width: 100%; height: 43px; pointer-events: none; }
-#view-prayer .prayer-ap-action {
-  display: grid; place-items: center; width: 43px; min-width: 43px; height: 43px; padding: 0;
-  border: 0; border-radius: 50%; background: #fff !important; color: #242424 !important;
-  box-shadow: none !important; pointer-events: auto;
-}
-#view-prayer .prayer-ap-action:first-child { display: none !important; }
-#view-prayer #btn-prayer-open-qibla { display: none !important; }
-#view-prayer #btn-prayer-open-settings { position: absolute; inset: 0 auto auto 0; margin: 0; }
-#view-prayer .prayer-ap-close-action { position: absolute; inset: 0 0 auto auto; margin: 0; order: initial; }
-#view-prayer .prayer-ap-action svg { width: 17px; height: 17px; }
-#view-prayer .prayer-ap-hero {
-  position: relative; display: flex; flex-direction: column; align-items: center;
-  width: auto; height: 420px; min-height: 420px; margin: 0 -19px !important;
-  padding: calc(78px + env(safe-area-inset-top, 0px)) 19px 0 !important;
-  overflow: visible; border: 0; border-radius: 0; background: transparent !important;
-  box-shadow: none !important; color: var(--prayer-ink);
-}
-#view-prayer .prayer-ap-hero::before {
-  content: ""; position: absolute; z-index: 0; top: -80px; left: 50%; width: min(112vw, 500px); aspect-ratio: 1;
-  transform: translateX(-50%); border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, rgba(255,255,255,.13) 0%, rgba(255,255,255,.09) 58%, rgba(255,255,255,0) 72%);
-}
-#view-prayer .prayer-ap-hero-text, #view-prayer .prayer-ap-left { display: none !important; }
-#view-prayer .nusuk-location-button {
-  position: relative; z-index: 2; order: 0; display: flex; flex-direction: column; align-items: center;
-  width: 100%; max-width: 100%; margin: 8px auto 37px; padding: 0; border: 0;
-  background: transparent !important; color: #fff !important; text-align: center; box-shadow: none !important;
-}
-#view-prayer .nusuk-location-button > svg, #view-prayer .current-city-context { display: none !important; }
-#view-prayer .nusuk-location-button .prayer-ap-location-copy { display: flex; flex-direction: column; align-items: center; gap: 1px; line-height: 1.35; }
-#view-prayer .nusuk-location-button .current-city-label { color: #fff; font-size: 15px; font-weight: 500; }
-#view-prayer .nusuk-location-button .nusuk-calc-method-name { display: block; color: rgba(255,255,255,.88); font-size: 11px; font-weight: 400; line-height: 1.4; }
-#view-prayer .nusuk-qibla-block { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; width: 100%; }
-#view-prayer .nusuk-location-title, #view-prayer .nusuk-enable-compass { display: none !important; }
-#view-prayer .nusuk-compass {
-  position: relative; display: grid; place-items: center; flex: none; width: min(51.1vw, 210px); aspect-ratio: 1;
-  margin: 0; padding: 0; overflow: visible !important; border: 0; border-radius: 50%; background: transparent; color: var(--prayer-ink);
-}
-#view-prayer .nusuk-compass-ring, #view-prayer .nusuk-qibla-progress {
-  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none;
-}
-#view-prayer .nusuk-compass-ring circle { stroke: rgba(255,255,255,.38); stroke-width: 2.5; }
-#view-prayer .nusuk-qibla-progress path { fill: none; stroke: rgba(255,255,255,.96); stroke-width: 4.5; stroke-linecap: round; }
-#view-prayer .nusuk-kaaba-badge {
-  position: absolute; z-index: 4; top: -12.4%; left: 50%; display: grid; place-items: center;
-  width: 24.8%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
-  background: #fff; color: #171717; box-shadow: none;
-}
-#view-prayer .nusuk-kaaba-badge svg { width: 59%; height: 59%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-#view-prayer .nusuk-compass-pointer {
-  position: relative; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px;
-  color: #fff; transform: rotate(var(--prayer-qibla-rotation, 0deg)); transform-origin: 50% 50%;
-  filter: drop-shadow(0 1px 1px rgba(0,0,0,.05));
-}
-#view-prayer .nusuk-compass-pointer svg { display: block; width: 38px; height: 38px; overflow: visible; fill: #fff; stroke: #fff; stroke-width: 1.1; stroke-linejoin: round; }
-#view-prayer .nusuk-bearing-dot {
-  position: absolute; z-index: 3; top: calc(50% - 6.5px); left: calc(50% - 6.5px); width: 13px; height: 13px;
-  border: 1.3px solid #fff; border-radius: 50%; background: #db8f2e;
-  transform: rotate(var(--qibla-signed-angle, 0deg)) translateY(-103.5px); transform-origin: center;
-}
-#view-prayer .nusuk-bearing-dot::after {
-  content: ""; position: absolute; top: 100%; left: 50%; width: 1px; height: 29px;
-  transform: translateX(-50%); background: repeating-linear-gradient(180deg, rgba(255,255,255,.9) 0 4px, transparent 4px 8px);
-}
-#view-prayer .nusuk-compass-labels {
-  /* Clear the earlier inset:0 rule; keeping right/bottom set in RTL displaced
-     the SVG labels away from the compass center. */
-  position: absolute; z-index: 5; inset: auto; left: 50%; right: auto; top: 50%; bottom: auto;
-  width: calc(100% + 28px); height: calc(100% + 28px); max-width: none;
-  overflow: visible; transform: translate(-50%,-50%); pointer-events: none;
-}
-#view-prayer .nusuk-curved-label {
-  fill: #2a2a2a; font-family: var(--ap-font, "Tajawal", sans-serif); font-size: 24.5px; font-weight: 800; letter-spacing: 0;
-}
-#view-prayer .nusuk-qibla-hint {
-  fill: var(--prayer-amber); font-family: var(--ap-font, "Tajawal", sans-serif); font-size: 25px; font-weight: 800; letter-spacing: 0;
-}
-#view-prayer .nusuk-label-icon { fill: none; stroke: #2a2a2a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-#view-prayer .nusuk-side-wave-icon { fill: none; stroke: #2a2a2a; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-#view-prayer .prayer-ap-date-card {
-  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 17px 0 11px; margin: 0;
-  border: 0; border-radius: 0; background: transparent !important; box-shadow: none !important; text-align: center;
-}
-#view-prayer .prayer-ap-date-card #gregorian-date { order: 0; color: #555; font-size: 17px; font-weight: 400; line-height: 1.4; }
-#view-prayer .prayer-ap-date-card #hijri-date { order: 1; color: #777; font-size: 13px; font-weight: 400; line-height: 1.4; }
-#view-prayer .prayer-ap-date-card #day-name-date, #view-prayer .prayer-ap-date-card .prayer-ap-dot { display: none !important; }
-#view-prayer .prayer-times-heading { display: none !important; }
-#view-prayer #prayer-tab-panel-times { width: 100%; max-width: none; margin: 0 auto; }
-#view-prayer #prayer-grid.prayer-ap-list { display: flex !important; flex-direction: column !important; align-items: stretch !important; width: calc(100% + 38px) !important; gap: 0; padding: 0; margin: 0 -19px; border: 0; border-radius: 0; background: transparent !important; box-shadow: none !important; }
-#view-prayer #prayer-grid .p-card {
-  position: relative; display: grid; direction: ltr; grid-template-columns: minmax(0,1fr) 44px minmax(0,1fr);
-  align-items: center; width: 100%; min-width: 0; height: 47px; min-height: 47px; box-sizing: border-box;
-  gap: 0; margin: 0; padding: 0 19px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; color: #222;
-}
-#view-prayer #prayer-grid .p-card.active {
-  width: 100%; min-width: 0; margin: 0; isolation: isolate; background: transparent !important;
-}
-#view-prayer #prayer-grid .p-card.active::before {
-  content: ""; position: absolute; z-index: -1; inset-inline: 4.6%; top: 0; bottom: 1px;
-  border-radius: 999px; background: #fff;
-}
-#view-prayer #prayer-grid .p-card { padding-inline: 9%; }
-#view-prayer #prayer-grid .prayer-ap-avatar { display: none !important; }
-#view-prayer #prayer-grid .prayer-ap-row-text { grid-column: 3; grid-row: 1; justify-self: end; align-items: flex-end; width: auto; min-width: 0; text-align: right; direction: rtl; }
-#view-prayer #prayer-grid .ap-row-name { color: #222; font-size: 17px; font-weight: 400; white-space: nowrap; }
-#view-prayer #prayer-grid .prayer-ap-time { grid-column: 1; grid-row: 1; justify-self: start; min-width: 0; margin: 0; color: #333; font-size: 17px; font-weight: 400; text-align: left; direction: rtl; white-space: nowrap; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle { position: relative; display: grid; grid-column: 2; grid-row: 1; place-items: center; justify-self: center; width: 30px; height: 34px; margin: 0; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle input { position: absolute; opacity: 0; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle .switch-track, #view-prayer #prayer-grid .prayer-ap-inline-toggle::after { display: none !important; content: none !important; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle .prayer-ap-audio-icon { display: block; width: 23px; height: 23px; color: #111; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle .prayer-ap-audio-icon svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-#view-prayer #prayer-grid .prayer-ap-inline-toggle input:not(:checked) + .prayer-ap-audio-icon { opacity: .38; }
-#view-prayer #prayer-grid .prayer-sunrise-row .prayer-ap-row-text { grid-column: 3; justify-self: end; }
-#view-prayer #prayer-grid .prayer-ap-sound-mark { grid-column: 2; grid-row: 1; justify-self: center; color: #111; font: 400 20px/1 Arial,sans-serif; }
-#view-prayer .prayer-ap-night-title {
-  direction: ltr; display: flex; align-items: center; justify-content: center; gap: 0; width: 100vw; min-height: 38px;
-  margin: 17px -19px 4px; padding: 5px 0;
-  border: 0; background: transparent; color: #444; font: 400 14px var(--ap-font, "Tajawal", sans-serif); text-align: center;
-}
-#view-prayer .prayer-ap-night-title::before, #view-prayer .prayer-ap-night-title::after { content: ""; flex: 0 0 30.5vw; height: 1px; background: #c9c9c9; }
-#view-prayer .prayer-ap-other-chevron { order: 0; margin-inline: 9px 7px; color: #666; font: 23px/1 Arial,sans-serif; transition: transform .25s ease; }
-#view-prayer .prayer-ap-night-title[aria-expanded="true"] .prayer-ap-other-chevron { transform: rotate(180deg); }
-#view-prayer .prayer-ap-night-title > span:not(.prayer-ap-other-chevron) { order: 1; white-space: nowrap; }
-#view-prayer .prayer-ap-night-title::after { order: 2; }
-#view-prayer .prayer-ap-night-list {
-  display: flex; flex-direction: column; gap: 0; width: calc(100% + 38px); height: auto; overflow: hidden;
-  padding: 0; margin: 0 -19px; border: 0; border-radius: 0; background: transparent !important; box-shadow: none !important;
-  transition: height .25s ease;
-}
-#view-prayer .prayer-ap-night-list.hidden { display: none !important; }
-#view-prayer .prayer-ap-night-list .prayer-ap-row {
-  display: grid; direction: ltr; grid-template-columns: 1fr 44px 1fr; align-items: center; flex: 0 0 47px;
-  width: 100%; height: 47px; min-height: 47px; box-sizing: border-box; padding: 0 19px; margin: 0;
-  border: 0; border-radius: 0; background: transparent; box-shadow: none;
-}
-#view-prayer .prayer-ap-night-list .prayer-ap-avatar, #view-prayer .prayer-ap-night-list .prayer-ap-row-night { display: none !important; }
-#view-prayer .prayer-ap-night-list .prayer-ap-row-text { grid-column: 3; grid-row: 1; justify-self: end; align-items: flex-end; text-align: right; direction: rtl; }
-#view-prayer .prayer-ap-night-list .ap-row-name { color: #222; font-size: 17px; font-weight: 400; white-space: nowrap; }
-#view-prayer .prayer-ap-night-list .prayer-ap-time { grid-column: 1; grid-row: 1; justify-self: start; color: #333; font-size: 17px; font-weight: 400; text-align: left; direction: rtl; white-space: nowrap; }
-#view-prayer .prayer-ap-night-list .prayer-ap-row { padding-inline: 9%; }
-#view-prayer .prayer-ap-night-list + .ap-note { display: none !important; }
-body.theme-night #view-prayer .prayer-ap-page { color: #2a2a2a; background-image: linear-gradient(to bottom,#78815a 0%,#8f9870 13%,#a8ad8b 30%,#c8cbb5 43%,#dedfce 52%,#f0f0e9 65%,#f7f7f7 100%) !important; }
-body.theme-night #view-prayer .prayer-ap-hero { color: #2a2a2a; background: transparent !important; }
-body.theme-night #view-prayer #prayer-grid .p-card.active { background: #fff !important; }

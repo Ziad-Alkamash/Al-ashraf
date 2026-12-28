@@ -1,47 +1,47 @@
 {
   "ar": [
-    "تحويل رسومات الاستكشاف إلى SVG واضحة واستخدام أصول المشروع الأصلية، مع نقل اختصاري القبلة وأقرب مسجد إلى المواقيت.",
-    "تصغير عناوين الأقسام وتثبيت أسماء كبسولات الأذكار في سطر واحد؛ الزيتوني في الفاتح والرمادي في الداكن.",
-    "تبسيط بطاقة البث إلى إشارة حمراء وكلمة مباشر مع نبض خفيف، وتقليل البادنج العمودي للختمة والبث وإضافة تدرج بني لزر الانضمام."
+    "إعادة تصميم صفحة مواقيت الصلاة بالكامل بشكل عصري وبسيط وهادئ في الوضعين الفاتح والداكن.",
+    "إضافة بطاقة رئيسية للصلاة القادمة مع شريط تقدّم حي وبطاقتين سريعتين لاتجاه القبلة والشروق.",
+    "تنظيم مواقيت اليوم بأزرار جرس واضحة للأذان وتمييز الصلاة القادمة والسابقة، مع تحديث تصميم الإعدادات."
   ],
   "en": [
-    "Replaced Explore artwork with crisp SVGs, reused existing project assets, and moved Qibla and Nearest Mosque shortcuts to Prayer Times.",
-    "Reduced section heading size and kept category names on one line; headings are olive in light mode and gray in dark mode.",
-    "Simplified Live to a red signal and label with a subtle pulse, reduced Khatma and Live vertical padding, and added a brown Join button gradient."
+    "Completely redesigned the Prayer Times page with a clean, simple, modern layout in light and dark modes.",
+    "Added a next-prayer focus card with a live progress bar plus quick Bento cards for Qibla and Sunrise.",
+    "Refined the daily schedule with clear Adhan bell toggles, passed/next indicators, and matching flat settings."
   ],
   "fa": [
-    "تصویرهای کاوش با SVG واضح و دارایی‌های موجود پروژه جایگزین شدند و میانبرهای قبله و نزدیک‌ترین مسجد به اوقات نماز منتقل شدند.",
-    "عنوان بخش‌ها کوچک‌تر شد و نام دسته‌ها در یک خط ماند؛ عنوان‌ها در حالت روشن زیتونی و در حالت تیره خاکستری هستند.",
-    "کارت زنده به نشان قرمز و واژه زنده با نبض ملایم ساده شد، فاصله عمودی ختم و زنده کمتر شد و دکمه پیوستن طیف قهوه‌ای گرفت."
+    "طراحی دوباره و کامل صفحه اوقات نماز با ظاهری ساده، مدرن و آرام در حالت‌های روشن و تیره.",
+    "افزودن کارت اصلی نماز بعدی با نوار پیشرفت زنده و دو کارت سریع برای قبله و طلوع آفتاب.",
+    "مرتب‌سازی برنامه روزانه با دکمه‌های زنگ اذان، نمایش نماز قبلی و بعدی، و طراحی هماهنگ بخش تنظیمات."
   ],
   "fr": [
-    "Les illustrations Explorer utilisent des SVG nets et les raccourcis Qibla et Mosquée proche sont dans les horaires de prière.",
-    "Les titres sont plus petits et les noms de catégories restent sur une ligne; titres olive en mode clair et gris en mode sombre.",
-    "La carte Direct affiche un signal rouge animé en douceur; les cartes Khatma et Direct sont moins hautes et le bouton Rejoindre est brun dégradé."
+    "Refonte complète de la page des horaires de prière avec un design simple et moderne en modes clair et sombre.",
+    "Ajout d'une carte principale pour la prochaine prière avec barre de progression en direct et raccourcis Qibla et lever.",
+    "Liste quotidienne claire avec boutons cloche pour l'Adhan, état des prières et paramètres assortis."
   ],
   "tr": [
-    "Keşfet çizimleri net SVG ve mevcut proje varlıklarını kullanıyor; Kıble ve Yakındaki Cami kısayolları Namaz Vakitleri’ne taşındı.",
-    "Bölüm başlıkları küçültüldü ve kategori adları tek satırda tutuldu; açık temada zeytin, koyu temada gri.",
-    "Canlı kartı kırmızı sinyal ve hafif nabızla sadeleştirildi; Hatim ve Canlı dikey boşlukları azaltıldı, Katıl düğmesine kahverengi geçiş eklendi."
+    "Namaz Vakitleri sayfası açık ve koyu temada sade, modern ve ferah bir tasarımla baştan yenilendi.",
+    "Canlı ilerleme çubuklu sıradaki namaz kartı ile Kıble ve Güneş doğuşu için hızlı kartlar eklendi.",
+    "Günlük liste net ezan zil düğmeleri, geçen/sıradaki göstergeleri ve uyumlu ayarlar ekranıyla yenilendi."
   ],
   "ur": [
-    "Explore کی تصویریں واضح SVG اور موجودہ پروجیکٹ اثاثوں سے بدلیں؛ قبلہ اور قریب ترین مسجد کے شارٹ کٹ نماز کے اوقات میں منتقل کیے۔",
-    "سیکشن عنوانات چھوٹے اور زمرہ نام ایک سطر میں؛ لائٹ موڈ میں زیتونی اور ڈارک موڈ میں سرمئی۔",
-    "لائیو کارڈ میں سرخ نشان اور ہلکی نبض رکھی، ختمہ اور لائیو کی عمودی جگہ کم کی اور شامل ہوں بٹن کو بھورا گریڈینٹ دیا۔"
+    "نماز کے اوقات کا صفحہ لائٹ اور ڈارک موڈ میں مکمل طور پر سادہ اور جدید انداز میں دوبارہ ڈیزائن کیا گیا۔",
+    "اگلی نماز کے لیے لائیو پروگریس بار کے ساتھ نمایاں کارڈ اور قبلہ و طلوع آفتاب کے تیز کارڈز شامل کیے گئے۔",
+    "اذان کے واضح گھنٹی بٹن، گزری اور اگلی نماز کی نشاندہی، اور ہم آہنگ سادہ سیٹنگز متعارف کرائی گئیں۔"
   ],
   "id": [
-    "Ilustrasi Jelajahi kini memakai SVG tajam dan aset proyek yang ada; pintasan Kiblat serta Masjid Terdekat dipindahkan ke Waktu Salat.",
-    "Judul bagian diperkecil dan nama kategori tetap satu baris; zaitun pada mode terang dan abu-abu pada mode gelap.",
-    "Kartu Live disederhanakan dengan sinyal merah berdenyut lembut; ruang vertikal Khatam dan Live dikurangi dan tombol Gabung diberi gradasi cokelat."
+    "Halaman Waktu Salat didesain ulang total dengan tampilan sederhana dan modern di mode terang dan gelap.",
+    "Menambahkan kartu fokus salat berikutnya dengan bilah progres langsung serta kartu cepat Kiblat dan Terbit.",
+    "Jadwal harian lebih rapi dengan tombol lonceng adzan yang jelas, penanda status salat, dan pengaturan senada."
   ],
   "ru": [
-    "Иллюстрации «Обзора» заменены чёткими SVG; ярлыки киблы и ближайшей мечети перенесены в раздел времени молитв.",
-    "Заголовки уменьшены, названия категорий остаются в одной строке; оливковый в светлой теме и серый в тёмной.",
-    "Карточка эфира упрощена до красного сигнала с мягким пульсом; уменьшены отступы хатма и эфира, кнопка вступления стала коричневой."
+    "Страница времени молитв полностью переработана в простом и современном стиле для светлой и тёмной тем.",
+    "Добавлена карточка следующей молитвы с живой шкалой прогресса и быстрые карточки киблы и восхода.",
+    "Обновлён список дня с понятными кнопками колокольчика азана, отметками статусов и единым стилем настроек."
   ],
   "es": [
-    "Explorar usa SVG nítidos y recursos existentes; los accesos a Qibla y mezquita cercana se movieron a Horarios de oración.",
-    "Títulos más pequeños y categorías en una línea; oliva en modo claro y gris en modo oscuro.",
-    "Directo muestra una señal roja con pulso suave; se redujo el espacio vertical de Khatma y Directo y el botón Unirse tiene degradado marrón."
+    "Rediseño completo de la página de horarios de oración con un estilo simple y moderno en modos claro y oscuro.",
+    "Nueva tarjeta principal para la próxima oración con barra de progreso en vivo y accesos rápidos a Qibla y amanecer.",
+    "Lista diaria renovada con botones de campana claros para el Adhan, indicadores de estado y ajustes a juego."
   ]
 }

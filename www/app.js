@@ -25597,6 +25597,8 @@
     // الرئيسي ونسخته المصغّرة جوا "أدوات المسلم")
     const sunriseTimeEl = $('#sunrise-inline-time');
     if (sunriseTimeEl && timings.Sunrise) sunriseTimeEl.textContent = format12Hour(timings.Sunrise);
+    const ptSunrisePreviewEl = $('#pt-sunrise-preview');
+    if (ptSunrisePreviewEl && timings.Sunrise) ptSunrisePreviewEl.textContent = format12Hour(timings.Sunrise);
     const duhaTimeEl = $('#duha-time');
     if (duhaTimeEl && timings.Sunrise) {
       const [sunriseHour, sunriseMinute] = String(timings.Sunrise).split(/[\s(]/, 1)[0].split(':').map(Number);
@@ -25880,10 +25882,44 @@
         nextTime = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, h, m, 0);
       }
 
-      // الفرض "اللي عليه الدور" (المميّز بالكارت الذهبي) هو الفرض الجاي نفسه
-      $$('.p-card').forEach((c) => c.classList.remove('active'));
+      // الفرض "اللي عليه الدور" (المميّز بالكارت النشط) والصلوات الفائتة
+      let prevTime = null;
+      const nextIdx = list.indexOf(nextP);
+      const isTomorrowFajr = !list.some((p) => {
+        const [ph, pm] = timings[p].split(':').map(Number);
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate(), ph, pm, 0) > now;
+      });
+      if (isTomorrowFajr) {
+        const [ih, im] = timings['Isha'].split(':').map(Number);
+        prevTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), ih, im, 0);
+      } else if (nextIdx > 0) {
+        const [ph, pm] = timings[list[nextIdx - 1]].split(':').map(Number);
+        prevTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), ph, pm, 0);
+      } else {
+        const [ih, im] = timings['Isha'].split(':').map(Number);
+        prevTime = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, ih, im, 0);
+      }
+
+      $$('.p-card').forEach((c) => {
+        c.classList.remove('active', 'is-passed');
+        const pk = c.dataset.p;
+        if (pk && timings[pk]) {
+          const [ph, pm] = timings[pk].split(':').map(Number);
+          const pd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), ph, pm, 0);
+          if (pd <= now) c.classList.add('is-passed');
+        }
+      });
       const activeCard = $(`.p-card[data-p="${nextP}"]`);
-      if (activeCard) activeCard.classList.add('active');
+      if (activeCard) {
+        activeCard.classList.remove('is-passed');
+        activeCard.classList.add('active');
+      }
+
+      const progressEl = $('#prayer-next-progress');
+      if (progressEl && prevTime && nextTime > prevTime) {
+        const pct = Math.max(2, Math.min(100, ((now - prevTime) / (nextTime - prevTime)) * 100));
+        progressEl.style.width = `${pct.toFixed(1)}%`;
+      }
 
       $$('.menu-p-card').forEach((c) => c.classList.remove('active'));
       const activeMenuCard = $(`.menu-p-card[data-p="${nextP}"]`);
