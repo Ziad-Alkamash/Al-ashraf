@@ -1,11 +1,11 @@
 {
-  "ar": ["متابعة أسرع لقضاء رمضان، وزينة رمضانية خفيفة، وحركات تنقل ونشر أكثر سلاسة في المجتمع."],
-  "en": ["Track missed Ramadan fasts by Hijri year, enjoy seasonal Ramadan details, and use smoother community navigation and posting."],
-  "fa": ["پیگیری روزهای قضای رمضان بر اساس سال هجری، جزئیات رمضانی و ناوبری و انتشار روان‌تر در جامعه."],
-  "fr": ["Suivi des jours de jeûne à rattraper par année hégirienne, touches du Ramadan et navigation communautaire plus fluide."],
-  "tr": ["Ramazan kaza oruçlarını Hicri yıla göre takip edin; Ramazan ayrıntıları ve daha akıcı topluluk geçişleri."],
-  "ur": ["رمضان کے قضا روزوں کی ہجری سال کے حساب سے پیروی، رمضان کی جھلکیاں اور کمیونٹی میں ہموار نیویگیشن۔"],
-  "id": ["Lacak puasa Ramadan yang perlu diganti per tahun Hijriah, nikmati sentuhan Ramadan, serta navigasi komunitas yang lebih lancar."],
-  "ru": ["Учет пропущенных постов по годам хиджры, оформление Рамадана и более плавная навигация сообщества."],
-  "es": ["Seguimiento de ayunos pendientes por año hijri, detalles de Ramadán y navegación más fluida en la comunidad."]
+  "ar": ["إصلاح شاشة البدء لتظهر بثبات، مع تحسينات للسلاسة في الإقلاع والتنقل."],
+  "en": ["Fixed startup screen flicker and improved launch and navigation smoothness."],
+  "fa": ["لرزش صفحه شروع برطرف شد و روانی اجرا و ناوبری بهتر شد."],
+  "fr": ["Correction du scintillement au démarrage et amélioration de la fluidité."],
+  "tr": ["Başlangıç ekranındaki titreme giderildi; açılış ve gezinme akıcılığı iyileştirildi."],
+  "ur": ["آغاز کی اسکرین کا جھٹکا درست کیا اور ایپ کے آغاز و نیویگیشن کو ہموار کیا۔"],
+  "id": ["Kedipan layar pembuka diperbaiki dan kelancaran awal aplikasi serta navigasi ditingkatkan."],
+  "ru": ["Исправлено мерцание стартового экрана и улучшена плавность запуска и навигации."],
+  "es": ["Se corrigió el parpadeo inicial y se mejoró la fluidez al abrir y navegar por la app."]
 }

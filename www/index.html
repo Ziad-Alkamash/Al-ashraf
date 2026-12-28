@@ -168,13 +168,13 @@
         if (oldSplash) oldSplash.remove();
         return;
       }
-      // Keep a short fallback in case app initialization is delayed.
+      // Keep a generous fallback, but do not race the normal app-shell exit.
       window.__splashWatchdogTimer = setTimeout(function () {
         var splash = document.getElementById('splash');
         if (!splash) return;
         splash.classList.add('fade-out');
         setTimeout(function () { splash.remove(); }, 540);
-      }, 3800);
+      }, 9000);
     })();
   </script>
 </div>
