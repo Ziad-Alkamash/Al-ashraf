@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.1.10",
-  "versionCode": 153,
+  "versionName": "6.1.11",
+  "versionCode": 154,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.10",
+  "tagName": "v6.1.11",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "87b0c3a30dd96e6fcae96b74a725146db6e506e26775376a8ca4ea8b0e7e0747",
+  "sha256": "3da04e9bbaced4e1290d029b677c54c29d6b82c42d4560be12c68d42e083fa89",
   "releaseNotes": [
-    "تحسين سحب وإغلاق صفحات المجتمع والملف الشخصي."
+    "تحسين تخطيط الملف الشخصي والتنقل بين تبويباته."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تحسين سحب وإغلاق صفحات المجتمع والملف الشخصي."
+      "تحسين تخطيط الملف الشخصي والتنقل بين تبويباته."
     ],
     "en": [
-      "Fixed community swipe close and improved profile tabs."
+      "Refined profile layout and tab navigation."
     ],
     "fa": [
-      "بستن صفحات انجمن با کشیدن و زبانه‌های نمایه بهبود یافت."
+      "چیدمان نمایه و جابه‌جایی میان زبانه‌ها بهبود یافت."
     ],
     "fr": [
-      "Fermeture par glissement et onglets du profil améliorés."
+      "Disposition du profil et navigation entre onglets améliorées."
     ],
     "tr": [
-      "Topluluk sayfalarında kaydırarak kapatma ve profil sekmeleri düzeltildi."
+      "Profil düzeni ve sekmeler arası geçiş iyileştirildi."
     ],
     "ur": [
-      "کمیونٹی صفحات کی سوائپ بندش اور پروفائل ٹیبز بہتر کیے گئے۔"
+      "پروفائل کی ترتیب اور ٹیبز کے درمیان سوائپ بہتر کیا گیا۔"
     ],
     "id": [
-      "Penutupan geser komunitas dan tab profil diperbaiki."
+      "Tata letak profil dan navigasi tab disempurnakan."
     ],
     "ru": [
-      "Исправлено закрытие страниц сообщества свайпом и вкладки профиля."
+      "Обновлены профиль и переключение вкладок."
     ],
     "es": [
-      "Se corrigieron el cierre por deslizamiento y las pestañas del perfil."
+      "Se mejoraron el perfil y la navegación entre pestañas."
     ]
   }
 }
