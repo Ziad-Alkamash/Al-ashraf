@@ -1,9 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-  <g stroke="#d85860" stroke-width="3.4" stroke-linecap="round">
-    <path d="M13.4 16.2a11.2 11.2 0 0 0 0 15.6"/>
-    <path d="M7.4 10.2a19.7 19.7 0 0 0 0 27.6"/>
-    <path d="M34.6 16.2a11.2 11.2 0 0 1 0 15.6"/>
-    <path d="M40.6 10.2a19.7 19.7 0 0 1 0 27.6"/>
+  <style>
+    @keyframes lvCore {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      45% { transform: scale(1.22); opacity: .78; }
+    }
+    @keyframes lvInner {
+      0%, 100% { opacity: .35; transform: scale(.96); }
+      35% { opacity: 1; transform: scale(1.03); }
+    }
+    @keyframes lvOuter {
+      0%, 20%, 100% { opacity: .22; transform: scale(.95); }
+      55% { opacity: .95; transform: scale(1.04); }
+    }
+    .lv-core { transform-origin: 24px 24px; animation: lvCore 1.8s ease-in-out infinite; }
+    .lv-in { transform-origin: 24px 24px; animation: lvInner 1.8s ease-in-out infinite; }
+    .lv-out { transform-origin: 24px 24px; animation: lvOuter 1.8s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .lv-core, .lv-in, .lv-out { animation: none; opacity: 1; }
+    }
+  </style>
+  <g stroke="#B85258" stroke-width="3.4" stroke-linecap="round">
+    <path class="lv-in" d="M13.4 16.2a11.2 11.2 0 0 0 0 15.6"/>
+    <path class="lv-out" d="M7.4 10.2a19.7 19.7 0 0 0 0 27.6"/>
+    <path class="lv-in" d="M34.6 16.2a11.2 11.2 0 0 1 0 15.6"/>
+    <path class="lv-out" d="M40.6 10.2a19.7 19.7 0 0 1 0 27.6"/>
   </g>
-  <circle cx="24" cy="24" r="5.5" fill="#d85860"/>
+  <circle class="lv-core" cx="24" cy="24" r="5.5" fill="#B85258"/>
 </svg>
