@@ -182,6 +182,7 @@
   const avatarPicker = p => `<div class="c-avatar-picker">${avatar(p)}<button type="button" class="c-avatar-camera" data-c-action="changeAvatar" aria-label="${tx('تغيير الصورة')}">${icon('camera')}</button></div>`;
   let me = null, isAdmin = false, screen = '', mode = 'recommended', category = '', cursor = null, posts = [], searchPostsCache=[], activePost = null, activeProfile=null, busy = false, generation = 0, imagePath = '', editing = '', reply = '', profileUid = '', sharedPostId = '', sharedKhatma = null, offlineMode=false, justPublishedPostId='';
   const notificationCache=new Map();
+  const notificationListKey=uid=>`ashraf:community-notifications:${uid}`;
   let pendingPost = new URL(location.href).searchParams.get('communityPost') || '';
   let pendingNotification = new URL(location.href).searchParams.get('communityNotification') || '';
   let khatmaLinked = false, feedScroll=0, searchGeneration=0, searchTimer, searchKind='users', detailHistory=false;
@@ -529,14 +530,29 @@
     loading('activity'); const [mine,saved,pin]=await Promise.all([api('feed',{mode:'profile',uid:me.uid}),api('feed',{mode:'saved',uid:me.uid}),api('pinnedKhatma',{uid:me.uid}).catch(()=>null)]);
     show(`<section class="c-notify-head"><h2>نشاطي</h2><p>منشوراتك ومحفوظاتك وختمتك المثبتة في مكان واحد.</p></section>${pin?.khatma?`<section class="c-pin-card"><small>ختمة مثبتة على ملفك</small><strong>${esc(pin.khatma.title)}</strong>${btn('joinKhatma','عرض والانضمام',pin.khatma.code)}</section>`:''}<div class="c-section-title"><h3>منشوراتي</h3>${btn('profilePosts','فتح القائمة',me.uid)}</div>${mine.posts.slice(0,4).map(card).join('')||'<p class="c-muted">لا توجد منشورات بعد.</p>'}<div class="c-section-title"><h3>آخر المحفوظات</h3>${btn('saved','عرض الكل')}</div>${saved.posts.slice(0,4).map(card).join('')||'<p class="c-muted">لا توجد محفوظات بعد.</p>'}`, 'activity');
   }
-  async function notifications() {
-    loading('notifications'); const list=await api('notifications');
-    notificationCache.clear();for(const n of list)notificationCache.set(n.id,n);
+  function renderNotifications(list) {
     const labels={like:'أعجب بمنشورك',comment:'علّق على منشورك',commentLike:'أعجب بتعليقك',share:'شارك منشورك',reply:'رد على تعليقك',follow:'بدأ متابعتك',mention:'أشار إليك في منشور أو تعليق',newPost:'نشر منشورًا جديدًا'};
     const grouped=[],index=new Map();
     for(const n of list){const canGroup=['like','comment','commentLike','share'].includes(n.type)&&n.postId,key=canGroup?`${n.type}:${n.postId}`:'';const previous=key?index.get(key):null;if(previous&&previous.items.length<8&&previous.items.at(-1).createdAt-Number(n.createdAt)<15*60*1000)previous.items.push(n);else{const group={latest:n,items:[n]};grouped.push(group);if(key)index.set(key,group);}}
     show(`<section class="c-notify-head"><h2>الإشعارات</h2><p>آخر التفاعلات مع حسابك</p></section><div class="c-notify-list">${grouped.map(group=>{const n=group.latest,others=group.items.length-1;return `<button type="button" class="c-notify-item" data-c-action="openNotificationPost" data-id="${esc(n.id)}">${avatar({uid:n.actor,name:n.actorName,avatar:n.actorAvatar})}<span class="c-notify-copy"><strong>${esc(n.actorName||'عضو المجتمع')}</strong> <span>${labels[n.type]||'تفاعل مع حسابك'}</span>${others?`<b class="c-notify-group-count">+${others}</b>`:''}<small>${date(n.createdAt)}</small></span></button>`;}).join('')||'<div class="c-empty"><strong>لا توجد إشعارات بعد</strong><p>ستظهر تفاعلات المجتمع هنا.</p></div>'}</div>`, 'notifications');
     setUnread(false);
+  }
+  function notifications() {
+    const uid=me?.uid;
+    let cached=null;
+    try { const raw=uid?localStorage.getItem(notificationListKey(uid)):null;if(raw!==null){const parsed=JSON.parse(raw);if(Array.isArray(parsed))cached=parsed;} } catch(_) {}
+    if(cached){notificationCache.clear();for(const n of cached)if(n?.id)notificationCache.set(n.id,n);renderNotifications(cached);}
+    else loading('notifications');
+    if(!navigator.onLine)return;
+    void api('notifications').then(list=>{
+      if(me?.uid!==uid||screen!=='notifications'||!Array.isArray(list))return;
+      notificationCache.clear();for(const n of list)if(n?.id)notificationCache.set(n.id,n);
+      try{localStorage.setItem(notificationListKey(uid),JSON.stringify(list.slice(0,80)));}catch(_){}
+      renderNotifications(list);
+    }).catch(err=>{
+      if(me?.uid!==uid||screen!=='notifications')return;
+      if(!cached){root.innerHTML=`<section class="c-notify-head"><h2>الإشعارات</h2></section><p class="c-error">${esc(err.message||'تعذّر تحميل الإشعارات')}</p>`;}
+    });
   }
   async function openNotification(n){
     if(!n)return;
@@ -829,9 +845,9 @@
     const t=e.changedTouches[0],dx=touchStart?t.clientX-touchStart.x:0,dy=touchStart?t.clientY-touchStart.y:0;
     if(dismissStart&&isNestedCommunityPage()){
       const dismissDy=t.clientY-dismissStart.y;
-      root.classList.remove('c-page-dragging');root.classList.add(dismissDy>84?'c-page-dismissing':'c-page-snapback');root.style.transform=dismissDy>84?'translate3d(0,100%,0)':'translate3d(0,0,0)';root.style.opacity=dismissDy>84?'0':'1';
-      const shouldBack=dismissDy>84;
-      setTimeout(()=>{if(shouldBack){if(!window.CommunityBack())window.AppBridge.closeOverlay('#community-overlay');}else{root.style.transform='';root.style.opacity='';root.classList.remove('c-page-snapback');}},shouldBack?145:180);
+      root.classList.remove('c-page-dragging');root.classList.add(dismissDy>56?'c-page-dismissing':'c-page-snapback');root.style.transform=dismissDy>56?'translate3d(0,100%,0)':'translate3d(0,0,0)';root.style.opacity=dismissDy>56?'0':'1';
+      const shouldBack=dismissDy>56;
+      setTimeout(()=>{if(shouldBack){if(!window.CommunityBack())window.AppBridge.closeOverlay('#community-overlay');}else{root.style.transform='';root.style.opacity='';root.classList.remove('c-page-snapback');}},shouldBack?270:210);
       dismissStart=null;touchStart=null;refreshStartY=null;swipeLocked=false;return;
     }
     if(swipeFrame){cancelAnimationFrame(swipeFrame);swipeFrame=0;}

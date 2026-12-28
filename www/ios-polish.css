@@ -45,6 +45,31 @@ html.ios-native :is(button, input, select, textarea) {
   background: linear-gradient(132deg, #59633a 0%, #78814e 54%, #999464 100%) !important;
   box-shadow: 0 10px 28px rgba(37,42,24,.16) !important;
 }
+#view-prayer .prayer-ap-hero {
+  /* Older Nusuk rules fixed this panel at 410px on phones and 700px on
+     tablets, leaving a large empty area after the compass was hidden. */
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 15px !important;
+  margin: 0 0 12px !important;
+  border-radius: 22px !important;
+  overflow: hidden !important;
+}
+#view-prayer .prayer-ap-hero .nusuk-location-button {
+  grid-area: location;
+  justify-self: start;
+  width: auto;
+  max-width: min(100%, 280px);
+  min-height: 34px;
+  margin: 0 !important;
+  padding: 5px 10px !important;
+  border: 1px solid #ffffff30 !important;
+  border-radius: 999px;
+  background: #ffffff18 !important;
+  text-align: start;
+}
+#view-prayer .prayer-ap-hero .nusuk-location-button .current-city-label { font-size: 13px; }
+#view-prayer .prayer-ap-hero .nusuk-location-button .nusuk-calc-method-name { font-size: 9px; }
 #view-prayer .prayer-ap-hero::after { content:""; position:absolute; width:180px; height:180px; inset-inline-start:-86px; bottom:-118px; border:1px solid #ffffff24; border-radius:50%; box-shadow:0 0 0 18px #ffffff0b,0 0 0 38px #ffffff08; pointer-events:none; }
 #view-prayer .prayer-ap-hero .prayer-ap-loc { grid-area:location; justify-self:start; max-width:min(100%,260px); min-height:32px; margin:0 !important; padding:5px 11px !important; flex-direction:row !important; text-align:start !important; border-color:#ffffff36 !important; color:#fff !important; background:#ffffff18 !important; box-shadow:none !important; }
 #view-prayer .prayer-ap-hero .prayer-ap-location-copy { align-items:flex-start !important; }
@@ -95,7 +120,7 @@ body.theme-night #view-prayer #prayer-grid .p-card { box-shadow:0 3px 14px rgba(
 /* Ramadan decoration and compact Hijri year capsules */
 #view-tools .tools-page-title { position:relative; }
 #view-tools .ramadan-header-decor,
-#community-overlay .ramadan-header-decor { display:none; align-items:center; justify-content:center; gap:5px; position:absolute; inset-inline-start:50%; top:1px; transform:translateX(-50%); width:max-content; height:28px; pointer-events:none; color:var(--ap-gold,#c6a54a); }
+#community-overlay .ramadan-header-decor { display:none; align-items:center; justify-content:center; gap:4px; position:absolute; inset-inline-start:50%; top:-3px; transform:translateX(-50%); width:max-content; height:22px; pointer-events:none; color:var(--ap-gold,#c6a54a); opacity:.42; }
 #view-tools .tools-page-title.is-ramadan .ramadan-header-decor,
 #community-overlay .community-header.is-ramadan .ramadan-header-decor { display:flex; }
 #community-overlay .community-header { position:relative; }
@@ -106,7 +131,7 @@ body.theme-night #view-prayer #prayer-grid .p-card { box-shadow:0 3px 14px rgba(
 @keyframes ramadan-crescent-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-2px); } }
 .qadaa-header { flex-wrap:wrap; }
 .qadaa-year-dropdown { order:4; flex:0 0 100%; width:100%; min-width:0; }
-.qadaa-year-panel.qadaa-year-strip { position:static; display:flex; align-items:center; gap:7px; min-width:0; width:100%; max-width:100%; overflow-x:auto; padding:7px 1px 9px; border:0; border-radius:0; background:transparent; box-shadow:none; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.qadaa-year-panel.qadaa-year-strip { position:static; display:flex; align-items:center; gap:7px; min-width:0; width:100%; max-width:100%; overflow-x:auto; padding:5px 7px; border:1px solid var(--ap-line); border-radius:999px; background:var(--ap-card); box-shadow:0 2px 9px rgba(40,38,28,.035); scrollbar-width:none; -webkit-overflow-scrolling:touch; }
 .qadaa-year-panel.qadaa-year-strip::-webkit-scrollbar { display:none; }
 .qadaa-year-panel.qadaa-year-strip .qadaa-year-choice { display:inline-flex; flex:0 0 auto; align-items:center; justify-content:center; width:auto; min-height:36px; padding:0 12px; border:1px solid var(--ap-line); border-radius:999px; color:var(--ap-ink-2); background:var(--ap-card); font-size:12px; font-weight:700; white-space:nowrap; transition:transform .15s ease,color .15s ease,background .15s ease,border-color .15s ease; }
 .qadaa-year-panel.qadaa-year-strip .qadaa-year-choice:active { transform:scale(.96); }

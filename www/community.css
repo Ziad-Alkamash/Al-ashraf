@@ -436,7 +436,7 @@ body.theme-night #community-overlay { --c-gold:var(--gold-soft,#eac96c); }
 #community-overlay .c-region-back { margin-top:14px; }
 #community-overlay .community-content.c-page-dragging { transition:none !important; will-change:transform,opacity; }
 #community-overlay .community-content.c-page-snapback { transition:transform .18s cubic-bezier(.2,.75,.25,1),opacity .18s ease; }
-#community-overlay .community-content.c-page-dismissing { transition:transform .145s cubic-bezier(.2,.75,.25,1),opacity .145s ease; pointer-events:none; }
+#community-overlay .community-content.c-page-dismissing { transition:transform .26s cubic-bezier(.2,.75,.25,1),opacity .26s ease; pointer-events:none; }
 #community-overlay .community-content.c-page-enter[data-screen="compose"] { animation:c-community-compose-enter .17s cubic-bezier(.2,.75,.25,1) both; }
 @keyframes c-community-compose-enter { from { opacity:.78; transform:translate3d(0,12px,0) scale(.992); } to { opacity:1; transform:translate3d(0,0,0) scale(1); } }
 #community-overlay .c-publish-spinner { display:inline-block; width:14px; height:14px; margin-inline-end:7px; vertical-align:-2px; border:2px solid currentColor; border-inline-end-color:transparent; border-radius:50%; animation:c-publish-spin .55s linear infinite; }

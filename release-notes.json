@@ -1,11 +1,11 @@
 {
-  "ar": ["إصلاح شاشة البدء لتظهر بثبات، مع تحسينات للسلاسة في الإقلاع والتنقل."],
-  "en": ["Fixed startup screen flicker and improved launch and navigation smoothness."],
-  "fa": ["لرزش صفحه شروع برطرف شد و روانی اجرا و ناوبری بهتر شد."],
-  "fr": ["Correction du scintillement au démarrage et amélioration de la fluidité."],
-  "tr": ["Başlangıç ekranındaki titreme giderildi; açılış ve gezinme akıcılığı iyileştirildi."],
-  "ur": ["آغاز کی اسکرین کا جھٹکا درست کیا اور ایپ کے آغاز و نیویگیشن کو ہموار کیا۔"],
-  "id": ["Kedipan layar pembuka diperbaiki dan kelancaran awal aplikasi serta navigasi ditingkatkan."],
-  "ru": ["Исправлено мерцание стартового экрана и улучшена плавность запуска и навигации."],
-  "es": ["Se corrigió el parpadeo inicial y se mejoró la fluidez al abrir y navegar por la app."]
+  "ar": ["تحسين مساحة واجهة الرئيسية، وتصميم مواقيت الصلاة، وسرعة انتقال صفحات المجتمع."],
+  "en": ["Improved home spacing, the prayer times layout, and community page responsiveness."],
+  "fa": ["فاصله صفحه اصلی، چیدمان اوقات نماز و پاسخ‌گویی صفحات جامعه بهبود یافت."],
+  "fr": ["Amélioration de l’accueil, des horaires de prière et de la réactivité de la communauté."],
+  "tr": ["Ana sayfa boşluğu, namaz vakitleri düzeni ve topluluk sayfalarının yanıtı iyileştirildi."],
+  "ur": ["ہوم اسکرین کی جگہ، نماز کے اوقات کی ترتیب اور کمیونٹی صفحات کی رفتار بہتر کی گئی۔"],
+  "id": ["Jarak halaman utama, tampilan waktu salat, dan respons halaman komunitas ditingkatkan."],
+  "ru": ["Улучшены отступы главной страницы, расписание молитв и скорость страниц сообщества."],
+  "es": ["Se mejoraron el espacio de inicio, el diseño de horarios de oración y la respuesta de comunidad."]
 }
