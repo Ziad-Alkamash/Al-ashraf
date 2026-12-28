@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.1.0",
-  "versionCode": 143,
+  "versionName": "6.1.1",
+  "versionCode": 144,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.0",
+  "tagName": "v6.1.1",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "1c430786cf6e8685be6c92406dca434b5d83473a6a1a4c5c97966feec49aebec",
+  "sha256": "5ef247d896a23a061870a73971fe39b819465f492cf55e1065785b6778c1edb5",
   "releaseNotes": [
-    "تحسينات في مجتمع الأشرف: عرض أسرع للمنشورات، قوائم متابعة أوضح، وتحديثات للواجهة والتنقل."
+    "تحسين تذكيرات المناسبات، وتحديث تصميم مواقيت الصلاة، وتحسين تقليب الخلاصة في مجتمع الأشرف."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تحسينات في مجتمع الأشرف: عرض أسرع للمنشورات، قوائم متابعة أوضح، وتحديثات للواجهة والتنقل."
+      "تحسين تذكيرات المناسبات، وتحديث تصميم مواقيت الصلاة، وتحسين تقليب الخلاصة في مجتمع الأشرف."
     ],
     "en": [
-      "Community improvements: faster post display, clearer follower lists, and refined navigation and settings."
+      "Improved occasion reminders, refreshed prayer times, and smoother community feed page turns."
     ],
     "fa": [
-      "بهبودهای جامعه: نمایش سریع‌تر پست‌ها، فهرست دنبال‌کنندگان روشن‌تر و اصلاح ناوبری و تنظیمات."
+      "یادآوری مناسبت‌ها بهتر شد، صفحه اوقات نماز بازطراحی شد و ورق‌زدن فید جامعه روان‌تر شد."
     ],
     "fr": [
-      "Améliorations de la communauté : affichage plus rapide des publications, listes d’abonnés plus claires et navigation affinée."
+      "Rappels des occasions améliorés, horaires de prière repensés et navigation du fil plus fluide."
     ],
     "tr": [
-      "Topluluk iyileştirmeleri: gönderiler daha hızlı görüntülenir, takipçi listeleri ve gezinme geliştirilmiştir."
+      "Özel gün hatırlatmaları iyileştirildi, namaz vakitleri yenilendi ve akış geçişleri akıcılaştı."
     ],
     "ur": [
-      "کمیونٹی میں بہتری: پوسٹس تیزی سے دکھائی دیتی ہیں، فالوور فہرستیں اور نیویگیشن بہتر ہیں۔"
+      "مناسبات کی یاددہانی بہتر، نماز کے اوقات کا صفحہ نیا، اور کمیونٹی فیڈ کی تبدیلی زیادہ ہموار۔"
     ],
     "id": [
-      "Peningkatan komunitas: postingan tampil lebih cepat, daftar pengikut lebih jelas, dan navigasi disempurnakan."
+      "Pengingat hari penting ditingkatkan, jadwal salat diperbarui, dan perpindahan linimasa lebih mulus."
     ],
     "ru": [
-      "Улучшения сообщества: более быстрая загрузка публикаций, понятные списки подписчиков и улучшенная навигация."
+      "Улучшены напоминания о событиях, обновлена страница молитв и сглажено перелистывание ленты."
     ],
     "es": [
-      "Mejoras en la comunidad: publicaciones más rápidas, listas de seguidores más claras y navegación refinada."
+      "Mejoras en los recordatorios, rediseño de horarios de oración y transiciones más fluidas en la comunidad."
     ]
   }
 }
