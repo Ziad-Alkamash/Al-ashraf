@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.1.21",
-  "versionCode": 164,
+  "versionName": "6.1.22",
+  "versionCode": 165,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.21",
+  "tagName": "v6.1.22",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "3e33993615bf8fc87f8a38bfc18220c669dac9b0342582c167be5efc945fa0e9",
+  "sha256": "9a5e4cd6e192a9362be80c3a62a1e58b3dbb57d4ef9e27f53cfd145c0d2ced8e",
   "releaseNotes": [
-    "تحسين سرعة تأكيد حفظ الملف الشخصي والخصوصية."
+    "إظهار خصوصية الحساب وعدد متابعي الحسابات العامة، وتحسين التنقل والحفظ في الملف الشخصي."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "تحسين سرعة تأكيد حفظ الملف الشخصي والخصوصية."
+      "إظهار خصوصية الحساب وعدد متابعي الحسابات العامة، وتحسين التنقل والحفظ في الملف الشخصي."
     ],
     "en": [
-      "Improved profile and privacy save feedback."
+      "Show account privacy and public follower counts, and improve profile navigation and saving."
     ],
     "fa": [
-      "بازخورد ذخیره نمایه و حریم خصوصی سریع‌تر شد."
+      "نمایش حریم خصوصی حساب و شمار دنبال‌کنندگان حساب‌های عمومی و بهبود پیمایش و ذخیره نمایه."
     ],
     "fr": [
-      "Amélioration du retour lors de l’enregistrement du profil et de la confidentialité."
+      "Affichage de la confidentialité et du nombre d’abonnés publics, avec une navigation et un enregistrement du profil améliorés."
     ],
     "tr": [
-      "Profil ve gizlilik kaydetme geri bildirimi iyileştirildi."
+      "Hesap gizliliği ve herkese açık hesapların takipçi sayıları gösterildi; profil gezinmesi ve kaydetme iyileştirildi."
     ],
     "ur": [
-      "پروفائل اور رازداری محفوظ کرنے کا فوری فیڈبیک بہتر کیا گیا۔"
+      "اکاؤنٹ کی رازداری اور عوامی اکاؤنٹس کے فالوورز کی تعداد دکھائی گئی، پروفائل کی نیویگیشن اور محفوظ کرنا بہتر کیا گیا۔"
     ],
     "id": [
-      "Umpan balik penyimpanan profil dan privasi ditingkatkan."
+      "Menampilkan privasi akun dan jumlah pengikut akun publik, serta meningkatkan navigasi dan penyimpanan profil."
     ],
     "ru": [
-      "Улучшена обратная связь при сохранении профиля и настроек приватности."
+      "Добавлен показ приватности аккаунта и числа подписчиков открытых аккаунтов; улучшены переходы и сохранение профиля."
     ],
     "es": [
-      "Se mejoró la confirmación al guardar el perfil y la privacidad."
+      "Se muestra la privacidad y el número de seguidores de cuentas públicas; se mejoraron la navegación y el guardado del perfil."
     ]
   }
 }
