@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.28",
-  "versionCode": 171,
+  "versionName": "6.1.29",
+  "versionCode": 172,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-28",
-  "tagName": "v6.1.28",
+  "tagName": "v6.1.29",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "64012bfaf24b9b1c5fca0468b908b7c3500fa86fe7c8d16a4a7fd7930eca8c42",
+  "sha256": "a1a49aed563eeecf8e7b3932529839b4138d78a0b20796b055aab5f489536e3a",
   "releaseNotes": [
-    "عناوين الأقسام بالزيتوني في الوضع الفاتح والرمادي في الداكن، مثل عنوان استكشف الأشرف.",
-    "تثبيت عناوين كبسولات الأذكار في سطر واحد، وإزالة عبارة البث المباشر والاكتفاء بعلامة بث حمراء وكلمة مباشر.",
-    "إضافة تدرج بني لزر انضم الآن في بطاقة مجتمع الأشرف."
+    "تحويل رسومات الاستكشاف إلى SVG واضحة واستخدام أصول المشروع الأصلية، مع نقل اختصاري القبلة وأقرب مسجد إلى المواقيت.",
+    "تصغير عناوين الأقسام وتثبيت أسماء كبسولات الأذكار في سطر واحد؛ الزيتوني في الفاتح والرمادي في الداكن.",
+    "تبسيط بطاقة البث إلى إشارة حمراء وكلمة مباشر مع نبض خفيف، وتقليل البادنج العمودي للختمة والبث وإضافة تدرج بني لزر الانضمام."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "عناوين الأقسام بالزيتوني في الوضع الفاتح والرمادي في الداكن، مثل عنوان استكشف الأشرف.",
-      "تثبيت عناوين كبسولات الأذكار في سطر واحد، وإزالة عبارة البث المباشر والاكتفاء بعلامة بث حمراء وكلمة مباشر.",
-      "إضافة تدرج بني لزر انضم الآن في بطاقة مجتمع الأشرف."
+      "تحويل رسومات الاستكشاف إلى SVG واضحة واستخدام أصول المشروع الأصلية، مع نقل اختصاري القبلة وأقرب مسجد إلى المواقيت.",
+      "تصغير عناوين الأقسام وتثبيت أسماء كبسولات الأذكار في سطر واحد؛ الزيتوني في الفاتح والرمادي في الداكن.",
+      "تبسيط بطاقة البث إلى إشارة حمراء وكلمة مباشر مع نبض خفيف، وتقليل البادنج العمودي للختمة والبث وإضافة تدرج بني لزر الانضمام."
     ],
     "en": [
-      "Explore section headings now use olive in light mode and gray in dark mode.",
-      "Category names stay on one line; the extra live-broadcast title was removed in favor of a red live signal and label.",
-      "Added a brown gradient to the Join Now button on the Ashraf Community card."
+      "Replaced Explore artwork with crisp SVGs, reused existing project assets, and moved Qibla and Nearest Mosque shortcuts to Prayer Times.",
+      "Reduced section heading size and kept category names on one line; headings are olive in light mode and gray in dark mode.",
+      "Simplified Live to a red signal and label with a subtle pulse, reduced Khatma and Live vertical padding, and added a brown Join button gradient."
     ],
     "fa": [
-      "عنوان بخش‌های کاوش در حالت روشن زیتونی و در حالت تیره خاکستری است.",
-      "نام دسته‌ها در یک خط می‌ماند و عنوان اضافی پخش زنده با نشان قرمز و واژه زنده جایگزین شد.",
-      "برای دکمه پیوستن در کارت جامعه الأشرف طیف قهوه‌ای اضافه شد."
+      "تصویرهای کاوش با SVG واضح و دارایی‌های موجود پروژه جایگزین شدند و میانبرهای قبله و نزدیک‌ترین مسجد به اوقات نماز منتقل شدند.",
+      "عنوان بخش‌ها کوچک‌تر شد و نام دسته‌ها در یک خط ماند؛ عنوان‌ها در حالت روشن زیتونی و در حالت تیره خاکستری هستند.",
+      "کارت زنده به نشان قرمز و واژه زنده با نبض ملایم ساده شد، فاصله عمودی ختم و زنده کمتر شد و دکمه پیوستن طیف قهوه‌ای گرفت."
     ],
     "fr": [
-      "Les titres Explorer sont olive en mode clair et gris en mode sombre.",
-      "Les noms de catégories restent sur une ligne et le titre du direct est remplacé par un signal rouge et son libellé.",
-      "Un dégradé brun a été ajouté au bouton Rejoindre la communauté."
+      "Les illustrations Explorer utilisent des SVG nets et les raccourcis Qibla et Mosquée proche sont dans les horaires de prière.",
+      "Les titres sont plus petits et les noms de catégories restent sur une ligne; titres olive en mode clair et gris en mode sombre.",
+      "La carte Direct affiche un signal rouge animé en douceur; les cartes Khatma et Direct sont moins hautes et le bouton Rejoindre est brun dégradé."
     ],
     "tr": [
-      "Keşfet başlıkları açık temada zeytin, koyu temada gri gösterilir.",
-      "Kategori adları tek satırda kalır; canlı yayın başlığı kaldırılıp kırmızı canlı işareti ve etiketi bırakıldı.",
-      "Topluluk kartındaki Şimdi Katıl düğmesine kahverengi geçiş eklendi."
+      "Keşfet çizimleri net SVG ve mevcut proje varlıklarını kullanıyor; Kıble ve Yakındaki Cami kısayolları Namaz Vakitleri’ne taşındı.",
+      "Bölüm başlıkları küçültüldü ve kategori adları tek satırda tutuldu; açık temada zeytin, koyu temada gri.",
+      "Canlı kartı kırmızı sinyal ve hafif nabızla sadeleştirildi; Hatim ve Canlı dikey boşlukları azaltıldı, Katıl düğmesine kahverengi geçiş eklendi."
     ],
     "ur": [
-      "Explore کے عنوانات لائٹ موڈ میں زیتونی اور ڈارک موڈ میں سرمئی ہیں۔",
-      "زمرہ کے نام ایک سطر میں رہتے ہیں؛ اضافی لائیو عنوان ہٹا کر سرخ لائیو نشان اور لفظ رکھا گیا۔",
-      "کمیونٹی کارڈ کے شامل ہوں بٹن میں بھورا گریڈینٹ شامل کیا گیا۔"
+      "Explore کی تصویریں واضح SVG اور موجودہ پروجیکٹ اثاثوں سے بدلیں؛ قبلہ اور قریب ترین مسجد کے شارٹ کٹ نماز کے اوقات میں منتقل کیے۔",
+      "سیکشن عنوانات چھوٹے اور زمرہ نام ایک سطر میں؛ لائٹ موڈ میں زیتونی اور ڈارک موڈ میں سرمئی۔",
+      "لائیو کارڈ میں سرخ نشان اور ہلکی نبض رکھی، ختمہ اور لائیو کی عمودی جگہ کم کی اور شامل ہوں بٹن کو بھورا گریڈینٹ دیا۔"
     ],
     "id": [
-      "Judul bagian Jelajahi berwarna zaitun dalam mode terang dan abu-abu dalam mode gelap.",
-      "Nama kategori tetap satu baris; judul siaran langsung tambahan dihapus dan diganti tanda serta label Live merah.",
-      "Tombol Gabung Sekarang pada kartu Komunitas Ashraf kini memakai gradasi cokelat."
+      "Ilustrasi Jelajahi kini memakai SVG tajam dan aset proyek yang ada; pintasan Kiblat serta Masjid Terdekat dipindahkan ke Waktu Salat.",
+      "Judul bagian diperkecil dan nama kategori tetap satu baris; zaitun pada mode terang dan abu-abu pada mode gelap.",
+      "Kartu Live disederhanakan dengan sinyal merah berdenyut lembut; ruang vertikal Khatam dan Live dikurangi dan tombol Gabung diberi gradasi cokelat."
     ],
     "ru": [
-      "Заголовки разделов «Обзор» теперь оливковые в светлой теме и серые в тёмной.",
-      "Названия категорий остаются в одной строке; лишний заголовок эфира заменён красным значком и словом «Эфир».",
-      "Кнопка вступления в карточке сообщества получила коричневый градиент."
+      "Иллюстрации «Обзора» заменены чёткими SVG; ярлыки киблы и ближайшей мечети перенесены в раздел времени молитв.",
+      "Заголовки уменьшены, названия категорий остаются в одной строке; оливковый в светлой теме и серый в тёмной.",
+      "Карточка эфира упрощена до красного сигнала с мягким пульсом; уменьшены отступы хатма и эфира, кнопка вступления стала коричневой."
     ],
     "es": [
-      "Los títulos de Explorar ahora son oliva en modo claro y grises en modo oscuro.",
-      "Los nombres de categoría quedan en una sola línea; se quitó el título extra del directo y se dejó un indicador rojo con su etiqueta.",
-      "El botón Unirse ahora de la tarjeta de comunidad tiene un degradado marrón."
+      "Explorar usa SVG nítidos y recursos existentes; los accesos a Qibla y mezquita cercana se movieron a Horarios de oración.",
+      "Títulos más pequeños y categorías en una línea; oliva en modo claro y gris en modo oscuro.",
+      "Directo muestra una señal roja con pulso suave; se redujo el espacio vertical de Khatma y Directo y el botón Unirse tiene degradado marrón."
     ]
   }
 }
