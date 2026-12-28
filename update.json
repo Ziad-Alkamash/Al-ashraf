@@ -1,42 +1,42 @@
 {
   "enabled": true,
-  "versionName": "6.0.9",
-  "versionCode": 142,
+  "versionName": "6.1.0",
+  "versionCode": 143,
   "minimumVersionCode": 13,
-  "releaseDate": "2026-12-27",
-  "tagName": "v6.0.9",
+  "releaseDate": "2026-12-28",
+  "tagName": "v6.1.0",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "29780801e1e582730c31df180684d4692e7961162165e07ccd2bd8f02609c9e6",
+  "sha256": "1c430786cf6e8685be6c92406dca434b5d83473a6a1a4c5c97966feec49aebec",
   "releaseNotes": [
-    "إضافة مجتمع الأشرف إلى البوتومبار مكان الصوتيات، وإصلاح تحديد الزر بعد إغلاق المجتمع."
+    "تحسينات في مجتمع الأشرف: عرض أسرع للمنشورات، قوائم متابعة أوضح، وتحديثات للواجهة والتنقل."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "إضافة مجتمع الأشرف إلى البوتومبار مكان الصوتيات، وإصلاح تحديد الزر بعد إغلاق المجتمع."
+      "تحسينات في مجتمع الأشرف: عرض أسرع للمنشورات، قوائم متابعة أوضح، وتحديثات للواجهة والتنقل."
     ],
     "en": [
-      "Moved Community into the bottom bar position used by Audio and restored the previous selection when Community closes."
+      "Community improvements: faster post display, clearer follower lists, and refined navigation and settings."
     ],
     "fa": [
-      "جای جامعه و صوتیات در نوار پایین عوض شد و انتخاب نوار پس از بستن جامعه اصلاح شد."
+      "بهبودهای جامعه: نمایش سریع‌تر پست‌ها، فهرست دنبال‌کنندگان روشن‌تر و اصلاح ناوبری و تنظیمات."
     ],
     "fr": [
-      "La communauté et l’audio ont échangé leur place dans la barre, et la sélection est rétablie à la fermeture."
+      "Améliorations de la communauté : affichage plus rapide des publications, listes d’abonnés plus claires et navigation affinée."
     ],
     "tr": [
-      "Topluluk ve Sesler alt çubukta yer değiştirdi; topluluk kapanınca önceki seçim geri yükleniyor."
+      "Topluluk iyileştirmeleri: gönderiler daha hızlı görüntülenir, takipçi listeleri ve gezinme geliştirilmiştir."
     ],
     "ur": [
-      "کمیونٹی اور آڈیو کو نیچے کے بار میں ایک دوسرے کی جگہ دی، بند کرنے پر سابقہ انتخاب بحال ہوتا ہے۔"
+      "کمیونٹی میں بہتری: پوسٹس تیزی سے دکھائی دیتی ہیں، فالوور فہرستیں اور نیویگیشن بہتر ہیں۔"
     ],
     "id": [
-      "Komunitas dan Audio bertukar posisi di bilah bawah, dan pilihan sebelumnya dipulihkan saat komunitas ditutup."
+      "Peningkatan komunitas: postingan tampil lebih cepat, daftar pengikut lebih jelas, dan navigasi disempurnakan."
     ],
     "ru": [
-      "Сообщество и аудио поменялись местами в нижней панели; после закрытия восстанавливается прежний выбор."
+      "Улучшения сообщества: более быстрая загрузка публикаций, понятные списки подписчиков и улучшенная навигация."
     ],
     "es": [
-      "Comunidad y Audio intercambiaron posiciones en la barra inferior y se restaura la selección al cerrar."
+      "Mejoras en la comunidad: publicaciones más rápidas, listas de seguidores más claras y navegación refinada."
     ]
   }
 }
