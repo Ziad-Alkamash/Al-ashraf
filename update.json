@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.44",
-  "versionCode": 187,
+  "versionName": "6.1.45",
+  "versionCode": 188,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.44",
+  "tagName": "v6.1.45",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "d0a97dc628dc18ccd377fff77ebaac2f86b1d783b3224959aa496a0cde9283b6",
+  "sha256": "bc9431cc946758756d340061a1d01afcdc8e3975067907ad4f98f01a1b3eb858",
   "releaseNotes": [
-    "أعدنا تصميم كارت الصلاة أفقيًا بحجم متوازن، ورتبنا تفاصيل الصلاة والوقت والعدّاد بلا تداخل.",
-    "حذفنا صور المصاحف من عرض الختمة ووسّعنا مساحة الاسم والوصف والتقدم والشارة لتظهر بوضوح.",
-    "ثبتنا المناسبة والصلاة في الصف العلوي، ووضعنا مباشر بين المجتمع واختبر حفظك، مع خط قرآني أبيض شفاف في الداكن."
+    "كبرنا اسم الصلاة داخل الكارت وأظهرنا وقتها بوضوح مع عدّاد رقمي وخط متعرج متحرك.",
+    "حذفنا عنوان الصلاة القادمة واسم الموقع لتقليل الزحام والتركيز على الصلاة والوقت والعدّاد.",
+    "ثبتنا العناصر داخل ارتفاع الكارت الصغير ووازنّا ألوانه بين الوضعين الفاتح والداكن."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "أعدنا تصميم كارت الصلاة أفقيًا بحجم متوازن، ورتبنا تفاصيل الصلاة والوقت والعدّاد بلا تداخل.",
-      "حذفنا صور المصاحف من عرض الختمة ووسّعنا مساحة الاسم والوصف والتقدم والشارة لتظهر بوضوح.",
-      "ثبتنا المناسبة والصلاة في الصف العلوي، ووضعنا مباشر بين المجتمع واختبر حفظك، مع خط قرآني أبيض شفاف في الداكن."
+      "كبرنا اسم الصلاة داخل الكارت وأظهرنا وقتها بوضوح مع عدّاد رقمي وخط متعرج متحرك.",
+      "حذفنا عنوان الصلاة القادمة واسم الموقع لتقليل الزحام والتركيز على الصلاة والوقت والعدّاد.",
+      "ثبتنا العناصر داخل ارتفاع الكارت الصغير ووازنّا ألوانه بين الوضعين الفاتح والداكن."
     ],
     "fa": [
-      "کارت نماز را افقی و متناسب بازطراحی کردیم تا زمان نماز و شمارش معکوس بدون هم‌پوشانی دیده شوند.",
-      "تصاویر قرآن را از کارت ختم حذف کردیم و فضای عنوان، توضیح، پیشرفت و نشان را بیشتر کردیم.",
-      "رد بالا برای مناسبت و نماز است؛ پخش زنده میان انجمن و حفظ قرار گرفت و خط آزمون در شب سفید و کم‌رنگ شد."
+      "نام نماز را بزرگ‌تر کردیم و ساعت، شمارش‌گر دیجیتال و خط زیگزاگ متحرک را واضح نشان می‌دهیم.",
+      "عنوان نماز بعدی و نام مکان حذف شد تا کارت خلوت‌تر و متمرکزتر باشد.",
+      "عناصر در ارتفاع کم کارت مرتب و رنگ‌ها در حالت روشن و تیره هماهنگ شدند."
     ],
     "en": [
-      "Redesigned the Prayer card as a compact horizontal layout so the next prayer, time and countdown stay clear.",
-      "Removed Quran artwork from the Khatma showcase and gave its title, description, progress and type marker room to show.",
-      "Kept Occasion and Prayer on top, moved Live between Community and Quiz, and softened the white Quiz watermark at night."
+      "Made the prayer name prominent, with its time, a digital countdown and a moving zigzag trace.",
+      "Removed the next-prayer heading and location label to keep the compact card focused and uncluttered.",
+      "Aligned every element within the short card and balanced its light and dark colors."
     ],
     "fr": [
-      "La carte Prière adopte une disposition horizontale compacte pour afficher clairement prière, heure et compte à rebours.",
-      "Les images du Coran ont été retirées de la carte Khatma afin d’agrandir les détails et la progression.",
-      "En haut : occasion et prière ; Live entre Communauté et Quiz, avec une calligraphie blanche discrète la nuit."
+      "Le nom de la prière ressort avec son heure, un compteur numérique et une ligne en zigzag animée.",
+      "Le titre de la prochaine prière et le lieu ont été retirés pour alléger la petite carte.",
+      "Les éléments tiennent dans la carte compacte et ses couleurs sont équilibrées en clair et sombre."
     ],
     "tr": [
-      "Namaz kartını yatay ve kompakt biçimde yeniledik; vakit, saat ve geri sayım artık çakışmıyor.",
-      "Hatim kartından Kur’an görsellerini kaldırıp başlık, açıklama, ilerleme ve tür işareti için alan açtık.",
-      "Üstte etkinlik ve namaz kaldı; Canlı, Topluluk ile Ezber arasına taşındı ve gece Quiz yazısı yumuşatıldı."
+      "Namaz adını büyüttük; saat, dijital geri sayım ve hareketli zikzak çizgisi artık belirgin.",
+      "Kartı sadeleştirmek için sonraki namaz başlığını ve konum adını kaldırdık.",
+      "Öğeleri kısa kartın içine hizaladık ve açık/koyu renkleri dengeledik."
     ],
     "ur": [
-      "نماز کارڈ کو افقی اور مختصر بنایا تاکہ اگلی نماز، وقت اور الٹی گنتی صاف دکھیں۔",
-      "ختم کارڈ سے قرآن کی تصاویر ہٹا کر عنوان، تفصیل، پیش رفت اور قسم کے نشان کے لیے جگہ بڑھائی۔",
-      "اوپر تقریب اور نماز ہیں؛ لائیو کمیونٹی اور حفظ کے درمیان ہے، اور رات میں سفید خطاطی مدھم ہے۔"
+      "نماز کا نام نمایاں کیا، ساتھ وقت، ڈیجیٹل الٹی گنتی اور متحرک ٹیڑھی لکیر دکھائی۔",
+      "کارڈ کو سادہ رکھنے کے لیے اگلی نماز کا عنوان اور مقام ہٹا دیا۔",
+      "مختصر کارڈ میں تمام عناصر ترتیب دیے اور روشن و تاریک رنگوں میں توازن رکھا۔"
     ],
     "id": [
-      "Kartu Salat kini memakai tata letak horizontal ringkas agar waktu salat dan hitung mundur terlihat jelas.",
-      "Gambar Al-Qur’an di kartu Khatam dihapus agar judul, deskripsi, progres, dan penanda jenis terlihat lega.",
-      "Baris atas menampilkan acara dan Salat; Live berada di antara Komunitas dan Quiz dengan watermark putih lembut saat malam."
+      "Nama salat dibuat menonjol, dengan waktu, hitung mundur digital, dan garis zigzag yang bergerak.",
+      "Judul salat berikutnya dan lokasi dihapus agar kartu kecil tetap rapi.",
+      "Semua elemen dirapikan dalam kartu pendek dengan warna terang dan gelap yang seimbang."
     ],
     "ru": [
-      "Карточка молитвы стала компактной и горизонтальной: время молитвы и обратный отсчёт не перекрываются.",
-      "Иллюстрации Корана убраны из карточки хатма, чтобы освободить место для названия, описания и прогресса.",
-      "Сверху остались событие и молитва; эфир находится между сообществом и тестом, ночная каллиграфия стала мягче."
+      "Название молитвы стало крупнее; рядом отображаются время, цифровой таймер и движущаяся зигзагообразная линия.",
+      "Заголовок следующей молитвы и местоположение убраны для чистоты компактной карточки.",
+      "Элементы выровнены в небольшой карточке, светлые и тёмные цвета сбалансированы."
     ],
     "es": [
-      "La tarjeta de Oración ahora es horizontal y compacta, con la próxima oración, su hora y la cuenta atrás despejadas.",
-      "Quitamos las imágenes del Corán de la tarjeta de Jatma para dar más espacio al título, detalle y progreso.",
-      "Arriba quedan evento y oración; Directo va entre Comunidad y Quiz, con una marca blanca tenue en modo noche."
+      "El nombre de la oración destaca junto a su hora, una cuenta digital y una línea zigzag animada.",
+      "Quitamos el encabezado de próxima oración y la ubicación para despejar la tarjeta compacta.",
+      "Alineamos todos los elementos y equilibramos los colores claros y oscuros."
     ]
   }
 }
