@@ -20625,7 +20625,7 @@
     if (daysEl) {
       const numberEl = daysEl.querySelector('.home-occ-cd-number');
       const unitEl = daysEl.querySelector('.home-occ-cd-unit');
-      if (numberEl) numberEl.textContent = String(days);
+      if (numberEl) numberEl.textContent = localeDigits(days);
       if (unitEl) unitEl.textContent = homeOccasionDayUnit();
       if (!numberEl) daysEl.textContent = dayLabel;
       daysEl.hidden = !dayLabel;
@@ -20679,7 +20679,7 @@
         </span>
         <span class="occ-next-badge occ-status-${state} home-occ-live-pill">
           <span class="home-occ-live-dot" aria-hidden="true"></span>
-          <span class="home-occ-cd-days" id="home-occ-live-days"${dayLabel ? '' : ' hidden'}><strong class="home-occ-cd-number">${days}</strong><small class="home-occ-cd-unit">${escapeHTML(homeOccasionDayUnit())}</small></span>
+          <span class="home-occ-cd-days" id="home-occ-live-days"${dayLabel ? '' : ' hidden'}><strong class="home-occ-cd-number">${localeDigits(days)}</strong><small class="home-occ-cd-unit">${escapeHTML(homeOccasionDayUnit())}</small></span>
           <span class="home-occ-cd-clock" id="home-occ-live-clock" dir="ltr">${clock}</span>
         </span>
       </div>`;
@@ -22319,9 +22319,16 @@
     }
     if (pctBadgeEl) pctBadgeEl.textContent = tUI('home.khatma_card_pct', '{n}%').replace('{n}', localeDigits(pct));
     if (dotsEl) {
-      dotsEl.classList.toggle('hidden', khatmaHomeCardEntries.length <= 1);
-      dotsEl.innerHTML = khatmaHomeCardEntries.map((_, i) =>
-        `<button type="button" class="khatma-home-card-dot${i === khatmaHomeCardIndex ? ' is-active' : ''}" data-khatma-index="${i}" aria-label="عرض الختمة ${localeDigits(i + 1)}" aria-current="${i === khatmaHomeCardIndex ? 'true' : 'false'}"></button>`).join('');
+      const dotCount = Math.max(2, khatmaHomeCardEntries.length);
+      dotsEl.classList.remove('hidden');
+      dotsEl.innerHTML = Array.from({ length: dotCount }, (_, i) => {
+        const isKhatma = i < khatmaHomeCardEntries.length;
+        const active = isKhatma && i === khatmaHomeCardIndex;
+        const label = isKhatma
+          ? `${tUI('home.khatma_card_dot', 'عرض الختمة')} ${localeDigits(i + 1)}`
+          : tUI('home.khatma_hub_aria', 'افتح صفحة الختمة لإنشاء ختمة ومتابعة ختماتك');
+        return `<button type="button" class="khatma-home-card-dot${active ? ' is-active' : ''}" data-khatma-index="${i}" aria-label="${escapeHTML(label)}" aria-current="${active ? 'true' : 'false'}"></button>`;
+      }).join('');
     }
   }
 
@@ -22381,8 +22388,12 @@
       ev.preventDefault();
       ev.stopPropagation();
       const nextIndex = Number(dot.dataset.khatmaIndex);
-      if (!Number.isInteger(nextIndex) || nextIndex < 0 || nextIndex >= khatmaHomeCardEntries.length) return;
+      if (!Number.isInteger(nextIndex) || nextIndex < 0) return;
       khatmaHomeCardSuppressClick = false;
+      if (nextIndex >= khatmaHomeCardEntries.length) {
+        switchToTab('home');
+        return;
+      }
       if (nextIndex !== khatmaHomeCardIndex) {
         khatmaHomeCardIndex = nextIndex;
         renderHomeCardEntry();
@@ -22439,7 +22450,11 @@
       const endX = (ev.changedTouches && ev.changedTouches[0]) ? ev.changedTouches[0].clientX : startX;
       const dx = endX - startX;
       khatmaHomeCardSuppressClick = true;
-      if (Math.abs(dx) < 30 || khatmaHomeCardEntries.length <= 1 || animating) return;
+      if (Math.abs(dx) < 30 || animating) return;
+      if (khatmaHomeCardEntries.length <= 1) {
+        if (dx < 0) switchToTab('home');
+        return;
+      }
 
       const dir = dx < 0 ? 1 : -1; // ١ = الشريحة التالية، -١ = السابقة (نفس حساب الفهرس القديم)
       const el = textEl();

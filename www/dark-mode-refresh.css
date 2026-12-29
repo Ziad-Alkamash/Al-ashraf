@@ -551,6 +551,351 @@ body.theme-night #view-tools .home-top-square-row > #home-occasion-card:not(.hid
   color: #d1d9a6 !important;
 }
 
+/* Lock all three top cards to the same compact half-height rectangle. */
+#view-tools .home-top-square-row > :is(#home-occasion-card:not(.hidden), #btn-menu-prayer-widget, .nav-live-entry) {
+  box-sizing: border-box !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 64px !important;
+  min-height: 64px !important;
+  max-height: 64px !important;
+  align-self: stretch !important;
+  justify-self: stretch !important;
+  padding-block: 4px !important;
+  border-radius: 17px !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-mini-card {
+  display: grid !important;
+  grid-template-rows: 15px minmax(15px, 1fr) 15px !important;
+  align-content: center !important;
+  align-items: center !important;
+  justify-items: stretch !important;
+  gap: 1px !important;
+  padding: 4px 6px !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 15px !important;
+  height: 15px !important;
+  margin: 0 !important;
+  gap: 3px !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-icon {
+  display: grid !important;
+  flex: 0 0 13px !important;
+  width: 13px !important;
+  height: 13px !important;
+  border-radius: 4px !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-icon svg { width: 9px !important; height: 9px !important; }
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-open-cue { display: none !important; }
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-label {
+  overflow: hidden !important;
+  font-size: clamp(7px, 2vw, 9px) !important;
+  line-height: 1 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-city { display: none !important; }
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-mid {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  min-width: 0 !important;
+  gap: 4px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-name {
+  overflow: hidden !important;
+  font-size: clamp(8px, 2.35vw, 10.5px) !important;
+  line-height: 1.05 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-time {
+  font-size: clamp(8px, 2.35vw, 10.5px) !important;
+  line-height: 1.05 !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-countdown {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-self: center !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  height: 15px !important;
+  min-height: 15px !important;
+  gap: 3px !important;
+  margin: 0 !important;
+  padding: 0 5px !important;
+  font-size: clamp(6px, 1.7vw, 7.5px) !important;
+  line-height: 1 !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-countdown-label { font-size: inherit !important; }
+body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-mini-card {
+  background: linear-gradient(145deg, #222326, #191a1c) !important;
+  border-color: rgba(220, 222, 225, .12) !important;
+}
+
+/* Keep Khatma content tight and put its carousel dots in normal flow below. */
+#view-tools #btn-menu-khatma-card.khatma-reference-card {
+  box-sizing: border-box !important;
+  height: clamp(126px, 35vw, 140px) !important;
+  min-height: clamp(126px, 35vw, 140px) !important;
+  max-height: clamp(126px, 35vw, 140px) !important;
+  padding: 7px !important;
+  gap: 6px !important;
+  border-radius: 23px !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase {
+  min-height: 0 !important;
+  height: 100% !important;
+  grid-template-columns: minmax(0, 1fr) clamp(44px, 14vw, 58px) !important;
+  grid-template-rows: minmax(30px, auto) 5px minmax(20px, auto) !important;
+  gap: 4px 5px !important;
+  padding: 5px 4px !important;
+}
+#view-tools #btn-menu-khatma-card > .khatma-reference-hub {
+  min-height: 0 !important;
+  height: 100% !important;
+  gap: 3px !important;
+  padding: 5px 3px !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-art {
+  width: clamp(44px, 14vw, 58px) !important;
+  height: clamp(58px, 18vw, 74px) !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-quran {
+  width: clamp(38px, 11vw, 48px) !important;
+  height: clamp(38px, 11vw, 48px) !important;
+  margin-top: 4px !important;
+}
+#view-tools #home-cards-group > #khatma-home-card-dots {
+  position: relative !important;
+  inset: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  display: flex !important;
+  align-self: center !important;
+  flex: 0 0 15px !important;
+  width: auto !important;
+  min-width: 38px !important;
+  height: 15px !important;
+  min-height: 15px !important;
+  max-height: 15px !important;
+  margin: -4px 0 0 !important;
+  padding: 0 !important;
+  justify-content: center !important;
+  gap: 5px !important;
+}
+#view-tools #home-cards-group > #khatma-home-card-dots.hidden { display: none !important; }
+#view-tools #home-cards-group > #khatma-home-card-dots .khatma-home-card-dot {
+  flex: 0 0 15px !important;
+  width: 15px !important;
+  height: 15px !important;
+  padding: 0 !important;
+}
+#view-tools #home-cards-group > #khatma-home-card-dots .khatma-home-card-dot::before {
+  width: 5px !important;
+  height: 5px !important;
+}
+#view-tools #home-cards-group > #khatma-home-card-dots .khatma-home-card-dot.is-active::before {
+  transform: scale(1.12) !important;
+}
+
+/* Community art gets a clear left stage, with its title, subtitle and join
+   action grouped on the right in both themes. */
+#view-tools .home-square-row > .nav-community-entry {
+  grid-template-columns: clamp(66px, 19vw, 82px) minmax(0, 1fr) !important;
+  column-gap: clamp(6px, 2vw, 11px) !important;
+  padding: 13px clamp(11px, 3vw, 17px) !important;
+  border-radius: 25px !important;
+  background: linear-gradient(135deg, #f2f4e9 0%, #e8eddf 52%, #f7f1e5 100%) !important;
+  box-shadow: 0 8px 21px rgba(54, 63, 39, .08), inset 0 1px 0 rgba(255,255,255,.7) !important;
+}
+#view-tools .home-square-row > .nav-community-entry::after {
+  top: 50% !important;
+  left: clamp(15px, 5vw, 23px) !important;
+  width: clamp(62px, 18vw, 82px) !important;
+  height: clamp(62px, 18vw, 82px) !important;
+  transform: translateY(-50%) !important;
+  border-color: rgba(95, 109, 69, .15) !important;
+  background: radial-gradient(circle, rgba(132, 149, 96, .15), rgba(132, 149, 96, .045) 65%, transparent 66%) !important;
+}
+#view-tools .home-square-row > .nav-community-entry .nav-community-art {
+  width: clamp(62px, 18vw, 80px) !important;
+  height: clamp(62px, 18vw, 80px) !important;
+  padding: 3px !important;
+  object-fit: contain !important;
+  filter: saturate(1.13) contrast(1.08) !important;
+}
+#view-tools .home-square-row > .nav-community-entry .nav-community-copy {
+  align-items: stretch !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  padding-inline: 1px !important;
+}
+#view-tools .home-square-row > .nav-community-entry .nav-community-copy strong {
+  color: #4f613a !important;
+  font-size: clamp(14px, 3.9vw, 18px) !important;
+  font-weight: 900 !important;
+  line-height: 1.25 !important;
+}
+#view-tools .home-square-row > .nav-community-entry .nav-community-copy small {
+  margin-top: 1px !important;
+  color: #65705b !important;
+  font-size: clamp(9px, 2.55vw, 11.5px) !important;
+  line-height: 1.35 !important;
+}
+#view-tools .home-square-row > .nav-community-entry .nav-community-meta {
+  align-self: flex-end !important;
+  margin-top: 9px !important;
+}
+#view-tools .home-square-row > .nav-community-entry .nav-community-join {
+  min-height: 29px !important;
+  padding-inline: clamp(11px, 3vw, 16px) !important;
+  border: 1px solid rgba(255,255,255,.28) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 10px rgba(83, 62, 37, .18) !important;
+  font-size: clamp(9px, 2.6vw, 11px) !important;
+}
+body.theme-night #view-tools .home-square-row > .nav-community-entry {
+  background: linear-gradient(135deg, #23251f 0%, #1b1d19 58%, #242119 100%) !important;
+  border-color: rgba(165, 179, 126, .22) !important;
+}
+body.theme-night #view-tools .home-square-row > .nav-community-entry::after {
+  border-color: rgba(186, 195, 145, .2) !important;
+  background: radial-gradient(circle, rgba(166, 182, 130, .16), rgba(166, 182, 130, .04) 65%, transparent 66%) !important;
+}
+body.theme-night #view-tools .home-square-row > .nav-community-entry .nav-community-art {
+  filter: brightness(1.28) saturate(.84) contrast(1.05) !important;
+}
+body.theme-night #view-tools .home-square-row > .nav-community-entry .nav-community-copy strong { color: #c4cc9f !important; }
+body.theme-night #view-tools .home-square-row > .nav-community-entry .nav-community-copy small { color: #c0c2b7 !important; }
+
+/* Put the Quiz title at the upper right, then its description. The SVG phrase
+   fills the lower field as a soft watermark; remove the old Quran illustration. */
+#view-tools .home-square-row > .home-quiz-card {
+  position: relative !important;
+  display: block !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  padding: 9px !important;
+  overflow: hidden !important;
+  border-radius: 22px !important;
+}
+#view-tools .home-square-row > .home-quiz-card .home-quiz-copy {
+  position: absolute !important;
+  z-index: 4 !important;
+  top: 10px !important;
+  right: 10px !important;
+  left: 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 3px !important;
+  width: auto !important;
+  max-width: none !important;
+  text-align: right !important;
+}
+#view-tools .home-square-row > .home-quiz-card .home-quiz-heading {
+  display: flex !important;
+  align-self: stretch !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  flex-direction: row !important;
+  direction: rtl !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  gap: 0 !important;
+  text-align: right !important;
+}
+#view-tools .home-square-row > .home-quiz-card .home-quiz-heading strong {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  color: var(--hm-olive) !important;
+  font-size: clamp(12px, 3.25vw, 15px) !important;
+  font-weight: 900 !important;
+  line-height: 1.2 !important;
+  text-align: right !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-square-row > .home-quiz-card .home-quiz-subtitle {
+  display: block !important;
+  align-self: stretch !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--hm-ink-2) !important;
+  font-size: clamp(8px, 2.2vw, 10px) !important;
+  font-weight: 650 !important;
+  line-height: 1.25 !important;
+  text-align: right !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+#view-tools .home-square-row > .home-quiz-card .home-quiz-brain,
+#view-tools .home-square-row > .home-quiz-card .home-quiz-rays,
+#view-tools .home-square-row > .home-quiz-card .home-quiz-image { display: none !important; }
+#view-tools .home-square-row > .home-quiz-card .home-quiz-calligraphy {
+  position: absolute !important;
+  z-index: 1 !important;
+  top: 49px !important;
+  right: 8px !important;
+  bottom: 9px !important;
+  left: 8px !important;
+  display: block !important;
+  width: calc(100% - 16px) !important;
+  height: calc(100% - 58px) !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  object-fit: fill !important;
+  object-position: center !important;
+  transform: none !important;
+  opacity: .24 !important;
+  filter: saturate(.82) contrast(1.12) !important;
+  pointer-events: none !important;
+}
+#view-tools .home-square-row > .home-quiz-card .home-quiz-cta {
+  position: absolute !important;
+  z-index: 5 !important;
+  right: auto !important;
+  bottom: 7px !important;
+  left: 8px !important;
+  width: max-content !important;
+  max-width: calc(100% - 16px) !important;
+  min-height: 23px !important;
+  height: 23px !important;
+  padding-inline: 7px !important;
+  font-size: clamp(7.5px, 2vw, 9px) !important;
+}
+body.theme-night #view-tools .home-square-row > .home-quiz-card .home-quiz-heading strong { color: #c4ccd0 !important; }
+body.theme-night #view-tools .home-square-row > .home-quiz-card .home-quiz-subtitle { color: #c5c7ca !important; }
+body.theme-night #view-tools .home-square-row > .home-quiz-card .home-quiz-calligraphy {
+  opacity: .28 !important;
+  filter: brightness(1.45) saturate(.72) contrast(1.06) !important;
+}
+html[dir="ltr"] #view-tools .home-square-row > .home-quiz-card .home-quiz-heading {
+  direction: ltr !important;
+  text-align: left !important;
+}
+html[dir="ltr"] #view-tools .home-square-row > .home-quiz-card .home-quiz-heading strong,
+html[dir="ltr"] #view-tools .home-square-row > .home-quiz-card .home-quiz-subtitle {
+  text-align: left !important;
+}
+
 /* The three quick cards are half-height horizontal tiles; their contents stay
    aligned in a compact three-row rhythm instead of being squeezed vertically. */
 #view-tools .home-top-square-row > :is(#home-occasion-card:not(.hidden), #btn-menu-prayer-widget, .nav-live-entry) {
