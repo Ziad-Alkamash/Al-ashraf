@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.59",
-  "versionCode": 202,
+  "versionName": "6.1.60",
+  "versionCode": 203,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.59",
+  "tagName": "v6.1.60",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "fdd6eae3268a89723364e2b0f3613773ab41d248f3e89b82f6325037f9872a59",
+  "sha256": "52e27c3be2b99207cae1abb801f62cba39f10e73d654a695bcfcc6c156a7428a",
   "releaseNotes": [
     "وضعنا عداد الصلاة بجوار اسم الصلاة مباشرة في الصف نفسه، والوقت أسفل الاسم.",
     "وسّعنا كارت الاختبار إلى 70% وأعدنا ترتيب اختصارات المباشر والمجتمع والختمة رأسيًا.",
-    "حذفنا كارت الختمة من الرئيسية وأبقينا اختصار صفحتها، وثبّتنا كارت الاختبار على 70% مع اختصارات رأسية."
+    "سمّينا اختصار صفحة الختمة «الختمات». كارت الختمة محذوف، والاختبار بعرض 70% مع اختصارات رأسية."
   ],
   "localizedReleaseNotes": {
     "ar": [
       "وضعنا عداد الصلاة بجوار اسم الصلاة مباشرة في الصف نفسه، والوقت أسفل الاسم.",
       "وسّعنا كارت الاختبار إلى 70% وأعدنا ترتيب اختصارات المباشر والمجتمع والختمة رأسيًا.",
-      "حذفنا كارت الختمة من الرئيسية وأبقينا اختصار صفحتها، وثبّتنا كارت الاختبار على 70% مع اختصارات رأسية."
+      "سمّينا اختصار صفحة الختمة «الختمات». كارت الختمة محذوف، والاختبار بعرض 70% مع اختصارات رأسية."
     ],
     "fa": [
       "شمارش‌گر نماز در همان ردیف کنار نام قرار دارد و ساعت زیر نام است.",
       "کارت آزمون را به ۷۰٪ عرض رساندیم و میان‌برهای زنده، جامعه و ختم را عمودی چیدیم.",
-      "Removed the Khatma card from Home, kept its page shortcut, and fixed the quiz at 70% width with vertical shortcuts."
+      "Renamed the Khatma page shortcut to “Khatmas”. The Home Khatma card is removed; the quiz is 70% wide with vertical shortcuts."
     ],
     "en": [
       "Placed the prayer countdown directly opposite the prayer name on the same row, with time below the name.",
       "Widened the quiz card to 70% and restored the Live, Community and Khatma shortcuts to a vertical stack.",
-      "Removed the Khatma card from Home, kept its page shortcut, and fixed the quiz at 70% width with vertical shortcuts."
+      "Renamed the Khatma page shortcut to “Khatmas”. The Home Khatma card is removed; the quiz is 70% wide with vertical shortcuts."
     ],
     "fr": [
       "Le compteur est placé face au nom de la prière sur la même ligne, avec l’heure sous le nom.",
       "Carte de mémorisation élargie à 70 % et raccourcis Direct, Communauté et Khatma remis en colonne.",
-      "Removed the Khatma card from Home, kept its page shortcut, and fixed the quiz at 70% width with vertical shortcuts."
+      "Renamed the Khatma page shortcut to “Khatmas”. The Home Khatma card is removed; the quiz is 70% wide with vertical shortcuts."
     ],
     "tr": [
       "Namaz sayacı, namaz adının karşısında aynı satırda; saat adın altında konumlandı.",
       "Ezber kartını %70 genişlettik; Canlı, Topluluk ve Hatim kısayollarını dikey sıraladık.",
-      "Removed the Khatma card from Home, kept its page shortcut, and fixed the quiz at 70% width with vertical shortcuts."
+      "Renamed the Khatma page shortcut to “Khatmas”. The Home Khatma card is removed; the quiz is 70% wide with vertical shortcuts."
     ],
     "ur": [
       "نماز کا ٹائمر اسی قطار میں نماز کے نام کے سامنے ہے، اور وقت نام کے نیچے ہے۔",
       "حفظ کارڈ کو 70٪ چوڑا کیا اور لائیو، کمیونٹی اور ختمہ شارٹ کٹس کو عمودی ترتیب میں رکھا۔",
-      "Removed the Khatma card from Home, kept its page shortcut, and fixed the quiz at 70% width with vertical shortcuts."
+      "Renamed the Khatma page shortcut to “Khatmas”. The Home Khatma card is removed; the quiz is 70% wide with vertical shortcuts."
     ],
     "id": [
       "Hitung mundur salat ditempatkan tepat di seberang nama pada baris yang sama; waktunya di bawah nama.",
       "Kartu hafalan diperlebar menjadi 70%, dan pintasan Live, Komunitas, serta Khatam disusun vertikal.",
-      "Removed the Khatma card from Home, kept its page shortcut, and fixed the quiz at 70% width with vertical shortcuts."
+      "Renamed the Khatma page shortcut to “Khatmas”. The Home Khatma card is removed; the quiz is 70% wide with vertical shortcuts."
     ],
     "ru": [
       "Таймер расположен напротив названия молитвы в той же строке, время — под названием.",
       "Карточку проверки расширили до 70%, а ярлыки эфира, сообщества и хатма вернули в вертикальный столбец.",
-      "Removed the Khatma card from Home, kept its page shortcut, and fixed the quiz at 70% width with vertical shortcuts."
+      "Renamed the Khatma page shortcut to “Khatmas”. The Home Khatma card is removed; the quiz is 70% wide with vertical shortcuts."
     ],
     "es": [
       "Colocamos la cuenta frente al nombre en la misma fila, con la hora debajo del nombre.",
       "Ampliamos la tarjeta de memorización al 70 % y ordenamos los accesos a Directo, Comunidad y Jatma en vertical.",
-      "Removed the Khatma card from Home, kept its page shortcut, and fixed the quiz at 70% width with vertical shortcuts."
+      "Renamed the Khatma page shortcut to “Khatmas”. The Home Khatma card is removed; the quiz is 70% wide with vertical shortcuts."
     ]
   }
 }
