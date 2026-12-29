@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.79",
-  "versionCode": 222,
+  "versionName": "6.1.80",
+  "versionCode": 223,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.79",
+  "tagName": "v6.1.80",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "5b481f2f67bf8ebde7c0cf5bdbeec13942da38f0926a6b31cf9cc15f7f74241a",
+  "sha256": "d388a04be4bfc375ed2fe80d6bfbba34ae9e0b6323a0d2687f244627595f4eee",
   "releaseNotes": [
-    "وحّدنا خلفية صفحة الصوتيات مع تدرج الرئيسية في الوضع الداكن.",
-    "أزلنا الأسطح الرمادية من مجتمع الأشرف وأكملنا خلفيته السوداء OLED.",
-    "وحّدنا ألوان حاسبة الزكاة وأزلنا طبقة التعتيم عن الصفحات الداخلية."
+    "أزلنا الخلفية السوداء حول الأوفرلايز، وأضفنا تعتيمًا خفيفًا يركز النظر على النافذة مع بقاء الرئيسية ظاهرة.",
+    "أصبح سطح حاسبة الزكاة معتمًا ومحددًا بإطار هادئ، مع دمج الهيدر والنتيجة فيه.",
+    "وحّدنا شكل الأوفرلايز الداكنة وأزلنا الخلفيات التي كانت تحجب الصفحة الرئيسية."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "وحّدنا خلفية صفحة الصوتيات مع تدرج الرئيسية في الوضع الداكن.",
-      "أزلنا الأسطح الرمادية من مجتمع الأشرف وأكملنا خلفيته السوداء OLED.",
-      "وحّدنا ألوان حاسبة الزكاة وأزلنا طبقة التعتيم عن الصفحات الداخلية."
+      "أزلنا الخلفية السوداء حول الأوفرلايز، وأضفنا تعتيمًا خفيفًا يركز النظر على النافذة مع بقاء الرئيسية ظاهرة.",
+      "أصبح سطح حاسبة الزكاة معتمًا ومحددًا بإطار هادئ، مع دمج الهيدر والنتيجة فيه.",
+      "وحّدنا شكل الأوفرلايز الداكنة وأزلنا الخلفيات التي كانت تحجب الصفحة الرئيسية."
     ],
     "fa": [
-      "پس‌زمینه صفحه صوتی در حالت تاریک با گرادیان صفحه اصلی هماهنگ شد.",
-      "سطوح خاکستری جامعه الأشرف حذف و پس‌زمینه OLED مشکی کامل شد.",
-      "رنگ‌های محاسبه‌گر زکات هماهنگ شد و تیرگی روی صفحات داخلی حذف شد."
+      "پس‌زمینه سیاه اطراف پنجره‌ها حذف شد و برای تمرکز، تیرگی ملایمی اضافه شد تا صفحه اصلی همچنان دیده شود.",
+      "پنجره محاسبه زکات با سطح مات و حاشیه ظریف نمایش داده می‌شود و سربرگ و نتیجه با آن هماهنگ‌اند.",
+      "ظاهر پنجره‌های تیره یکپارچه شد و پس‌زمینه‌هایی که صفحه اصلی را می‌پوشاندند حذف شدند."
     ],
     "en": [
-      "Matched the audio page background to the home gradient in dark mode.",
-      "Removed gray surfaces from Al-Ashraf Community and completed its OLED-black background.",
-      "Unified Zakat calculator colors and removed the dark overlay from utility pages."
+      "Removed solid black overlay backdrops and added a subtle focus scrim that keeps the home screen visible.",
+      "Gave the Zakat calculator an opaque, softly outlined surface with a seamlessly integrated header and result bar.",
+      "Unified dark overlay surfaces and removed backgrounds that hid the home screen."
     ],
     "fr": [
-      "Le fond de la page audio correspond désormais au dégradé de l’accueil en mode sombre.",
-      "Les surfaces grises ont été retirées de la communauté Al-Ashraf pour un fond OLED noir.",
-      "Les couleurs du calculateur de zakat ont été harmonisées et le voile sombre supprimé."
+      "Les fonds noirs unis des fenêtres ont été remplacés par un voile léger qui laisse la page d’accueil visible.",
+      "Le calculateur de zakat dispose d’un panneau opaque à contour discret, avec un en-tête et un résultat intégrés.",
+      "Les fenêtres sombres ont été harmonisées et les fonds qui masquaient l’accueil ont été retirés."
     ],
     "tr": [
-      "Koyu modda ses sayfası arka planı ana sayfa gradyanıyla eşitlendi.",
-      "Al-Ashraf Topluluğu'ndaki gri yüzeyler kaldırılarak OLED siyah arka plan tamamlandı.",
-      "Zekât hesaplayıcısının renkleri birleştirildi ve yardımcı sayfalardaki karartma katmanı kaldırıldı."
+      "Düz siyah katmanlar kaldırıldı; ana sayfayı görünür tutan hafif bir odak katmanı eklendi.",
+      "Zekât hesaplayıcısına yumuşak çerçeveli opak bir yüzey verildi; başlık ve sonuç çubuğu yüzeyle bütünleşti.",
+      "Koyu pencereler birleştirildi ve ana sayfayı kapatan arka planlar kaldırıldı."
     ],
     "ur": [
-      "ڈارک موڈ میں آڈیو صفحے کا پس منظر ہوم گریڈینٹ جیسا کیا۔",
-      "الاشرف کمیونٹی سے سرمئی سطحیں ہٹا کر OLED سیاہ پس منظر مکمل کیا۔",
-      "زکوٰۃ کیلکولیٹر کے رنگ یکساں کیے اور اندرونی صفحات کی گہری تہہ ہٹائی۔"
+      "اوورلے کے پیچھے ٹھوس سیاہ پس منظر ہٹا کر ہلکی توجہ تہہ شامل کی، جس سے ہوم اسکرین نظر آتی رہتی ہے۔",
+      "زکوٰۃ کیلکولیٹر کو باریک کنارے کے ساتھ غیر شفاف سطح دی اور ہیڈر و نتیجے کی پٹی کو اس میں ضم کیا۔",
+      "ڈارک اوورلے یکساں کیے اور ہوم اسکرین چھپانے والے پس منظر ہٹائے۔"
     ],
     "id": [
-      "Latar halaman audio disamakan dengan gradasi beranda dalam mode gelap.",
-      "Permukaan abu-abu di Komunitas Al-Ashraf dihapus dan latar OLED hitam disempurnakan.",
-      "Warna kalkulator zakat disatukan dan lapisan gelap halaman fitur dihapus."
+      "Latar hitam pekat di belakang overlay dihilangkan dan diganti lapisan fokus tipis agar beranda tetap terlihat.",
+      "Kalkulator zakat kini memakai permukaan opak berbingkai halus dengan header dan hasil yang menyatu.",
+      "Tampilan overlay gelap diseragamkan dan latar yang menutupi beranda dihapus."
     ],
     "ru": [
-      "Фон аудиостраницы в тёмном режиме теперь совпадает с градиентом главной страницы.",
-      "Серые поверхности сообщества Al-Ashraf удалены, OLED-чёрный фон завершён.",
-      "Цвета калькулятора закята унифицированы, тёмное затемнение служебных страниц убрано."
+      "Сплошной чёрный фон за окнами заменён лёгким затемнением, при котором главная страница остаётся видимой.",
+      "Калькулятор закята получил непрозрачную панель с тонкой рамкой и объединёнными заголовком и строкой результата.",
+      "Тёмные окна приведены к единому стилю, фоны, скрывавшие главную страницу, удалены."
     ],
     "es": [
-      "El fondo de la página de audio ahora coincide con el degradado de inicio en modo oscuro.",
-      "Quitamos las superficies grises de la comunidad Al-Ashraf y completamos su fondo OLED negro.",
-      "Unificamos los colores de Zakat y quitamos la capa oscura de las páginas de utilidades."
+      "Se quitó el fondo negro sólido de los cuadros y se añadió una capa tenue que mantiene visible la página principal.",
+      "La calculadora de zakat ahora tiene una superficie opaca con borde sutil y encabezado y resultado integrados.",
+      "Se unificaron los cuadros oscuros y se quitaron los fondos que ocultaban la página principal."
     ]
   }
 }
