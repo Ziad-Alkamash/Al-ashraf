@@ -3899,3 +3899,18 @@ body.theme-night.oled-true-black #view-tools > .tools-bottom-bar .tools-bar-btn.
   color: #e1d19b !important;
   box-shadow: inset 0 0 0 1px rgba(190, 166, 104, .13) !important;
 }
+
+/* Final OLED overrides: keep sheets opaque and let only the backdrop reveal
+   the page beneath. These rules stay after the legacy black-surface rules. */
+body.theme-night.oled-true-black {
+  background: linear-gradient(155deg, #111 0%, #030303 52%, #0b0b0b 100%) !important;
+}
+body.theme-night.oled-true-black :is(#app-main, #view-home, #view-azkar, #view-live, #view-duas, #view-hadith, #view-prayer, #view-qibla, #view-tasbih, #view-mosque, #view-tools, .list-page) {
+  background: linear-gradient(155deg, #111 0%, #030303 52%, #0b0b0b 100%) !important;
+}
+body.theme-night.oled-true-black :is(#qadaa-overlay, #islamic-occasions-overlay, #stats-overlay, #zakat-overlay) {
+  background: rgba(0, 0, 0, .28) !important;
+}
+body.theme-night.oled-true-black :is(#qadaa-overlay, #islamic-occasions-overlay, #stats-overlay, #zakat-overlay) > .overlay-sheet {
+  background: #000 !important;
+}
