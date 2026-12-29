@@ -1,47 +1,47 @@
 {
-  "fa": [
-    "رنگ صفحات داخلی صوتی در حالت تاریک یکپارچه شد و پس‌زمینه‌های زیتونی حذف شدند.",
-    "رنگ فهرست، جزءها، جستجوی آیات، نشانک‌ها و یادداشت‌ها بهبود یافت.",
-    "پس‌زمینه تیره داخل کادر جستجوی نام سوره حذف شد."
-  ],
   "ar": [
-    "وحّدنا ألوان صفحات الصوتيات الداخلية في الوضع الداكن وأزلنا الخلفيات الزيتية.",
-    "حسّنا ألوان الفهرس والأجزاء والبحث في الآيات والعلامات المرجعية والملاحظات.",
-    "أزلنا الخلفية الداكنة داخل حقل البحث عن أسماء السور."
-  ],
-  "tr": [
-    "Ses sayfalarının koyu renkleri birleştirildi ve zeytin tonlu arka planlar kaldırıldı.",
-    "Dizin, cüzler, ayet araması, yer imleri ve notların koyu renkleri iyileştirildi.",
-    "Sure arama alanının içindeki koyu arka plan kaldırıldı."
-  ],
-  "ur": [
-    "آڈیو صفحات کے ڈارک رنگ یکساں کیے اور زیتونی پس منظر ہٹا دیے۔",
-    "فہرست، پاروں، آیات کی تلاش، بک مارکس اور نوٹس کے ڈارک رنگ بہتر کیے۔",
-    "سورت کے نام کی تلاش کے اندرونی گہرے پس منظر کو ہٹا دیا۔"
-  ],
-  "id": [
-    "Warna gelap halaman audio diseragamkan dan latar zaitun dihapus.",
-    "Warna gelap indeks, juz, pencarian ayat, bookmark, dan catatan diperbaiki.",
-    "Latar gelap di dalam kolom pencarian surah dihapus."
-  ],
-  "fr": [
-    "Harmonisation des couleurs sombres des pages audio et suppression des fonds olive.",
-    "Amélioration du thème sombre de index, des juz, de la recherche de versets, des favoris et des notes.",
-    "Suppression du fond sombre intérieur du champ de recherche des sourates."
-  ],
-  "es": [
-    "Se unificaron los colores oscuros de audio y se quitaron los fondos oliva.",
-    "Se mejoraron los colores del índice, los juz, la búsqueda de aleyas, los marcadores y las notas.",
-    "Se quitó el fondo oscuro dentro del campo de búsqueda de suras."
-  ],
-  "ru": [
-    "Цвета аудиостраниц в тёмной теме унифицированы, оливковые фоны убраны.",
-    "Улучшены цвета индекса, джузов, поиска аятов, закладок и заметок.",
-    "Убрана тёмная подложка внутри поля поиска сур."
+    "حسّنا بطاقة المناسبة القادمة ورتبنا العداد والتاريخ والرسوم المتحركة.",
+    "أضفنا خلفية OLED سوداء لهيدر الإعدادات وباقي واجهتها.",
+    "أصلحنا خطأ إغلاق الإعدادات واستعادة شريط الصوتيات."
   ],
   "en": [
-    "Unified dark colors across audio pages and removed olive backgrounds.",
-    "Improved dark colors for the Quran index, juz list, verse search, bookmarks, and notes.",
-    "Removed the dark inset from the surah search field."
+    "Improved the upcoming occasion card, countdown, date, and animated artwork.",
+    "Applied the OLED black background to the settings header and interface.",
+    "Fixed settings close handling and audio bar restoration."
+  ],
+  "fa": [
+    "کارت مناسبت پیش‌رو، شمارش معکوس، تاریخ و تصویر متحرک بهبود یافت.",
+    "پس‌زمینه سیاه OLED برای سربرگ و رابط تنظیمات اعمال شد.",
+    "بستن تنظیمات و بازگردانی نوار صوتی اصلاح شد."
+  ],
+  "fr": [
+    "Amélioration de la carte de la prochaine occasion, du compte à rebours et de l’illustration animée.",
+    "Fond OLED noir appliqué à l’en-tête et à l’interface des paramètres.",
+    "Correction de la fermeture des paramètres et du retour de la barre audio."
+  ],
+  "tr": [
+    "Yaklaşan etkinlik kartı, geri sayım, tarih ve animasyonlu görsel iyileştirildi.",
+    "Ayarlar başlığına ve arayüzüne OLED siyah arka planı uygulandı.",
+    "Ayarların kapanışı ve ses çubuğunun geri yüklenmesi düzeltildi."
+  ],
+  "ur": [
+    "آنے والے موقع کے کارڈ، الٹی گنتی، تاریخ اور متحرک تصویر کو بہتر کیا۔",
+    "ترتیبات کے ہیڈر اور انٹرفیس پر OLED سیاہ پس منظر لگایا۔",
+    "ترتیبات بند کرنے اور آڈیو بار بحال کرنے کی خرابی درست کی۔"
+  ],
+  "id": [
+    "Kartu acara mendatang, hitung mundur, tanggal, dan ilustrasi animasi diperbaiki.",
+    "Latar hitam OLED diterapkan pada header dan antarmuka pengaturan.",
+    "Penutupan pengaturan dan pemulihan bilah audio diperbaiki."
+  ],
+  "ru": [
+    "Улучшены карточка ближайшего события, обратный отсчёт, дата и анимация.",
+    "Чёрный фон OLED применён к заголовку и интерфейсу настроек.",
+    "Исправлено закрытие настроек и восстановление панели аудио."
+  ],
+  "es": [
+    "Se mejoraron la tarjeta del próximo evento, la cuenta atrás, la fecha y la ilustración animada.",
+    "Se aplicó el fondo negro OLED al encabezado y la interfaz de ajustes.",
+    "Se corrigieron el cierre de ajustes y la restauración de la barra de audio."
   ]
 }

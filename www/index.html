@@ -56,7 +56,7 @@
   <!-- تصميم الصفحة الرئيسية العصري الجديد -->
   <link rel="stylesheet" href="home-page.css">
   <link rel="stylesheet" href="community.css">
-  <link rel="stylesheet" href="dark-mode-refresh.css?v=surah-search-transparent-2">
+  <link rel="stylesheet" href="dark-mode-refresh.css?v=oled-settings-header-1">
   <!-- حارس امتلاء التخزين المحلي (localStorage): التطبيق بيخزّن في localStorage نسخة من كل
        صفحة/تفسير/بحث بيجيبه من الإنترنت (مفاتيح بادئة بـ almus-hraf-cache:) ومفيش حد
        أقصى ولا تنظيف لها، فمع الاستخدام المساحة (~٥ ميجا) بتتملي بالكامل. ساعتها أي
@@ -144,9 +144,11 @@
       window.__splashStartedAt = Date.now() - (window.__skipSplashAfterShellRefresh ? 1250 : 0);
       var mode = localStorage.getItem('almus-hraf:theme') || 'system';
       var isNight = mode === 'night' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var useOledBlack = localStorage.getItem('almus-hraf:oledBlack') === '1';
       if (isNight) {
         document.body.classList.add('theme-night');
       }
+      if (isNight && useOledBlack) document.body.classList.add('oled-true-black');
     } catch (e) { /* تجاهل */ }
   })();
 </script>
@@ -2970,6 +2972,20 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
           </div>
         </section>
 
+        <section class="settings-card-row appearance-option-card appearance-oled-option">
+          <div class="settings-card-label">
+            <span class="settings-card-icon"><svg><use href="#icon-settings"></use></svg></span>
+            <div class="settings-card-text">
+              <span class="settings-card-title" data-i18n="settings.oled_title">خلفية سوداء تمامًا</span>
+              <span class="settings-card-sub" data-i18n="settings.oled_sub">أسود كامل في الوضع الداكن (الأفضل لشاشات OLED)</span>
+            </div>
+          </div>
+          <label class="switch" data-i18n-aria="settings.oled_title" aria-label="خلفية سوداء تمامًا">
+            <input type="checkbox" id="oled-black-toggle" aria-label="خلفية سوداء تمامًا">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </label>
+        </section>
+
         <section class="settings-card-row settings-card-row--column appearance-option-card appearance-flip-option">
           <div class="settings-card-label">
             <span class="settings-card-icon"><svg><use href="#icon-book"></use></svg></span>
@@ -5539,7 +5555,7 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
 <script src="hadith-search-api.js"></script>
   <script src="location-resolver.js"></script>
   <script src="app-version.js"></script>
-  <script src="app.js?v=overlay-close-222"></script>
+  <script src="app.js?v=overlay-close-223"></script>
   <script src="apk-update-core.js"></script>
   <script src="apk-update.js"></script>
 

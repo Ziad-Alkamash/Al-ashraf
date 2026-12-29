@@ -304,7 +304,7 @@ body.theme-night #view-tools .home-top-square-row > .nav-live-entry .nav-live-hi
   grid-row: 2 !important;
   position: relative !important;
   z-index: 1 !important;
-  align-self: end !important;
+  align-self: center !important;
   color: #344b36 !important;
   font-size: clamp(13px, 3.5vw, 16px) !important;
   line-height: 1.25 !important;
@@ -7271,4 +7271,1098 @@ body.theme-night #index-overlay #surah-search {
   border: 0 !important;
   box-shadow: none !important;
   outline: none !important;
+}
+
+/* Optional OLED preference in Reading & Appearance. */
+#settings-overlay .appearance-oled-option {
+  min-height: 68px !important;
+  padding: 13px 14px !important;
+  gap: 12px !important;
+}
+#settings-overlay .appearance-oled-option .settings-card-label {
+  min-width: 0 !important;
+  align-items: center !important;
+}
+#settings-overlay .appearance-oled-option .settings-card-text { min-width: 0 !important; }
+#settings-overlay .appearance-oled-option .settings-card-sub {
+  display: block !important;
+  margin-top: 3px !important;
+  line-height: 1.45 !important;
+}
+#settings-overlay .appearance-oled-option .switch { margin-inline-start: auto !important; }
+#settings-overlay .appearance-oled-option .switch input:checked + .switch-track {
+  background: #c8ad62 !important;
+}
+body.theme-night.oled-true-black #settings-overlay .appearance-oled-option {
+  background: #080808 !important;
+  border-color: rgba(255, 255, 255, .1) !important;
+}
+
+/* Make the opt-in OLED mode reach the audio and Quran pages too. */
+body.theme-night.oled-true-black :is(
+  #downloaded-audio-overlay, #audio-category-overlay, #mushaf-editions-overlay,
+  #reciter-surahs-overlay, #playlist-detail-overlay, #playlist-editor-overlay,
+  #ibtihalat-tracks-overlay, #reciter-quick-picker-overlay, #audio-add-choice-overlay,
+  #index-overlay, #bookmarks-overlay, #notes-overlay
+) {
+  --ap-bg: #000;
+  --ap-card: #0b0b0b;
+  --ap-line: rgba(255, 255, 255, .1);
+  --ap-olive-soft: #121212;
+  background: linear-gradient(155deg, #080808 0%, #000 58%, #060606 100%) !important;
+  background-color: #000 !important;
+}
+body.theme-night.oled-true-black :is(
+  #downloaded-audio-overlay, #audio-category-overlay, #mushaf-editions-overlay,
+  #reciter-surahs-overlay, #playlist-detail-overlay, #playlist-editor-overlay,
+  #ibtihalat-tracks-overlay, #reciter-quick-picker-overlay, #audio-add-choice-overlay
+) > .overlay-sheet {
+  background: linear-gradient(155deg, #080808 0%, #000 58%, #060606 100%) !important;
+  background-color: #000 !important;
+}
+body.theme-night.oled-true-black #index-overlay > .overlay-sheet,
+body.theme-night.oled-true-black #bookmarks-overlay > .overlay-sheet,
+body.theme-night.oled-true-black #notes-overlay > .overlay-sheet {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+body.theme-night.oled-true-black #index-overlay :is(
+  .index-resume-card, .index-search-row, .surah-item, .hizb-quarter-item,
+  .ayah-search-mode-toggle, .ayah-search-mode-toggle .segmented-control,
+  #ayah-search, .ayah-hit-item
+),
+body.theme-night.oled-true-black :is(#bookmarks-overlay, #notes-overlay) .bookmark-item {
+  background: #0b0b0b !important;
+  background-color: #0b0b0b !important;
+  border-color: rgba(255, 255, 255, .1) !important;
+}
+body.theme-night.oled-true-black :is(#index-overlay, #bookmarks-overlay, #notes-overlay) .fullpage-bottom-bar {
+  background: linear-gradient(155deg, #101010, #050505) !important;
+  background-color: #050505 !important;
+}
+
+/* Final audio cleanup: panels and full-height list wrappers stay transparent
+   over the page gradient; only individual controls/rows get a neutral surface. */
+body.theme-night :is(
+  #downloaded-audio-overlay, #audio-category-overlay, #mushaf-editions-overlay,
+  #reciter-surahs-overlay, #playlist-detail-overlay, #playlist-editor-overlay,
+  #ibtihalat-tracks-overlay, #reciter-quick-picker-overlay,
+  #audio-add-choice-overlay, #reciter-quick-picker-overlay
+) :is(.ap-panel, .ap-list, .ap-scroll, .ap-content, .ap-page, .ap-main) {
+  color: #ededed !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body.theme-night :is(
+  #downloaded-audio-overlay, #audio-category-overlay, #mushaf-editions-overlay,
+  #reciter-surahs-overlay, #playlist-detail-overlay, #playlist-editor-overlay,
+  #ibtihalat-tracks-overlay
+) :is(.ap-card:not(.ap-list), .ap-translation-controls, .ap-translation-player) {
+  color: #ededed !important;
+  background: #111 !important;
+  background-color: #111 !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, .1) !important;
+  box-shadow: none !important;
+}
+body.theme-night :is(
+  #downloaded-audio-overlay, #audio-category-overlay, #mushaf-editions-overlay,
+  #reciter-surahs-overlay, #playlist-detail-overlay, #playlist-editor-overlay,
+  #ibtihalat-tracks-overlay
+) :is(.ap-row, .ap-row-main, .ap-list-item) {
+  color: #ededed !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+body.theme-night :is(
+  #downloaded-audio-overlay, #audio-category-overlay, #mushaf-editions-overlay,
+  #reciter-surahs-overlay, #playlist-detail-overlay, #playlist-editor-overlay,
+  #ibtihalat-tracks-overlay
+) .ap-row + .ap-row {
+  border-top-color: rgba(255, 255, 255, .08) !important;
+}
+body.theme-night #downloaded-audio-overlay #audio-page-tabs {
+  background: #0a0a0a !important;
+  border: 1px solid rgba(255, 255, 255, .1) !important;
+  box-shadow: none !important;
+}
+body.theme-night #downloaded-audio-overlay #audio-page-tabs .ap-tab {
+  color: #c7c7c7 !important;
+  background: #111 !important;
+  background-color: #111 !important;
+  border: 1px solid rgba(255, 255, 255, .08) !important;
+  box-shadow: none !important;
+}
+body.theme-night #downloaded-audio-overlay #audio-page-tabs .ap-tab .ap-ico {
+  color: #d4bd79 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body.theme-night #downloaded-audio-overlay #audio-page-tabs .ap-tab.active {
+  color: #f0dfaa !important;
+  background: #1a1a1a !important;
+  border-color: rgba(212, 189, 121, .42) !important;
+}
+/* Filters inside all four audio category pages (All / Favorites). */
+body.theme-night :is(
+  #audio-category-overlay, #mushaf-editions-overlay, #reciter-surahs-overlay,
+  #playlist-detail-overlay, #playlist-editor-overlay, #ibtihalat-tracks-overlay
+) .ap-filter {
+  color: #c7c7c7 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body.theme-night :is(
+  #audio-category-overlay, #mushaf-editions-overlay, #reciter-surahs-overlay,
+  #playlist-detail-overlay, #playlist-editor-overlay, #ibtihalat-tracks-overlay
+) .ap-filter .ap-chip {
+  color: #c7c7c7 !important;
+  background: #111 !important;
+  background-color: #111 !important;
+  border: 1px solid rgba(255, 255, 255, .1) !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+body.theme-night :is(
+  #audio-category-overlay, #mushaf-editions-overlay, #reciter-surahs-overlay,
+  #playlist-detail-overlay, #playlist-editor-overlay, #ibtihalat-tracks-overlay
+) .ap-filter .ap-chip.active {
+  color: #ecd38c !important;
+  background: #191714 !important;
+  background-color: #191714 !important;
+  border-color: rgba(212, 189, 121, .52) !important;
+  box-shadow: inset 0 -1px 0 rgba(212, 189, 121, .4) !important;
+}
+body.theme-night :is(
+  #audio-category-overlay, #mushaf-editions-overlay, #reciter-surahs-overlay,
+  #playlist-detail-overlay, #playlist-editor-overlay, #ibtihalat-tracks-overlay
+) .ap-filter .ap-chip:focus,
+body.theme-night :is(
+  #audio-category-overlay, #mushaf-editions-overlay, #reciter-surahs-overlay,
+  #playlist-detail-overlay, #playlist-editor-overlay, #ibtihalat-tracks-overlay
+) .ap-filter .ap-chip:focus-visible {
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+body.theme-night #downloaded-audio-overlay :is(#user-playlists-section, .ap-lib) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body.theme-night #downloaded-audio-overlay .ap-search {
+  background: #090909 !important;
+  background-color: #090909 !important;
+  border: 1px solid rgba(255, 255, 255, .12) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  transition: border-color .18s ease, box-shadow .18s ease !important;
+}
+body.theme-night #downloaded-audio-overlay #audio-library-search {
+  color: #f0f0f0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+body.theme-night #playlist-detail-overlay .ap-plsearch,
+body.theme-night #add-full-surahs-overlay .add-full-surahs-search-wrap {
+  color: #ededed !important;
+  background: #090909 !important;
+  background-color: #090909 !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, .12) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  transition: border-color .18s ease, box-shadow .18s ease !important;
+}
+body.theme-night #playlist-detail-overlay #playlist-detail-search,
+body.theme-night #add-full-surahs-overlay #add-full-surahs-search {
+  color: #f0f0f0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+body.theme-night #playlist-detail-overlay .ap-plsearch:focus-within,
+body.theme-night #add-full-surahs-overlay .add-full-surahs-search-wrap:focus-within {
+  border-color: rgba(212, 189, 121, .65) !important;
+  box-shadow: 0 0 0 2px rgba(212, 189, 121, .1) !important;
+}
+body.theme-night #playlist-detail-overlay .ap-plsearch > svg,
+body.theme-night #add-full-surahs-overlay .add-full-surahs-search-wrap > svg {
+  stroke: #b8b8b8 !important;
+  color: #b8b8b8 !important;
+}
+body.theme-night #downloaded-audio-overlay .ap-search:focus-within {
+  border-color: rgba(212, 189, 121, .65) !important;
+  box-shadow: 0 0 0 2px rgba(212, 189, 121, .1) !important;
+}
+body.theme-night #downloaded-audio-overlay #ap-selected-open,
+body.theme-night #downloaded-audio-overlay #ap-selected-open:focus,
+body.theme-night #downloaded-audio-overlay #ap-selected-open:focus-visible,
+body.theme-night #downloaded-audio-overlay #selected-reciter-card .ap-row,
+body.theme-night #downloaded-audio-overlay #selected-reciter-card .ap-row-main {
+  color: #ededed !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+body.theme-night #downloaded-audio-overlay #selected-reciter-card .ap-chev {
+  color: #d4bd79 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* The OLED switch is a pill only; remove the browser's square checkbox/focus
+   decoration from the invisible input while retaining keyboard focus on its track. */
+#settings-overlay .appearance-oled-option .switch {
+  position: relative !important;
+  width: 46px !important;
+  height: 26px !important;
+}
+#settings-overlay .appearance-oled-option .switch input {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+#settings-overlay .appearance-oled-option .switch-track {
+  display: block !important;
+  width: 46px !important;
+  height: 26px !important;
+  flex: 0 0 46px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #292929 !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1) !important;
+  outline: 0 !important;
+}
+#settings-overlay .appearance-oled-option .switch .switch-thumb {
+  top: 3px !important;
+  right: 3px !important;
+  width: 20px !important;
+  height: 20px !important;
+  background: #a7a7a7 !important;
+}
+#settings-overlay .appearance-oled-option .switch input:checked + .switch-track {
+  background: #8d7843 !important;
+  box-shadow: inset 0 0 0 1px rgba(232, 205, 133, .28) !important;
+}
+#settings-overlay .appearance-oled-option .switch input:checked + .switch-track .switch-thumb {
+  background: #fff !important;
+  transform: translateX(-20px) !important;
+}
+#settings-overlay .appearance-oled-option .switch { -webkit-tap-highlight-color: transparent !important; }
+#settings-overlay .appearance-oled-option .switch input:focus-visible + .switch-track {
+  outline: 2px solid rgba(216, 188, 112, .72) !important;
+  outline-offset: 3px !important;
+  box-shadow: none !important;
+}
+
+/* OLED selection applies to the home header even when a page-color class is set. */
+body.theme-night.oled-true-black #app-header {
+  background-color: #000 !important;
+  background-image: linear-gradient(155deg, #080808 0%, #000 58%, #060606 100%) !important;
+  border-color: rgba(255, 255, 255, .08) !important;
+  box-shadow: none !important;
+}
+/* On the home screen the visible "الرئيسية" header is a title inside
+   #view-tools, not #app-header (the latter belongs to the Mushaf shell). */
+body.theme-night.oled-true-black #view-tools,
+body.theme-night.oled-true-black #view-tools > .tools-page-title {
+  background: #000 !important;
+  background-color: #000 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* OLED must override the shared charcoal-gradient rule on every settings
+   surface, including the settings header and nested appearance controls. */
+body.theme-night.oled-true-black #settings-overlay,
+body.theme-night.oled-true-black #settings-overlay > .settings-sheet,
+body.theme-night.oled-true-black #settings-overlay .settings-hero,
+body.theme-night.oled-true-black #settings-overlay .fullpage-scroll,
+body.theme-night.oled-true-black #settings-overlay :is(.settings-section, .settings-card, .settings-card-row, .settings-section-trigger) {
+  color: #ededed !important;
+  background: #000 !important;
+  background-color: #000 !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, .08) !important;
+  box-shadow: none !important;
+}
+body.theme-night.oled-true-black #settings-overlay :is(.settings-control, .settings-segmented, .settings-select, .language-dropdown-panel) {
+  color: #ededed !important;
+  background: #080808 !important;
+  background-color: #080808 !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, .1) !important;
+  box-shadow: none !important;
+}
+body.theme-night.oled-true-black #settings-overlay :is(.theme-mode-btn, .page-color-swatch, .chip-btn, .settings-control button) {
+  background-color: #080808 !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, .12) !important;
+  box-shadow: none !important;
+}
+body.theme-night.oled-true-black #settings-overlay :is(.theme-mode-btn.active, .page-color-swatch.active, .chip-btn.active, .settings-control button.active) {
+  color: #ead28c !important;
+  background: #17150f !important;
+  border-color: rgba(212, 189, 121, .5) !important;
+}
+
+/* Playlist song rows sit directly on the audio page background. */
+body.theme-night #playlist-detail-overlay #playlist-detail-items,
+body.theme-night.oled-true-black #playlist-detail-overlay #playlist-detail-items,
+body.theme-night #playlist-detail-overlay .ap-plitems,
+body.theme-night.oled-true-black #playlist-detail-overlay .ap-plitems {
+  color: #ededed !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body.theme-night #playlist-detail-overlay .ap-plrow,
+body.theme-night.oled-true-black #playlist-detail-overlay .ap-plrow,
+body.theme-night #playlist-detail-overlay .ap-plrow.current,
+body.theme-night.oled-true-black #playlist-detail-overlay .ap-plrow.current {
+  color: #ededed !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-bottom-color: rgba(255, 255, 255, .09) !important;
+  box-shadow: none !important;
+}
+
+/* Keep the OLED toggle's label itself clear as well as its pill track. */
+#settings-overlay .appearance-oled-option > .switch {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+body.theme-night.oled-true-black #settings-overlay.settings-detail-view .settings-section.is-active > .settings-card,
+body.theme-night.oled-true-black #settings-overlay.settings-detail-view .settings-appearance-section > .appearance-settings-stack {
+  color: #ededed !important;
+  background: #000 !important;
+  background-color: #000 !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, .08) !important;
+  box-shadow: none !important;
+}
+body.theme-night.oled-true-black #settings-overlay.settings-detail-view .settings-appearance-section > .appearance-settings-stack .appearance-option-card,
+body.theme-night.oled-true-black #settings-overlay.settings-detail-view .settings-section.is-active > .settings-card .settings-card-row {
+  color: #ededed !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, .08) !important;
+  box-shadow: none !important;
+}
+body.theme-night.oled-true-black #settings-overlay.settings-detail-view > .settings-sheet > .settings-hero {
+  background: #000 !important;
+  background-color: #000 !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, .08) !important;
+  box-shadow: none !important;
+}
+
+/* The top-level settings header also needs the OLED surface. Keep this final
+   rule after the regular dark hero styling so its gradient cannot win. */
+body.theme-night.oled-true-black #settings-overlay > .settings-sheet > .overlay-head.settings-hero {
+  background: #000 !important;
+  background-color: #000 !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, .08) !important;
+  box-shadow: none !important;
+}
+
+/* Reminder controls: strip the square label/input paint and draw only the
+   rounded switch track, in both regular dark and OLED modes. */
+body.theme-night #reminders-overlay .settings-control > .switch,
+body.theme-night.oled-true-black #reminders-overlay .settings-control > .switch {
+  display: inline-flex !important;
+  position: relative !important;
+  width: 42px !important;
+  height: 24px !important;
+  min-width: 42px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+body.theme-night #reminders-overlay .settings-control > .switch > input,
+body.theme-night.oled-true-black #reminders-overlay .settings-control > .switch > input {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  opacity: 0 !important;
+}
+body.theme-night #reminders-overlay .settings-control > .switch > .switch-track,
+body.theme-night.oled-true-black #reminders-overlay .settings-control > .switch > .switch-track {
+  display: block !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+  width: 42px !important;
+  height: 24px !important;
+  flex: 0 0 42px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #292929 !important;
+  background-color: #292929 !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1) !important;
+  overflow: hidden !important;
+}
+body.theme-night #reminders-overlay .settings-control > .switch > input:checked + .switch-track,
+body.theme-night.oled-true-black #reminders-overlay .settings-control > .switch > input:checked + .switch-track {
+  background: #8d7843 !important;
+  background-color: #8d7843 !important;
+  box-shadow: inset 0 0 0 1px rgba(232, 205, 133, .28) !important;
+}
+body.theme-night #reminders-overlay .settings-control > .switch .switch-thumb,
+body.theme-night.oled-true-black #reminders-overlay .settings-control > .switch .switch-thumb {
+  top: 2px !important;
+  right: 2px !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  background: #a9a9a9 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .34) !important;
+}
+body.theme-night #reminders-overlay .settings-control > .switch > input:checked + .switch-track .switch-thumb,
+body.theme-night.oled-true-black #reminders-overlay .settings-control > .switch > input:checked + .switch-track .switch-thumb {
+  background: #fff !important;
+  transform: translateX(-18px) !important;
+}
+body.theme-night #reminders-overlay .settings-control > .switch > input:focus-visible + .switch-track,
+body.theme-night.oled-true-black #reminders-overlay .settings-control > .switch > input:focus-visible + .switch-track {
+  outline: 2px solid rgba(216, 188, 112, .72) !important;
+  outline-offset: 3px !important;
+}
+
+/* Community bottom navigation follows the app's icon-only active treatment. */
+#community-overlay .community-nav button.active:not(.community-compose-nav),
+body.theme-night #community-overlay .community-nav button.active:not(.community-compose-nav),
+body.theme-night.oled-true-black #community-overlay .community-nav button.active:not(.community-compose-nav) {
+  color: var(--c-muted) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+#community-overlay .community-nav button.active:not(.community-compose-nav) span,
+body.theme-night #community-overlay .community-nav button.active:not(.community-compose-nav) span,
+body.theme-night.oled-true-black #community-overlay .community-nav button.active:not(.community-compose-nav) span {
+  color: var(--c-muted) !important;
+  background: transparent !important;
+}
+#community-overlay .community-nav button.active:not(.community-compose-nav) .c-icon,
+body.theme-night #community-overlay .community-nav button.active:not(.community-compose-nav) .c-icon,
+body.theme-night.oled-true-black #community-overlay .community-nav button.active:not(.community-compose-nav) .c-icon {
+  color: var(--c-accent) !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  filter: none !important;
+}
+
+/* Home occasion: make the remaining-day count the focal point, without a
+   badge box; place the live hh:mm:ss clock quietly underneath it. */
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 1px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--hm-ink) !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-dot {
+  display: none !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill .home-occ-cd-days {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  color: var(--hm-gold) !important;
+  line-height: 1 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill .home-occ-cd-number {
+  display: block !important;
+  font-size: clamp(24px, 6.5vw, 32px) !important;
+  font-weight: 900 !important;
+  line-height: .95 !important;
+  letter-spacing: -.035em !important;
+  font-variant-numeric: tabular-nums !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill .home-occ-cd-unit {
+  display: block !important;
+  margin: 2px 0 0 !important;
+  color: var(--hm-ink-3) !important;
+  font-size: clamp(8px, 2vw, 10px) !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill .home-occ-cd-clock {
+  display: block !important;
+  margin: 2px 0 0 !important;
+  color: var(--hm-ink-3) !important;
+  font-size: clamp(7px, 1.8vw, 9px) !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  opacity: .88 !important;
+}
+
+/* Compact, complete occasion-card layout: keep every date visible inside the
+   existing short tile while the day count stays prominent and unboxed. */
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-square-inner {
+  position: relative !important;
+  display: grid !important;
+  direction: ltr !important;
+  grid-template-columns: minmax(0, 1fr) 70px !important;
+  grid-template-rows: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  column-gap: 8px !important;
+  row-gap: 2px !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 14px 12px 8px !important;
+  overflow: hidden !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-top {
+  position: absolute !important;
+  inset-block-start: 4px !important;
+  inset-inline-start: 10px !important;
+  display: flex !important;
+  direction: rtl !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 0 !important;
+  width: auto !important;
+  height: 12px !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-top .occ-next-icon {
+  display: none !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-top .occ-next-label {
+  display: block !important;
+  margin: 0 !important;
+  font-size: clamp(7px, 1.8vw, 9px) !important;
+  line-height: 1 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info {
+  display: contents !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info .occ-next-name {
+  display: block !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  align-self: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 5px 0 0 !important;
+  overflow: hidden !important;
+  font-size: clamp(12px, 3vw, 15px) !important;
+  line-height: 1.2 !important;
+  text-align: right !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info .occ-next-date {
+  display: block !important;
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  align-self: start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  font-size: clamp(8px, 1.9vw, 10px) !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill {
+  position: static !important;
+  display: flex !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  align-self: center !important;
+  justify-self: center !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 1px !important;
+  width: 70px !important;
+  min-width: 70px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill .home-occ-cd-days {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill .home-occ-cd-clock {
+  display: none !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill::before,
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill::after,
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill .home-occ-cd-days::before,
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill .home-occ-cd-days::after {
+  display: none !important;
+  content: none !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill .home-occ-cd-days {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  line-height: 1 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill .home-occ-cd-number {
+  font-size: clamp(24px, 6.5vw, 32px) !important;
+  line-height: .95 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill .home-occ-cd-unit {
+  margin: 1px 0 0 !important;
+  font-size: clamp(7px, 1.8vw, 9px) !important;
+  line-height: 1 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill .home-occ-cd-clock {
+  margin: 2px 0 0 !important;
+  font-size: clamp(6px, 1.5vw, 8px) !important;
+  line-height: 1 !important;
+}
+
+/* Keep the label, event title/count, and dates in distinct rows so they never collide. */
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-square-inner {
+  grid-template-columns: minmax(0, 1fr) 64px !important;
+  grid-template-rows: 11px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  column-gap: 7px !important;
+  row-gap: 1px !important;
+  padding: 5px 12px 6px !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-top {
+  position: relative !important;
+  inset: auto !important;
+  left: auto !important;
+  right: auto !important;
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  justify-self: start !important;
+  width: auto !important;
+  height: 11px !important;
+  z-index: 2 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info .occ-next-name {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  align-self: center !important;
+  margin: 0 !important;
+  font-size: clamp(12px, 3vw, 15px) !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  width: 64px !important;
+  min-width: 64px !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info .occ-next-date {
+  grid-column: 1 / -1 !important;
+  grid-row: 3 !important;
+  justify-self: center !important;
+  text-align: center !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill,
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill * {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-count-wrap,
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-count-wrap * {
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-count-wrap {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  align-self: center !important;
+  justify-self: center !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  width: 64px !important;
+  min-width: 64px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  color: var(--hm-gold) !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-count-wrap .home-occ-live-dot,
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-count-wrap .home-occ-cd-clock {
+  display: none !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-count-wrap .home-occ-cd-days {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--hm-gold) !important;
+  line-height: 1 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-count-wrap .home-occ-cd-days[hidden] {
+  display: none !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-count-wrap .home-occ-cd-number {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--hm-gold) !important;
+  font-size: clamp(24px, 6.5vw, 32px) !important;
+  font-weight: 900 !important;
+  line-height: .95 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-count-wrap .home-occ-cd-unit {
+  display: block !important;
+  margin: 2px 0 0 !important;
+  padding: 0 !important;
+  color: var(--hm-ink-3) !important;
+  font-size: clamp(7px, 1.8vw, 9px) !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) #home-occ-live-days {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  align-self: center !important;
+  justify-self: center !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  color: var(--hm-gold) !important;
+  line-height: 1 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) #home-occ-live-days[hidden] {
+  display: none !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) #home-occ-live-days::before,
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) #home-occ-live-days::after,
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) #home-occ-live-days *::before,
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) #home-occ-live-days *::after {
+  display: none !important;
+  content: none !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) #home-occ-live-days .home-occ-cd-number {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--hm-gold) !important;
+  font-size: clamp(24px, 6.5vw, 32px) !important;
+  font-weight: 900 !important;
+  line-height: .95 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) #home-occ-live-days .home-occ-cd-unit {
+  display: block !important;
+  margin: 2px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--hm-ink-3) !important;
+  font-size: clamp(7px, 1.8vw, 9px) !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+
+/* Occasion-specific motion artwork: calm, low contrast, and safely behind copy. */
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-art {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  color: #a88b45 !important;
+  opacity: .19 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-art svg {
+  position: absolute !important;
+  inset-inline-start: 2% !important;
+  inset-block-end: -11% !important;
+  width: min(48%, 142px) !important;
+  height: 112% !important;
+  overflow: visible !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-art .art-crescent,
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-art .art-sun {
+  fill: currentColor !important;
+  fill-opacity: .1 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-art--ramadan svg,
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-art--new-year svg {
+  animation: occasionArtFloat 5.4s ease-in-out infinite !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-art--ramadan .art-lantern-one {
+  transform-origin: 103px 20px !important;
+  animation: occasionLanternSway 3.8s ease-in-out infinite !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-art--ramadan .art-lantern-two {
+  transform-origin: 116px 34px !important;
+  animation: occasionLanternSway 4.6s ease-in-out -1.2s infinite !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-art--eid svg,
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-art--eid-adha svg {
+  animation: occasionArtFloat 5.8s ease-in-out infinite !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-art--eid .art-balloon {
+  transform-origin: 70px 42px !important;
+  animation: occasionBalloonDrift 4.4s ease-in-out infinite !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-art--eid-adha .art-kaaba,
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-art--hajj .art-kaaba {
+  animation: occasionArtFloat 4.8s ease-in-out infinite !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-art--eid-adha .art-sheep {
+  transform-origin: 42px 60px !important;
+  animation: occasionArtFloat 3.7s ease-in-out infinite !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-art--hajj .art-mountain {
+  animation: occasionArtFloat 6s ease-in-out infinite !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-art--qadr .art-star {
+  transform-origin: center !important;
+  animation: occasionStarGlow 3.3s ease-in-out infinite !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-top {
+  left: auto !important;
+  right: auto !important;
+  inset-inline-start: auto !important;
+  inset-inline-end: auto !important;
+  z-index: 2 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info .occ-next-name,
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info .occ-next-date,
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill,
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) #home-occ-live-days {
+  position: relative !important;
+  z-index: 2 !important;
+}
+@keyframes occasionArtFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes occasionLanternSway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes occasionBalloonDrift {
+  0%, 100% { transform: translateY(2px) rotate(-2deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+@keyframes occasionStarGlow {
+  0%, 100% { opacity: .55; transform: scale(.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-tools .home-top-square-row > #home-occasion-card .home-occ-art svg,
+  #view-tools .home-top-square-row > #home-occasion-card .home-occ-art svg * {
+    animation: none !important;
+  }
+}
+
+/* The old live-pill still wraps the day count. Its higher-specificity night
+   theme rule paints the visible rectangle, so clear that wrapper explicitly. */
+body.theme-night #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill,
+body.theme-night #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill * {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+
+/* Balance the occasion title and day count on one shared line, then put both
+   calendar dates on their own centered line below. */
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-square-inner {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  grid-template-rows: 11px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  column-gap: clamp(6px, 2vw, 12px) !important;
+  row-gap: 1px !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-top {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  justify-self: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info {
+  display: contents !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-name {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  align-self: center !important;
+  justify-self: stretch !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  text-align: end !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  align-self: center !important;
+  justify-self: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill .home-occ-cd-days {
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-date {
+  grid-column: 1 / -1 !important;
+  grid-row: 3 !important;
+  justify-self: center !important;
+  align-self: center !important;
+  width: 100% !important;
+  margin: 0 !important;
+  text-align: center !important;
 }

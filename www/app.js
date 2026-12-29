@@ -543,6 +543,11 @@
   }
   function closeOverlayVisually(el, instant) {
     if (!el) return;
+    if (el.id === 'settings-overlay' && audioOverlayReturnBarKey) {
+      scheduleAudioBarRestore(0);
+    } else if (['playlist-editor-overlay', 'playlist-detail-overlay', 'reciter-surahs-overlay', 'ibtihalat-tracks-overlay'].includes(el.id)) {
+      scheduleAudioBarRestore(300);
+    }
     if (el.id === 'downloaded-audio-overlay') {
       const portalBar = $('[data-overlay-nav="downloaded-audio-overlay"]');
       if (portalBar) portalBar.hidden = true;
@@ -10672,10 +10677,6 @@
         scheduleAllOsNotifications();
       });
     }
-    if (id === '#downloaded-audio-overlay') scheduleAudioBarRestore(300);
-    if (id === '#settings-overlay' && audioOverlayReturnBarKey) scheduleAudioBarRestore(0);
-    if (['#playlist-editor-overlay', '#playlist-detail-overlay', '#reciter-surahs-overlay', '#ibtihalat-tracks-overlay'].includes(id)) scheduleAudioBarRestore(300);
-
     const mediaVolumeToggle = $('#toggle-adhan-media-volume');
     if (mediaVolumeToggle) {
       mediaVolumeToggle.checked = isAdhanMediaVolumeEnabled();
@@ -14851,6 +14852,7 @@
 
     // ---- المظهر: فاتح / داكن / النظام ----
     const THEME_KEY = 'almus-hraf:theme';
+    const OLED_BLACK_KEY = 'almus-hraf:oledBlack';
     const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
     // بيحدّد هل الوضع الداكن مفعّل فعليًا: مباشرة لو "داكن"، أو حسب نظام
     // الجهاز لو "النظام"، أو لأ لو "فاتح"
@@ -14865,11 +14867,15 @@
     // النظام)، وميتغيّرش إلا لو المستخدم نفسه غيّره يدويًا من الإعدادات
     // (وقتها بيتخزن هنا ويتفضّل بغض النظر عن مظهر الجهاز بعد كده)
     let savedTheme = localStorage.getItem(THEME_KEY) || 'system';
+    let oledBlackEnabled = localStorage.getItem(OLED_BLACK_KEY) === '1';
 
     const applyThemeMode = (mode) => {
       const isNight = resolveIsNight(mode);
       document.body.classList.toggle('theme-night', isNight);
+      document.body.classList.toggle('oled-true-black', isNight && oledBlackEnabled);
       $$('.theme-choice').forEach((x) => x.classList.toggle('active', x.dataset.theme === mode));
+      const oledToggle = $('#oled-black-toggle');
+      if (oledToggle) oledToggle.checked = oledBlackEnabled;
       const themeSwitch = $('#btn-theme-switch');
       const isNightNow = document.body.classList.contains('theme-night');
       if (themeSwitch) {
@@ -14948,6 +14954,12 @@
         localStorage.setItem(THEME_KEY, savedTheme);
         animateThemeMode(savedTheme);
       });
+    });
+    const oledToggle = $('#oled-black-toggle');
+    if (oledToggle) oledToggle.addEventListener('change', () => {
+      oledBlackEnabled = oledToggle.checked;
+      localStorage.setItem(OLED_BLACK_KEY, oledBlackEnabled ? '1' : '0');
+      applyThemeMode(savedTheme);
     });
     const themeSwitch = $('#btn-theme-switch');
     if (themeSwitch) themeSwitch.addEventListener('click', () => {
@@ -20432,6 +20444,36 @@
     return OCC_ICON_SVG[o.icon] || OCC_ICON_SVG.dot;
   }
 
+  function homeOccasionArtHTML(o) {
+    const id = String(o?.id || '');
+    let kind = 'stars';
+    let art = '<svg viewBox="0 0 120 80"><path d="M14 54c9-11 17-11 26 0M76 20l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM98 54l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/><circle cx="47" cy="25" r="2"/><circle cx="58" cy="49" r="1.7"/></svg>';
+
+    if (id === 'ramadan-start') {
+      kind = 'ramadan';
+      art = '<svg viewBox="0 0 140 84"><path class="art-crescent" d="M48 14a23 23 0 1 0 22 34A19 19 0 0 1 48 14Z"/><g class="art-lantern art-lantern-one"><path d="M94 16v7m-9 0h18l-3 7v22l-6 7-6-7V30l-3-7Z M91 32h6v14h-6z M88 59h12"/></g><g class="art-lantern art-lantern-two"><path d="M116 30v5m-6 0h12l-2 5v14l-4 5-4-5V40l-2-5Z M114 42h4v8h-4z"/></g><path d="M20 66h100"/></svg>';
+    } else if (id === 'eid-fitr' || id === 'eid-adha') {
+      kind = id === 'eid-adha' ? 'eid-adha' : 'eid';
+      art = id === 'eid-adha'
+        ? '<svg viewBox="0 0 140 84"><path class="art-balloon" d="M30 38c-9-13-4-25 5-25s14 12 5 25l-5 7zM35 45v17m-4-1 4 4 4-4M56 29c-7-10-3-19 4-19s11 9 4 19l-4 5zM60 34v27"/><path class="art-kaaba" d="M80 36 101 28l21 8v28l-21 9-21-9zM80 36l21 9 21-9M101 45v20M84 49h34M84 55h34"/><path class="art-sheep" d="M21 67c-2-7 2-12 8-12 2-6 11-7 15-2 7-3 13 2 12 8l5 3H21Zm37-7 5-5 4 3-3 5m-33 1v7m20-7v7"/></svg>'
+        : '<svg viewBox="0 0 140 84"><path class="art-balloon" d="M35 39c-10-14-5-27 5-27s15 13 5 27l-5 7zM40 46v20m-4-1 4 4 4-4M76 29c-8-12-4-22 4-22s12 10 4 22l-4 6zM80 35v28m-4-1 4 4 4-4M105 45c-7-10-3-19 4-19s11 9 4 19l-4 5zM109 50v16"/></svg>';
+    } else if (id === 'dhulhijjah-ashr' || id === 'arafah') {
+      kind = 'hajj';
+      art = '<svg viewBox="0 0 140 84"><path class="art-kaaba" d="M23 35 45 27l22 8v29l-22 9-22-9zM23 35l22 9 22-9M45 44v29M27 48h36M27 55h36"/><path class="art-mountain" d="M78 68 98 34l12 18 9-12 14 28M88 68l10-17 8 15"/><circle cx="104" cy="20" r="5"/></svg>';
+    } else if (id === 'ashura') {
+      kind = 'ashura';
+      art = '<svg viewBox="0 0 120 80"><circle class="art-sun" cx="58" cy="42" r="14"/><path d="M58 14v8m0 40v8M30 42h8m40 0h8M38 22l6 6m28 28 6 6m0-40-6 6M44 56l-6 6"/><path d="M15 68h90"/></svg>';
+    } else if (id === 'laylat-qadr') {
+      kind = 'qadr';
+      art = '<svg viewBox="0 0 130 80"><path class="art-star" d="m32 20 4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1zM88 31l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/><circle cx="67" cy="18" r="2"/><circle cx="112" cy="59" r="2"/><circle cx="18" cy="55" r="2"/></svg>';
+    } else if (id === 'hijri-new-year') {
+      kind = 'new-year';
+      art = '<svg viewBox="0 0 120 80"><path class="art-crescent" d="M47 16a21 21 0 1 0 20 31A18 18 0 0 1 47 16Z"/><path d="M82 32h22v31H82zM88 27v9m10-9v9M87 44h12m-12 7h12"/></svg>';
+    }
+
+    return `<span class="home-occ-art home-occ-art--${kind}" aria-hidden="true">${art}</span>`;
+  }
+
   function occRowHTML(o, today) {
     const { text: countdownText, state } = occCountdownText(o, today);
     const gDate = occGregorianRangeText(o.startDate, o.endDate);
@@ -20757,14 +20799,13 @@
   }
 
   function updateHomeOccasionCountdown() {
-    const clockEl = $('#home-occ-live-clock');
     const daysEl = $('#home-occ-live-days');
-    if (!clockEl || !homeOccasionTargetMs) return;
+    if (!daysEl || !homeOccasionTargetMs) return;
     if (Date.now() >= homeOccasionTargetMs) {
       renderHomeOccasionCard();
       return;
     }
-    const { days, dayLabel, clock } = computeHomeOccasionParts(homeOccasionTargetMs);
+    const { days, dayLabel } = computeHomeOccasionParts(homeOccasionTargetMs);
     if (daysEl) {
       const numberEl = daysEl.querySelector('.home-occ-cd-number');
       const unitEl = daysEl.querySelector('.home-occ-cd-unit');
@@ -20773,12 +20814,11 @@
       if (!numberEl) daysEl.textContent = dayLabel;
       daysEl.hidden = !dayLabel;
     }
-    clockEl.textContent = clock;
   }
 
   function startHomeOccasionCountdownLoop() {
     if (homeOccasionTimerId) return;
-    homeOccasionTimerId = setInterval(updateHomeOccasionCountdown, 1000);
+    homeOccasionTimerId = setInterval(updateHomeOccasionCountdown, 60000);
   }
 
   // كارت المناسبات الكبيرة في الصفحة الرئيسية (مربع متجاور مع مربع مواقيت
@@ -20805,24 +20845,20 @@
     homeOccasionTargetMs = startDiff > 0
       ? next.startDate.getTime()
       : next.endDate.getTime() + 86400000;
-    const { state } = occCountdownText(next, today);
     const hijriText = occHijriRangeText(next);
     const gregorianText = occGregorianRangeText(next.startDate, next.endDate);
-    const { days, dayLabel, clock } = computeHomeOccasionParts(homeOccasionTargetMs);
+    const { days, dayLabel } = computeHomeOccasionParts(homeOccasionTargetMs);
     card.classList.remove('hidden');
     card.innerHTML = `
       <div class="occ-next-row home-occ-square-inner" data-occ="${next.id}">
+        ${homeOccasionArtHTML(next)}
         <span class="home-occ-top">
           <span class="occ-next-label">${tUI('occ.next_label', 'المناسبة القادمة')}</span>
           <span class="occ-next-icon occ-icon-${next.icon}">${occIconHTML(next)}</span>
         </span>
         <span class="occ-next-info">
           <span class="occ-next-name">${escapeHTML(occName(next))}</span>
-          <span class="occ-next-badge occ-status-${state} home-occ-live-pill">
-            <span class="home-occ-live-dot" aria-hidden="true"></span>
-            <span class="home-occ-cd-days" id="home-occ-live-days"${dayLabel ? '' : ' hidden'}><strong class="home-occ-cd-number">${occDigits(days)}</strong><small class="home-occ-cd-unit">${escapeHTML(homeOccasionDayUnit())}</small></span>
-            <span class="home-occ-cd-clock" id="home-occ-live-clock" dir="ltr">${clock}</span>
-          </span>
+          <span class="home-occ-cd-days" id="home-occ-live-days"${dayLabel ? '' : ' hidden'}><strong class="home-occ-cd-number">${occDigits(days)}</strong><small class="home-occ-cd-unit">${escapeHTML(homeOccasionDayUnit())}</small></span>
           <span class="occ-next-date">${escapeHTML(hijriText)} · ${escapeHTML(gregorianText)}</span>
         </span>
       </div>`;
