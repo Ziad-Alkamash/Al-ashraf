@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.83",
-  "versionCode": 226,
+  "versionName": "6.1.85",
+  "versionCode": 228,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.83",
+  "tagName": "v6.1.85",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "08980405f850fea6693f23424fa6daf697ca4b5d4291dddf1ca555e8bfd4c3ff",
+  "sha256": "9b01dc1fc78879c5d9172c45dba319f49148246bea4798099eaa268f42553539",
   "releaseNotes": [
-    "حسّنا بطاقة المناسبة القادمة ورتبنا العداد والتاريخ والرسوم المتحركة.",
-    "أضفنا خلفية OLED سوداء لهيدر الإعدادات وباقي واجهتها.",
-    "أصلحنا خطأ إغلاق الإعدادات واستعادة شريط الصوتيات."
+    "وسّطنا اسم المناسبة وتاريخها وثبّتنا عداد الأيام إلى يمين الاسم.",
+    "أزلنا خلفية التحديد من تبويبي المنشورات وإعادة النشر في الملف الشخصي.",
+    "خففنا حشو كارت متابعة القراءة وطابقنا شريط أندرويد السفلي مع خلفية البدء."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "حسّنا بطاقة المناسبة القادمة ورتبنا العداد والتاريخ والرسوم المتحركة.",
-      "أضفنا خلفية OLED سوداء لهيدر الإعدادات وباقي واجهتها.",
-      "أصلحنا خطأ إغلاق الإعدادات واستعادة شريط الصوتيات."
+      "وسّطنا اسم المناسبة وتاريخها وثبّتنا عداد الأيام إلى يمين الاسم.",
+      "أزلنا خلفية التحديد من تبويبي المنشورات وإعادة النشر في الملف الشخصي.",
+      "خففنا حشو كارت متابعة القراءة وطابقنا شريط أندرويد السفلي مع خلفية البدء."
     ],
     "en": [
-      "Improved the upcoming occasion card, countdown, date, and animated artwork.",
-      "Applied the OLED black background to the settings header and interface.",
-      "Fixed settings close handling and audio bar restoration."
+      "Centered the occasion name and date, with the day count on the right.",
+      "Removed the filled selection background from profile Posts and Reposts tabs.",
+      "Trimmed reading-card padding and matched Android's bottom bar to the launch background."
     ],
     "fa": [
-      "کارت مناسبت پیش‌رو، شمارش معکوس، تاریخ و تصویر متحرک بهبود یافت.",
-      "پس‌زمینه سیاه OLED برای سربرگ و رابط تنظیمات اعمال شد.",
-      "بستن تنظیمات و بازگردانی نوار صوتی اصلاح شد."
+      "نام مناسبت و تاریخ آن در مرکز قرار گرفت و شمارش روزها در سمت راست نام نمایش داده می‌شود.",
+      "پس‌زمینه انتخاب تب‌های پست‌ها و بازنشر در نمایه حذف شد.",
+      "فاصله کارت مطالعه کمتر شد و نوار پایین اندروید با پس‌زمینه آغاز هماهنگ شد."
     ],
     "fr": [
-      "Amélioration de la carte de la prochaine occasion, du compte à rebours et de l’illustration animée.",
-      "Fond OLED noir appliqué à l’en-tête et à l’interface des paramètres.",
-      "Correction de la fermeture des paramètres et du retour de la barre audio."
+      "Le nom et la date de l’occasion sont centrés, avec le compte des jours à droite.",
+      "Suppression du fond de sélection des onglets Publications et Republications du profil.",
+      "Espacement réduit sur la carte de lecture; la barre Android reprend le fond de démarrage."
     ],
     "tr": [
-      "Yaklaşan etkinlik kartı, geri sayım, tarih ve animasyonlu görsel iyileştirildi.",
-      "Ayarlar başlığına ve arayüzüne OLED siyah arka planı uygulandı.",
-      "Ayarların kapanışı ve ses çubuğunun geri yüklenmesi düzeltildi."
+      "Etkinlik adı ve tarihi ortalandı; gün sayacı adın sağına alındı.",
+      "Profildeki Gönderiler ve Yeniden Paylaşımlar sekmelerinin dolu seçili arka planı kaldırıldı.",
+      "Okuma kartının dolgusu azaltıldı, Android alt çubuğu açılış arka planıyla eşleştirildi."
     ],
     "ur": [
-      "آنے والے موقع کے کارڈ، الٹی گنتی، تاریخ اور متحرک تصویر کو بہتر کیا۔",
-      "ترتیبات کے ہیڈر اور انٹرفیس پر OLED سیاہ پس منظر لگایا۔",
-      "ترتیبات بند کرنے اور آڈیو بار بحال کرنے کی خرابی درست کی۔"
+      "موقع کا نام اور تاریخ درمیان میں رکھی، دنوں کی گنتی نام کے دائیں جانب دکھائی۔",
+      "پروفائل میں پوسٹس اور ری پوسٹس کے منتخب ٹیب کا بھرا ہوا پس منظر ہٹا دیا۔",
+      "مطالعہ کارڈ کی جگہ کم کی اور اینڈرائیڈ نچلی بار کو آغاز کے پس منظر جیسا کیا."
     ],
     "id": [
-      "Kartu acara mendatang, hitung mundur, tanggal, dan ilustrasi animasi diperbaiki.",
-      "Latar hitam OLED diterapkan pada header dan antarmuka pengaturan.",
-      "Penutupan pengaturan dan pemulihan bilah audio diperbaiki."
+      "Nama dan tanggal acara dipusatkan, dengan hitungan hari di sebelah kanan nama.",
+      "Latar pilihan penuh pada tab Postingan dan Posting Ulang di profil dihapus.",
+      "Padding kartu baca dikurangi dan bilah bawah Android disamakan dengan latar pembuka."
     ],
     "ru": [
-      "Улучшены карточка ближайшего события, обратный отсчёт, дата и анимация.",
-      "Чёрный фон OLED применён к заголовку и интерфейсу настроек.",
-      "Исправлено закрытие настроек и восстановление панели аудио."
+      "Название и дата события выровнены по центру, счётчик дней расположен справа.",
+      "Убран сплошной фон выбранных вкладок публикаций и репостов в профиле.",
+      "Отступы карточки чтения уменьшены, фон нижней панели Android совпадает с экраном запуска."
     ],
     "es": [
-      "Se mejoraron la tarjeta del próximo evento, la cuenta atrás, la fecha y la ilustración animada.",
-      "Se aplicó el fondo negro OLED al encabezado y la interfaz de ajustes.",
-      "Se corrigieron el cierre de ajustes y la restauración de la barra de audio."
+      "Se centraron el nombre y la fecha del evento, y el contador de días quedó a la derecha.",
+      "Se quitó el fondo sólido de selección en las pestañas Publicaciones y Republicaciones del perfil.",
+      "Se redujo el relleno de lectura y la barra inferior de Android coincide con el fondo de inicio."
     ]
   }
 }
