@@ -3628,9 +3628,75 @@ body.theme-night #view-tools .home-square-row.home-row-60-40 > .home-quiz-card .
 #view-tools #btn-menu-khatma-card > .khatma-reference-dots { bottom: -17px !important; }
 body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-mihrab { opacity: .38 !important; }
 
-/* اختبار الحفظ بعرض 70% والاختصارات الثلاثة في عمود رأسي مضغوط. */
-#view-tools .home-square-row.home-row-60-40 { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) !important; gap: clamp(6px, 1.6vw, 12px) !important; }
-#view-tools .home-shortcut-stack { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: repeat(3, minmax(0, 1fr)) !important; align-items: stretch !important; gap: 3px !important; min-width: 0 !important; }
-#view-tools .home-shortcut-stack .home-shortcut { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 7px !important; min-width: 0 !important; min-height: 0 !important; padding: 4px 7px !important; border-radius: 12px !important; font-size: clamp(8px, 2.15vw, 11px) !important; line-height: 1.15 !important; text-align: start !important; }
-#view-tools .home-shortcut-stack .home-shortcut svg { width: clamp(20px, 5vw, 25px) !important; height: clamp(20px, 5vw, 25px) !important; flex: 0 0 auto !important; }
-#view-tools .home-shortcut-stack .home-shortcut span { display: block !important; min-width: 0 !important; max-width: 100% !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+/* اختبار الحفظ 70% من الصف والاختصارات الثلاثة عمودية. نستهدف المحددات
+   الأصلية نفسها بدرجة أعلى حتى لا تعود قواعد شبكة الأيقونات الأقدم لتغلبها. */
+#view-tools .home-square-row.home-row-60-40 {
+  display: grid !important;
+  direction: rtl !important;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr) !important;
+  grid-template-rows: clamp(145px, 40vw, 166px) !important;
+  grid-template-areas: "quiz shortcuts" !important;
+  gap: clamp(6px, 1.6vw, 12px) !important;
+  align-items: stretch !important;
+}
+#view-tools .home-square-row.home-row-60-40 > .home-quiz-card {
+  grid-area: quiz !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+}
+#view-tools .home-square-row.home-row-60-40 > .home-shortcut-stack {
+  grid-area: shortcuts !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  justify-items: stretch !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  gap: 3px !important;
+  direction: rtl !important;
+}
+#view-tools .home-square-row.home-row-60-40 > .home-shortcut-stack > .home-shortcut {
+  appearance: none !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  padding: 3px 6px !important;
+  gap: 6px !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  direction: rtl !important;
+  text-align: right !important;
+}
+#view-tools .home-square-row.home-row-60-40 > .home-shortcut-stack > .home-shortcut + .home-shortcut {
+  border-top: 1px solid color-mix(in srgb, currentColor 13%, transparent) !important;
+  border-inline-start: 0 !important;
+}
+#view-tools .home-square-row.home-row-60-40 > .home-shortcut-stack > .home-shortcut > svg {
+  display: block !important;
+  flex: 0 0 23px !important;
+  width: 23px !important;
+  height: 23px !important;
+  padding: 3px !important;
+  box-sizing: content-box !important;
+  border-radius: 50% !important;
+}
+#view-tools .home-square-row.home-row-60-40 > .home-shortcut-stack > .home-shortcut > span {
+  display: block !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  font-size: clamp(8px, 2vw, 10px) !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
