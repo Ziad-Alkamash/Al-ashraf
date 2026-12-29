@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.76",
-  "versionCode": 219,
+  "versionName": "6.1.77",
+  "versionCode": 220,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.76",
+  "tagName": "v6.1.77",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "e4a7e7815c22fdc0a32ee7605c635fb016083b142870bb04790afe8c05a11da1",
+  "sha256": "ce2ede04b869607d63ec772a67b2ef8653ee8e515614cbbe238f09152cb13d07",
   "releaseNotes": [
-    "حسّنّا ألوان الوضع الداكن وصفحات قضاء رمضان والزكاة والمناسبات والإحصاءات.",
-    "أزلنا وميض التعتيم عند إغلاق هذه الصفحات لتظهر الرئيسية مباشرة.",
-    "حسّنّا انتقالات الصفحات وثبات تحميل ملفات التطبيق."
+    "حسّنّا البحث في اختياراتك الصوتية ووضّحنا الحقل وألوانه.",
+    "حوّلنا مجتمع الأشرف في الوضع الداكن إلى خلفية OLED سوداء بسطوح محايدة هادئة.",
+    "أزلنا درجات الزيتوني من المجتمع وحدّثنا تنسيق الواجهة الداكنة."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "حسّنّا ألوان الوضع الداكن وصفحات قضاء رمضان والزكاة والمناسبات والإحصاءات.",
-      "أزلنا وميض التعتيم عند إغلاق هذه الصفحات لتظهر الرئيسية مباشرة.",
-      "حسّنّا انتقالات الصفحات وثبات تحميل ملفات التطبيق."
+      "حسّنّا البحث في اختياراتك الصوتية ووضّحنا الحقل وألوانه.",
+      "حوّلنا مجتمع الأشرف في الوضع الداكن إلى خلفية OLED سوداء بسطوح محايدة هادئة.",
+      "أزلنا درجات الزيتوني من المجتمع وحدّثنا تنسيق الواجهة الداكنة."
     ],
     "fa": [
-      "رنگ‌های حالت تیره و صفحات قضای رمضان، زکات، مناسبت‌ها و آمار بهبود یافت.",
-      "پوشش تیره هنگام بستن این صفحات حذف شد تا صفحه اصلی فوراً نمایش داده شود.",
-      "انتقال صفحات و بارگذاری فایل‌های برنامه بهبود یافت."
+      "جست‌وجوی صوتی را بهبود دادیم و کادر و رنگ‌های آن را واضح‌تر کردیم.",
+      "پس‌زمینه جامعه الأشرف در حالت تاریک را به OLED مشکی با سطوح خنثی و آرام تغییر دادیم.",
+      "رنگ‌های زیتونی جامعه حذف و ظاهر تیره به‌روزرسانی شد."
     ],
     "en": [
-      "Improved dark colors across Ramadan make-up, Zakat, occasions, and statistics pages.",
-      "Removed the lingering dim overlay on close so the home screen appears immediately.",
-      "Improved page transitions and reliable loading of updated app files."
+      "Improved the audio library search field and made its text and focus state clearer.",
+      "Changed Al-Ashraf Community in dark mode to an OLED black canvas with calm neutral surfaces.",
+      "Removed olive tones from the community and refreshed its dark styling."
     ],
     "fr": [
-      "Amélioration des couleurs sombres des pages Ramadan, Zakat, événements et statistiques.",
-      "Suppression du voile sombre à la fermeture pour afficher immédiatement l’accueil.",
-      "Amélioration des transitions et du chargement des fichiers de l’application."
+      "La recherche de la bibliothèque audio est plus lisible, avec un champ et un état de focus améliorés.",
+      "La communauté Al-Ashraf utilise désormais un fond OLED noir et des surfaces neutres en mode sombre.",
+      "Les tons olive ont été retirés de la communauté et son thème sombre a été actualisé."
     ],
     "tr": [
-      "Ramazan, zekât, etkinlikler ve istatistikler sayfalarının koyu renkleri iyileştirildi.",
-      "Kapanışta kalan karartma kaldırıldı; ana sayfa hemen görünür.",
-      "Sayfa geçişleri ve uygulama dosyalarının yüklenmesi iyileştirildi."
+      "Ses kitaplığı araması iyileştirildi; alan ve odak durumu daha görünür hale getirildi.",
+      "Al-Ashraf Topluluğu karanlık modda OLED siyah arka plan ve sakin nötr yüzeyler kullanıyor.",
+      "Topluluktaki zeytin tonları kaldırıldı ve koyu görünüm yenilendi."
     ],
     "ur": [
-      "رمضان، زکوٰۃ، تقریبات اور اعدادوشمار کے صفحات کے گہرے رنگ بہتر کیے گئے۔",
-      "صفحہ بند ہونے کے بعد سیاہ تہہ ختم کی تاکہ ہوم فوراً دکھائی دے۔",
-      "صفحوں کی منتقلی اور ایپ فائلوں کی لوڈنگ بہتر کی گئی۔"
+      "آڈیو لائبریری کی تلاش بہتر کی اور فیلڈ اور فوکس کی حالت زیادہ واضح کی۔",
+      "الاشرف کمیونٹی کے ڈارک موڈ کو پرسکون نیوٹرل سطحوں کے ساتھ OLED سیاہ پس منظر دیا۔",
+      "کمیونٹی سے زیتونی رنگ ہٹا کر ڈارک ڈیزائن تازہ کیا۔"
     ],
     "id": [
-      "Warna gelap pada halaman qada Ramadan, zakat, acara, dan statistik diperbaiki.",
-      "Lapisan gelap saat menutup halaman dihilangkan agar Beranda langsung terlihat.",
-      "Transisi halaman dan pemuatan berkas aplikasi ditingkatkan."
+      "Pencarian perpustakaan audio diperbaiki dengan kolom dan status fokus yang lebih jelas.",
+      "Komunitas Al-Ashraf kini memakai latar OLED hitam dan permukaan netral yang tenang dalam mode gelap.",
+      "Warna zaitun di komunitas dihapus dan tampilan gelap diperbarui."
     ],
     "ru": [
-      "Улучшены тёмные цвета страниц поста, закята, событий и статистики.",
-      "Убрано затемнение при закрытии, чтобы главный экран появлялся сразу.",
-      "Улучшены переходы между страницами и загрузка файлов приложения."
+      "Улучшен поиск в аудиотеке: поле ввода и состояние фокуса стали заметнее.",
+      "В тёмном режиме у сообщества Al-Ashraf теперь чёрный OLED-фон и спокойные нейтральные поверхности.",
+      "Оливковые оттенки сообщества удалены, тёмное оформление обновлено."
     ],
     "es": [
-      "Mejoramos los colores oscuros de las páginas de Ramadán, Zakat, eventos y estadísticas.",
-      "Quitamos la capa oscura al cerrar para mostrar Inicio de inmediato.",
-      "Mejoramos las transiciones y la carga de los archivos de la aplicación."
+      "Mejoramos la búsqueda de la biblioteca de audio y aclaramos el campo y su estado de enfoque.",
+      "La comunidad Al-Ashraf ahora usa un fondo OLED negro y superficies neutras en el modo oscuro.",
+      "Eliminamos los tonos oliva de la comunidad y renovamos su estilo oscuro."
     ]
   }
 }
