@@ -1,47 +1,47 @@
 {
   "ar": [
-    "بدّلنا موضعي كارت المجتمع واختبر حفظك: المجتمع 65% يسار واختبر حفظك 35% يمين، مع استعادة حركته الناعمة.",
-    "قسمنا كارت الختمة بين عرض متحرك لختماتك بنسبة 75% وزر رئيسي للإنشاء والمتابعة بنسبة 25%، وأعدنا نقطتي التنقل أسفله.",
-    "خصصنا الصف العلوي للمناسبة والصلاة، ونقلنا المباشر بين المجتمع والاختبار، وأظهرنا عناصر الختمة ووحّدنا علامتها، مع خط أبيض شفاف للاختبار في الداكن."
+    "أعدنا تصميم كارت الصلاة أفقيًا بحجم متوازن، ورتبنا تفاصيل الصلاة والوقت والعدّاد بلا تداخل.",
+    "حذفنا صور المصاحف من عرض الختمة ووسّعنا مساحة الاسم والوصف والتقدم والشارة لتظهر بوضوح.",
+    "ثبتنا المناسبة والصلاة في الصف العلوي، ووضعنا مباشر بين المجتمع واختبر حفظك، مع خط قرآني أبيض شفاف في الداكن."
   ],
   "fa": [
-    "جای کارت انجمن و حفظ را عوض کردیم: انجمن ۶۵٪ در چپ و حفظ ۳۵٪ در راست، همراه با انیمیشن نرم.",
-    "کارت ختم به نمایش لغزشی ختم‌های شما و دکمه ساخت و پیگیری تقسیم شد؛ نقطه‌های جابه‌جایی زیر کارت برگشتند.",
-    "رد بالا فقط برای مناسبت و نماز است؛ پخش زنده بین انجمن و آزمون قرار گرفت، محتوای ختم نمایان شد و آیه آزمون در شب سفید و شفاف شد."
+    "کارت نماز را افقی و متناسب بازطراحی کردیم تا زمان نماز و شمارش معکوس بدون هم‌پوشانی دیده شوند.",
+    "تصاویر قرآن را از کارت ختم حذف کردیم و فضای عنوان، توضیح، پیشرفت و نشان را بیشتر کردیم.",
+    "رد بالا برای مناسبت و نماز است؛ پخش زنده میان انجمن و حفظ قرار گرفت و خط آزمون در شب سفید و کم‌رنگ شد."
   ],
   "en": [
-    "Swapped the Community and Quiz cards: Community is 65% on the left and Quiz 35% on the right, with the soft Community animation restored.",
-    "Split the Khatma card into a 75% swipeable Khatma showcase and a 25% button for creating and managing Khatmas; its dots are back below.",
-    "Top row keeps Occasion and Prayer; Live moves between Community and Quiz, Khatma content is visible, and Quiz calligraphy is a soft white Night-mode watermark."
+    "Redesigned the Prayer card as a compact horizontal layout so the next prayer, time and countdown stay clear.",
+    "Removed Quran artwork from the Khatma showcase and gave its title, description, progress and type marker room to show.",
+    "Kept Occasion and Prayer on top, moved Live between Community and Quiz, and softened the white Quiz watermark at night."
   ],
   "fr": [
-    "Les cartes Communauté et Quiz ont changé de place : Communauté à 65 % à gauche, Quiz à 35 % à droite, avec son animation douce.",
-    "La carte Khatma affiche vos khatmas sur 75 % et un accès de gestion sur 25 % ; les points de navigation sont de retour dessous.",
-    "En haut : occasion et prière ; Live entre Communauté et Quiz, contenu Khatma visible et calligraphie du Quiz blanche et discrète la nuit."
+    "La carte Prière adopte une disposition horizontale compacte pour afficher clairement prière, heure et compte à rebours.",
+    "Les images du Coran ont été retirées de la carte Khatma afin d’agrandir les détails et la progression.",
+    "En haut : occasion et prière ; Live entre Communauté et Quiz, avec une calligraphie blanche discrète la nuit."
   ],
   "tr": [
-    "Topluluk ve Ezber kartlarının yeri değişti: Topluluk solda %65, Ezber sağda %35; yumuşak Topluluk animasyonu geri geldi.",
-    "Hatim kartı, hatimleriniz için kaydırılabilir %75 alan ve oluşturma/yönetim için %25 düğme olarak düzenlendi; noktalar alta döndü.",
-    "Üst sırada etkinlik ve namaz kaldı; Canlı, Topluluk ile Ezber arasına taşındı, Hatim içeriği görünür ve Ezber yazısı gece modunda yumuşak beyaz oldu."
+    "Namaz kartını yatay ve kompakt biçimde yeniledik; vakit, saat ve geri sayım artık çakışmıyor.",
+    "Hatim kartından Kur’an görsellerini kaldırıp başlık, açıklama, ilerleme ve tür işareti için alan açtık.",
+    "Üstte etkinlik ve namaz kaldı; Canlı, Topluluk ile Ezber arasına taşındı ve gece Quiz yazısı yumuşatıldı."
   ],
   "ur": [
-    "کمیونٹی اور حفظ کارڈ کی جگہ بدلی: کمیونٹی بائیں 65٪ اور حفظ دائیں 35٪، نرم کمیونٹی اینیمیشن بھی بحال ہے۔",
-    "ختم کارڈ میں 75٪ جگہ ختموں کی سلائیڈنگ فہرست اور 25٪ مرکزی صفحے کے بٹن کے لیے ہے؛ نیچے کے نقاط واپس آگئے۔",
-    "اوپر والی قطار میں تقریب اور نماز ہیں؛ لائیو کمیونٹی اور حفظ کے بیچ ہے، ختم کا مواد واضح ہے اور حفظ کی خطاطی نائٹ موڈ میں نرم سفید ہے۔"
+    "نماز کارڈ کو افقی اور مختصر بنایا تاکہ اگلی نماز، وقت اور الٹی گنتی صاف دکھیں۔",
+    "ختم کارڈ سے قرآن کی تصاویر ہٹا کر عنوان، تفصیل، پیش رفت اور قسم کے نشان کے لیے جگہ بڑھائی۔",
+    "اوپر تقریب اور نماز ہیں؛ لائیو کمیونٹی اور حفظ کے درمیان ہے، اور رات میں سفید خطاطی مدھم ہے۔"
   ],
   "id": [
-    "Posisi kartu Komunitas dan Hafalan ditukar: Komunitas 65% di kiri, Hafalan 35% di kanan; animasi Komunitas yang lembut kembali.",
-    "Kartu Khatam kini memiliki area geser 75% untuk daftar khatam dan tombol 25% untuk membuat serta mengelola; titik navigasi kembali di bawah.",
-    "Baris atas kini hanya untuk acara dan salat; Live berada di antara Komunitas dan Hafalan, isi Khatam terlihat, dan kaligrafi Quiz putih lembut pada mode malam."
+    "Kartu Salat kini memakai tata letak horizontal ringkas agar waktu salat dan hitung mundur terlihat jelas.",
+    "Gambar Al-Qur’an di kartu Khatam dihapus agar judul, deskripsi, progres, dan penanda jenis terlihat lega.",
+    "Baris atas menampilkan acara dan Salat; Live berada di antara Komunitas dan Quiz dengan watermark putih lembut saat malam."
   ],
   "ru": [
-    "Карточки сообщества и заучивания поменялись местами: сообщество слева занимает 65%, заучивание справа — 35%; мягкая анимация возвращена.",
-    "В карточке хатма 75% занимает прокручиваемый список хатмов, а 25% — кнопка создания и управления; точки снова под карточкой.",
-    "Сверху остались событие и молитва; эфир перенесён между сообществом и тестом, содержимое хатмы видно, а каллиграфия теста стала мягкой белой ночью."
+    "Карточка молитвы стала компактной и горизонтальной: время молитвы и обратный отсчёт не перекрываются.",
+    "Иллюстрации Корана убраны из карточки хатма, чтобы освободить место для названия, описания и прогресса.",
+    "Сверху остались событие и молитва; эфир находится между сообществом и тестом, ночная каллиграфия стала мягче."
   ],
   "es": [
-    "Se intercambiaron Comunidad y Memorización: Comunidad ocupa el 65% a la izquierda y Memorización el 35% a la derecha; volvió su animación suave.",
-    "La tarjeta de Jatma reserva un 75% para deslizar entre tus jatmas y un 25% para crearlas y gestionarlas; los puntos vuelven debajo.",
-    "Arriba quedan evento y oración; Directo va entre Comunidad y Quiz, el contenido de Jatma se ve y su caligrafía es blanca y tenue en modo noche."
+    "La tarjeta de Oración ahora es horizontal y compacta, con la próxima oración, su hora y la cuenta atrás despejadas.",
+    "Quitamos las imágenes del Corán de la tarjeta de Jatma para dar más espacio al título, detalle y progreso.",
+    "Arriba quedan evento y oración; Directo va entre Comunidad y Quiz, con una marca blanca tenue en modo noche."
   ]
 }

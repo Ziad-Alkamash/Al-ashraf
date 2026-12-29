@@ -2106,3 +2106,196 @@ body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-kind-badge 
   min-height: 136px !important;
   height: 100% !important;
 }
+
+/* Prayer card: mirror the Occasion card's compact horizontal composition. */
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-mini-card {
+  display: grid !important;
+  grid-template-columns: clamp(47px, 14vw, 54px) minmax(0, 1fr) !important;
+  grid-template-rows: minmax(17px, 20px) minmax(0, 1fr) !important;
+  grid-template-areas: "countdown top" "countdown mid" !important;
+  direction: ltr !important;
+  align-content: center !important;
+  align-items: center !important;
+  justify-items: stretch !important;
+  gap: 1px 6px !important;
+  padding: 5px 7px !important;
+  overflow: hidden !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-top {
+  grid-area: top !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  min-width: 0 !important;
+  min-height: 17px !important;
+  height: auto !important;
+  gap: 4px !important;
+  direction: rtl !important;
+  text-align: right !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-icon {
+  display: grid !important;
+  flex: 0 0 13px !important;
+  place-items: center !important;
+  width: 13px !important;
+  height: 13px !important;
+  margin: 0 !important;
+  border-radius: 4px !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-icon svg {
+  width: 10px !important;
+  height: 10px !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-label {
+  display: block !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  font-size: clamp(7.5px, 2vw, 9px) !important;
+  line-height: 1.15 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-city {
+  display: none !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-open-cue {
+  display: none !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-mid {
+  grid-area: mid !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  gap: 5px !important;
+  direction: rtl !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-name {
+  min-width: 0 !important;
+  overflow: hidden !important;
+  font-size: clamp(10px, 2.8vw, 13px) !important;
+  line-height: 1.15 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-time {
+  flex: 0 0 auto !important;
+  font-size: clamp(8px, 2.15vw, 10px) !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-countdown {
+  grid-area: countdown !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 43px !important;
+  min-height: 43px !important;
+  max-height: 43px !important;
+  margin: 0 !important;
+  padding: 3px 2px !important;
+  gap: 2px !important;
+  border: 1px solid var(--hm-line, rgba(110, 119, 84, .2)) !important;
+  border-radius: 14px !important;
+  font-size: clamp(7px, 1.85vw, 8.5px) !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-countdown-label {
+  display: block !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget #home-mini-prayer-countdown {
+  display: block !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  font-size: clamp(7px, 1.8vw, 8px) !important;
+  font-weight: 800 !important;
+  text-overflow: clip !important;
+  white-space: nowrap !important;
+  direction: ltr !important;
+}
+
+/* With the two artwork images removed, let the Khatma details use the full
+   showcase width and keep the kind marker beside its progress metadata. */
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: minmax(38px, 1fr) 6px 24px !important;
+  grid-template-areas: "head" "prog" "meta" !important;
+  align-content: stretch !important;
+  gap: 7px !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  padding: 9px 11px !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase > .khatma-reference-text {
+  position: relative !important;
+  inset: auto !important;
+  grid-area: head !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  gap: 3px !important;
+  text-align: start !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase > .khatma-reference-text .khatma-reference-name {
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  font-size: clamp(13px, 3.5vw, 17px) !important;
+  line-height: 1.25 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase > .khatma-reference-text #khatma-home-card-next {
+  display: -webkit-box !important;
+  position: static !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: 2.6em !important;
+  overflow: hidden !important;
+  font-size: clamp(8.5px, 2.3vw, 11px) !important;
+  line-height: 1.3 !important;
+  text-overflow: ellipsis !important;
+  white-space: normal !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase > .khatma-reference-progress {
+  grid-area: prog !important;
+  align-self: center !important;
+  width: 100% !important;
+  height: 6px !important;
+  min-height: 6px !important;
+  margin: 0 !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase > .khatma-reference-meta {
+  grid-area: meta !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  min-height: 24px !important;
+  margin: 0 !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase > .khatma-reference-art {
+  display: none !important;
+}
