@@ -546,7 +546,42 @@
       releaseBodyScrollIfOverlaysClosed();
     }, 280));
   }
-  function openOverlay(id) { const el = $(id); if (el) { resetOverlayMotion(el); el.classList.add('open'); if (el.id === 'downloaded-audio-overlay') { const portalBar = $('[data-overlay-nav="downloaded-audio-overlay"]'); if (portalBar) portalBar.hidden = false; } document.body.classList.add('no-scroll'); } }
+  function resetSettingsNavigation(overlay) {
+    if (!overlay || overlay.id !== 'settings-overlay') return;
+    overlay.classList.remove('settings-detail-view');
+    $$('#settings-overlay .settings-section').forEach((section) => section.classList.remove('is-active', 'is-open'));
+    const title = $('#settings-screen-title');
+    if (title) {
+      if (title.dataset.settingsDefaultTitle == null) title.dataset.settingsDefaultTitle = title.textContent.trim();
+      title.textContent = title.dataset.settingsDefaultTitle;
+    }
+    const scroll = $('#settings-overlay .fullpage-scroll');
+    if (scroll) scroll.scrollTop = 0;
+  }
+  function openOverlay(id) {
+    const el = $(id);
+    if (!el) return;
+    resetSettingsNavigation(el);
+    resetOverlayMotion(el);
+    const origin = currentTab === 'tools' ? pendingHomeCardOrigin : null;
+    pendingHomeCardOrigin = null;
+    if (origin) {
+      el.style.setProperty('--home-open-origin-x', `${origin.x}px`);
+      el.style.setProperty('--home-open-origin-y', `${origin.y}px`);
+      el.classList.add('overlay-home-card-expand');
+      setTimeout(() => {
+        el.classList.remove('overlay-home-card-expand');
+        el.style.removeProperty('--home-open-origin-x');
+        el.style.removeProperty('--home-open-origin-y');
+      }, 460);
+    }
+    el.classList.add('open');
+    if (el.id === 'downloaded-audio-overlay') {
+      const portalBar = $('[data-overlay-nav="downloaded-audio-overlay"]');
+      if (portalBar) portalBar.hidden = false;
+    }
+    document.body.classList.add('no-scroll');
+  }
 
   // الصفحات الداخلية الجديدة تبدأ من أعلاها، مع إبقاء سكرول الصفحة التي
   // تحتها كما هو عند فتح صفحة تفاصيل فوقها (مثل قائمة الكتب ← الحديث).
@@ -1204,6 +1239,7 @@
   // صفحة القرآن ويقفل التطبيق غلط بدل ما يرجّعه للصفحة اللي جاي منها
   let currentTab = 'quran';
   let qiblaReturnTab = 'tools';
+  let pendingHomeCardOrigin = null;
   const viewLeaveTimers = new Map();
   // الصفحات التي فُتحت من داخل قسم استكشف تبقى فوق القسم، وتعود إليه عند الإغلاق.
   const exploreChildViewReturns = new Map();
@@ -1328,6 +1364,8 @@
       safeCall(disableLandscapeFlip, 'disableLandscapeFlip(switchToTab)');
     }
 
+    const homeCardOrigin = currentTab === 'tools' && tab !== 'tools' ? pendingHomeCardOrigin : null;
+    pendingHomeCardOrigin = null;
     const previousView = currentTab !== tab ? $(`#view-${currentTab}`) : null;
     if (tab === 'qibla' && currentTab !== 'qibla') qiblaReturnTab = currentTab;
     const keepToolsBehindCardPage = !!previousView && previousView.id === 'view-tools'
@@ -1338,7 +1376,7 @@
     const keepPrayerBehindQibla = !!previousView && previousView.id === 'view-prayer' && tab === 'qibla';
     const keepKhatmaParentVisible = keepToolsBehindCardPage || keepQuranBehindKhatma || keepPrayerBehindQibla;
     const previousViewTop = previousView ? previousView.getBoundingClientRect().top : 0;
-    const animatePreviousView = !instantTransition && !!previousView && !keepKhatmaParentVisible && !previousView.classList.contains('view-leave-instant');
+    const animatePreviousView = !homeCardOrigin && !instantTransition && !!previousView && !keepKhatmaParentVisible && !previousView.classList.contains('view-leave-instant');
     if (previousView) {
       const pendingLeave = viewLeaveTimers.get(previousView);
       if (pendingLeave) clearTimeout(pendingLeave);
@@ -1351,6 +1389,17 @@
       viewLeaveTimers.delete(nextView);
       nextView.classList.remove('view-leaving');
       nextView.style.removeProperty('--view-exit-offset');
+      if (homeCardOrigin) {
+        const targetRect = nextView.getBoundingClientRect();
+        nextView.style.setProperty('--home-open-origin-x', `${homeCardOrigin.x - targetRect.left}px`);
+        nextView.style.setProperty('--home-open-origin-y', `${homeCardOrigin.y - targetRect.top}px`);
+        nextView.classList.add('view-home-card-expand');
+        setTimeout(() => {
+          nextView.classList.remove('view-home-card-expand');
+          nextView.style.removeProperty('--home-open-origin-x');
+          nextView.style.removeProperty('--home-open-origin-y');
+        }, 460);
+      }
     }
 
     const previousTabWasHadith = currentTab === 'hadith';
@@ -1419,7 +1468,9 @@
       && !!previousView
       && previousView.classList.contains('view-card-overlay')
       && $('#view-tools').classList.contains('active');
-    if (instantTransition && previousView && tab !== previousView.id.replace('view-', '')) {
+    if (homeCardOrigin) {
+      // الصفحة تتمدّد من الكارت نفسه بينما تظل الرئيسية ثابتة تحتها.
+    } else if (instantTransition && previousView && tab !== previousView.id.replace('view-', '')) {
       playViewFadeEnterAnim(nextView);
     } else if (!instantTransition && !skipEnterAnim && !returningToVisibleTools) {
       playViewEnterAnim($(`#view-${tab}`));
@@ -1761,6 +1812,14 @@
     $$('.nav-item').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         addRipple(btn, e);
+        const homeSource = btn.closest('#view-tools');
+        if (homeSource) {
+          const sourceRect = btn.getBoundingClientRect();
+          pendingHomeCardOrigin = {
+            x: sourceRect.left + sourceRect.width / 2,
+            y: sourceRect.top + sourceRect.height / 2
+          };
+        }
 
         // الصفحات التي تُفتح من داخل قسم استكشف القرآن/السنة تظل فوق
         // القسم نفسه، حتى يكشف السحب أو الإغلاق القسم السابق بدل الرئيسية.
@@ -1855,6 +1914,7 @@
 
         const exploreCat = btn.dataset.exploreCat;
         if (exploreCat) openExploreCategory(exploreCat);
+        pendingHomeCardOrigin = null;
       });
     });
 
@@ -14653,6 +14713,29 @@
   /* ---------------------------------------------------------------- */
   function initSettings() {
     $('#btn-close-settings').addEventListener('click', () => closeOverlay('#settings-overlay'));
+    const settingsScroll = $('#settings-overlay .fullpage-scroll');
+    const settingsOverlay = $('#settings-overlay');
+    const settingsScreenTitle = $('#settings-screen-title');
+    settingsScroll?.addEventListener('click', (event) => {
+      const trigger = event.target.closest('.settings-section-trigger');
+      if (!trigger) return;
+      const section = trigger.closest('.settings-section');
+      const sectionTitle = trigger.querySelector('.settings-section-title');
+      if (!section || !sectionTitle) return;
+      const directRows = section.querySelectorAll(':scope > .settings-card > button.settings-card-row');
+      if (directRows.length === 1) {
+        directRows[0].click();
+        return;
+      }
+      $$('#settings-overlay .settings-section').forEach((item) => item.classList.remove('is-active', 'is-open'));
+      section.classList.add('is-active');
+      settingsOverlay?.classList.add('settings-detail-view');
+      if (settingsScreenTitle) settingsScreenTitle.textContent = sectionTitle.textContent.trim();
+      settingsScroll.scrollTop = 0;
+    });
+    $('#btn-settings-section-back')?.addEventListener('click', () => {
+      resetSettingsNavigation(settingsOverlay);
+    });
     $('#btn-close-reminders').addEventListener('click', () => closeOverlay('#reminders-overlay'));
     const openUpdateCheck = $('#btn-open-update-check');
     const closeUpdateCheck = $('#btn-close-update-check');
@@ -14751,9 +14834,20 @@
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduceMotion) {
         root.classList.remove('theme-transitioning');
+        themeSwitch?.classList.remove('theme-switching');
         applyThemeMode(mode);
         return;
       }
+      const isNight = resolveIsNight(mode);
+      const rect = themeSwitch?.getBoundingClientRect();
+      themeSwitch?.classList.add('theme-switching');
+      if (rect) {
+        root.style.setProperty('--theme-switch-x', `${rect.left + rect.width / 2}px`);
+        root.style.setProperty('--theme-switch-y', `${rect.top + rect.height / 2}px`);
+      }
+      root.style.setProperty('--theme-transition-bg', isNight
+        ? 'radial-gradient(ellipse at 50% -18%, rgba(255,255,255,.075), transparent 48%), linear-gradient(145deg, #050505 0%, #121212 46%, #080808 78%, #030303 100%)'
+        : 'linear-gradient(145deg, #ffffff 0%, #fafaf7 58%, #f3f1e9 100%)');
       if (typeof document.startViewTransition !== 'function') {
         clearTimeout(themeFallbackTimer);
         root.classList.add('theme-transitioning');
@@ -14761,29 +14855,34 @@
           if (generation !== themeTransitionGeneration) return;
           applyThemeMode(mode);
           themeFallbackTimer = setTimeout(() => {
-            if (generation === themeTransitionGeneration) root.classList.remove('theme-transitioning');
+            if (generation === themeTransitionGeneration) {
+              root.classList.remove('theme-transitioning');
+              root.style.removeProperty('--theme-switch-x');
+              root.style.removeProperty('--theme-switch-y');
+              root.style.removeProperty('--theme-transition-bg');
+              themeSwitch?.classList.remove('theme-switching');
+            }
           }, 820);
         });
         return;
       }
-      const rect = themeSwitch?.getBoundingClientRect();
       root.classList.remove('theme-transitioning');
       clearTimeout(themeFallbackTimer);
-      if (rect) {
-        root.style.setProperty('--theme-switch-x', `${rect.left + rect.width / 2}px`);
-        root.style.setProperty('--theme-switch-y', `${rect.top + rect.height / 2}px`);
-      }
       try {
         const transition = document.startViewTransition(() => applyThemeMode(mode));
         const clearTransitionOrigin = () => {
           root.style.removeProperty('--theme-switch-x');
           root.style.removeProperty('--theme-switch-y');
+          root.style.removeProperty('--theme-transition-bg');
+          themeSwitch?.classList.remove('theme-switching');
         };
         transition.finished.then(clearTransitionOrigin, clearTransitionOrigin);
       } catch (error) {
         applyThemeMode(mode);
         root.style.removeProperty('--theme-switch-x');
         root.style.removeProperty('--theme-switch-y');
+        root.style.removeProperty('--theme-transition-bg');
+        themeSwitch?.classList.remove('theme-switching');
       }
     };
     applyThemeMode(savedTheme);
@@ -20647,17 +20746,17 @@
     card.innerHTML = `
       <div class="occ-next-row home-occ-square-inner" data-occ="${next.id}">
         <span class="home-occ-top">
-          <span class="occ-next-icon occ-icon-${next.icon}">${occIconHTML(next)}</span>
           <span class="occ-next-label">${tUI('occ.next_label', 'المناسبة القادمة')}</span>
+          <span class="occ-next-icon occ-icon-${next.icon}">${occIconHTML(next)}</span>
         </span>
         <span class="occ-next-info">
           <span class="occ-next-name">${escapeHTML(occName(next))}</span>
+          <span class="occ-next-badge occ-status-${state} home-occ-live-pill">
+            <span class="home-occ-live-dot" aria-hidden="true"></span>
+            <span class="home-occ-cd-days" id="home-occ-live-days"${dayLabel ? '' : ' hidden'}><strong class="home-occ-cd-number">${occDigits(days)}</strong><small class="home-occ-cd-unit">${escapeHTML(homeOccasionDayUnit())}</small></span>
+            <span class="home-occ-cd-clock" id="home-occ-live-clock" dir="ltr">${clock}</span>
+          </span>
           <span class="occ-next-date">${escapeHTML(hijriText)} · ${escapeHTML(gregorianText)}</span>
-        </span>
-        <span class="occ-next-badge occ-status-${state} home-occ-live-pill">
-          <span class="home-occ-live-dot" aria-hidden="true"></span>
-          <span class="home-occ-cd-days" id="home-occ-live-days"${dayLabel ? '' : ' hidden'}><strong class="home-occ-cd-number">${occDigits(days)}</strong><small class="home-occ-cd-unit">${escapeHTML(homeOccasionDayUnit())}</small></span>
-          <span class="home-occ-cd-clock" id="home-occ-live-clock" dir="ltr">${clock}</span>
         </span>
       </div>`;
     startHomeOccasionCountdownLoop();

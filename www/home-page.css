@@ -250,6 +250,15 @@ body.theme-night #view-tools .home-theme-switch {
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, .35) !important;
 }
 #view-tools .home-theme-switch:active { transform: scale(.94) !important; }
+#view-tools .home-theme-switch.theme-switching {
+  animation: theme-switch-toggle .62s cubic-bezier(.2,.85,.25,1) both !important;
+}
+@keyframes theme-switch-toggle {
+  0% { transform: scale(1) rotate(0); }
+  35% { transform: scale(1.1) rotate(-7deg); }
+  72% { transform: scale(.97) rotate(4deg); }
+  100% { transform: scale(1) rotate(0); }
+}
 #view-tools .home-theme-switch::before {
   content: "" !important;
   position: absolute !important;
@@ -760,7 +769,7 @@ body.theme-night #view-tools #btn-resume-reading.resume-card {
   transform: rotate(-90deg) !important;
 }
 #view-tools .resume-ring-bg { fill: none !important; stroke: var(--hm-line) !important; stroke-width: 3.4 !important; }
-#view-tools .resume-ring-fg { fill: none !important; stroke: var(--hm-olive) !important; stroke-width: 3.6 !important; stroke-linecap: round !important; }
+#view-tools .resume-ring-fg { fill: none !important; stroke: url(#resume-ring-grad) !important; stroke-width: 3.6 !important; stroke-linecap: round !important; }
 #view-tools .resume-ring-num {
   position: relative !important;
   color: var(--hm-ink) !important;

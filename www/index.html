@@ -1005,7 +1005,7 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
         <p class="live-radio-subtitle" data-i18n="page.live.subtitle">إذاعات للقرّاء والبث الإسلامي المباشر</p>
       </div>
 
-      <section class="live-radio-feature" aria-label="بث القرآن المباشر">
+      <div class="live-radio-feature live-radio-feature--inline" role="group" aria-label="بث القرآن المباشر">
         <div class="live-radio-feature-copy">
           <span class="live-radio-feature-kicker" data-i18n="page.live.feature_kicker">صوت يرافق يومك</span>
           <h3 data-i18n="page.live.feature_title">لحظات من السكينة، أينما كنت</h3>
@@ -1020,7 +1020,7 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
           <span class="live-radio-feature-icon"><svg><use href="#icon-live-radio"></use></svg></span>
           <span class="live-radio-feature-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         </div>
-      </section>
+      </div>
 
       <label class="live-radio-search"><svg aria-hidden="true"><use href="#icon-search"></use></svg><input id="live-radio-search" type="search" placeholder="ابحث باسم القارئ أو الإذاعة" autocomplete="off" aria-label="ابحث في الإذاعات"><button type="button" id="live-radio-search-clear" aria-label="مسح البحث" hidden><svg><use href="#icon-close"></use></svg></button></label>
       <p class="live-radio-empty" id="live-radio-empty" hidden>لا توجد إذاعة بهذا الاسم.</p>
@@ -1751,7 +1751,7 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
             <span class="home-quiz-heading"><strong data-i18n="home.quiz_title">اختبر حفظك</strong></span>
             <span class="home-quiz-subtitle" data-i18n="home.quiz_sub">تدرّب على التسميع وتثبيت الحفظ</span>
           </span>
-          <img class="home-quiz-calligraphy" src="images/home/memorization-calligraphy.svg" alt="" aria-hidden="true">
+          <span class="home-quiz-calligraphy-wrap" aria-hidden="true"><img class="home-quiz-calligraphy" src="images/home/memorization-calligraphy.svg" alt=""><span class="home-quiz-calligraphy-shine"></span></span>
           <span class="home-quiz-cta"><svg aria-hidden="true"><use href="#icon-skip-back"></use></svg><span data-i18n="home.quiz_start">ابدأ الاختبار</span></span>
           <svg class="home-quiz-rays" viewBox="0 0 100 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"><path d="M18 23 10 15M37 15V5M58 19l6-9M78 31l9-5M10 42H2M87 49l9 2"/></g></svg>
         </button>
@@ -2911,15 +2911,21 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
 <!-- ===== الإعدادات ===== -->
 <div id="settings-overlay" class="overlay overlay-fullpage">
   <div class="overlay-sheet settings-sheet fullpage-shell">
-    <div class="overlay-head">
-      <h3 data-i18n="settings.title">الإعدادات</h3>
-      <button class="icon-btn" id="btn-close-settings" data-i18n-aria="settings.close_aria" aria-label="إغلاق الإعدادات"><svg><use href="#icon-close"></use></svg></button>
+    <div class="overlay-head settings-hero">
+      <div class="settings-hero-copy">
+        <span class="settings-hero-kicker" data-i18n="settings.hero_kicker">مساحة التخصيص</span>
+        <h3 id="settings-screen-title" data-i18n="settings.title">الإعدادات</h3>
+        <p data-i18n="settings.hero_subtitle">اضبط تجربتك اليومية من مكان واحد</p>
+      </div>
+      <span class="settings-hero-emblem" aria-hidden="true"><svg><use href="#icon-settings"></use></svg></span>
+      <button type="button" class="icon-btn settings-detail-back" id="btn-settings-section-back" data-i18n-aria="common.back" aria-label="رجوع"><svg><use href="#icon-chevron-left"></use></svg></button>
+      <button class="icon-btn settings-list-close" id="btn-close-settings" data-i18n-aria="settings.close_aria" aria-label="إغلاق الإعدادات"><svg><use href="#icon-close"></use></svg></button>
     </div>
 
     <div class="fullpage-scroll">
     <!-- اختيار لغة الواجهة: يترجم القوائم الرئيسية وشاشة الإعدادات فقط -->
     <div class="settings-section settings-section--indigo">
-      <h4 class="settings-section-title" data-i18n="settings.language_title">اللغة</h4>
+      <button type="button" class="settings-section-trigger"><span class="settings-section-mark"><span class="settings-section-emoji" aria-hidden="true">🌐</span></span><span class="settings-section-title" data-i18n="settings.language_title">اللغة</span><span class="settings-section-chevron" aria-hidden="true"><svg><use href="#icon-chevron-left"></use></svg></span></button>
       <div class="settings-card">
         <button type="button" class="settings-card-row" id="language-picker-trigger" aria-haspopup="listbox" aria-expanded="false">
           <div class="settings-card-label">
@@ -2936,19 +2942,74 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
       </div>
     </div>
 
-    <div class="settings-section settings-section--indigo">
-      <h4 class="settings-section-title" data-i18n="tour.settings_title">الجولة التعريفية</h4>
-      <div class="settings-card">
-        <button type="button" class="settings-card-row" id="btn-replay-feature-tour">
+    <!-- القراءة والمظهر -->
+    <div class="settings-section settings-section--gold settings-appearance-section">
+      <button type="button" class="settings-section-trigger"><span class="settings-section-mark"><svg aria-hidden="true"><use href="#icon-settings"></use></svg></span><span class="settings-section-title" data-i18n="settings.appearance_title">القراءة والمظهر</span><span class="settings-section-chevron" aria-hidden="true"><svg><use href="#icon-chevron-left"></use></svg></span></button>
+      <div class="settings-card appearance-settings-stack">
+        <section class="settings-card-row settings-card-row--column appearance-option-card appearance-theme-option">
           <div class="settings-card-label">
-            <span class="settings-card-icon"><svg><use href="#icon-star"></use></svg></span>
-            <div class="settings-card-text">
-              <span class="settings-card-title" data-i18n="tour.settings_item">اكتشف مميزات الأشرف</span>
-              <span class="settings-card-sub" data-i18n="tour.settings_sub">شاهد الجولة التعريفية مرة أخرى</span>
-            </div>
+            <span class="settings-card-icon"><svg><use href="#icon-settings"></use></svg></span>
+            <div class="settings-card-text"><span class="settings-card-title" data-i18n="settings.theme_label">المظهر</span></div>
           </div>
-          <svg class="settings-card-arrow"><use href="#icon-chevron-left"></use></svg>
-        </button>
+          <div class="settings-control theme-mode-picker appearance-theme-picker" role="group" data-i18n-aria="settings.theme_label" aria-label="المظهر">
+            <button type="button" class="theme-mode-btn theme-choice appearance-theme-choice" data-theme="paper">
+              <span class="appearance-theme-preview appearance-theme-preview--paper" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="appearance-choice-label" data-i18n="settings.theme_light">فاتح</span>
+              <span class="appearance-choice-check" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="theme-mode-btn theme-choice appearance-theme-choice" data-theme="night">
+              <span class="appearance-theme-preview appearance-theme-preview--night" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="appearance-choice-label" data-i18n="settings.theme_dark">داكن</span>
+              <span class="appearance-choice-check" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="theme-mode-btn theme-choice appearance-theme-choice" data-theme="system">
+              <span class="appearance-theme-preview appearance-theme-preview--system" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="appearance-choice-label" data-i18n="settings.theme_system">النظام</span>
+              <span class="appearance-choice-check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="settings-card-row settings-card-row--column appearance-option-card appearance-flip-option">
+          <div class="settings-card-label">
+            <span class="settings-card-icon"><svg><use href="#icon-book"></use></svg></span>
+            <div class="settings-card-text"><span class="settings-card-title" data-i18n="settings.flip_label">اتجاه تقليب الصفحات</span></div>
+          </div>
+          <div class="settings-control theme-mode-picker appearance-flip-picker" id="mushaf-flip-picker" role="group" data-i18n-aria="settings.flip_label" aria-label="اتجاه تقليب الصفحات">
+            <button type="button" class="theme-mode-btn mushaf-flip-choice appearance-flip-choice" data-flip-direction="horizontal" aria-pressed="false">
+              <svg class="appearance-flip-art" viewBox="0 0 48 34" aria-hidden="true"><path d="M8 17h32M8 17l7-7M8 17l7 7M40 17l-7-7M40 17l-7 7"/><path d="M24 5v24" stroke-dasharray="2 3"/></svg>
+              <span data-i18n="settings.flip_horizontal">أفقي</span>
+            </button>
+            <button type="button" class="theme-mode-btn mushaf-flip-choice appearance-flip-choice" data-flip-direction="vertical" aria-pressed="false">
+              <svg class="appearance-flip-art" viewBox="0 0 48 34" aria-hidden="true"><path d="M24 3v28M24 3l-7 7M24 3l7 7M24 31l-7-7M24 31l7-7"/><path d="M7 17h34" stroke-dasharray="2 3"/></svg>
+              <span data-i18n="settings.flip_vertical">رأسي</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="settings-card-row settings-card-row--column appearance-option-card appearance-page-color-option">
+          <div class="settings-card-label">
+            <span class="settings-card-icon"><svg><use href="#icon-bookmark-outline"></use></svg></span>
+            <div class="settings-card-text"><span class="settings-card-title" data-i18n="settings.page_color_label">لون صفحة القرآن</span></div>
+          </div>
+          <div class="page-color-picker appearance-page-color-picker" id="page-color-picker">
+            <button type="button" class="page-color-swatch" data-page-color="classic">
+              <span class="page-color-dot" style="--swatch-bg:#FFFFFF"></span><span class="page-color-label" data-i18n="settings.color_classic">كلاسيكي</span>
+            </button>
+            <button type="button" class="page-color-swatch" data-page-color="green">
+              <span class="page-color-dot" style="--swatch-bg:#C3D9AE"></span><span class="page-color-label" data-i18n="settings.color_green">أخضر</span>
+            </button>
+            <button type="button" class="page-color-swatch" data-page-color="blue">
+              <span class="page-color-dot" style="--swatch-bg:#B4D3E6"></span><span class="page-color-label" data-i18n="settings.color_blue">أزرق</span>
+            </button>
+            <button type="button" class="page-color-swatch" data-page-color="warm">
+              <span class="page-color-dot" style="--swatch-bg:#E0B073"></span><span class="page-color-label" data-i18n="settings.color_warm">دافئ</span>
+            </button>
+            <button type="button" class="page-color-swatch" data-page-color="dark">
+              <span class="page-color-dot" style="--swatch-bg:#121212"></span><span class="page-color-label" data-i18n="settings.color_dark">داكن</span>
+            </button>
+          </div>
+        </section>
       </div>
     </div>
 
@@ -2956,7 +3017,7 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
          المساء، سورة الكهف، مواقيت الصلاة...)، بعد ما اتنقل هنا من البار
          السفلي بدل ما يكون له زرار مستقل فيه -->
     <div class="settings-section settings-section--indigo">
-      <h4 class="settings-section-title" data-i18n="settings.reminders_title">التذكيرات والإشعارات</h4>
+      <button type="button" class="settings-section-trigger"><span class="settings-section-mark"><svg aria-hidden="true"><use href="#icon-bell"></use></svg></span><span class="settings-section-title" data-i18n="settings.reminders_title">التذكيرات والإشعارات</span><span class="settings-section-chevron" aria-hidden="true"><svg><use href="#icon-chevron-left"></use></svg></span></button>
       <div class="settings-card">
         <button type="button" class="settings-card-row" id="btn-open-reminders">
           <div class="settings-card-label">
@@ -2971,8 +3032,24 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
       </div>
     </div>
 
+    <div class="settings-section settings-section--indigo">
+      <button type="button" class="settings-section-trigger"><span class="settings-section-mark"><svg aria-hidden="true"><use href="#icon-star"></use></svg></span><span class="settings-section-title" data-i18n="tour.settings_title">الجولة التعريفية</span><span class="settings-section-chevron" aria-hidden="true"><svg><use href="#icon-chevron-left"></use></svg></span></button>
+      <div class="settings-card">
+        <button type="button" class="settings-card-row" id="btn-replay-feature-tour">
+          <div class="settings-card-label">
+            <span class="settings-card-icon"><svg><use href="#icon-star"></use></svg></span>
+            <div class="settings-card-text">
+              <span class="settings-card-title" data-i18n="tour.settings_item">اكتشف مميزات الأشرف</span>
+              <span class="settings-card-sub" data-i18n="tour.settings_sub">شاهد الجولة التعريفية مرة أخرى</span>
+            </div>
+          </div>
+          <svg class="settings-card-arrow"><use href="#icon-chevron-left"></use></svg>
+        </button>
+      </div>
+    </div>
+
     <div class="settings-section settings-section--gold">
-      <h4 class="settings-section-title" data-i18n="update.settings_section">تحديث التطبيق</h4>
+      <button type="button" class="settings-section-trigger"><span class="settings-section-mark"><svg aria-hidden="true"><use href="#icon-reset"></use></svg></span><span class="settings-section-title" data-i18n="update.settings_section">تحديث التطبيق</span><span class="settings-section-chevron" aria-hidden="true"><svg><use href="#icon-chevron-left"></use></svg></span></button>
       <div class="settings-card">
         <button type="button" class="settings-card-row" id="btn-open-update-check">
           <div class="settings-card-label">
@@ -2988,71 +3065,7 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
       </div>
     </div>
 
-    <!-- ويدجت الشاشة الرئيسية: ويدجت أندرويد حقيقية (تُضاف من شاشة الهاتف الرئيسية مباشرة: اضغط مطولاً على الشاشة الرئيسية ← ويدجت ← الأشرف)، وليست جزءًا من هذا التطبيق نفسه -->
-    <div class="settings-section settings-section--cyan">
-      <h4 class="settings-section-title" data-i18n="settings.widget_title">ويدجت على شاشة الهاتف الرئيسية</h4>
-      <div class="settings-card">
-        <p class="settings-mini-note" data-i18n="settings.widget_note">لإضافة الأداة إلى الشاشة الرئيسية: اضغط مطولًا على الشاشة، ثم اختر «الأدوات»، وابحث عن «الأشرف»، واسحب الأداة المطلوبة (مواقيت الصلاة أو دعاء للفقيد) إلى موضعها.</p>
-      </div>
-    </div>
 
-    <!-- القراءة والمظهر -->
-    <div class="settings-section settings-section--gold">
-      <h4 class="settings-section-title" data-i18n="settings.appearance_title">القراءة والمظهر</h4>
-      <div class="settings-card">
-        <div class="settings-card-row settings-card-row--column">
-          <div class="settings-card-label">
-            <span class="settings-card-icon">🎨</span>
-            <div class="settings-card-text"><span class="settings-card-title" data-i18n="settings.theme_label">المظهر</span></div>
-          </div>
-          <div class="settings-control theme-mode-picker">
-            <button class="theme-mode-btn theme-choice" data-theme="paper" data-i18n="settings.theme_light">فاتح</button>
-            <button class="theme-mode-btn theme-choice" data-theme="night" data-i18n="settings.theme_dark">داكن</button>
-            <button class="theme-mode-btn theme-choice" data-theme="system" data-i18n="settings.theme_system">النظام</button>
-          </div>
-        </div>
-
-        <div class="settings-card-row settings-card-row--column">
-          <div class="settings-card-label">
-            <span class="settings-card-icon">↕</span>
-            <div class="settings-card-text"><span class="settings-card-title" data-i18n="settings.flip_label">اتجاه تقليب الصفحات</span></div>
-          </div>
-          <div class="settings-control theme-mode-picker" id="mushaf-flip-picker" role="group" data-i18n-aria="settings.flip_label" aria-label="اتجاه تقليب الصفحات">
-            <button type="button" class="theme-mode-btn mushaf-flip-choice" data-flip-direction="horizontal" data-i18n="settings.flip_horizontal" aria-pressed="false">أفقي</button>
-            <button type="button" class="theme-mode-btn mushaf-flip-choice" data-flip-direction="vertical" data-i18n="settings.flip_vertical" aria-pressed="false">رأسي</button>
-          </div>
-        </div>
-
-        <div class="settings-card-row settings-card-row--column">
-          <div class="settings-card-label">
-            <span class="settings-card-icon">🎨</span>
-            <div class="settings-card-text"><span class="settings-card-title" data-i18n="settings.page_color_label">لون صفحة القرآن</span></div>
-          </div>
-          <div class="page-color-picker" id="page-color-picker">
-            <button type="button" class="page-color-swatch" data-page-color="classic">
-              <span class="page-color-dot" style="--swatch-bg:#FFFFFF"></span>
-              <span class="page-color-label" data-i18n="settings.color_classic">كلاسيكي</span>
-            </button>
-            <button type="button" class="page-color-swatch" data-page-color="green">
-              <span class="page-color-dot" style="--swatch-bg:#C3D9AE"></span>
-              <span class="page-color-label" data-i18n="settings.color_green">أخضر</span>
-            </button>
-            <button type="button" class="page-color-swatch" data-page-color="blue">
-              <span class="page-color-dot" style="--swatch-bg:#B4D3E6"></span>
-              <span class="page-color-label" data-i18n="settings.color_blue">أزرق</span>
-            </button>
-            <button type="button" class="page-color-swatch" data-page-color="warm">
-              <span class="page-color-dot" style="--swatch-bg:#E0B073"></span>
-              <span class="page-color-label" data-i18n="settings.color_warm">دافئ</span>
-            </button>
-            <button type="button" class="page-color-swatch" data-page-color="dark">
-              <span class="page-color-dot" style="--swatch-bg:#121212"></span>
-              <span class="page-color-label" data-i18n="settings.color_dark">داكن</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
 
     <!-- اختيار القارئ الافتراضي: انتقل من هنا إلى قسم "القارئ المختار" أعلى
          صفحة "الصوتيات" مباشرة (بجانب القرّاء المحمّلون)، ليكون الاختيار
@@ -3063,14 +3076,14 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
          مباشرة من هناك، بدل تكرار نفس الإمكانية هنا في الإعدادات -->
 
 
-    <p class="settings-note" data-i18n="settings.data_note">تعمل بيانات القرآن والتفسير ومعاني الكلمات عبر الإنترنت من مصادر إسلامية موثوقة، وتُحفظ نسخة مؤقتة منها للقراءة لاحقًا بلا اتصال.</p>
+
 
     <!-- النسخ الاحتياطي والاستعادة: تصدير/استيراد كل بيانات المستخدم المحفوظة
          محليًا (العلامات، الأذكار المفضّلة، الختمة، التسبيح، الإعدادات...
          إلخ) كملف JSON واحد، عشان ينقلها لجهاز تاني أو يرجّعها لو مسح
          بيانات التطبيق بالغلط -->
     <div class="settings-section settings-section--gold">
-      <h4 class="settings-section-title" data-i18n="settings.backup_title">النسخ الاحتياطي والاستعادة</h4>
+      <button type="button" class="settings-section-trigger"><span class="settings-section-mark"><svg aria-hidden="true"><use href="#icon-upload"></use></svg></span><span class="settings-section-title" data-i18n="settings.backup_title">النسخ الاحتياطي والاستعادة</span><span class="settings-section-chevron" aria-hidden="true"><svg><use href="#icon-chevron-left"></use></svg></span></button>
       <div class="settings-card">
         <button type="button" class="settings-card-row" id="btn-export-backup">
           <div class="settings-card-label">
@@ -3098,8 +3111,9 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
 
     <!-- عن التطبيق / بيانات المطوّر -->
     <div class="settings-section settings-section--indigo">
-      <h4 class="settings-section-title" data-i18n="settings.about_title">عن التطبيق</h4>
+      <button type="button" class="settings-section-trigger"><span class="settings-section-mark"><svg aria-hidden="true"><use href="#icon-shield-check"></use></svg></span><span class="settings-section-title" data-i18n="settings.about_title">عن التطبيق</span><span class="settings-section-chevron" aria-hidden="true"><svg><use href="#icon-chevron-left"></use></svg></span></button>
       <div class="settings-card">
+        <p class="settings-note" data-i18n="settings.data_note">تعمل بيانات القرآن والتفسير ومعاني الكلمات عبر الإنترنت من مصادر إسلامية موثوقة، وتُحفظ نسخة مؤقتة منها للقراءة لاحقًا بلا اتصال.</p>
         <div class="about-dev-row">
           <span class="about-dev-icon">👨‍💻</span>
           <div class="about-dev-text">
@@ -3121,9 +3135,11 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
         <svg><use href="#icon-chevron-left"></use></svg>
       </button>
       <div class="update-check-heading">
+        <div class="update-check-brand" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-reset"></use></svg></div>
         <h1 id="update-check-title" data-i18n="update.app_name">المصحف الأشرف</h1>
         <p class="update-check-version-line"><span data-i18n="update.current_version">الإصدار الحالي</span> <strong id="update-check-current-version">—</strong></p>
         <div class="update-check-status-card" id="update-check-status-card" data-state="idle" aria-live="polite">
+          <div class="update-check-status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-reset"></use></svg></div>
           <div class="update-check-status-copy">
             <h2 id="update-check-status-title" data-i18n="update.ready_title">جاهز للتحقق</h2>
             <p id="update-check-status-message" data-i18n="update.ready_message">جارٍ التحقق من أحدث إصدار...</p>

@@ -4713,6 +4713,23 @@ html.theme-transitioning body *:not(.home-theme-switch):not(.theme-switch-icon):
 html.theme-transitioning body *:not(.home-theme-switch):not(.theme-switch-icon):not(.theme-switch-glint)::after {
   transition: background-color .76s cubic-bezier(.2,.75,.2,1), color .76s cubic-bezier(.2,.75,.2,1), border-color .76s cubic-bezier(.2,.75,.2,1), box-shadow .76s cubic-bezier(.2,.75,.2,1), fill .76s cubic-bezier(.2,.75,.2,1), stroke .76s cubic-bezier(.2,.75,.2,1);
 }
+/* Fallback for WebViews without View Transitions: reveal the new theme from
+   the switch instead of swapping the page gradient in a single frame. */
+html.theme-transitioning::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  background: var(--theme-transition-bg, #111);
+  clip-path: circle(0 at var(--theme-switch-x, 50%) var(--theme-switch-y, 50%));
+  animation: theme-fallback-reveal .78s cubic-bezier(.18,.72,.18,1) forwards;
+}
+@keyframes theme-fallback-reveal {
+  0% { clip-path: circle(0 at var(--theme-switch-x, 50%) var(--theme-switch-y, 50%)); }
+  68% { clip-path: circle(115vmax at var(--theme-switch-x, 50%) var(--theme-switch-y, 50%)); }
+  100% { clip-path: circle(160vmax at var(--theme-switch-x, 50%) var(--theme-switch-y, 50%)); }
+}
 /* Avoid animating thousands of Quran glyphs individually during theme changes;
    the broad theme transition otherwise makes the next page turn feel stalled. */
 html.theme-transitioning #mushaf-wrap .qcf-word,
@@ -18021,15 +18038,36 @@ body.theme-night .mushaf-quick-bar .tools-bar-indicator {
 
 /* حركة موحّدة وسريعة لفتح وإغلاق صفحات التطبيق والنوافذ. */
 @keyframes app-page-open {
-  from { transform: translate3d(0, 100vh, 0); }
-  to { transform: translate3d(0, 0, 0); }
+  from { transform: translate3d(0, 14px, 0) scale(.965); opacity: .72; }
+  to { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+}
+@keyframes home-card-expand-open {
+  from { transform: scale(.12); opacity: .62; border-radius: 30px; }
+  to { transform: scale(1); opacity: 1; border-radius: 0; }
+}
+.view.view-home-card-expand {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 250 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  overflow: hidden;
+  transform-origin: var(--home-open-origin-x, 50%) var(--home-open-origin-y, 50%);
+  animation: home-card-expand-open 390ms cubic-bezier(.16,.82,.24,1) both;
+  will-change: transform, opacity;
+}
+.overlay.overlay-home-card-expand.open {
+  transform-origin: var(--home-open-origin-x, 50vw) var(--home-open-origin-y, 50vh);
+  animation: home-card-expand-open 390ms cubic-bezier(.16,.82,.24,1) both;
+  will-change: transform, opacity;
 }
 @keyframes app-page-close {
   from { transform: translate3d(0, var(--view-exit-offset, 0px), 0); }
   to { transform: translate3d(0, calc(var(--view-exit-offset, 0px) + 100vh), 0); }
 }
 .view.view-enter-active {
-  animation: app-page-open 220ms cubic-bezier(.2,.75,.3,1) both;
+  animation: app-page-open 300ms cubic-bezier(.18,.82,.24,1) both;
   will-change: transform;
 }
 .view.view-enter-active .nav-grid .nav-item,
@@ -18047,7 +18085,7 @@ body.theme-night .mushaf-quick-bar .tools-bar-indicator {
   animation: none !important;
 }
 #view-tools.view-enter-active .tools-page {
-  animation: app-page-open 220ms cubic-bezier(.2,.75,.3,1) both;
+  animation: app-page-open 300ms cubic-bezier(.18,.82,.24,1) both;
   will-change: transform;
 }
 .view.view-leaving {
@@ -18148,12 +18186,12 @@ body.theme-night .mushaf-quick-bar .tools-bar-indicator {
   transition: none !important;
 }
 .overlay.overlay-fullpage {
-  transform: translate3d(0, 100vh, 0);
-  transition: transform 160ms cubic-bezier(.2,.75,.3,1) !important;
+  transform: translate3d(0, 12px, 0) scale(.975);
+  transition: transform 300ms cubic-bezier(.18,.82,.24,1) !important;
   will-change: transform;
 }
 .overlay.overlay-fullpage.open {
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 .overlay.overlay-fullpage.overlay-closing:not(.open) {
   transform: translate3d(0, 100vh, 0);
@@ -18166,13 +18204,13 @@ body.theme-night .mushaf-quick-bar .tools-bar-indicator {
 }
 .overlay-sheet,
 .overlay.overlay-fullpage .overlay-sheet {
-  transform: translate3d(0, 24px, 0);
+  transform: translate3d(0, 16px, 0) scale(.975);
   opacity: 1 !important;
-  transition: transform 160ms cubic-bezier(.2,.75,.3,1);
+  transition: transform 300ms cubic-bezier(.18,.82,.24,1);
 }
 .overlay.open .overlay-sheet,
 .overlay.overlay-fullpage.open .overlay-sheet {
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 .overlay.open .overlay-sheet { will-change: transform; }
 .overlay-fullpage#nawawi-overlay,
@@ -18196,6 +18234,8 @@ body.theme-night .mushaf-quick-bar .tools-bar-indicator {
   .view.view-enter-active,
   .view.view-fade-enter-active,
   .view.view-leaving,
+  .view.view-home-card-expand,
+  .overlay.overlay-home-card-expand.open,
   #view-tools.view-enter-active .tools-page,
   #view-tools.view-leaving > * {
     animation-duration: 1ms;
@@ -18205,6 +18245,7 @@ body.theme-night .mushaf-quick-bar .tools-bar-indicator {
   .overlay.overlay-fullpage .overlay-sheet {
     transition-duration: 1ms !important;
   }
+  .overlay.overlay-fullpage { transition-duration: 1ms !important; }
   .overlay { transition-delay: 0s !important; }
 }
 
