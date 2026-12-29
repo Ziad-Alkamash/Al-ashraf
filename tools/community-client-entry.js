@@ -5,6 +5,7 @@ import { initializeAuth, browserLocalPersistence, browserPopupRedirectResolver, 
 import { createCommunityStore } from './community-firestore-rest.js';
 import { hydratePostAvatars } from './community-author-avatars.mjs';
 import { hydratePostShares } from './community-shared-previews.mjs';
+import { rankCommunityFeed } from './community-feed-ranking.mjs';
 
 const categories = ['quran','hadith','azkar','thought','story','benefit','qa','advice'];
 const app = initializeApp(window.FIREBASE_KHATMA_CONFIG, 'ashraf-community');
@@ -231,9 +232,9 @@ async function api(action,b={}) {
   if(action==='postGet') {const p=await read('Posts',b.id); if(!p) throw new Error('المنشور غير موجود'); return (await decoratePosts([p]))[0];}
   if(action==='feed') {
     if(b.mode==='recommended') {
-      const [following,blocks,region,raw]=await Promise.all([
+      const [following,blocks,raw]=await Promise.all([
         list('Follows',where('uid','==',u)),list('Blocks',where('uid','==',u)).catch(()=>null),
-        read('Regions',u).catch(()=>null),list('Posts',orderBy('createdAt','desc'),limit(80))
+        list('Posts',orderBy('createdAt','desc'),limit(80))
       ]);
       const followed=new Set(following.map(x=>x.target));
       const blocked=blocks?new Set(blocks.map(x=>x.target)):new Set();
@@ -244,21 +245,9 @@ async function api(action,b={}) {
           batch.forEach((a,j)=>{if(edges[j]) blocked.add(a);});
         }
       }
-      const authors=region?[...new Set(raw.map(p=>p.uid))]:[], regions=new Map();
-      for(let i=0;i<authors.length;i+=12) {
-        const batch=authors.slice(i,i+12);
-        const docs=await Promise.all(batch.map(a=>read('Regions',a).catch(()=>null)));
-        batch.forEach((a,j)=>regions.set(a,docs[j]));
-      }
-      const distance=(a,z)=>{
-        if(!a||!z) return Infinity;
-        const rad=x=>x*Math.PI/180, h=Math.sin(rad(z.lat-a.lat)/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(z.lat))*Math.sin(rad(z.lng-a.lng)/2)**2;
-        return Math.asin(Math.sqrt(Math.min(1,h)));
-      };
       const hidden=new Set(Array.isArray(b.hiddenCategories)?b.hiddenCategories:[]);
-      const rows=raw.filter(p=>!blocked.has(p.uid)&&(!b.category||p.category===b.category)&&(b.category||!hidden.has(p.category)))
-        .sort((a,z)=>b.sortPreference==='popular'?(Number(z.likes||0)-Number(a.likes||0)||z.createdAt-a.createdAt):b.sortPreference==='latest'?z.createdAt-a.createdAt:Number(followed.has(z.uid))-Number(followed.has(a.uid)) ||
-          (distance(region,regions.get(a.uid))-distance(region,regions.get(z.uid))) || z.createdAt-a.createdAt);
+      const visible=raw.filter(p=>!blocked.has(p.uid)&&(!b.category||p.category===b.category)&&(b.category||!hidden.has(p.category)));
+      const rows=rankCommunityFeed(visible,{preference:b.sortPreference||'balanced',followedAuthors:[...followed],categoryAffinity:b.categoryAffinity||{},pageSize:12});
       const offset=Number(b.cursor)||0, page=rows.slice(offset,offset+12);
       return {posts:await decoratePosts(page),cursor:offset+12<rows.length?String(offset+12):null};
     }

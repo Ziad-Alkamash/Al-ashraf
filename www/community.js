@@ -113,6 +113,24 @@
     });
   }
   const feedCacheKey=(uid,feedMode,feedCategory,owner='')=>`ashraf:community-feed:${uid}:${feedMode}:${feedCategory||'all'}:${owner||''}`;
+  const categorySignalsKey=uid=>`ashraf:community-interest:${uid}`;
+  function categoryAffinity(uid=me?.uid){
+    if(!uid)return{};
+    try{
+      const saved=JSON.parse(localStorage.getItem(categorySignalsKey(uid))||'null');
+      if(!saved||typeof saved.weights!=='object')return{};
+      const ageDays=Math.max(0,(Date.now()-(Number(saved.updatedAt)||Date.now()))/86400000);
+      const decay=Math.pow(.5,ageDays/30),result={};
+      for(const key of Object.keys(categories))result[key]=Math.max(0,Math.min(20,(Number(saved.weights[key])||0)*decay));
+      return result;
+    }catch(_){return{};}
+  }
+  function recordCategorySignal(post,delta){
+    if(!me?.uid||!categories[post?.category]||!Number.isFinite(delta))return;
+    const weights=categoryAffinity(me.uid);
+    weights[post.category]=Math.max(0,Math.min(20,(weights[post.category]||0)+delta));
+    try{localStorage.setItem(categorySignalsKey(me.uid),JSON.stringify({updatedAt:Date.now(),weights}));}catch(_){}
+  }
   const deletedPostsKey=uid=>`ashraf:community-deleted-posts:${uid}`;
   const profileCacheKey=uid=>`ashraf:community-profile:${uid}`;
   const reshareKey=uid=>`ashraf:community-reshared:${uid}`;
@@ -129,7 +147,7 @@
   function cachedModeFeed(feedMode){const cached=feedModeCache.get(feedMode);if(cached){if(['recommended','following'].includes(feedMode))cached.posts=cached.posts.filter(p=>p.uid!==me?.uid||p.id===justPublishedPostId);return cached;}let rows=readFeedCache(me.uid,feedMode,'','');if(['recommended','following'].includes(feedMode))rows=rows.filter(p=>p.uid!==me?.uid||p.id===justPublishedPostId);const snapshot={posts:rows.slice(0,12),cursor:rows.length>12?'offline-more':null,at:0};if(rows.length)feedModeCache.set(feedMode,snapshot);return snapshot;}
   function storeModeFeed(feedMode,items,nextCursor){const safe=items.filter(p=>!['recommended','following'].includes(feedMode)||p.uid!==me?.uid||p.id===justPublishedPostId).map(safeCachedPost);feedModeCache.set(feedMode,{posts:safe,cursor:nextCursor,at:Date.now()});try{const key=feedCacheKey(me.uid,feedMode,'',''),merged=new Map(readFeedCache(me.uid,feedMode,'','').filter(p=>!['recommended','following'].includes(feedMode)||p.uid!==me?.uid||p.id===justPublishedPostId).map(p=>[p.id,p]));for(const p of safe)merged.set(p.id,p);localStorage.setItem(key,JSON.stringify([...merged.values()].sort((a,b)=>Number(b.createdAt)-Number(a.createdAt)).slice(0,48)));}catch(_){}}
   function clearCachedReshare(uid,originalId){for(const feedMode of ['recommended','following']){const cached=readFeedCache(uid,feedMode,'','').map(p=>p.id===originalId?{...p,resharedByMe:false,shares:Math.max(0,(Number(p.shares)||0)-1)}:p);try{localStorage.setItem(feedCacheKey(uid,feedMode,'',''),JSON.stringify(cached));}catch(_){}const snapshot=feedModeCache.get(feedMode);if(snapshot)snapshot.posts=snapshot.posts.map(p=>p.id===originalId?{...p,resharedByMe:false,shares:Math.max(0,(Number(p.shares)||0)-1)}:p);}}
-  function preloadFeedMode(feedMode){const cached=feedModeCache.get(feedMode);if(!me||!navigator.onLine||feedRequestBusy.has(feedMode)||feedPrefetchBusy.has(feedMode)||feedPrefetchQueued.has(feedMode)||['saved','profile'].includes(feedMode)||(cached&&Date.now()-cached.at<45000))return;feedPrefetchQueued.add(feedMode);const run=async()=>{feedPrefetchQueued.delete(feedMode);if(!me||!navigator.onLine||document.hidden||!overlay.classList.contains('open')||screen!=='feed'||feedRequestBusy.has(feedMode)||feedPrefetchBusy.has(feedMode))return;feedPrefetchBusy.add(feedMode);try{const result=await api('feed',{mode:feedMode,category:'',cursor:null,uid:me.uid,sortPreference:'balanced',hiddenCategories:[...hiddenCategories]});if(me&&screen==='feed')storeModeFeed(feedMode,result.posts,result.cursor);}catch(_){}finally{feedPrefetchBusy.delete(feedMode);}};setTimeout(run,0);}
+  function preloadFeedMode(feedMode){const cached=feedModeCache.get(feedMode);if(!me||!navigator.onLine||feedRequestBusy.has(feedMode)||feedPrefetchBusy.has(feedMode)||feedPrefetchQueued.has(feedMode)||['saved','profile'].includes(feedMode)||(cached&&Date.now()-cached.at<45000))return;feedPrefetchQueued.add(feedMode);const run=async()=>{feedPrefetchQueued.delete(feedMode);if(!me||!navigator.onLine||document.hidden||!overlay.classList.contains('open')||screen!=='feed'||feedRequestBusy.has(feedMode)||feedPrefetchBusy.has(feedMode))return;feedPrefetchBusy.add(feedMode);try{const result=await api('feed',{mode:feedMode,category:'',cursor:null,uid:me.uid,sortPreference:'balanced',categoryAffinity:categoryAffinity(),hiddenCategories:[...hiddenCategories]});if(me&&screen==='feed')storeModeFeed(feedMode,result.posts,result.cursor);}catch(_){}finally{feedPrefetchBusy.delete(feedMode);}};setTimeout(run,0);}
   const actionWords={
     ar:['إعجاب','تعليق','إعادة النشر','حفظ'],en:['Like','Comment','Repost','Save'],
     fa:['پسند','نظر','بازنشر','ذخیره'],fr:['J’aime','Commenter','Republier','Enregistrer'],
@@ -463,7 +481,7 @@
     if (reset && !quiet) { const warm=mode==='recommended'&&!profileUid?cachedModeFeed('recommended'):null;offlineMode=false;cursor=null;if(warm?.posts.length){posts=warm.posts.slice();cursor=warm.cursor;renderFeed();}else{posts=[];renderFeed();root.insertAdjacentHTML('beforeend',`<div class="c-feed-status" role="status"><span class="c-feed-spinner" aria-hidden="true"></span><span>${tx('جارٍ تحميل المنشورات…')}</span></div>`);} }
     else if(reset&&quiet){offlineMode=false;cursor=null;}
     try {
-      const result = await api('feed',{ mode, category, cursor, uid:profileUid || me.uid, sortPreference:'balanced', hiddenCategories:[...hiddenCategories] });
+      const result = await api('feed',{ mode, category, cursor, uid:profileUid || me.uid, sortPreference:'balanced', categoryAffinity:categoryAffinity(), hiddenCategories:[...hiddenCategories] });
       if (g !== generation) return;
       offlineMode=false;let incoming=result.posts||[];
       if(reset&&['recommended','following'].includes(mode)&&!profileUid){const own=posts.filter(p=>p.uid===me.uid&&p.id===justPublishedPostId),fromServer=incoming.find(p=>p.id===justPublishedPostId);if(fromServer)own.splice(0,own.length,fromServer);incoming=[...own,...incoming.filter(p=>p.uid!==me.uid)];if(own.length)justPublishedPostId='';}
@@ -871,7 +889,14 @@
       try{await handle('profile',photo.dataset.avatarUid);}catch(err){error(err);}finally{busy=false;}
       return;
     }
-    const b=e.target.closest('[data-c-action]'); if(!b || busy) return;
+    const b=e.target.closest('[data-c-action]'); if(!b) return;
+    // Feed tabs are local navigation. Keep them responsive while an unrelated
+    // network action is still pending; feed() generations discard stale replies.
+    if(b.dataset.cAction==='mode'&&screen==='feed'){
+      try{await handle('mode',b.dataset.id||'');}catch(err){error(err);}
+      return;
+    }
+    if(busy)return;
     if(b.dataset.cAction==='addPollOption'||b.dataset.cAction==='removePollOption'){
       const form=root.querySelector('#c-post-form'),container=form?.querySelector('.c-poll-edit-options');if(!container)return;
       const values=[...container.querySelectorAll('[name="pollOption"]')].map(input=>input.value);
@@ -887,7 +912,7 @@
       const postId=b.dataset.id,p=posts.find(x=>x.id===postId)||searchPostsCache.find(x=>x.id===postId)||activePost;
       if(!p||p.resharedByMe||offlineMode)return;
       b.classList.add('selected');b.setAttribute('aria-pressed','true');b.disabled=true;
-      try{await handle('reshare',postId);p.shares=(Number(p.shares)||0)+1;if(['recommended','following'].includes(mode))storeModeFeed(mode,posts,cursor);const count=b.querySelector('.c-reaction-count');if(count)count.textContent=new Intl.NumberFormat(communityLanguage(),{useGrouping:false}).format(p.shares);b.setAttribute('aria-label',`${words()[2]}: ${p.shares}`);}
+      try{await handle('reshare',postId);recordCategorySignal(p,1.25);p.shares=(Number(p.shares)||0)+1;if(['recommended','following'].includes(mode))storeModeFeed(mode,posts,cursor);const count=b.querySelector('.c-reaction-count');if(count)count.textContent=new Intl.NumberFormat(communityLanguage(),{useGrouping:false}).format(p.shares);b.setAttribute('aria-label',`${words()[2]}: ${p.shares}`);}
       catch(err){b.classList.remove('selected');b.setAttribute('aria-pressed','false');error(err);}
       finally{b.disabled=false;}
       return;
@@ -901,7 +926,7 @@
       b.classList.toggle('selected',p[key]);b.setAttribute('aria-pressed',String(p[key]));
       const label=b.querySelector('.c-reaction-count'),count=p.likes;if(label)label.textContent=new Intl.NumberFormat(communityLanguage(),{useGrouping:false}).format(count);b.setAttribute('aria-label',`${words()[0]}: ${count}`);
       b.disabled=true;
-      try{await api('like',{id:postId,enabled:p[key]});}
+      try{await api('like',{id:postId,enabled:p[key]});recordCategorySignal(p,p[key]?1:-1);}
       catch(err){p[key]=previous;p.likes=previousCount;b.classList.toggle('selected',p[key]);b.setAttribute('aria-pressed',String(p[key]));if(label)label.textContent=new Intl.NumberFormat(communityLanguage(),{useGrouping:false}).format(previousCount);b.setAttribute('aria-label',`${words()[0]}: ${previousCount}`);error(err);}
       finally{b.disabled=false;}
       return;
