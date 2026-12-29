@@ -896,6 +896,88 @@ html[dir="ltr"] #view-tools .home-square-row > .home-quiz-card .home-quiz-subtit
   text-align: left !important;
 }
 
+/* Live tile: signal icon, live badge, and its station hint each get a clear
+   row inside the same 64px frame as Occasion and Prayer. */
+#view-tools .home-top-square-row > .nav-live-entry {
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  padding: 4px 5px !important;
+  border-color: rgba(170, 91, 95, .2) !important;
+  background: linear-gradient(145deg, #fff9f7 0%, #f6efeb 100%) !important;
+}
+#view-tools .home-top-square-row > .nav-live-entry .nav-live-badge {
+  display: grid !important;
+  grid-template-rows: 20px 15px minmax(0, 1fr) !important;
+  align-content: center !important;
+  align-items: center !important;
+  justify-items: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  gap: 1px !important;
+  padding: 0 !important;
+}
+#view-tools .home-top-square-row > .nav-live-entry .nav-live-art {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  padding: 1px !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#view-tools .home-top-square-row > .nav-live-entry .nav-live-badge > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  height: 15px !important;
+  min-height: 15px !important;
+  gap: 4px !important;
+  padding: 0 7px !important;
+  border: 1px solid rgba(180, 91, 96, .15) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .72) !important;
+  color: #a9555b !important;
+  font-size: clamp(7px, 2vw, 9px) !important;
+  font-weight: 850 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > .nav-live-entry .nav-live-badge > span::before {
+  width: 5px !important;
+  height: 5px !important;
+  flex: 0 0 5px !important;
+}
+#view-tools .home-top-square-row > .nav-live-entry .nav-live-hint {
+  display: -webkit-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  color: #786c68 !important;
+  font-size: clamp(6.2px, 1.72vw, 7.8px) !important;
+  font-weight: 650 !important;
+  line-height: 1.08 !important;
+  text-align: center !important;
+  white-space: normal !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+}
+body.theme-night #view-tools .home-top-square-row > .nav-live-entry {
+  border-color: rgba(199, 133, 135, .18) !important;
+  background: linear-gradient(145deg, #251f20 0%, #1e1a1b 100%) !important;
+}
+body.theme-night #view-tools .home-top-square-row > .nav-live-entry .nav-live-badge > span {
+  border-color: rgba(207, 138, 141, .16) !important;
+  background: rgba(199, 133, 135, .1) !important;
+  color: #dc999b !important;
+}
+body.theme-night #view-tools .home-top-square-row > .nav-live-entry .nav-live-hint { color: #bbb1b2 !important; }
+
 /* The three quick cards are half-height horizontal tiles; their contents stay
    aligned in a compact three-row rhythm instead of being squeezed vertically. */
 #view-tools .home-top-square-row > :is(#home-occasion-card:not(.hidden), #btn-menu-prayer-widget, .nav-live-entry) {
@@ -1490,4 +1572,64 @@ body.theme-night #view-tools .home-square-row > .nav-community-entry .nav-commun
   #view-tools .home-square-row > .nav-community-entry .nav-community-join::before {
     animation: none !important;
   }
+}
+
+/* Final home-card alignment: keep Occasion, Prayer and Live on one compact
+   track even if older card rules request a square Prayer widget. */
+#view-tools .home-top-square-row {
+  grid-template-rows: 64px !important;
+  grid-auto-rows: 64px !important;
+  align-items: stretch !important;
+}
+#view-tools .home-top-square-row > :is(#home-occasion-card:not(.hidden), #btn-menu-prayer-widget, .nav-live-entry) {
+  grid-column: auto !important;
+  grid-row: 1 !important;
+  place-self: stretch !important;
+  box-sizing: border-box !important;
+  aspect-ratio: auto !important;
+  block-size: 64px !important;
+  min-block-size: 64px !important;
+  max-block-size: 64px !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-mini-card {
+  grid-template-rows: 14px minmax(0, 1fr) 14px !important;
+  align-content: center !important;
+  padding: 4px 6px !important;
+  overflow: hidden !important;
+}
+
+/* Center the Quiz action and align the Community join pill below its copy. */
+#view-tools .home-square-row > .home-quiz-card .home-quiz-cta {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+}
+#view-tools .home-square-row > .nav-community-entry .nav-community-meta {
+  display: flex !important;
+  align-self: stretch !important;
+  justify-self: stretch !important;
+  width: 100% !important;
+  margin-top: 7px !important;
+  justify-content: flex-start !important;
+}
+#view-tools .home-square-row > .nav-community-entry .nav-community-join {
+  align-self: flex-start !important;
+}
+html[dir="ltr"] #view-tools .home-square-row > .nav-community-entry .nav-community-meta,
+#view-tools[dir="ltr"] .home-square-row > .nav-community-entry .nav-community-meta {
+  justify-content: flex-end !important;
+}
+
+/* A restrained moving halo complements the existing community illustration. */
+#view-tools .home-square-row > .nav-community-entry::after {
+  animation: community-stage-orbit 5.6s ease-in-out infinite !important;
+  box-shadow: 19px -17px 0 -27px rgba(174, 135, 56, .52),
+              -22px 16px 0 -28px rgba(89, 112, 76, .42) !important;
+}
+@keyframes community-stage-orbit {
+  0%, 100% { opacity: .62; scale: .96; }
+  50% { opacity: .96; scale: 1.035; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-tools .home-square-row > .nav-community-entry::after { animation: none !important; }
 }
