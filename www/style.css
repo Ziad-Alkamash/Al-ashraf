@@ -18038,36 +18038,15 @@ body.theme-night .mushaf-quick-bar .tools-bar-indicator {
 
 /* حركة موحّدة وسريعة لفتح وإغلاق صفحات التطبيق والنوافذ. */
 @keyframes app-page-open {
-  from { transform: translate3d(0, 14px, 0) scale(.965); opacity: .72; }
-  to { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
-}
-@keyframes home-card-expand-open {
-  from { transform: scale(.12); opacity: .62; border-radius: 30px; }
-  to { transform: scale(1); opacity: 1; border-radius: 0; }
-}
-.view.view-home-card-expand {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 250 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  height: 100dvh !important;
-  overflow: hidden;
-  transform-origin: var(--home-open-origin-x, 50%) var(--home-open-origin-y, 50%);
-  animation: home-card-expand-open 390ms cubic-bezier(.16,.82,.24,1) both;
-  will-change: transform, opacity;
-}
-.overlay.overlay-home-card-expand.open {
-  transform-origin: var(--home-open-origin-x, 50vw) var(--home-open-origin-y, 50vh);
-  animation: home-card-expand-open 390ms cubic-bezier(.16,.82,.24,1) both;
-  will-change: transform, opacity;
+  from { transform: translate3d(0, 100vh, 0); }
+  to { transform: translate3d(0, 0, 0); }
 }
 @keyframes app-page-close {
   from { transform: translate3d(0, var(--view-exit-offset, 0px), 0); }
   to { transform: translate3d(0, calc(var(--view-exit-offset, 0px) + 100vh), 0); }
 }
 .view.view-enter-active {
-  animation: app-page-open 300ms cubic-bezier(.18,.82,.24,1) both;
+  animation: app-page-open 220ms cubic-bezier(.2,.75,.3,1) both;
   will-change: transform;
 }
 .view.view-enter-active .nav-grid .nav-item,
@@ -18085,7 +18064,7 @@ body.theme-night .mushaf-quick-bar .tools-bar-indicator {
   animation: none !important;
 }
 #view-tools.view-enter-active .tools-page {
-  animation: app-page-open 300ms cubic-bezier(.18,.82,.24,1) both;
+  animation: app-page-open 220ms cubic-bezier(.2,.75,.3,1) both;
   will-change: transform;
 }
 .view.view-leaving {
@@ -18100,6 +18079,7 @@ body.theme-night .mushaf-quick-bar .tools-bar-indicator {
   will-change: transform;
   transform: translate3d(0, var(--view-exit-offset, 0px), 0);
 }
+.view.view-leaving > .tools-bottom-bar { visibility: hidden !important; }
 .view.view-card-overlay {
   position: fixed;
   inset: 0;
@@ -18186,12 +18166,12 @@ body.theme-night .mushaf-quick-bar .tools-bar-indicator {
   transition: none !important;
 }
 .overlay.overlay-fullpage {
-  transform: translate3d(0, 12px, 0) scale(.975);
-  transition: transform 300ms cubic-bezier(.18,.82,.24,1) !important;
+  transform: translate3d(0, 100vh, 0);
+  transition: transform 160ms cubic-bezier(.2,.75,.3,1) !important;
   will-change: transform;
 }
 .overlay.overlay-fullpage.open {
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0);
 }
 .overlay.overlay-fullpage.overlay-closing:not(.open) {
   transform: translate3d(0, 100vh, 0);
@@ -18204,13 +18184,13 @@ body.theme-night .mushaf-quick-bar .tools-bar-indicator {
 }
 .overlay-sheet,
 .overlay.overlay-fullpage .overlay-sheet {
-  transform: translate3d(0, 16px, 0) scale(.975);
+  transform: translate3d(0, 24px, 0);
   opacity: 1 !important;
-  transition: transform 300ms cubic-bezier(.18,.82,.24,1);
+  transition: transform 160ms cubic-bezier(.2,.75,.3,1);
 }
 .overlay.open .overlay-sheet,
 .overlay.overlay-fullpage.open .overlay-sheet {
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0);
 }
 .overlay.open .overlay-sheet { will-change: transform; }
 .overlay-fullpage#nawawi-overlay,
@@ -18234,8 +18214,6 @@ body.theme-night .mushaf-quick-bar .tools-bar-indicator {
   .view.view-enter-active,
   .view.view-fade-enter-active,
   .view.view-leaving,
-  .view.view-home-card-expand,
-  .overlay.overlay-home-card-expand.open,
   #view-tools.view-enter-active .tools-page,
   #view-tools.view-leaving > * {
     animation-duration: 1ms;
@@ -18245,7 +18223,6 @@ body.theme-night .mushaf-quick-bar .tools-bar-indicator {
   .overlay.overlay-fullpage .overlay-sheet {
     transition-duration: 1ms !important;
   }
-  .overlay.overlay-fullpage { transition-duration: 1ms !important; }
   .overlay { transition-delay: 0s !important; }
 }
 
@@ -27525,3 +27502,129 @@ body.theme-night #view-tools .nav-explore-reference-layout > .nav-explore-subhea
 body.theme-night #view-tools .nav-quran-logo { background-color:#c6d17d !important; }
 # Fix the prayer header SVG icon sizing outside the Explore page.
 #view-prayer .prayer-ap-heading-actions .prayer-ap-action img { display:block; width:21px; height:21px; object-fit:contain; }
+
+/* الصوتيات في الدارك مود: جرافيت وفضي بدل الزيتوني، مع الذهبي كلون إبراز هادئ. */
+body.theme-night #downloaded-audio-overlay,
+body.theme-night #audio-category-overlay,
+body.theme-night #mushaf-editions-overlay,
+body.theme-night #reciter-surahs-overlay,
+body.theme-night #playlist-detail-overlay,
+body.theme-night #ibtihalat-tracks-overlay {
+  --ap-bg: #111214;
+  --ap-card: #1A1C20;
+  --ap-line: rgba(225, 230, 238, .11);
+  --ap-ink: #F0F1F3;
+  --ap-ink-2: #B8BDC6;
+  --ap-ink-3: #858B95;
+  --ap-olive: #C2C9D3;
+  --ap-olive-2: #9199A5;
+  --ap-olive-soft: #252930;
+  --ap-hl: #292E35;
+  --ap-gold: #D8B66B;
+  --ap-gold-soft: rgba(216, 182, 107, .15);
+  --ap-shadow: 0 12px 32px rgba(0, 0, 0, .42);
+}
+.ap-section-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 2px;
+  border: 0;
+  color: var(--ap-ink-2);
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+.ap-section-toggle > svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  color: var(--ap-ink-3);
+  transition: transform .2s ease;
+}
+.ap-section-toggle[aria-expanded="true"] > svg { transform: rotate(180deg); }
+.ap-section-toggle:focus-visible { outline: 2px solid var(--ap-gold); outline-offset: 3px; border-radius: 8px; }
+body.theme-night #downloaded-audio-overlay .ap-hero,
+body.theme-night #downloaded-audio-overlay .ap-resume-card,
+body.theme-night #downloaded-audio-overlay .ap-card,
+body.theme-night #audio-category-overlay .ap-card,
+body.theme-night #mushaf-editions-overlay .ap-card,
+body.theme-night #reciter-surahs-overlay .ap-card,
+body.theme-night #playlist-detail-overlay .ap-card,
+body.theme-night #ibtihalat-tracks-overlay .ap-card {
+  border-color: var(--ap-line);
+  background-color: var(--ap-card);
+  color: var(--ap-ink);
+}
+
+/* الصوتيات: امنع رجوع الزيتوني في الأزرار النشطة وشارات القارئ المختار. */
+body.theme-night #downloaded-audio-overlay .ap-tab.active,
+body.theme-night #downloaded-audio-overlay .ap-tab.active .ap-ico,
+body.theme-night #downloaded-audio-overlay .ap-add,
+body.theme-night #downloaded-audio-overlay .ap-round,
+body.theme-night #downloaded-audio-overlay .ap-chip.active,
+body.theme-night #downloaded-audio-overlay #selected-reciter-section .ap-avatar,
+body.theme-night #downloaded-audio-overlay #selected-reciter-section .ap-chev,
+body.theme-night #audio-category-overlay .ap-tab.active,
+body.theme-night #audio-category-overlay .ap-tab.active .ap-ico,
+body.theme-night #audio-category-overlay .ap-add,
+body.theme-night #audio-category-overlay .ap-round,
+body.theme-night #mushaf-editions-overlay .ap-tab.active,
+body.theme-night #mushaf-editions-overlay .ap-tab.active .ap-ico,
+body.theme-night #reciter-surahs-overlay .ap-tab.active,
+body.theme-night #reciter-surahs-overlay .ap-tab.active .ap-ico,
+body.theme-night #playlist-detail-overlay .ap-tab.active,
+body.theme-night #ibtihalat-tracks-overlay .ap-tab.active {
+  background-color: var(--ap-olive-soft) !important;
+  border-color: var(--ap-line) !important;
+  color: var(--ap-ink) !important;
+}
+body.theme-night #downloaded-audio-overlay .ap-tab.active .ap-ico,
+body.theme-night #audio-category-overlay .ap-tab.active .ap-ico,
+body.theme-night #mushaf-editions-overlay .ap-tab.active .ap-ico,
+body.theme-night #reciter-surahs-overlay .ap-tab.active .ap-ico {
+  color: var(--ap-ink) !important;
+}
+
+/* إزالة أي مزج لوني قديم من أسطح الصوتيات، حتى لو بقيت قيم الهوية العامة. */
+body.theme-night #downloaded-audio-overlay .ap-hero,
+body.theme-night #downloaded-audio-overlay .ap-card,
+body.theme-night #downloaded-audio-overlay .ap-lib,
+body.theme-night #downloaded-audio-overlay .ap-resume-card,
+body.theme-night #downloaded-audio-overlay #selected-reciter-section,
+body.theme-night #downloaded-audio-overlay #user-playlists-section,
+body.theme-night #downloaded-audio-overlay #downloaded-audio-list,
+body.theme-night #downloaded-audio-overlay #user-playlists-list {
+  background: #191a1d !important;
+  background-image: none !important;
+  border-color: rgba(220, 224, 230, .12) !important;
+  color: #f0f1f3 !important;
+}
+body.theme-night #downloaded-audio-overlay .ap-tabs,
+body.theme-night #downloaded-audio-overlay .ap-search,
+body.theme-night #downloaded-audio-overlay .ap-tab,
+body.theme-night #downloaded-audio-overlay .ap-add,
+body.theme-night #downloaded-audio-overlay .ap-round,
+body.theme-night #downloaded-audio-overlay .ap-avatar {
+  background: #24262a !important;
+  border-color: rgba(220, 224, 230, .12) !important;
+  color: #d9dde3 !important;
+}
+body.theme-night #downloaded-audio-overlay .ap-tab.active,
+body.theme-night #downloaded-audio-overlay .ap-add {
+  background: #30333a !important;
+  color: #f0f1f3 !important;
+}
+body.theme-night #downloaded-audio-overlay .ap-row,
+body.theme-night #downloaded-audio-overlay .ap-row-main {
+  background: transparent !important;
+  border-color: rgba(220, 224, 230, .10) !important;
+}
+body.theme-night #downloaded-audio-overlay {
+  background: linear-gradient(180deg, #151619 0%, #101114 55%, #0c0d0f 100%) !important;
+}
+body.theme-night #downloaded-audio-overlay > .overlay-sheet {
+  background: transparent !important;
+}

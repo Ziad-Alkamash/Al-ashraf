@@ -224,16 +224,22 @@
   // تشغيل أنيميشن دخول لطيف لصفحة (view) بمجرد ما تُفتح، بإعادة تشغيل الكلاس
   // في كل مرة (حتى لو كانت الصفحة اتفتحت قبل كده) عبر إجبار reflow بين إزالة
   // الكلاس وإضافته من جديد
-  function playViewEnterAnim(viewEl) {
+  function playViewEnterAnim(viewEl, enterStyle = '') {
     if (!viewEl) return;
     const enterToken = (viewEl._viewEnterToken || 0) + 1;
     viewEl._viewEnterToken = enterToken;
-    viewEl.classList.remove('view-enter-active');
+    viewEl.classList.remove('view-enter-active', 'view-home-edge-enter');
     void viewEl.offsetWidth; // إجبار إعادة الحساب حتى تُعاد الأنيميشن من الصفر
     viewEl.classList.add('view-enter-active');
-    viewEl.addEventListener('animationend', () => {
-      if (viewEl._viewEnterToken === enterToken) viewEl.classList.remove('view-enter-active');
-    }, { once: true });
+    if (enterStyle) viewEl.classList.add(enterStyle);
+    const onAnimationEnd = (event) => {
+      if (event.target !== viewEl) return;
+      viewEl.removeEventListener('animationend', onAnimationEnd);
+      if (viewEl._viewEnterToken === enterToken) {
+        viewEl.classList.remove('view-enter-active', 'view-home-edge-enter');
+      }
+    };
+    viewEl.addEventListener('animationend', onAnimationEnd);
   }
 
   function playViewFadeEnterAnim(viewEl) {
@@ -476,6 +482,12 @@
   }
 
   const overlayCloseTimers = new Map();
+  const instantCloseOverlayIds = new Set([
+    '#qadaa-overlay',
+    '#zakat-overlay',
+    '#islamic-occasions-overlay',
+    '#stats-overlay'
+  ]);
   let ayahSelectionClearTimer = null;
   function scheduleAyahSelectionClear(delay = 3000) {
     clearTimeout(ayahSelectionClearTimer);
@@ -558,29 +570,51 @@
     const scroll = $('#settings-overlay .fullpage-scroll');
     if (scroll) scroll.scrollTop = 0;
   }
+  function closeSettingsView() {
+    const overlay = $('#settings-overlay');
+    if (overlay?.classList.contains('settings-detail-view')) {
+      window.appI18n?.closeLanguageDropdown?.();
+      resetSettingsNavigation(overlay);
+    } else {
+      closeOverlay('#settings-overlay');
+    }
+  }
   function openOverlay(id) {
     const el = $(id);
     if (!el) return;
+    // كل الصفحات الكاملة، بما فيها الصفحات الداخلية والمجتمع، تدخل من اليسار.
+    if (el.classList.contains('overlay-fullpage') && !el.classList.contains('overlay-left-page-enter')) {
+      openFullpageOverlayFromLeft(id);
+      return;
+    }
     resetSettingsNavigation(el);
     resetOverlayMotion(el);
-    const origin = currentTab === 'tools' ? pendingHomeCardOrigin : null;
-    pendingHomeCardOrigin = null;
-    if (origin) {
-      el.style.setProperty('--home-open-origin-x', `${origin.x}px`);
-      el.style.setProperty('--home-open-origin-y', `${origin.y}px`);
-      el.classList.add('overlay-home-card-expand');
-      setTimeout(() => {
-        el.classList.remove('overlay-home-card-expand');
-        el.style.removeProperty('--home-open-origin-x');
-        el.style.removeProperty('--home-open-origin-y');
-      }, 460);
-    }
     el.classList.add('open');
     if (el.id === 'downloaded-audio-overlay') {
       const portalBar = $('[data-overlay-nav="downloaded-audio-overlay"]');
       if (portalBar) portalBar.hidden = false;
     }
     document.body.classList.add('no-scroll');
+  }
+
+  // أقسام القرآن والسنة والأذكار تفتح كصفحات كاملة من حافة اليسار؛ بقية
+  // الأوفرلايز تحتفظ بحركتها المعتادة من أسفل الشاشة.
+  function openFullpageOverlayFromLeft(id) {
+    const overlay = $(id);
+    const sheet = overlay?.querySelector('.overlay-sheet');
+    if (!overlay || !sheet) { openOverlay(id); return; }
+    overlay.classList.add('overlay-left-page-enter');
+    openOverlay(id);
+    const clearEnterClass = (event) => {
+      if (event.target !== overlay) return;
+      overlay.removeEventListener('animationend', clearEnterClass);
+      overlay.classList.remove('overlay-left-page-enter');
+    };
+    overlay.addEventListener('animationend', clearEnterClass);
+    window.setTimeout(() => {
+      overlay.classList.remove('overlay-left-page-enter');
+      overlay.removeEventListener('animationend', clearEnterClass);
+    }, 520);
   }
 
   // الصفحات الداخلية الجديدة تبدأ من أعلاها، مع إبقاء سكرول الصفحة التي
@@ -619,6 +653,10 @@
   function openOverlayWithFade(id) {
     const el = $(id);
     if (!el) return;
+    if (el.classList.contains('overlay-fullpage') && !el.classList.contains('overlay-left-page-enter')) {
+      openFullpageOverlayFromLeft(id);
+      return;
+    }
     resetOverlayMotion(el);
     if (el.id === 'downloaded-audio-overlay') {
       const portalBar = $('[data-overlay-nav="downloaded-audio-overlay"]');
@@ -671,7 +709,7 @@
     const willReturnToExplore = id !== '#explore-category-overlay' && exploreCatReturn && currentTab === 'tools' && $$('.overlay.open').length === 1;
     if (el) {
       const alreadySlidOut = el.classList.contains('overlay-close-instant');
-      closeOverlayVisually(el, alreadySlidOut);
+      closeOverlayVisually(el, alreadySlidOut || instantCloseOverlayIds.has(id));
     }
     // زر الإعدادات يحرّك مؤشر البار إليه مؤقتًا، رغم أن الصفحة الأساسية
     // تظل هي المحددة. عند إغلاق الإعدادات أعد المؤشر للتاب الحالي حتى لا
@@ -1154,7 +1192,7 @@
     initDragToClose('#index-overlay .overlay-head', '#index-overlay .overlay-sheet', () => closeOverlay('#index-overlay'));
     initDragToClose('#bookmarks-overlay .overlay-head', '#bookmarks-overlay .overlay-sheet', () => closeOverlayBackToIndex('#bookmarks-overlay'));
     initDragToClose('#notes-overlay .overlay-head', '#notes-overlay .overlay-sheet', () => closeOverlayBackToIndex('#notes-overlay'));
-    initDragToClose('#settings-overlay .overlay-head', '#settings-overlay .overlay-sheet', () => closeOverlay('#settings-overlay'));
+    initDragToClose('#settings-overlay .overlay-head', '#settings-overlay .overlay-sheet', closeSettingsView);
     initDragToClose('#tafsir-books-overlay .overlay-head', '#tafsir-books-overlay .overlay-sheet', () => closeOverlay('#tafsir-books-overlay'));
     initDragToClose('#downloaded-audio-overlay .ap-hero', '#downloaded-audio-overlay .overlay-sheet', () => closeOverlay('#downloaded-audio-overlay'));
     initDragToClose('#mushaf-editions-overlay .ap-hero', '#mushaf-editions-overlay .overlay-sheet', () => closeOverlay('#mushaf-editions-overlay'));
@@ -1239,12 +1277,11 @@
   // صفحة القرآن ويقفل التطبيق غلط بدل ما يرجّعه للصفحة اللي جاي منها
   let currentTab = 'quran';
   let qiblaReturnTab = 'tools';
-  let pendingHomeCardOrigin = null;
   const viewLeaveTimers = new Map();
   // الصفحات التي فُتحت من داخل قسم استكشف تبقى فوق القسم، وتعود إليه عند الإغلاق.
   const exploreChildViewReturns = new Map();
 
-  // الصفحات التي تفتح من كروت الرئيسية تستخدم نفس انتقال الصفحات الرأسي.
+  // الصفحات الكاملة التي تُفتح من عناصر الاستكشاف تدخل من الحافة اليسرى.
   function openCardExpandedView(card, tab) {
     switchToTab(tab);
   }
@@ -1255,9 +1292,9 @@
     switchToTab(tab, false, true);
     if (typeof view.animate === 'function') {
       view.animate([
-        { transform: 'translate3d(0, 100vh, 0)' },
-        { transform: 'translate3d(0, 0, 0)' }
-      ], { duration: tab === 'qibla' ? 280 : 160, easing: 'cubic-bezier(.2,.75,.3,1)' });
+        { transform: 'translate3d(-100%, 0, 0)', opacity: .96 },
+        { transform: 'translate3d(0, 0, 0)', opacity: 1 }
+      ], { duration: 460, easing: 'cubic-bezier(.18,.78,.18,1)' });
     }
   }
 
@@ -1364,8 +1401,6 @@
       safeCall(disableLandscapeFlip, 'disableLandscapeFlip(switchToTab)');
     }
 
-    const homeCardOrigin = currentTab === 'tools' && tab !== 'tools' ? pendingHomeCardOrigin : null;
-    pendingHomeCardOrigin = null;
     const previousView = currentTab !== tab ? $(`#view-${currentTab}`) : null;
     if (tab === 'qibla' && currentTab !== 'qibla') qiblaReturnTab = currentTab;
     const keepToolsBehindCardPage = !!previousView && previousView.id === 'view-tools'
@@ -1376,7 +1411,7 @@
     const keepPrayerBehindQibla = !!previousView && previousView.id === 'view-prayer' && tab === 'qibla';
     const keepKhatmaParentVisible = keepToolsBehindCardPage || keepQuranBehindKhatma || keepPrayerBehindQibla;
     const previousViewTop = previousView ? previousView.getBoundingClientRect().top : 0;
-    const animatePreviousView = !homeCardOrigin && !instantTransition && !!previousView && !keepKhatmaParentVisible && !previousView.classList.contains('view-leave-instant');
+    const animatePreviousView = !instantTransition && !!previousView && !keepKhatmaParentVisible && !previousView.classList.contains('view-leave-instant');
     if (previousView) {
       const pendingLeave = viewLeaveTimers.get(previousView);
       if (pendingLeave) clearTimeout(pendingLeave);
@@ -1389,17 +1424,6 @@
       viewLeaveTimers.delete(nextView);
       nextView.classList.remove('view-leaving');
       nextView.style.removeProperty('--view-exit-offset');
-      if (homeCardOrigin) {
-        const targetRect = nextView.getBoundingClientRect();
-        nextView.style.setProperty('--home-open-origin-x', `${homeCardOrigin.x - targetRect.left}px`);
-        nextView.style.setProperty('--home-open-origin-y', `${homeCardOrigin.y - targetRect.top}px`);
-        nextView.classList.add('view-home-card-expand');
-        setTimeout(() => {
-          nextView.classList.remove('view-home-card-expand');
-          nextView.style.removeProperty('--home-open-origin-x');
-          nextView.style.removeProperty('--home-open-origin-y');
-        }, 460);
-      }
     }
 
     const previousTabWasHadith = currentTab === 'hadith';
@@ -1468,12 +1492,11 @@
       && !!previousView
       && previousView.classList.contains('view-card-overlay')
       && $('#view-tools').classList.contains('active');
-    if (homeCardOrigin) {
-      // الصفحة تتمدّد من الكارت نفسه بينما تظل الرئيسية ثابتة تحتها.
-    } else if (instantTransition && previousView && tab !== previousView.id.replace('view-', '')) {
+    if (instantTransition && previousView && tab !== previousView.id.replace('view-', '')) {
       playViewFadeEnterAnim(nextView);
     } else if (!instantTransition && !skipEnterAnim && !returningToVisibleTools) {
-      playViewEnterAnim($(`#view-${tab}`));
+      const enterFromHome = previousView?.id === 'view-tools' && !viaPopstate;
+      playViewEnterAnim(nextView, enterFromHome ? 'view-home-edge-enter' : '');
     } else if (instantTransition && nextView) {
       nextView._viewEnterToken = (nextView._viewEnterToken || 0) + 1;
       nextView.classList.remove('view-enter-active');
@@ -1812,14 +1835,6 @@
     $$('.nav-item').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         addRipple(btn, e);
-        const homeSource = btn.closest('#view-tools');
-        if (homeSource) {
-          const sourceRect = btn.getBoundingClientRect();
-          pendingHomeCardOrigin = {
-            x: sourceRect.left + sourceRect.width / 2,
-            y: sourceRect.top + sourceRect.height / 2
-          };
-        }
 
         // الصفحات التي تُفتح من داخل قسم استكشف القرآن/السنة تظل فوق
         // القسم نفسه، حتى يكشف السحب أو الإغلاق القسم السابق بدل الرئيسية.
@@ -1914,7 +1929,6 @@
 
         const exploreCat = btn.dataset.exploreCat;
         if (exploreCat) openExploreCategory(exploreCat);
-        pendingHomeCardOrigin = null;
       });
     });
 
@@ -12502,7 +12516,9 @@
       if (catId === 'sunnah') renderInlineDailyHadith(prevGrid);
       applyExploreCategoryHero(catId);
       if (instant) openOverlayInstant('#explore-category-overlay');
-      else openOverlay('#explore-category-overlay');
+      else if (['quran', 'sunnah', 'azkar_duas'].includes(catId)) {
+        openFullpageOverlayFromLeft('#explore-category-overlay');
+      } else openOverlay('#explore-category-overlay');
       return;
     }
 
@@ -12530,7 +12546,9 @@
     applyExploreCategoryHero(catId);
 
     if (instant) openOverlayInstant('#explore-category-overlay');
-    else openOverlay('#explore-category-overlay');
+    else if (['quran', 'sunnah', 'azkar_duas'].includes(catId)) {
+      openFullpageOverlayFromLeft('#explore-category-overlay');
+    } else openOverlay('#explore-category-overlay');
   }
 
   function initExploreCategoryOverlay() {
@@ -14712,7 +14730,7 @@
   /* الإعدادات                                                         */
   /* ---------------------------------------------------------------- */
   function initSettings() {
-    $('#btn-close-settings').addEventListener('click', () => closeOverlay('#settings-overlay'));
+    $('#btn-close-settings').addEventListener('click', closeSettingsView);
     const settingsScroll = $('#settings-overlay .fullpage-scroll');
     const settingsOverlay = $('#settings-overlay');
     const settingsScreenTitle = $('#settings-screen-title');
@@ -14724,6 +14742,13 @@
       if (!section || !sectionTitle) return;
       const directRows = section.querySelectorAll(':scope > .settings-card > button.settings-card-row');
       if (directRows.length === 1) {
+        if (directRows[0].id === 'language-picker-trigger') {
+          $$('#settings-overlay .settings-section').forEach((item) => item.classList.remove('is-active', 'is-open'));
+          section.classList.add('is-active');
+          settingsOverlay?.classList.add('settings-detail-view');
+          if (settingsScreenTitle) settingsScreenTitle.textContent = sectionTitle.textContent.trim();
+          settingsScroll.scrollTop = 0;
+        }
         directRows[0].click();
         return;
       }
@@ -14734,6 +14759,7 @@
       settingsScroll.scrollTop = 0;
     });
     $('#btn-settings-section-back')?.addEventListener('click', () => {
+      window.appI18n?.closeLanguageDropdown?.();
       resetSettingsNavigation(settingsOverlay);
     });
     $('#btn-close-reminders').addEventListener('click', () => closeOverlay('#reminders-overlay'));
@@ -16098,9 +16124,20 @@
     const section = $('#downloaded-reciters-section');
     const list = $('#downloaded-audio-list');
     if (!section || !list) return;
+    const toggle = $('#downloaded-reciters-toggle');
+    if (toggle && !toggle.dataset.disclosureReady) {
+      toggle.dataset.disclosureReady = '1';
+      toggle.addEventListener('click', () => {
+        const willOpen = list.classList.contains('hidden');
+        list.classList.toggle('hidden', !willOpen);
+        toggle.setAttribute('aria-expanded', String(willOpen));
+      });
+    }
     const downloaded = getDownloadedReciters();
     if (!downloaded.length) {
       section.classList.add('hidden');
+      list.classList.add('hidden');
+      toggle?.setAttribute('aria-expanded', 'false');
       list.innerHTML = '';
       return;
     }
@@ -27263,6 +27300,20 @@
   /* واقف على الصفحة الرئيسية (تبويب القرآن) من غير أي نافذة مفتوحة   */
   /* ---------------------------------------------------------------- */
   function closeTopmostOverlay() {
+    const settingsOverlay = $('#settings-overlay');
+    const openOverlays = $$('.overlay.open');
+    const topOverlay = openOverlays.reduce((top, overlay) => {
+      if (!top) return overlay;
+      return (parseInt(window.getComputedStyle(overlay).zIndex, 10) || 0)
+        > (parseInt(window.getComputedStyle(top).zIndex, 10) || 0) ? overlay : top;
+    }, null);
+    if (settingsOverlay?.classList.contains('open')
+      && settingsOverlay.classList.contains('settings-detail-view')
+      && topOverlay === settingsOverlay) {
+      window.appI18n?.closeLanguageDropdown?.();
+      resetSettingsNavigation(settingsOverlay);
+      return true;
+    }
     // نافذتا إدارة/تعديل أذكار المسبحة بتستخدما كلاس hidden مش open زي باقي النوافذ
     const editorOv = $('#misbaha-editor-overlay');
     if (editorOv && !editorOv.classList.contains('hidden')) { closeDhikrEditor(); return true; }
@@ -27297,7 +27348,6 @@
 
     // باقي النوافذ (.overlay) بتتفتح/تتقفل بكلاس open؛ لو أكتر من نافذة
     // مفتوحة فوق بعض بنقفل اللي فوق (أعلى z-index) الأول
-    const openOverlays = $$('.overlay.open');
     if (openOverlays.length) {
       let top = openOverlays[0];
       let topZ = -Infinity;

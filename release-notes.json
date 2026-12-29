@@ -1,47 +1,47 @@
 {
   "ar": [
-    "حسّنّا كارت الصلاة بخط تقدّم واضح وألوان داكنة متناسقة.",
-    "بسّطنا أيقونات صفحة السنة النبوية واختصارات الرئيسية، وخففنا خلفيات عناصر استكشف الأشرف.",
-    "حسّنّا تدرج الدارك مود، وثبّتنا أرقام الأيام المتبقية للمناسبات بالإنجليزية."
+    "حسّنّا ألوان الوضع الداكن وصفحات قضاء رمضان والزكاة والمناسبات والإحصاءات.",
+    "أزلنا وميض التعتيم عند إغلاق هذه الصفحات لتظهر الرئيسية مباشرة.",
+    "حسّنّا انتقالات الصفحات وثبات تحميل ملفات التطبيق."
   ],
   "fa": [
-    "کارت نماز با نوار پیشرفت واضح و رنگ‌های تیره هماهنگ بهبود یافت.",
-    "آیکون‌های صفحه سنت نبوی و میان‌برهای خانه ساده‌تر شدند و پس‌زمینه بخش کاوش الأشرف شفاف شد.",
-    "گرادیان حالت تاریک بهبود یافت و شمار روزهای باقی‌مانده مناسبت‌ها همیشه انگلیسی نمایش داده می‌شود."
+    "رنگ‌های حالت تیره و صفحات قضای رمضان، زکات، مناسبت‌ها و آمار بهبود یافت.",
+    "پوشش تیره هنگام بستن این صفحات حذف شد تا صفحه اصلی فوراً نمایش داده شود.",
+    "انتقال صفحات و بارگذاری فایل‌های برنامه بهبود یافت."
   ],
   "en": [
-    "Improved the prayer card with a clear progress bar and coordinated dark colors.",
-    "Simplified the Sunnah page icons and Home shortcuts, and made Explore Al-Ashraf entries transparent.",
-    "Refined the dark-mode gradient and kept occasion countdown numbers in English."
+    "Improved dark colors across Ramadan make-up, Zakat, occasions, and statistics pages.",
+    "Removed the lingering dim overlay on close so the home screen appears immediately.",
+    "Improved page transitions and reliable loading of updated app files."
   ],
   "fr": [
-    "La carte de prière affiche désormais une barre de progression claire et des couleurs sombres harmonisées.",
-    "Les icônes de la page Sunna et les raccourcis d’accueil ont été simplifiés, et les éléments Explorer Al-Ashraf sont transparents.",
-    "Le dégradé du mode sombre a été amélioré et les nombres du compte à rebours restent en anglais."
+    "Amélioration des couleurs sombres des pages Ramadan, Zakat, événements et statistiques.",
+    "Suppression du voile sombre à la fermeture pour afficher immédiatement l’accueil.",
+    "Amélioration des transitions et du chargement des fichiers de l’application."
   ],
   "tr": [
-    "Namaz kartı belirgin bir ilerleme çubuğu ve uyumlu koyu renklerle iyileştirildi.",
-    "Sünnet sayfası simgeleri ve ana sayfa kısayolları sadeleştirildi; Al-Ashraf’ı Keşfet öğeleri şeffaf yapıldı.",
-    "Koyu mod geçişi iyileştirildi ve etkinlik geri sayım sayıları İngilizce bırakıldı."
+    "Ramazan, zekât, etkinlikler ve istatistikler sayfalarının koyu renkleri iyileştirildi.",
+    "Kapanışta kalan karartma kaldırıldı; ana sayfa hemen görünür.",
+    "Sayfa geçişleri ve uygulama dosyalarının yüklenmesi iyileştirildi."
   ],
   "ur": [
-    "نماز کارڈ میں واضح پروگریس بار اور ہم آہنگ گہرے رنگ شامل کیے گئے۔",
-    "سنت صفحے کے آئیکنز اور ہوم شارٹ کٹس سادہ کیے گئے، اور اشرف دریافت کریں کے عناصر شفاف کیے گئے۔",
-    "ڈارک موڈ گریڈینٹ بہتر کیا گیا اور مناسبتوں کے باقی دن ہمیشہ انگریزی ہندسوں میں دکھائے جاتے ہیں۔"
+    "رمضان، زکوٰۃ، تقریبات اور اعدادوشمار کے صفحات کے گہرے رنگ بہتر کیے گئے۔",
+    "صفحہ بند ہونے کے بعد سیاہ تہہ ختم کی تاکہ ہوم فوراً دکھائی دے۔",
+    "صفحوں کی منتقلی اور ایپ فائلوں کی لوڈنگ بہتر کی گئی۔"
   ],
   "id": [
-    "Kartu salat diperbarui dengan bilah progres yang jelas dan warna gelap yang serasi.",
-    "Ikon halaman Sunnah dan pintasan Beranda disederhanakan, sementara elemen Jelajahi Al-Ashraf dibuat transparan.",
-    "Gradien mode gelap diperhalus dan angka hitung mundur acara tetap ditampilkan dalam bahasa Inggris."
+    "Warna gelap pada halaman qada Ramadan, zakat, acara, dan statistik diperbaiki.",
+    "Lapisan gelap saat menutup halaman dihilangkan agar Beranda langsung terlihat.",
+    "Transisi halaman dan pemuatan berkas aplikasi ditingkatkan."
   ],
   "ru": [
-    "Карточка молитвы получила понятную шкалу прогресса и согласованные тёмные цвета.",
-    "Значки страницы Сунны и ярлыки главного экрана упрощены, а элементы раздела «Обзор Al-Ashraf» сделаны прозрачными.",
-    "Градиент тёмной темы улучшен, а числа обратного отсчёта до событий всегда отображаются английскими цифрами."
+    "Улучшены тёмные цвета страниц поста, закята, событий и статистики.",
+    "Убрано затемнение при закрытии, чтобы главный экран появлялся сразу.",
+    "Улучшены переходы между страницами и загрузка файлов приложения."
   ],
   "es": [
-    "La tarjeta de oración ahora tiene una barra de progreso clara y colores oscuros coordinados.",
-    "Simplificamos los iconos de la página de la Sunna y los accesos de Inicio; los elementos de Explorar Al-Ashraf son transparentes.",
-    "Mejoramos el degradado del modo oscuro y mantenemos en inglés los números de la cuenta atrás de los eventos."
+    "Mejoramos los colores oscuros de las páginas de Ramadán, Zakat, eventos y estadísticas.",
+    "Quitamos la capa oscura al cerrar para mostrar Inicio de inmediato.",
+    "Mejoramos las transiciones y la carga de los archivos de la aplicación."
   ]
 }

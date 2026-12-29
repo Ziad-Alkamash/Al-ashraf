@@ -2101,3 +2101,41 @@ body.theme-night #view-qibla .qibla-prayer-compass-block .nusuk-kaaba-badge {
     margin-inline: 0 !important;
   }
 }
+
+/* Final dark surfaces for the four worship/statistics pages. Keep the home
+   visible behind the sheet and use the same charcoal family as the dark UI. */
+body.theme-night #qadaa-overlay.open,
+body.theme-night #zakat-overlay.open,
+body.theme-night #islamic-occasions-overlay.open,
+body.theme-night #stats-overlay.open {
+  background: rgba(5, 7, 8, .34) !important;
+}
+body.theme-night #qadaa-overlay.open > .overlay-sheet.qadaa-sheet,
+body.theme-night #zakat-overlay.open > .overlay-sheet.zakat-sheet,
+body.theme-night #islamic-occasions-overlay.open > .overlay-sheet,
+body.theme-night #stats-overlay.open > .overlay-sheet.stats-sheet {
+  --ap-bg: #1B1D1F;
+  background: linear-gradient(155deg, #24272A 0%, #1D2022 52%, #17191B 100%) !important;
+}
+body.theme-night #qadaa-overlay.open .qadaa-header,
+body.theme-night #zakat-overlay.open .zakat-header,
+body.theme-night #islamic-occasions-overlay.open .occ-header,
+body.theme-night #stats-overlay.open .stats-header {
+  background: transparent !important;
+}
+
+/* لا تترك الغطاء الشفاف ظاهرًا بعد انتهاء حركة إغلاق هذه الصفحات. */
+#qadaa-overlay.overlay-closing:not(.open)::before,
+#zakat-overlay.overlay-closing:not(.open)::before,
+#islamic-occasions-overlay.overlay-closing:not(.open)::before,
+#stats-overlay.overlay-closing:not(.open)::before {
+  opacity: 0 !important;
+  transition: opacity 150ms ease-out !important;
+}
+#qadaa-overlay.overlay-close-instant:not(.open),
+#zakat-overlay.overlay-close-instant:not(.open),
+#islamic-occasions-overlay.overlay-close-instant:not(.open),
+#stats-overlay.overlay-close-instant:not(.open) {
+  visibility: hidden !important;
+  transition: none !important;
+}

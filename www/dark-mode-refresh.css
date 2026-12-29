@@ -6366,3 +6366,177 @@ body.theme-night #view-tools .home-quiz-calligraphy-shine { opacity: .62 !import
 @media (prefers-reduced-motion: reduce) {
   #view-tools .home-quiz-calligraphy-shine { animation: none !important; opacity: .22 !important; background-position: 50% 0 !important; }
 }
+
+/* Prayer page and its settings use the exact same canvas as the home page. */
+body.theme-night #view-prayer .prayer-ap-page,
+body.theme-night #view-prayer #prayer-tab-panel-settings {
+  background: var(--paper, var(--dm-bg)) !important;
+  background-color: var(--paper, var(--dm-bg)) !important;
+  background-image: none !important;
+}
+
+/* Prayer page and settings canvas match the neutral black home background. */
+body.theme-night #view-prayer,
+body.theme-night #view-prayer .prayer-ap-page,
+body.theme-night #view-prayer #prayer-tab-panel-settings {
+  background: linear-gradient(155deg, #111 0%, #030303 52%, #0b0b0b 100%) !important;
+  background-color: #030303 !important;
+  background-image: linear-gradient(155deg, #111 0%, #030303 52%, #0b0b0b 100%) !important;
+}
+body.theme-night.oled-true-black #view-prayer,
+body.theme-night.oled-true-black #view-prayer .prayer-ap-page,
+body.theme-night.oled-true-black #view-prayer #prayer-tab-panel-settings {
+  background: linear-gradient(155deg, #111 0%, #030303 52%, #0b0b0b 100%) !important;
+  background-color: #030303 !important;
+  background-image: linear-gradient(155deg, #111 0%, #030303 52%, #0b0b0b 100%) !important;
+}
+
+/* Polished controls for the prayer settings only. */
+body.theme-night #view-prayer #prayer-tab-panel-settings .prayer-ap-switch {
+  background:transparent !important;
+  background-color:transparent !important;
+  border:0 !important;
+  border-radius:999px !important;
+  box-shadow:none !important;
+  padding:0 !important;
+  position:relative !important;
+  display:inline-flex !important;
+  flex:0 0 48px !important;
+  width:48px !important;
+  height:28px !important;
+  align-items:center !important;
+}
+body.theme-night #view-prayer #prayer-tab-panel-settings .prayer-ap-switch .switch-track {
+  display:block !important;
+  position:relative !important;
+  width:48px !important;
+  height:28px !important;
+  box-sizing:border-box !important;
+  border:1px solid #41443d !important;
+  border-radius:999px !important;
+  background:linear-gradient(180deg,#292b27,#20221f) !important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.32) !important;
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease !important;
+}
+body.theme-night #view-prayer #prayer-tab-panel-settings .prayer-ap-switch .switch-thumb {
+  position:absolute !important;
+  top:3px !important;
+  right:3px !important;
+  width:20px !important;
+  height:20px !important;
+  border-radius:50% !important;
+  background:#d8d9d4 !important;
+  box-shadow:0 1px 4px rgba(0,0,0,.35) !important;
+  transition:transform .2s cubic-bezier(.2,.7,.2,1),background .2s ease !important;
+}
+body.theme-night #view-prayer #prayer-tab-panel-settings .prayer-ap-switch input:checked + .switch-track {
+  border-color:#a8b985 !important;
+  background:linear-gradient(135deg,#a9b985,#7f9062) !important;
+  box-shadow:inset 0 1px 2px rgba(28,35,20,.22),0 0 0 2px rgba(169,185,133,.1) !important;
+}
+body.theme-night #view-prayer #prayer-tab-panel-settings .prayer-ap-switch input:checked + .switch-track .switch-thumb {
+  transform:translateX(-20px) !important;
+  background:#fff !important;
+}
+body.theme-night #view-prayer #prayer-tab-panel-settings .prayer-ap-switch:focus-within .switch-track {
+  outline:2px solid rgba(197,174,104,.62) !important;
+  outline-offset:2px !important;
+}
+body.theme-night #view-prayer #prayer-tab-panel-settings .prayer-ap-segmented {
+  display:flex !important;
+  align-items:center !important;
+  gap:3px !important;
+  padding:4px !important;
+  border:1px solid #343630 !important;
+  border-radius:999px !important;
+  background:linear-gradient(180deg,#171815,#111210) !important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.28) !important;
+}
+body.theme-night #view-prayer #prayer-tab-panel-settings .prayer-ap-segmented .segmented-btn {
+  min-height:34px !important;
+  padding:6px 14px !important;
+  border:0 !important;
+  border-radius:999px !important;
+  background:transparent !important;
+  color:#a7a99f !important;
+  font-weight:700 !important;
+  box-shadow:none !important;
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease !important;
+}
+body.theme-night #view-prayer #prayer-tab-panel-settings .prayer-ap-segmented .segmented-btn.active {
+  background:linear-gradient(135deg,#c6b36f,#a7924f) !important;
+  color:#171810 !important;
+  box-shadow:0 2px 8px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.2) !important;
+}
+body.theme-night #view-prayer #prayer-tab-panel-settings .prayer-ap-segmented .segmented-btn:not(.active):hover {
+  background:rgba(255,255,255,.055) !important;
+  color:#e5e4dc !important;
+}
+
+/* دخول صفحات الرئيسية ينزلق بسلاسة من حافة الهاتف اليسرى. */
+@keyframes home-edge-page-enter {
+  from { transform:translate3d(-100%,0,0); opacity:.96; }
+  to { transform:translate3d(0,0,0); opacity:1; }
+}
+.view.view-enter-active.view-home-edge-enter {
+  animation:home-edge-page-enter 460ms cubic-bezier(.18,.78,.18,1) both !important;
+  will-change:transform,opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  .view.view-enter-active.view-home-edge-enter {
+    animation-duration:1ms !important;
+  }
+}
+.overlay.overlay-left-page-enter,
+.overlay.overlay-left-page-enter.open {
+  transition:none !important;
+}
+@keyframes explore-fullpage-enter-from-left {
+  from { transform:translate3d(-100vw,0,0); opacity:.96; }
+  to { transform:translate3d(0,0,0); opacity:1; }
+}
+.overlay.overlay-left-page-enter.open {
+  animation:explore-fullpage-enter-from-left 460ms cubic-bezier(.18,.78,.18,1) both !important;
+  will-change:transform,opacity;
+}
+
+/* Dark worship pages share the Home canvas while their controls keep raised surfaces. */
+body.theme-night :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay) {
+  --ap-bg:#0b0c0a !important;
+  --ap-card:#171815 !important;
+  --ap-line:rgba(232,232,220,.09) !important;
+  --ap-ink:#f1f0eb !important;
+  --ap-ink-2:#b9b8b1 !important;
+  --ap-ink-3:#85847e !important;
+  --ap-olive:#a5b37e !important;
+  --ap-olive-2:#7f8e5d !important;
+  --ap-olive-soft:#22241d !important;
+  --ap-hl:#24261e !important;
+  --ap-gold:#deb963 !important;
+  background:linear-gradient(155deg,#11120f 0%,#0b0c0a 58%,#10110e 100%) !important;
+}
+body.theme-night :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay) > .overlay-sheet {
+  background:linear-gradient(155deg,#11120f 0%,#0b0c0a 58%,#10110e 100%) !important;
+}
+body.theme-night :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay) :is(
+  .qadaa-header,.stats-header,.zakat-header,.occ-header,
+  .qadaa-body,.stats-body,.zakat-body,.occ-body
+) {
+  background:transparent !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+}
+body.theme-night.oled-true-black :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay) {
+  --ap-bg:#050505 !important;
+  --ap-card:#111 !important;
+  --ap-line:rgba(255,255,255,.09) !important;
+  --ap-olive:#b4c18a !important;
+  --ap-olive-soft:#191a16 !important;
+  --ap-hl:#202019 !important;
+  background:linear-gradient(155deg,#080808 0%,#000 58%,#060606 100%) !important;
+}
+body.theme-night.oled-true-black :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay) > .overlay-sheet {
+  background:linear-gradient(155deg,#080808 0%,#000 58%,#060606 100%) !important;
+}
+
+

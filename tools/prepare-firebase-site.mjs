@@ -29,7 +29,9 @@ async function patchFirebaseOnlyAppCopies() {
   let html = await fs.readFile(htmlPath, 'utf8');
   const assetVersion = Date.now();
   html = replaceExactlyOnce(html, '<script src="quran-api.js"></script>', `<script src="quran-api.js?v=${assetVersion}"></script>`, 'index.html');
-  html = replaceExactlyOnce(html, '<script src="app.js"></script>', `<script src="app.js?v=${assetVersion}"></script>`, 'index.html');
+  const appScriptTags = html.match(/<script src="app\.js(?:\?[^\"]*)?"><\/script>/g) || [];
+  if (appScriptTags.length !== 1) throw new Error('Expected one app.js script tag in index.html.');
+  html = html.replace(appScriptTags[0], `<script src="app.js?v=${assetVersion}"></script>`);
   await fs.writeFile(htmlPath, html);
 
   const apiPath = path.join(publicDir, 'quran-api.js');

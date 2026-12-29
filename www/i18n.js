@@ -8666,6 +8666,7 @@
   window.appI18n = {
     setLanguage: setLanguage,
     getSavedLang: getSavedLang,
+    closeLanguageDropdown: closeLanguageDropdown,
     LANGUAGES: LANGUAGES,
     t: t,
     getGuideCopy: getGuideCopy,

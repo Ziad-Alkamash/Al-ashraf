@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="الأشرف">
   <link rel="manifest" href="manifest.json">
-  
+
   <!-- الأيقونات -->
   <link rel="icon" type="image/png" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
@@ -49,14 +49,14 @@
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <!-- توحيد شكل صفحات "أدعية الأحبة" و"اتجاه القبلة" و"أقرب مسجد" (وكل صفحاتها الفرعية)
        لتاخد نفس طابع وألوان صفحة "الصوتيات" -->
-  <link rel="stylesheet" href="unified-theme-pages.css">
+  <link rel="stylesheet" href="unified-theme-pages.css?v=overlay-close-222">
   <link rel="stylesheet" href="apk-update.css">
   <link rel="stylesheet" href="khatma-group.css">
   <link rel="stylesheet" href="ios-polish.css">
   <!-- تصميم الصفحة الرئيسية العصري الجديد -->
   <link rel="stylesheet" href="home-page.css">
   <link rel="stylesheet" href="community.css">
-  <link rel="stylesheet" href="dark-mode-refresh.css">
+  <link rel="stylesheet" href="dark-mode-refresh.css?v=dark-page-colors-v1">
   <!-- حارس امتلاء التخزين المحلي (localStorage): التطبيق بيخزّن في localStorage نسخة من كل
        صفحة/تفسير/بحث بيجيبه من الإنترنت (مفاتيح بادئة بـ almus-hraf-cache:) ومفيش حد
        أقصى ولا تنظيف لها، فمع الاستخدام المساحة (~٥ ميجا) بتتملي بالكامل. ساعتها أي
@@ -3227,8 +3227,11 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
       </div>
 
       <div id="downloaded-reciters-section" class="hidden">
-        <h4 class="ap-section-title" data-i18n="audio.downloaded_reciters_title">القرّاء المحمّلون</h4>
-        <div class="ap-card ap-list" id="downloaded-audio-list"></div>
+        <button type="button" class="ap-section-title ap-section-toggle" id="downloaded-reciters-toggle" aria-expanded="false" aria-controls="downloaded-audio-list">
+          <span data-i18n="audio.downloaded_reciters_title">القرّاء المحمّلون</span>
+          <svg aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+        </button>
+        <div class="ap-card ap-list hidden" id="downloaded-audio-list"></div>
       </div>
 
     <div id="user-playlists-section-block">
@@ -5536,7 +5539,7 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
 <script src="hadith-search-api.js"></script>
   <script src="location-resolver.js"></script>
   <script src="app-version.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=overlay-close-222"></script>
   <script src="apk-update-core.js"></script>
   <script src="apk-update.js"></script>
 
