@@ -146,8 +146,6 @@
       var isNight = mode === 'night' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
       if (isNight) {
         document.body.classList.add('theme-night', 'oled-true-black');
-        var tc = document.querySelector('meta[name="theme-color"]');
-        if (tc) tc.setAttribute('content', '#151A19');
       }
     } catch (e) { /* تجاهل */ }
   })();
@@ -1774,7 +1772,7 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
 
       </div>
 
-      <h4 class="nav-section-title" aria-hidden="true"></h4>
+      <h4 class="nav-section-title" data-i18n="nav.explore_ashraf">استكشف التطبيق</h4>
 
       <!-- بدل ما كل قسم يظهر بأيقوناته كلها على طول، بقى كل قسم أيقونة واحدة
            بس؛ الضغط عليها بيفتح صفحة (explore-category-overlay) فيها كل
