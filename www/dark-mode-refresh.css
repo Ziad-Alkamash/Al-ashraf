@@ -3782,3 +3782,40 @@ body.theme-night.oled-true-black #settings-overlay .settings-segmented .chip-btn
   background: #252216 !important;
   color: #e3cb8b !important;
 }
+body.theme-night.oled-true-black #settings-overlay .theme-mode-btn {
+  background: #090909 !important;
+  border-color: #292929 !important;
+  color: #b9b8b1 !important;
+  box-shadow: none !important;
+}
+body.theme-night.oled-true-black #settings-overlay .theme-mode-btn.active {
+  background: #1a1811 !important;
+  border-color: #8e7842 !important;
+  color: #e3cb8b !important;
+  box-shadow: inset 0 0 0 1px rgba(227, 203, 139, .08) !important;
+}
+
+/* Ramadan, Zakat and occasions keep the same OLED canvas as the app shell. */
+body.theme-night.oled-true-black :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay) {
+  --ap-bg: #000 !important;
+  --ap-card: #0b0b0b !important;
+  --ap-line: rgba(255, 255, 255, .09) !important;
+  --ap-ink: #f1f0eb !important;
+  --ap-ink-2: #b9b8b1 !important;
+  --ap-ink-3: #85847e !important;
+  --ap-olive: #aa9862 !important;
+  --ap-olive-2: #80734c !important;
+  --ap-olive-soft: #17150f !important;
+  --ap-hl: #211d13 !important;
+  background: #000 !important;
+}
+body.theme-night.oled-true-black :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay) > .overlay-sheet,
+body.theme-night.oled-true-black :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay) :is(.qadaa-header, .stats-header, .zakat-header, .occ-header, .qadaa-body, .stats-body, .zakat-body, .occ-body) {
+  background: #000 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body.theme-night.oled-true-black #zakat-overlay :is(.zakat-tabs, .zakat-card, .zakat-metals-card, .zakat-summary-card) {
+  background-color: #0b0b0b !important;
+  border-color: #242424 !important;
+}
