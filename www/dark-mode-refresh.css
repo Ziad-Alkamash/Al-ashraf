@@ -3736,6 +3736,23 @@ body.theme-night #view-tools .home-square-row.home-row-60-40 > .home-quiz-card .
   height: 27px !important;
 }
 
+/* Keep the OLED canvas black with only a faint tonal shift. */
+body.theme-night.oled-true-black {
+  background: linear-gradient(155deg, #080808 0%, #000 58%, #060606 100%) !important;
+}
+body.theme-night.oled-true-black :is(#app-main, #view-home, #view-azkar, #view-live, #view-duas, #view-hadith, #view-prayer, #view-qibla, #view-tasbih, #view-mosque, #view-tools, .list-page) {
+  background: linear-gradient(155deg, #080808 0%, #000 58%, #060606 100%) !important;
+}
+
+/* The sheet stays fully opaque; only its dimming backdrop lets the previous
+   page show through in the uncovered area above the sheet. */
+body.theme-night.oled-true-black :is(#qadaa-overlay, #islamic-occasions-overlay, #stats-overlay) {
+  background: rgba(0, 0, 0, .24) !important;
+}
+body.theme-night.oled-true-black :is(#qadaa-overlay, #islamic-occasions-overlay, #stats-overlay) > .overlay-sheet {
+  background: #000 !important;
+}
+
 /* The settings overlay had its own charcoal palette and olive section accents.
    Keep the OLED surface black there too and reserve color for small controls. */
 body.theme-night.oled-true-black #settings-overlay {
