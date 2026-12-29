@@ -6871,4 +6871,46 @@ body.theme-night :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay,
   .bottom-bar-pop-enter { animation-duration: 1ms !important; }
 }
 
+/* Final Zakāt palette: uniform neutral surfaces, with gold used only as a
+   thin selection cue. This intentionally removes the brown/olive fills. */
+body.theme-night #zakat-overlay :is(.zakat-tabs, .zakat-metals-card, .zakat-card, .zakat-summary-card, .zakat-price-editor, .zakat-karat-group, .zakat-nisab-group),
+body.theme-night.oled-true-black #zakat-overlay :is(.zakat-tabs, .zakat-metals-card, .zakat-card, .zakat-summary-card, .zakat-price-editor, .zakat-karat-group, .zakat-nisab-group) {
+  background: #121212 !important;
+  background-color: #121212 !important;
+  border-color: #292929 !important;
+  box-shadow: none !important;
+}
+body.theme-night #zakat-overlay .zakat-tab,
+body.theme-night.oled-true-black #zakat-overlay .zakat-tab {
+  background: transparent !important;
+  color: #aaa !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+body.theme-night #zakat-overlay .zakat-tab.active,
+body.theme-night.oled-true-black #zakat-overlay .zakat-tab.active {
+  background: #121212 !important;
+  color: #d7c27b !important;
+  border-color: #343434 !important;
+  box-shadow: inset 0 -2px 0 #a98f4b !important;
+}
+body.theme-night #zakat-overlay :is(.zakat-amount-wrap, .zakat-icon-action, .zakat-currency-select-wrap, .zakat-currency-pill, .zakat-karat-btn, .zakat-nisab-btn),
+body.theme-night.oled-true-black #zakat-overlay :is(.zakat-amount-wrap, .zakat-icon-action, .zakat-currency-select-wrap, .zakat-currency-pill, .zakat-karat-btn, .zakat-nisab-btn) {
+  background: #1a1a1a !important;
+  background-color: #1a1a1a !important;
+  border-color: #303030 !important;
+  color: #e6e6e6 !important;
+}
+body.theme-night #zakat-overlay :is(.zakat-karat-btn.selected, .zakat-nisab-btn.selected),
+body.theme-night.oled-true-black #zakat-overlay :is(.zakat-karat-btn.selected, .zakat-nisab-btn.selected) {
+  background: #1a1a1a !important;
+  color: #dfca83 !important;
+  border-color: #a28b4d !important;
+}
+body.theme-night :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay)::before,
+body.theme-night.oled-true-black :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay)::before {
+  background: transparent !important;
+  opacity: 0 !important;
+}
+
 

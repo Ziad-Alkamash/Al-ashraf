@@ -2,46 +2,46 @@
   "ar": [
     "وحّدنا خلفية صفحة الصوتيات مع تدرج الرئيسية في الوضع الداكن.",
     "أزلنا الأسطح الرمادية من مجتمع الأشرف وأكملنا خلفيته السوداء OLED.",
-    "عدّلنا ألوان قائمة التذكيرات لتتناسق مع خلفية التطبيق الداكنة."
+    "وحّدنا ألوان حاسبة الزكاة وأزلنا طبقة التعتيم عن الصفحات الداخلية."
   ],
   "fa": [
     "پس‌زمینه صفحه صوتی در حالت تاریک با گرادیان صفحه اصلی هماهنگ شد.",
     "سطوح خاکستری جامعه الأشرف حذف و پس‌زمینه OLED مشکی کامل شد.",
-    "رنگ‌های یادآوری‌ها برای هماهنگی با پس‌زمینه تیره برنامه اصلاح شد."
+    "رنگ‌های محاسبه‌گر زکات هماهنگ شد و تیرگی روی صفحات داخلی حذف شد."
   ],
   "en": [
     "Matched the audio page background to the home gradient in dark mode.",
     "Removed gray surfaces from Al-Ashraf Community and completed its OLED-black background.",
-    "Adjusted reminder-list colors to match the app's dark background."
+    "Unified Zakat calculator colors and removed the dark overlay from utility pages."
   ],
   "fr": [
     "Le fond de la page audio correspond désormais au dégradé de l’accueil en mode sombre.",
     "Les surfaces grises ont été retirées de la communauté Al-Ashraf pour un fond OLED noir.",
-    "Les couleurs des rappels ont été harmonisées avec le fond sombre de l’application."
+    "Les couleurs du calculateur de zakat ont été harmonisées et le voile sombre supprimé."
   ],
   "tr": [
     "Koyu modda ses sayfası arka planı ana sayfa gradyanıyla eşitlendi.",
     "Al-Ashraf Topluluğu'ndaki gri yüzeyler kaldırılarak OLED siyah arka plan tamamlandı.",
-    "Hatırlatma listesinin renkleri uygulamanın koyu arka planına uyarlandı."
+    "Zekât hesaplayıcısının renkleri birleştirildi ve yardımcı sayfalardaki karartma katmanı kaldırıldı."
   ],
   "ur": [
     "ڈارک موڈ میں آڈیو صفحے کا پس منظر ہوم گریڈینٹ جیسا کیا۔",
     "الاشرف کمیونٹی سے سرمئی سطحیں ہٹا کر OLED سیاہ پس منظر مکمل کیا۔",
-    "یاد دہانیوں کے رنگ ایپ کے گہرے پس منظر سے ہم آہنگ کیے۔"
+    "زکوٰۃ کیلکولیٹر کے رنگ یکساں کیے اور اندرونی صفحات کی گہری تہہ ہٹائی۔"
   ],
   "id": [
     "Latar halaman audio disamakan dengan gradasi beranda dalam mode gelap.",
     "Permukaan abu-abu di Komunitas Al-Ashraf dihapus dan latar OLED hitam disempurnakan.",
-    "Warna daftar pengingat disesuaikan dengan latar gelap aplikasi."
+    "Warna kalkulator zakat disatukan dan lapisan gelap halaman fitur dihapus."
   ],
   "ru": [
     "Фон аудиостраницы в тёмном режиме теперь совпадает с градиентом главной страницы.",
     "Серые поверхности сообщества Al-Ashraf удалены, OLED-чёрный фон завершён.",
-    "Цвета списка напоминаний приведены в соответствие с тёмным фоном приложения."
+    "Цвета калькулятора закята унифицированы, тёмное затемнение служебных страниц убрано."
   ],
   "es": [
     "El fondo de la página de audio ahora coincide con el degradado de inicio en modo oscuro.",
     "Quitamos las superficies grises de la comunidad Al-Ashraf y completamos su fondo OLED negro.",
-    "Ajustamos los colores de los recordatorios para combinar con el fondo oscuro de la aplicación."
+    "Unificamos los colores de Zakat y quitamos la capa oscura de las páginas de utilidades."
   ]
 }
