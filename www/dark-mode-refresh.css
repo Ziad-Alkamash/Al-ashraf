@@ -967,6 +967,57 @@ html[dir="ltr"] #view-tools .home-square-row > .home-quiz-card .home-quiz-subtit
   -webkit-line-clamp: 2 !important;
   line-clamp: 2 !important;
 }
+
+/* Make the Quiz calligraphy a soft white watermark in Night mode. */
+body.theme-night #view-tools .home-square-row > .home-quiz-card .home-quiz-calligraphy {
+  opacity: .2 !important;
+  filter: brightness(0) invert(1) !important;
+}
+
+/* Keep solo and group Khatma marks in the exact same slot and size. */
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase .khatma-reference-meta {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  align-self: center !important;
+  min-width: 0 !important;
+  min-height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase .khatma-reference-kind-badge {
+  position: relative !important;
+  inset: auto !important;
+  flex: 0 0 26px !important;
+  width: 26px !important;
+  height: 26px !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase .khatma-reference-kind-badge .khatma-home-card-kind {
+  position: absolute !important;
+  inset: 50% auto auto 50% !important;
+  display: none !important;
+  width: 21px !important;
+  height: 21px !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+  transform: translate(-50%, -50%) !important;
+}
+body:not(.theme-night) #view-tools #btn-menu-khatma-card .khatma-reference-kind-badge .khatma-home-card-kind-light {
+  display: block !important;
+  filter: brightness(0) saturate(100%) invert(35%) sepia(14%) saturate(1062%) hue-rotate(49deg) brightness(91%) contrast(88%) !important;
+}
+body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-kind-badge .khatma-home-card-kind-dark {
+  display: block !important;
+  filter: brightness(0) invert(1) !important;
+}
 body.theme-night #view-tools .home-top-square-row > .nav-live-entry {
   border-color: rgba(199, 133, 135, .18) !important;
   background: linear-gradient(145deg, #251f20 0%, #1e1a1b 100%) !important;
