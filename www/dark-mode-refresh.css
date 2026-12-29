@@ -3763,6 +3763,15 @@ body.theme-night.oled-true-black #settings-overlay .settings-card {
   border-color: #202020 !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .45) !important;
 }
+body.theme-night.oled-true-black #settings-overlay .settings-section {
+  background: #000 !important;
+  box-shadow: none !important;
+}
+body.theme-night.oled-true-black #settings-overlay .settings-card-row {
+  background: #070707 !important;
+  border-bottom-color: #1c1c1c !important;
+  box-shadow: none !important;
+}
 body.theme-night.oled-true-black #settings-overlay .settings-card-icon {
   background: #141412 !important;
   color: #b7ad83 !important;
@@ -3818,4 +3827,28 @@ body.theme-night.oled-true-black :is(#qadaa-overlay, #zakat-overlay, #islamic-oc
 body.theme-night.oled-true-black #zakat-overlay :is(.zakat-tabs, .zakat-card, .zakat-metals-card, .zakat-summary-card) {
   background-color: #0b0b0b !important;
   border-color: #242424 !important;
+}
+
+/* Community uses the same OLED canvas with restrained warm accents. */
+body.theme-night.oled-true-black #community-overlay {
+  --c-bg: #000 !important;
+  --c-soft: #0a0a0a !important;
+  --c-line: #202020 !important;
+  --c-ink: #f1f0eb !important;
+  --c-muted: #aaa9a2 !important;
+  --c-accent: #b4a36d !important;
+  --c-gold: #c4ad70 !important;
+  background: #000 !important;
+  color: #f1f0eb !important;
+}
+body.theme-night.oled-true-black #community-overlay :is(.community-nav, .c-profile-tabs) {
+  background: #050505 !important;
+  border-color: #202020 !important;
+}
+body.theme-night.oled-true-black #community-overlay .c-profile-tabs button.active {
+  background: #0a0a0a !important;
+  color: #e8e6df !important;
+}
+body.theme-night.oled-true-black #community-overlay .c-profile-tabs button.active::after {
+  background: #b4a36d !important;
 }
