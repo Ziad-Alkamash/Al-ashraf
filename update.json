@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.47",
-  "versionCode": 190,
+  "versionName": "6.1.48",
+  "versionCode": 191,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.47",
+  "tagName": "v6.1.48",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "55d79cc492f3b327b289bc26b92237d159557dd5a46728af50e454308898982b",
+  "sha256": "092fb8317443d796c434dda87129b7604ae2d3a06c4319b8d67fcd66d20dfb2d",
   "releaseNotes": [
-    "أعدنا بناء كارت الصلاة من الصفر باسم كبير ووقت واضح وعدّاد رقمي داخل كبسولة مستقلة.",
-    "حذفنا العنوان والموقع القديمين وأضفنا خطًا متعرجًا أسفل محتوى الصلاة.",
-    "رتبنا المجتمع ثم المباشر في عمود، والاختبار بكامل الارتفاع في العمود المقابل مع تكبير الخط القرآني وميله."
+    "صغّرنا ارتفاع كارت الختمة وأعدنا ترتيبه: الاسم والوصف بالأعلى، ثم التقدم والشارة بمحاذاة واضحة.",
+    "أظهرنا عناصر الختمة داخل مساحة العرض وأزلنا الزخارف التي كانت تزاحم النص.",
+    "حافظنا على زر صفحة الختمة ونقط التنقل، وضبطنا ارتفاعهما مع الكارت الجديد."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "أعدنا بناء كارت الصلاة من الصفر باسم كبير ووقت واضح وعدّاد رقمي داخل كبسولة مستقلة.",
-      "حذفنا العنوان والموقع القديمين وأضفنا خطًا متعرجًا أسفل محتوى الصلاة.",
-      "رتبنا المجتمع ثم المباشر في عمود، والاختبار بكامل الارتفاع في العمود المقابل مع تكبير الخط القرآني وميله."
+      "صغّرنا ارتفاع كارت الختمة وأعدنا ترتيبه: الاسم والوصف بالأعلى، ثم التقدم والشارة بمحاذاة واضحة.",
+      "أظهرنا عناصر الختمة داخل مساحة العرض وأزلنا الزخارف التي كانت تزاحم النص.",
+      "حافظنا على زر صفحة الختمة ونقط التنقل، وضبطنا ارتفاعهما مع الكارت الجديد."
     ],
     "fa": [
-      "کارت نماز از نو ساخته شد: نام بزرگ، ساعت واضح و شمارش‌گر دیجیتال در کپسولی جدا.",
-      "عنوان و مکان قدیمی حذف شدند و خط زیگزاگ زیر محتوای نماز اضافه شد.",
-      "انجمن و پخش زنده در یک ستون و آزمون در ستون کامل روبه‌رو قرار گرفت؛ خط قرآنی بزرگ‌تر و کمی چرخیده شد."
+      "ارتفاع کارت ختم را کم کردیم و عنوان، توضیح، پیشرفت و نشان را مرتب و هم‌تراز کردیم.",
+      "جزئیات ختم در فضای نمایش دیده می‌شوند و تزئینات مزاحم متن حذف شدند.",
+      "دکمه صفحه ختم و نقاط پیمایش حفظ شدند و با اندازه جدید هماهنگ شدند."
     ],
     "en": [
-      "Rebuilt the Prayer card with a large name, clear time and a digital countdown in its own capsule.",
-      "Removed the old heading and location and added a zigzag trace below the prayer details.",
-      "Stacked Community and Live beside the full-height Quiz card, with larger, tilted Quran calligraphy."
+      "Shortened the Khatma card and arranged its title, description, progress and type marker in a clear order.",
+      "Made Khatma details visible in the showcase and removed ornaments that crowded the text.",
+      "Kept the Khatma page button and navigation dots, sized to fit the redesigned card."
     ],
     "fr": [
-      "Carte Prière reconstruite avec un grand nom, une heure claire et un compteur numérique dans sa capsule.",
-      "L’ancien titre et le lieu ont été retirés ; une ligne zigzag apparaît sous les détails.",
-      "Communauté et Live sont empilés à côté du Quiz pleine hauteur, avec une calligraphie agrandie et inclinée."
+      "La carte Khatma est plus basse ; titre, description, progression et type sont alignés clairement.",
+      "Les détails de la Khatma sont visibles et les ornements qui gênaient le texte sont retirés.",
+      "Le bouton vers la page Khatma et les points restent adaptés à la nouvelle taille."
     ],
     "tr": [
-      "Namaz kartı baştan kuruldu: büyük ad, net saat ve ayrı kapsülde dijital sayaç.",
-      "Eski başlık ve konum kaldırıldı; namaz bilgilerinin altına zikzak çizgisi eklendi.",
-      "Topluluk ve Canlı bir sütunda, tam boy Ezber kartı yanında; Kur’an yazısı büyütülüp eğildi."
+      "Hatim kartını kısalttık; başlık, açıklama, ilerleme ve tür işaretini düzenli hizaladık.",
+      "Hatim ayrıntıları görünür oldu ve metni kapatan süsler kaldırıldı.",
+      "Hatim sayfası düğmesi ve gezinme noktaları yeni boyuta uyarlandı."
     ],
     "ur": [
-      "نماز کارڈ از سر نو بنایا: بڑا نام، واضح وقت اور الگ گولی میں ڈیجیٹل الٹی گنتی۔",
-      "پرانا عنوان اور مقام ہٹا کر نماز کی تفصیل کے نیچے ٹیڑھی لکیر شامل کی۔",
-      "کمیونٹی اور لائیو ایک کالم میں، مکمل قد کے حفظ کارڈ کے ساتھ؛ قرآنی خط بڑا اور ترچھا کیا۔"
+      "ختم کارڈ کی اونچائی کم کی اور عنوان، تفصیل، پیش رفت اور قسم کے نشان کو ترتیب دیا۔",
+      "ختم کی تفصیل واضح کی اور متن کے راستے میں آنے والی آرائش ہٹا دی۔",
+      "ختم صفحے کا بٹن اور نیویگیشن نقاط برقرار رکھ کر نئے سائز سے ملائے۔"
     ],
     "id": [
-      "Kartu Salat dibangun ulang dengan nama besar, waktu jelas, dan hitung mundur digital dalam kapsul terpisah.",
-      "Judul dan lokasi lama dihapus; garis zigzag ditambahkan di bawah detail salat.",
-      "Komunitas dan Live ditumpuk di samping kartu Quiz penuh, dengan kaligrafi Quran lebih besar dan miring."
+      "Kartu Khatam dipendekkan; judul, deskripsi, progres, dan penanda jenis ditata dengan jelas.",
+      "Detail Khatam kini terlihat dan ornamen yang mengganggu teks dihapus.",
+      "Tombol halaman Khatam dan titik navigasi dipertahankan sesuai ukuran baru."
     ],
     "ru": [
-      "Карточка молитвы создана заново: крупное название, время и цифровой таймер в отдельной капсуле.",
-      "Старые заголовок и местоположение удалены, под деталями добавлена зигзагообразная линия.",
-      "Сообщество и эфир стоят друг над другом рядом с тестом во всю высоту; каллиграфия стала крупнее и наклонена."
+      "Карточка хатма стала ниже; название, описание, прогресс и тип выровнены в понятном порядке.",
+      "Сведения о хатме теперь видны, а мешавший тексту декор убран.",
+      "Кнопка страницы хатма и точки навигации подогнаны под новый размер."
     ],
     "es": [
-      "La tarjeta de Oración se rehízo con nombre grande, hora clara y cuenta digital en una cápsula propia.",
-      "Quitamos el encabezado y la ubicación antiguos; añadimos una línea zigzag bajo los detalles.",
-      "Comunidad y Directo quedan apilados junto al Quiz completo, con caligrafía coránica más grande e inclinada."
+      "Reducimos la altura de Jatma y ordenamos título, descripción, progreso y tipo con claridad.",
+      "Los detalles de Jatma ya se ven y quitamos adornos que tapaban el texto.",
+      "El botón de Jatma y los puntos de navegación se ajustaron al nuevo tamaño."
     ]
   }
 }
