@@ -1704,12 +1704,14 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
         <button type="button" class="home-occ-card hidden" id="home-occasion-card"></button>
         <button type="button" class="prayer-mini-card prayer-home-compact" id="btn-menu-prayer-widget" data-tab="prayer" data-i18n-aria="prayer.open_details" aria-label="افتح مواقيت الصلاة واتجاه القبلة وكل أدوات الصلاة">
           <span class="prayer-home-primary">
-            <strong class="prayer-home-name" id="home-mini-prayer-name">--</strong>
+            <span class="prayer-home-topline">
+              <strong class="prayer-home-name" id="home-mini-prayer-name">--</strong>
+              <span class="prayer-home-countdown">
+                <small data-i18n="prayer.remaining_label">متبقي</small>
+                <strong id="home-mini-prayer-countdown">--:--:--</strong>
+              </span>
+            </span>
             <span class="prayer-home-time" id="home-mini-prayer-time">--:--</span>
-          </span>
-          <span class="prayer-home-countdown">
-            <small data-i18n="prayer.remaining_label">متبقي</small>
-            <strong id="home-mini-prayer-countdown">--:--:--</strong>
           </span>
           <span class="prayer-home-trace" aria-hidden="true">
             <svg viewBox="0 0 120 16" preserveAspectRatio="none" focusable="false">

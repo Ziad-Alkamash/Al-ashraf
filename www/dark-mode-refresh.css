@@ -2998,6 +2998,84 @@ body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.pray
   grid-row: 2 !important;
 }
 
+/* Keep prayer name and countdown in one real row. The time stays under the
+   prayer name; RTL places the name at right and its countdown opposite it. */
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) 9px !important;
+  column-gap: 0 !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact > .prayer-home-primary {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  direction: rtl !important;
+  overflow: visible !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact .prayer-home-topline {
+  width: 100% !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 5px !important;
+  direction: rtl !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact .prayer-home-name {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  text-align: right !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact .prayer-home-countdown {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--olive, #62734a) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: static !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact .prayer-home-countdown small {
+  display: block !important;
+  font-size: clamp(7px, 1.7vw, 9px) !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact #home-mini-prayer-countdown {
+  display: block !important;
+  font-size: clamp(9px, 2.3vw, 12px) !important;
+  line-height: 1.1 !important;
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact .prayer-home-time {
+  align-self: flex-start !important;
+  text-align: right !important;
+}
+body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact .prayer-home-countdown {
+  color: #d1d2cf !important;
+}
+
 /* The Khatma showcase uses a short, explicit vertical stack. */
 #view-tools #btn-menu-khatma-card.khatma-reference-card {
   grid-template-columns: minmax(0, 3fr) minmax(68px, 1fr) !important;
