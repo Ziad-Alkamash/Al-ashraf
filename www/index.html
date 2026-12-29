@@ -55,6 +55,8 @@
   <link rel="stylesheet" href="ios-polish.css">
   <!-- تصميم الصفحة الرئيسية العصري الجديد -->
   <link rel="stylesheet" href="home-page.css">
+  <link rel="stylesheet" href="community.css">
+  <link rel="stylesheet" href="dark-mode-refresh.css">
   <!-- حارس امتلاء التخزين المحلي (localStorage): التطبيق بيخزّن في localStorage نسخة من كل
        صفحة/تفسير/بحث بيجيبه من الإنترنت (مفاتيح بادئة بـ almus-hraf-cache:) ومفيش حد
        أقصى ولا تنظيف لها، فمع الاستخدام المساحة (~٥ ميجا) بتتملي بالكامل. ساعتها أي
@@ -1700,6 +1702,22 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
       <!-- صف المربعين العلوي: مربع المناسبات الإسلامية + العداد وبجانبه مربع مواقيت الصلاة -->
       <div class="home-top-square-row">
         <button type="button" class="home-occ-card hidden" id="home-occasion-card"></button>
+        <button type="button" class="prayer-mini-card" id="btn-menu-prayer-widget" data-tab="prayer" data-i18n-aria="prayer.open_details" aria-label="افتح مواقيت الصلاة واتجاه القبلة وكل أدوات الصلاة">
+          <span class="prayer-mini-top">
+            <span class="prayer-mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-mosque"></use></svg></span>
+            <span class="prayer-mini-label" data-i18n="prayer.next_label">الصلاة القادمة</span>
+            <svg class="prayer-mini-open-cue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h11v11M19 5 7 17"/></svg>
+          </span>
+          <span class="prayer-mini-city" id="home-mini-city-name">موقعي</span>
+          <span class="prayer-mini-mid">
+            <span class="prayer-mini-name" id="home-mini-prayer-name">--</span>
+            <span class="prayer-mini-time" id="home-mini-prayer-time">--:--</span>
+          </span>
+          <span class="prayer-mini-countdown">
+            <span class="prayer-mini-countdown-label" data-i18n="prayer.remaining_label">متبقي</span>
+            <span id="home-mini-prayer-countdown">--:--:--</span>
+          </span>
+        </button>
         <button class="nav-item nav-live-entry" data-tab="live">
           <span class="nav-live-badge"><img class="nav-live-art" src="images/explore-svg/live-signal.svg" alt="" aria-hidden="true"><span data-i18n="nav.explore_live_badge">مباشر</span></span>
         </button>
@@ -1731,7 +1749,7 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
         </span>
       </button>
 
-      <!-- صف اختبر حفظك ومربع مواقيت الصلاة -->
+      <!-- صف اختبر حفظك ومجتمع الأشرف -->
       <div class="home-square-row home-row-60-40">
         <button type="button" class="home-quiz-card nav-item" data-action="memorization-mode" data-i18n-aria="home.quiz_title" aria-label="اختبر حفظك">
           <span class="home-quiz-copy">
@@ -1743,22 +1761,9 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
           <svg class="home-quiz-rays" viewBox="0 0 100 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"><path d="M18 23 10 15M37 15V5M58 19l6-9M78 31l9-5M10 42H2M87 49l9 2"/></g></svg>
           <img class="home-quiz-image" src="images/home/memorization-quran.png" alt="" aria-hidden="true">
         </button>
-
-        <button type="button" class="prayer-mini-card" id="btn-menu-prayer-widget" data-tab="prayer" data-i18n-aria="prayer.open_details" aria-label="افتح مواقيت الصلاة واتجاه القبلة وكل أدوات الصلاة">
-          <span class="prayer-mini-top">
-            <span class="prayer-mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-mosque"></use></svg></span>
-            <span class="prayer-mini-label" data-i18n="prayer.next_label">الصلاة القادمة</span>
-            <svg class="prayer-mini-open-cue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h11v11M19 5 7 17"/></svg>
-          </span>
-          <span class="prayer-mini-city" id="home-mini-city-name">موقعي</span>
-          <span class="prayer-mini-mid">
-            <span class="prayer-mini-name" id="home-mini-prayer-name">--</span>
-            <span class="prayer-mini-time" id="home-mini-prayer-time">--:--</span>
-          </span>
-          <span class="prayer-mini-countdown">
-            <span class="prayer-mini-countdown-label" data-i18n="prayer.remaining_label">متبقي</span>
-            <span id="home-mini-prayer-countdown">--:--:--</span>
-          </span>
+        <button type="button" class="nav-item nav-community-entry" data-action="community" aria-label="مجتمع الأشرف">
+          <span class="nav-community-copy"><strong data-i18n="bar.community">مجتمع الأشرف</strong><small data-i18n="nav.community_subtitle">تواصل وتفاعل مع الآخرين</small><span class="nav-community-meta"><span class="nav-community-join" data-i18n="nav.community_join">انضم الآن</span></span></span>
+          <img class="nav-community-art" src="images/explore-svg/community.svg" alt="" aria-hidden="true">
         </button>
       </div>
 
@@ -1822,14 +1827,10 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
            اللي متربطة بيها عند initApp تفضل شغالة زي ما هي من غير أي تكرار
            لكود الربط (شوف openExploreCategory في app.js) -->
       <div class="nav-grid nav-cat-grid nav-explore-reference-layout">
-        <button type="button" class="nav-item nav-community-entry" data-action="community" aria-label="مجتمع الأشرف">
-          <span class="nav-community-copy"><strong data-i18n="bar.community">مجتمع الأشرف</strong><small data-i18n="nav.community_subtitle">تواصل وتفاعل مع الآخرين</small><span class="nav-community-meta"><span class="nav-community-join" data-i18n="nav.community_join">انضم الآن</span></span></span>
-          <img class="nav-community-art" src="images/explore-svg/community.svg" alt="" aria-hidden="true">
-        </button>
         <h5 class="nav-explore-subheading nav-explore-worship" data-i18n="nav.explore_worship">ابدأ يومك بالعبادة</h5>
-        <button type="button" class="nav-item nav-khatma-entry" id="khatma-entry" data-action="group-khatma">
+        <button type="button" class="nav-item nav-khatma-entry" id="khatma-entry" data-tab="home">
           <span class="nav-feature-art nav-feature-art-svg" aria-hidden="true"><svg viewBox="0 0 76 56"><use href="#icon-khatma-emblem"></use></svg></span>
-          <span class="nav-feature-copy"><strong data-i18n="nav.explore_khatma">الختمة</strong><small data-i18n="nav.explore_khatma_sub">الختمة الجماعية • وردك اليومي</small><i aria-hidden="true"><b></b></i></span>
+          <span class="nav-feature-copy"><strong data-i18n="nav.explore_khatma">الختمة</strong><small data-i18n="nav.explore_khatma_sub">ختمتك الخاصة • وردك اليومي</small><i aria-hidden="true"><b></b></i></span>
         </button>
         <h5 class="nav-explore-subheading nav-explore-daily" data-i18n="nav.explore_daily">الأذكار والأدعية اليومية</h5>
         <button class="nav-item nav-cat-item" data-explore-cat="quran">
@@ -5608,7 +5609,6 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
      لازم يتحمّل قبل khatma-group.js مباشرة -->
 <script src="firestore-rest.js" defer></script>
 <script src="khatma-group.js" defer></script>
-<link rel="stylesheet" href="community.css">
 <script src="community-firebase.js" defer></script>
 <script src="community.js" defer></script>
 <div id="community-overlay" class="overlay overlay-fullpage" dir="rtl" role="dialog" aria-modal="true" aria-label="مجتمع الأشرف">

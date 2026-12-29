@@ -1,0 +1,434 @@
+/* Shared night palette drawn from the prayer and Qibla pages. */
+body.theme-night {
+  color-scheme: dark;
+  --dm-bg: #0e0f0d;
+  --dm-page: #121310;
+  --dm-surface: #181a16;
+  --dm-raised: #21241e;
+  --dm-hover: #2a2d24;
+  --dm-line: #303229;
+  --dm-line-soft: rgba(233, 233, 218, .075);
+  --dm-line-strong: rgba(233, 233, 218, .14);
+  --dm-ink: #f2f1ea;
+  --dm-muted: #b1b3a8;
+  --dm-subtle: #858679;
+  --dm-olive: #a5b37e;
+  --dm-olive-bright: #d2dba9;
+  --dm-olive-soft: #282c21;
+  --dm-gold: #deb963;
+  --dm-live: #d88789;
+  --dm-good: #aab99a;
+
+  --paper: var(--dm-bg);
+  --paper-deep: var(--dm-surface);
+  --paper-line: var(--dm-line);
+  --ink: var(--dm-ink);
+  --ink-soft: var(--dm-muted);
+  --mushaf-ink: #e9e7e2;
+  --surface: var(--dm-raised);
+  --pill-shade: var(--dm-raised);
+  --olive: #98a278;
+  --olive-soft: #c0ca99;
+  --olive-deep: #6f7550;
+  --olive-bright: #d6dfad;
+  --gold: #c8a353;
+  --gold-soft: #deb963;
+  --gold-deep: #8d7543;
+  --gold-bright: #efcf7b;
+  --emerald: #182019;
+  --emerald-2: #20271c;
+  --emerald-light: #8c9b70;
+  --shadow: rgba(0, 0, 0, .45);
+  --brown-light: #c7b590;
+  --brown: #806d4b;
+  --brown-deep: #392e1c;
+}
+
+body.theme-night:not(.oled-true-black) {
+  background: linear-gradient(155deg, #11120f 0%, #0b0c0a 58%, #10110e 100%) !important;
+  color: var(--dm-ink) !important;
+}
+body.theme-night.oled-true-black {
+  --dm-bg: #000;
+  --dm-page: #070806;
+  --dm-surface: #10110e;
+  --dm-raised: #191a15;
+  --dm-hover: #24261d;
+  --paper: #000;
+  --paper-deep: #10110e;
+  --surface: #191a15;
+}
+body.theme-night :is(#app-main, #view-home, #view-azkar, #view-live, #view-duas, #view-hadith, #view-prayer, #view-qibla, #view-tasbih, #view-mosque, #view-tools, .list-page) {
+  background-color: var(--dm-bg) !important;
+  color: var(--dm-ink) !important;
+}
+body.theme-night #app-header:not([class*="page-color-"]) {
+  background: var(--dm-page) !important;
+  border-bottom-color: var(--dm-line-soft) !important;
+}
+body.theme-night :is(.overlay.overlay-fullpage, .overlay:not(.overlay-fullpage) > .overlay-sheet, .overlay.overlay-fullpage > .overlay-sheet, .settings-sheet, .settings-panel, .settings-group, .settings-section, .settings-card, .settings-card-row, .settings-card-row--column, .ap-card, .ap-panel, .ap-tile, .gate-card, .onb-location-card, .onb-madhab-card, .onb-permit-card, .perm-lang-card, .index-resume-card, .index-tab-panel, .hadith-links-card, .hadith-search-card, .qibla-hero-card, .qibla-tip-card, .qibla-nearest-state, .qibla-nearest-fact, .mosque-add-info-card, .azkar-modern-row, .azkar-quick-card, .azkar-loved-ones-card, .azkar-tasbih-card, .khatma-card, .khatma-details-card, .khatma-reminder-panel, .kg-selected-card, .kg-type-card, .kg-type-card-group, .kg-type-card-solo, .mtt-khatma-overlay-sheet, .playlist-editor-sheet, .playlist-editor-sheet-v2, .playlist-item-menu-panel, .reciter-quick-picker-sheet, .audio-add-choice-sheet, .tilawa-popup-sheet, .written-quiz-sheet, .memorization-mode-sheet, .tasmee-sheet, .tasmee-recite-card, .tasmee-stat-card, .qadaa-year-panel, .zakat-card, .zakat-metals-card, .zakat-summary-card, .stats-sheet, .dhikr-list-sheet, .sunnah-feature-sheet, .tafsir-books-sheet) {
+  color: var(--dm-ink) !important;
+  background-color: var(--dm-surface) !important;
+  border-color: var(--dm-line) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .018) !important;
+}
+body.theme-night :is(h1, h2, h3, h4, .page-title, .section-title, .list-title, .settings-title, .settings-header-title, .overlay-head h3, .tools-page-title-text, .nav-section-title, .nav-explore-subheading, .qadaa-title, .stats-title, .zakat-title, .occ-title) {
+  color: var(--dm-ink) !important;
+}
+body.theme-night :is(.settings-card-sub, .settings-card-label, .settings-card-text, .settings-card-row small, .settings-card-row p, .ap-row-sub, .ap-row-text, .gate-card-copy, .qibla-status-lg, .qibla-tip-card p, .mosque-add-info-row, .khatma-card-sub, .c-muted, .list-subtitle, .page-subtitle) {
+  color: var(--dm-muted) !important;
+}
+body.theme-night :is(.settings-card-icon, .nav-item-icon, .nav-feature-art, .qibla-nearest-icon, .gate-card-icon, .ap-icon, .prayer-ap-icon) {
+  color: var(--dm-olive) !important;
+  background: #22251c !important;
+  border-color: var(--dm-line) !important;
+}
+
+/* Inset fields and menus borrow the same dark olive surfaces as inner pages. */
+body.theme-night :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select, [role="textbox"], .search-input, .search-field, .settings-select, .community-search) {
+  color: var(--dm-ink) !important;
+  background: #11120f !important;
+  border-color: var(--dm-line) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .24) !important;
+}
+body.theme-night :is(input, textarea, select)::placeholder { color: var(--dm-subtle) !important; opacity: 1; }
+body.theme-night :is(input, textarea, select):focus,
+body.theme-night :is(input, textarea, select):focus-visible {
+  border-color: var(--dm-olive) !important;
+  outline-color: rgba(165, 179, 126, .25) !important;
+  box-shadow: 0 0 0 3px rgba(165, 179, 126, .1) !important;
+}
+body.theme-night :is(.dropdown-menu, .context-menu, .popover, .tooltip-panel, .select-menu, .language-dropdown-panel, .playlist-item-menu-panel) {
+  color: var(--dm-ink) !important;
+  background: var(--dm-raised) !important;
+  border-color: var(--dm-line) !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .42) !important;
+}
+
+/* Navigation shares the page's black-green surfaces and olive active state. */
+body.theme-night :is(.tools-bottom-bar, .mushaf-quick-bar, .community-nav, .bottom-nav, .app-bottom-bar, .main-bottom-bar) {
+  background: rgba(18, 19, 15, .97) !important;
+  border-color: rgba(165, 179, 126, .18) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .38) !important;
+  color: var(--dm-muted) !important;
+}
+body.theme-night :is(.tools-bar-btn.active, .community-nav button.active, .tab.active, [role="tab"][aria-selected="true"], .segmented-btn.active, .filter-chip.active) {
+  color: var(--dm-olive-bright) !important;
+  background: #25291e !important;
+  border-color: rgba(165, 179, 126, .25) !important;
+}
+body.theme-night :is(.tools-bar-btn, .community-nav button, .tab, [role="tab"], .segmented-btn, .filter-chip) {
+  color: var(--dm-muted) !important;
+}
+body.theme-night :is(.home-icon-grad-a, .home-icon-grad-mid, .home-icon-grad-b) { stop-color: var(--dm-olive-bright) !important; }
+body.theme-night :is(.switch, .toggle-track, .settings-toggle-track, .prayer-ap-switch-track) {
+  background-color: #292c22 !important;
+  border-color: #414532 !important;
+}
+body.theme-night :is(.switch.is-on, .toggle-track.is-on, .settings-toggle-track.is-on, .prayer-ap-switch-track.is-on) {
+  background-color: #718052 !important;
+  border-color: #9aaa75 !important;
+}
+
+body.theme-night :is(.btn-primary, .primary-btn, .settings-primary-btn, .settings-save-btn, .settings-submit-btn, .c-primary, .qibla-add-mosque-pill, .qibla-nearest-add, .home-quiz-cta, .khatma-reference-continue, .nav-community-join, .prayer-ap-primary, .submit-btn) {
+  color: #14160f !important;
+  background: linear-gradient(135deg, #bdca91, #98a875) !important;
+  border-color: rgba(222, 233, 188, .25) !important;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, .22) !important;
+}
+body.theme-night :is(.btn-secondary, .secondary-btn, .settings-secondary-btn, .outline-btn, .chip-btn, .ap-chip, .ap-pill) {
+  color: var(--dm-olive-bright) !important;
+  background: #22251c !important;
+  border-color: var(--dm-line-strong) !important;
+}
+body.theme-night :is(.live-radio-badge, .nav-live-badge, .live-status, .is-live, .c-live-badge) { color: #e49a9c !important; }
+body.theme-night :is(.error, .error-text, .validation-error, .c-error, .danger-text) { color: #df898b !important; }
+body.theme-night :is(.success, .success-text, .verified-badge) { color: #b2c69d !important; }
+
+/* The homepage cards echo the existing prayer, Qibla and Quran page colors. */
+body.theme-night #view-tools {
+  --hm-bg: var(--dm-bg);
+  --hm-surface: var(--dm-surface);
+  --hm-ink: var(--dm-ink);
+  --hm-ink-2: var(--dm-muted);
+  --hm-ink-3: var(--dm-subtle);
+  --hm-olive: var(--dm-olive);
+  --hm-olive-soft: rgba(165, 179, 126, .13);
+  --hm-gold: var(--dm-gold);
+  --hm-gold-soft: rgba(222, 185, 99, .12);
+  --hm-live: var(--dm-live);
+  --hm-line: var(--dm-line);
+  --hm-line-soft: var(--dm-line-soft);
+}
+body.theme-night #view-tools :is(.home-occ-card, .home-quiz-card, .resume-card, .khatma-reference-card, .nav-community-entry, .nav-khatma-entry, .nav-cat-item, .nav-service-item) {
+  color: var(--dm-ink) !important;
+  border-color: var(--dm-line) !important;
+  box-shadow: 0 7px 20px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .025) !important;
+}
+body.theme-night #view-tools .home-top-square-row > #home-occasion-card { background: linear-gradient(145deg, #211d14, #171610) !important; }
+body.theme-night #view-tools #btn-menu-prayer-widget.prayer-mini-card { background: linear-gradient(145deg, #1c2016, #131710) !important; border-color: #343a28 !important; }
+body.theme-night #view-tools .home-square-row > .home-quiz-card { background: linear-gradient(145deg, #1b211a, #141912) !important; }
+body.theme-night #view-tools .nav-live-entry { background: linear-gradient(145deg, #251719, #171113) !important; border-color: #3e2929 !important; }
+body.theme-night #view-tools .nav-community-entry { background: linear-gradient(135deg, #20251a, #151912 65%, #191c14) !important; border-color: #343a28 !important; }
+body.theme-night #view-tools #btn-menu-khatma-card.khatma-reference-card { background: linear-gradient(135deg, #202218, #171a13 58%, #211d13) !important; border-color: rgba(165, 179, 126, .2) !important; }
+body.theme-night #view-tools .resume-card { background: linear-gradient(135deg, #192019, #131712) !important; border-color: rgba(125, 153, 118, .2) !important; }
+body.theme-night #view-tools .nav-cat-item[data-explore-cat="quran"] { background: linear-gradient(140deg, #18221b, #121812) !important; }
+body.theme-night #view-tools .nav-cat-item[data-explore-cat="azkar_duas"] { background: linear-gradient(140deg, #211d14, #171610) !important; }
+body.theme-night #view-tools .nav-cat-item[data-explore-cat="sunnah"] { background: linear-gradient(140deg, #1e2017, #151710) !important; }
+body.theme-night #view-tools .nav-service-qadaa { background: linear-gradient(145deg, #21191a, #171213) !important; }
+body.theme-night #view-tools .nav-service-zakat { background: linear-gradient(145deg, #211d14, #171510) !important; }
+body.theme-night #view-tools .nav-service-occasions { background: linear-gradient(145deg, #1b2018, #131711) !important; }
+body.theme-night #view-tools .nav-service-stats { background: linear-gradient(145deg, #171f1b, #111713) !important; }
+body.theme-night #view-tools :is(.nav-community-copy strong, .nav-feature-copy strong, .nav-live-label, .nav-cat-copy > span:first-child, .nav-service-item > span:last-child) { color: var(--dm-ink) !important; }
+body.theme-night #view-tools :is(.nav-community-copy small, .nav-feature-copy small) { color: var(--dm-muted) !important; }
+body.theme-night #view-tools .nav-community-join { background: linear-gradient(135deg, #c6d19a, #9ba977) !important; color: #15170f !important; }
+/* Three evenly sized quick cards: Occasion, Prayer, Live. */
+#view-tools .home-top-square-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+#view-tools .home-top-square-row:has(> #home-occasion-card.hidden) {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+#view-tools .home-top-square-row > :is(#home-occasion-card, #btn-menu-prayer-widget, .nav-live-entry) {
+  aspect-ratio: .9 / 1 !important;
+  min-height: clamp(112px, 31vw, 136px) !important;
+  border-radius: 21px !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card { order: 1 !important; }
+#view-tools .home-top-square-row > #btn-menu-prayer-widget { order: 2 !important; }
+#view-tools .home-top-square-row > .nav-live-entry { order: 3 !important; }
+#view-tools .home-top-square-row:has(> #home-occasion-card.hidden) > #btn-menu-prayer-widget,
+#view-tools .home-top-square-row:has(> #home-occasion-card.hidden) > .nav-live-entry {
+  width: 100% !important;
+  justify-self: stretch !important;
+}
+#view-tools .home-top-square-row:has(> #home-occasion-card.hidden) > #btn-menu-prayer-widget {
+  aspect-ratio: .9 / 1 !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  min-height: clamp(112px, 31vw, 136px) !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card .occ-next-date {
+  white-space: normal !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card .home-occ-live-pill { padding-inline: 6px !important; gap: 3px !important; font-size: 9.5px !important; }
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-top { gap: 3px !important; }
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-label { font-size: 10px !important; }
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-city { font-size: 10px !important; }
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-mid { gap: 3px !important; }
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-name,
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-time { font-size: 15px !important; }
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-countdown { padding-inline: 6px !important; font-size: 9px !important; }
+
+/* Main-home order: quick cards, reading resume, Khatma, then Quiz + Community. */
+#view-tools #home-cards-group > #btn-resume-reading { order: 2 !important; }
+#view-tools #home-cards-group > #btn-menu-khatma-card { order: 3 !important; }
+#view-tools #home-cards-group > .home-square-row { order: 4 !important; }
+
+/* Community becomes a matching square feature beside the Quiz card. */
+#view-tools .home-square-row > .nav-community-entry {
+  position: relative !important;
+  isolation: isolate !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 12px 10px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(89, 112, 76, .22) !important;
+  border-radius: 22px !important;
+  background: linear-gradient(145deg, #edf3ed, #e6eee6) !important;
+  box-shadow: 0 7px 18px rgba(36, 57, 38, .08) !important;
+  color: #263528 !important;
+  text-align: center !important;
+  transition: transform .16s ease, box-shadow .2s ease, border-color .2s ease !important;
+}
+#view-tools .home-square-row > .nav-community-entry::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  inset: -30% !important;
+  border-radius: inherit !important;
+  background: radial-gradient(circle at 50% 25%, rgba(165, 179, 126, .23), transparent 36%), radial-gradient(circle at 82% 84%, rgba(222, 185, 99, .13), transparent 38%) !important;
+  animation: community-card-breathe 5.2s ease-in-out infinite !important;
+}
+#view-tools .home-square-row > .nav-community-entry::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  top: 13px !important;
+  left: 50% !important;
+  width: 66px !important;
+  height: 66px !important;
+  border: 1px solid rgba(89, 112, 76, .11) !important;
+  border-radius: 50% !important;
+  background: rgba(165, 179, 126, .1) !important;
+  transform: translateX(-50%) !important;
+  pointer-events: none !important;
+}
+#view-tools .home-square-row > .nav-community-entry .nav-community-art {
+  position: relative !important;
+  z-index: 1 !important;
+  order: -1 !important;
+  display: block !important;
+  width: 62px !important;
+  height: 52px !important;
+  object-fit: contain !important;
+  border: 0 !important;
+  background: transparent !important;
+  animation: community-art-float 4s ease-in-out infinite !important;
+}
+#view-tools .home-square-row > .nav-community-entry .nav-community-copy {
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  flex: 0 1 auto !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 3px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  text-align: center !important;
+}
+#view-tools .home-square-row > .nav-community-entry .nav-community-copy strong {
+  color: #344b36 !important;
+  font-size: clamp(13px, 3.5vw, 16px) !important;
+  line-height: 1.25 !important;
+}
+#view-tools .home-square-row > .nav-community-entry .nav-community-copy small {
+  display: -webkit-box !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  color: #64745d !important;
+  font-size: clamp(9px, 2.5vw, 11px) !important;
+  line-height: 1.3 !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+}
+#view-tools .home-square-row > .nav-community-entry .nav-community-meta { margin-top: 2px !important; }
+#view-tools .home-square-row > .nav-community-entry .nav-community-join {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 23px !important;
+  padding: 3px 11px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #7f9368, #627955) !important;
+  color: #fff !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-square-row > .nav-community-entry:active { transform: scale(.975) !important; }
+@keyframes community-card-breathe {
+  0%, 100% { opacity: .55; transform: scale(.98); }
+  50% { opacity: .95; transform: scale(1.02); }
+}
+@keyframes community-art-float {
+  0%, 100% { transform: translateY(1px); }
+  50% { transform: translateY(-3px); }
+}
+body.theme-night #view-tools .home-square-row > .nav-community-entry {
+  border-color: rgba(165, 179, 126, .2) !important;
+  background: linear-gradient(145deg, #1b211a, #141912) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .25) !important;
+  color: var(--dm-ink) !important;
+}
+body.theme-night #view-tools .home-square-row > .nav-community-entry::after { border-color: rgba(165, 179, 126, .13) !important; background: rgba(165, 179, 126, .08) !important; }
+body.theme-night #view-tools .home-square-row > .nav-community-entry .nav-community-copy strong { color: var(--dm-ink) !important; }
+body.theme-night #view-tools .home-square-row > .nav-community-entry .nav-community-copy small { color: var(--dm-muted) !important; }
+body.theme-night #view-tools .home-square-row > .nav-community-entry .nav-community-join { background: linear-gradient(135deg, #a5b37e, #7c8b5d) !important; color: #11130d !important; }
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-qadaa .nav-item-icon { background: #28201d !important; color: #d3a79b !important; border-color: rgba(211, 167, 155, .18) !important; }
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-zakat .nav-item-icon { background: #272317 !important; color: #deb963 !important; border-color: rgba(222, 185, 99, .18) !important; }
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-occasions .nav-item-icon { background: #1c241b !important; color: #a5b37e !important; border-color: rgba(165, 179, 126, .18) !important; }
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-stats .nav-item-icon { background: #18221d !important; color: #98b8a2 !important; border-color: rgba(152, 184, 162, .18) !important; }
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-item .nav-item-icon img { filter: brightness(1.1) saturate(1.08) !important; }
+body.theme-night #view-tools .nav-explore-reference-layout .nav-quran-logo { background-color: #a5b37e !important; }
+
+/* Keep the prayer page's proven olive and warm-gold accents. */
+body.theme-night #view-prayer .prayer-ap-page {
+  --pt-bg: var(--dm-bg);
+  --pt-surface: var(--dm-surface);
+  --pt-surface-soft: #21241e;
+  --pt-line: var(--dm-line-soft);
+  --pt-line-strong: var(--dm-line-strong);
+  --pt-ink: var(--dm-ink);
+  --pt-ink-2: var(--dm-muted);
+  --pt-ink-3: var(--dm-subtle);
+  --pt-accent: var(--dm-olive);
+  --pt-accent-soft: #282c21;
+  --pt-gold: var(--dm-gold);
+  --pt-hero-bg: linear-gradient(150deg, #20271a 0%, #171b14 62%, #11140f 100%);
+  --pt-hero-border: rgba(165, 179, 126, .18);
+  --pt-hero-ink: var(--dm-ink);
+  --pt-hero-muted: rgba(242, 241, 234, .7);
+  --pt-hero-chip: rgba(165, 179, 126, .14);
+  --pt-shadow: 0 8px 22px rgba(0, 0, 0, .24);
+  --pt-hero-shadow: 0 16px 36px rgba(0, 0, 0, .36);
+}
+body.theme-night #view-prayer :is(.pt-hero-card, .pt-bento-card, .pt-prayer-card, .pt-extra-card, .prayer-ap-date-card, .prayer-ap-settings-card, .prayer-ap-settings-panel) {
+  border-color: var(--dm-line) !important;
+  color: var(--dm-ink) !important;
+}
+body.theme-night #view-prayer #prayer-grid .p-card.active { background: #a5b37e !important; border-color: #c3d097 !important; color: #14160f !important; }
+body.theme-night #view-prayer #prayer-grid .p-card.active :is(.ap-row-name, .prayer-ap-time, .prayer-ap-avatar) { color: #14160f !important; }
+
+body.theme-night :is(#view-qibla, #view-mosque, #mosque-add-overlay, #loved-ones-select-overlay, #loved-ones-result-overlay, #qadaa-overlay, #stats-overlay, #zakat-overlay, #islamic-occasions-overlay) {
+  --ap-bg: var(--dm-bg);
+  --ap-card: var(--dm-surface);
+  --ap-line: var(--dm-line-soft);
+  --ap-ink: var(--dm-ink);
+  --ap-ink-2: var(--dm-muted);
+  --ap-ink-3: var(--dm-subtle);
+  --ap-olive: var(--dm-olive);
+  --ap-olive-2: #7f8e5d;
+  --ap-olive-soft: #282c21;
+  --ap-hl: #292d21;
+  --ap-gold: var(--dm-gold);
+  --ap-gold-soft: rgba(222, 185, 99, .13);
+  --ap-shadow: 0 10px 26px rgba(0, 0, 0, .3);
+}
+
+body.theme-night #community-overlay {
+  --c-bg: var(--dm-bg);
+  --c-ink: var(--dm-ink);
+  --c-muted: var(--dm-muted);
+  --c-line: var(--dm-line);
+  --c-soft: var(--dm-surface);
+  --c-accent: var(--dm-olive);
+  --c-gold: var(--dm-gold);
+}
+body.theme-night #community-overlay .c-feed-heading { background: linear-gradient(135deg, #25271d, #181a14 72%) !important; border: 1px solid rgba(165, 179, 126, .18) !important; }
+body.theme-night #view-live { --live-forest: #1c2016; --live-forest-2: #25291d; --live-forest-3: #303322; --live-surface: #181a16; --live-line: #393328; --live-soft-ink: #c3c1b2; --live-gold: #deb963; }
+body.theme-night #view-live :is(.live-radio-card, .live-radio-search, .live-radio-player, .live-radio-tabs, .live-radio-tab) {
+  border-color: var(--dm-line) !important;
+  background-color: var(--dm-surface) !important;
+  color: var(--dm-ink) !important;
+}
+body.theme-night #view-live .live-now-playing-btn,
+body.theme-night #view-live .live-radio-card.playing .live-radio-card-play { background: #c98587 !important; color: #171211 !important; }
+body.theme-night :is(.khatma-group-overlay, #khatma-group-overlay, .kg-reading-bar, .kg-members-list, .kg-member-row, .kg-reading-bar-row, .khatma-details-sheet, .khatma-form-sheet, .khatma-preset-sheet, .mtt-khatma-overlay-sheet) { border-color: var(--dm-line) !important; }
+
+body.theme-night :is(hr, .divider, .section-divider, .settings-divider, .list-divider, .card-divider, .community-content .c-post, .community-header, .community-nav) { border-color: var(--dm-line) !important; }
+body.theme-night :is(a, .text-link, .link-button) { color: var(--dm-olive-bright); }
+body.theme-night :is(.progress-track, .progress-bg, .khatma-reference-progress, .prayer-ap-progress-track) { background: #292c22 !important; }
+body.theme-night :is(.progress-fill, .khatma-reference-progress-fill, .prayer-ap-progress-fill) { background: var(--dm-olive) !important; }
+body.theme-night ::selection { background: rgba(165, 179, 126, .28) !important; color: #fff !important; }
+body.theme-night :focus-visible { outline-color: rgba(194, 207, 153, .72) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-night *, body.theme-night *::before, body.theme-night *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

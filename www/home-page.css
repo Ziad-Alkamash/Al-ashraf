@@ -589,7 +589,7 @@ body.theme-night #view-tools #btn-menu-prayer-widget.prayer-mini-card::before {
 }
 #view-tools #btn-menu-prayer-widget.prayer-mini-card::after { display: none !important; content: none !important; }
 
-#view-tools .home-square-row > .prayer-mini-card .prayer-mini-top {
+#view-tools :is(.home-square-row, .home-top-square-row) > .prayer-mini-card .prayer-mini-top {
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
@@ -598,7 +598,7 @@ body.theme-night #view-tools #btn-menu-prayer-widget.prayer-mini-card::before {
   width: 100% !important;
   margin: 0 !important;
 }
-#view-tools .home-square-row > .prayer-mini-card .prayer-mini-icon {
+#view-tools :is(.home-square-row, .home-top-square-row) > .prayer-mini-card .prayer-mini-icon {
   position: relative !important;
   display: grid !important;
   place-items: center !important;
@@ -610,7 +610,7 @@ body.theme-night #view-tools #btn-menu-prayer-widget.prayer-mini-card::before {
   background: var(--hm-olive-soft) !important;
   color: var(--hm-olive) !important;
 }
-#view-tools .home-square-row > .prayer-mini-card .prayer-mini-icon::after {
+#view-tools :is(.home-square-row, .home-top-square-row) > .prayer-mini-card .prayer-mini-icon::after {
   content: "";
   position: absolute;
   top: -2px;
@@ -622,8 +622,8 @@ body.theme-night #view-tools #btn-menu-prayer-widget.prayer-mini-card::before {
   border: 1.5px solid var(--hm-bg);
   animation: hmPulseDot 2.4s ease-in-out infinite;
 }
-#view-tools .home-square-row > .prayer-mini-card .prayer-mini-icon svg { width: 14px !important; height: 14px !important; fill: none !important; stroke: currentColor !important; }
-#view-tools .home-square-row > .prayer-mini-card .prayer-mini-label {
+#view-tools :is(.home-square-row, .home-top-square-row) > .prayer-mini-card .prayer-mini-icon svg { width: 14px !important; height: 14px !important; fill: none !important; stroke: currentColor !important; }
+#view-tools :is(.home-square-row, .home-top-square-row) > .prayer-mini-card .prayer-mini-label {
   color: var(--hm-ink-3) !important;
   font: 700 clamp(10px, 2.6vw, 11.5px)/1.2 var(--hm-font) !important;
   margin: 0 !important;
@@ -647,7 +647,7 @@ body.theme-night #view-tools #btn-menu-prayer-widget.prayer-mini-card::before {
   text-overflow: ellipsis !important;
 }
 #view-tools #btn-menu-prayer-widget .prayer-mini-city::before { content: none !important; }
-#view-tools .home-square-row > .prayer-mini-card .prayer-mini-mid {
+#view-tools :is(.home-square-row, .home-top-square-row) > .prayer-mini-card .prayer-mini-mid {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -656,18 +656,18 @@ body.theme-night #view-tools #btn-menu-prayer-widget.prayer-mini-card::before {
   margin: auto 0 !important;
   padding: 0 !important;
 }
-#view-tools .home-square-row > .prayer-mini-card .prayer-mini-name {
+#view-tools :is(.home-square-row, .home-top-square-row) > .prayer-mini-card .prayer-mini-name {
   color: var(--hm-ink) !important;
   font: 800 clamp(15px, 4vw, 19px)/1.15 var(--hm-font) !important;
 }
-#view-tools .home-square-row > .prayer-mini-card .prayer-mini-time {
+#view-tools :is(.home-square-row, .home-top-square-row) > .prayer-mini-card .prayer-mini-time {
   color: var(--hm-gold) !important;
   font: 800 clamp(12.5px, 3.3vw, 15px)/1.2 var(--hm-font) !important;
   font-variant-numeric: tabular-nums !important;
   direction: inherit !important;
   unicode-bidi: embed !important;
 }
-#view-tools .home-square-row > .prayer-mini-card .prayer-mini-countdown {
+#view-tools :is(.home-square-row, .home-top-square-row) > .prayer-mini-card .prayer-mini-countdown {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -683,11 +683,11 @@ body.theme-night #view-tools #btn-menu-prayer-widget.prayer-mini-card::before {
   font-variant-numeric: tabular-nums !important;
   white-space: nowrap !important;
 }
-body.theme-night #view-tools .home-square-row > .prayer-mini-card .prayer-mini-countdown {
+body.theme-night #view-tools :is(.home-square-row, .home-top-square-row) > .prayer-mini-card .prayer-mini-countdown {
   color: #121510 !important;
 }
-#view-tools .home-square-row > .prayer-mini-card .prayer-mini-countdown-label { font-weight: 600 !important; opacity: .9 !important; }
-#view-tools .home-square-row > .prayer-mini-card #home-mini-prayer-countdown { direction: ltr !important; unicode-bidi: isolate !important; font-weight: 800 !important; }
+#view-tools :is(.home-square-row, .home-top-square-row) > .prayer-mini-card .prayer-mini-countdown-label { font-weight: 600 !important; opacity: .9 !important; }
+#view-tools :is(.home-square-row, .home-top-square-row) > .prayer-mini-card #home-mini-prayer-countdown { direction: ltr !important; unicode-bidi: isolate !important; font-weight: 800 !important; }
 
 /* إذا كانت بطاقة المناسبات مخفية نُظهر الصلاة كشريط علوي رفيع متناسق */
 #view-tools .home-top-square-row:has(> #home-occasion-card.hidden) > #btn-menu-prayer-widget.prayer-mini-card {
@@ -1950,9 +1950,9 @@ body.theme-night #view-tools {
   width: calc((100% - 10px) / 2) !important;
   justify-self: center !important;
 }
-#view-tools .home-square-row > .prayer-mini-card .prayer-mini-top,
-#view-tools .home-square-row > .prayer-mini-card .prayer-mini-mid,
-#view-tools .home-square-row > .prayer-mini-card .prayer-mini-countdown {
+#view-tools :is(.home-square-row, .home-top-square-row) > .prayer-mini-card .prayer-mini-top,
+#view-tools :is(.home-square-row, .home-top-square-row) > .prayer-mini-card .prayer-mini-mid,
+#view-tools :is(.home-square-row, .home-top-square-row) > .prayer-mini-card .prayer-mini-countdown {
   flex-shrink: 0 !important;
 }
 
