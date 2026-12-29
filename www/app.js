@@ -14730,7 +14730,6 @@
     const applyThemeMode = (mode) => {
       const isNight = resolveIsNight(mode);
       document.body.classList.toggle('theme-night', isNight);
-      document.body.classList.toggle('oled-true-black', isNight);
       $$('.theme-choice').forEach((x) => x.classList.toggle('active', x.dataset.theme === mode));
       const themeSwitch = $('#btn-theme-switch');
       const isNightNow = document.body.classList.contains('theme-night');
@@ -20603,7 +20602,7 @@
     if (daysEl) {
       const numberEl = daysEl.querySelector('.home-occ-cd-number');
       const unitEl = daysEl.querySelector('.home-occ-cd-unit');
-      if (numberEl) numberEl.textContent = localeDigits(days);
+      if (numberEl) numberEl.textContent = occDigits(days);
       if (unitEl) unitEl.textContent = homeOccasionDayUnit();
       if (!numberEl) daysEl.textContent = dayLabel;
       daysEl.hidden = !dayLabel;
@@ -20657,7 +20656,7 @@
         </span>
         <span class="occ-next-badge occ-status-${state} home-occ-live-pill">
           <span class="home-occ-live-dot" aria-hidden="true"></span>
-          <span class="home-occ-cd-days" id="home-occ-live-days"${dayLabel ? '' : ' hidden'}><strong class="home-occ-cd-number">${localeDigits(days)}</strong><small class="home-occ-cd-unit">${escapeHTML(homeOccasionDayUnit())}</small></span>
+          <span class="home-occ-cd-days" id="home-occ-live-days"${dayLabel ? '' : ' hidden'}><strong class="home-occ-cd-number">${occDigits(days)}</strong><small class="home-occ-cd-unit">${escapeHTML(homeOccasionDayUnit())}</small></span>
           <span class="home-occ-cd-clock" id="home-occ-live-clock" dir="ltr">${clock}</span>
         </span>
       </div>`;
@@ -26009,6 +26008,11 @@
       if (progressEl && prevTime && nextTime > prevTime) {
         const pct = Math.max(2, Math.min(100, ((now - prevTime) / (nextTime - prevTime)) * 100));
         progressEl.style.width = `${pct.toFixed(1)}%`;
+      }
+      const homePrayerProgress = $('#home-prayer-progress-fill');
+      if (homePrayerProgress && prevTime && nextTime > prevTime) {
+        const pct = Math.max(0, Math.min(100, ((now - prevTime) / (nextTime - prevTime)) * 100));
+        homePrayerProgress.style.width = `${pct.toFixed(1)}%`;
       }
 
       $$('.menu-p-card').forEach((c) => c.classList.remove('active'));

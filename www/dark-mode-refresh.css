@@ -4000,3 +4000,693 @@ html body #view-tools .nav-section-title {
   margin-top: 18px !important;
   padding: 18px 2px 0 !important;
 }
+
+/* Use a clean white canvas throughout Light Mode; keep card colors intact. */
+body:not(.theme-night) {
+  --paper: #fff !important;
+  background: #fff !important;
+}
+body:not(.theme-night) :is(#app-main, #view-home, #view-azkar, #view-live, #view-duas, #view-hadith, #view-prayer, #view-qibla, #view-tasbih, #view-mosque, #view-tools, .list-page) {
+  background-color: #fff !important;
+}
+body:not(.theme-night) #view-tools {
+  --hm-bg: #fff !important;
+  --paper: #fff !important;
+  background: #fff !important;
+}
+body:not(.theme-night) #view-tools .tools-page {
+  background-color: #fff !important;
+}
+body:not(.theme-night) :is(#qadaa-overlay, #islamic-occasions-overlay, #stats-overlay, #zakat-overlay) {
+  --ap-bg: #fff !important;
+}
+body:not(.theme-night) :is(#qadaa-overlay, #islamic-occasions-overlay, #stats-overlay, #zakat-overlay) > .overlay-sheet,
+body:not(.theme-night) :is(#qadaa-overlay, #islamic-occasions-overlay, #stats-overlay, #zakat-overlay) :is(.qadaa-header, .stats-header, .zakat-header, .occ-header, .qadaa-body, .stats-body, .zakat-body, .occ-body) {
+  background-color: #fff !important;
+}
+
+/* Give the app navigation bars a restrained gradient in both themes. */
+body:not(.theme-night) :is(.tools-bottom-bar, .mushaf-quick-bar) {
+  background: linear-gradient(120deg, #fff 0%, #fbfcf8 48%, #f4f1e7 100%) !important;
+  border-color: rgba(105, 112, 80, .16) !important;
+  box-shadow: 0 12px 30px rgba(39, 45, 30, .10), inset 0 1px 0 rgba(255, 255, 255, .95) !important;
+}
+body.theme-night :is(.tools-bottom-bar, .mushaf-quick-bar) {
+  background: linear-gradient(120deg, #1b201c 0%, #0d100e 52%, #1b1912 100%) !important;
+  border-color: rgba(190, 166, 104, .18) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .045) !important;
+}
+
+/* Let the Explore Ashraf entries sit directly on the page canvas. */
+#view-tools .nav-explore-reference-layout > :is(
+  .nav-community-entry,
+  .nav-khatma-entry,
+  .nav-live-entry,
+  .nav-cat-item,
+  .nav-service-item
+) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html body.theme-night #view-tools .nav-explore-reference-layout,
+html body.theme-night #view-tools .nav-explore-reference-layout > :is(
+  .nav-community-entry,
+  .nav-khatma-entry,
+  .nav-live-entry,
+  .nav-cat-item,
+  .nav-service-item
+) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html body.theme-night #view-tools .nav-cat-grid > .nav-item {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html body.theme-night #view-tools .nav-grid.nav-cat-grid.nav-explore-reference-layout > button.nav-item.nav-cat-item[data-explore-cat] {
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body.theme-night #view-tools .nav-grid.nav-cat-grid.nav-explore-reference-layout > button.nav-item.nav-cat-item[data-explore-cat]::before,
+html body.theme-night #view-tools .nav-grid.nav-cat-grid.nav-explore-reference-layout > button.nav-item.nav-cat-item[data-explore-cat]::after {
+  background: none !important;
+  content: none !important;
+}
+
+/* Glossy near-black gradient for the dark app canvas. */
+body.theme-night,
+body.theme-night #app-main,
+body.theme-night #app-main > .view,
+body.theme-night #app-main > .view.active,
+body.theme-night #view-tools .tools-page,
+body.theme-night .list-page {
+  background-color: #080808 !important;
+  background-image:
+    radial-gradient(ellipse at 50% -18%, rgba(255, 255, 255, .075), transparent 48%),
+    linear-gradient(145deg, #050505 0%, #121212 46%, #080808 78%, #030303 100%) !important;
+  background-attachment: fixed !important;
+}
+/* The tools scroller must not paint its own rectangle over the full-screen gradient. */
+html body.theme-night #view-tools .list-page.tools-page {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Pin the memorization CTA to the lower-left corner of its card. */
+html body #view-tools .home-square-row.home-row-60-40 > .home-quiz-card .home-quiz-cta {
+  position: absolute !important;
+  inset: auto auto 12px 12px !important;
+  transform: none !important;
+  justify-self: auto !important;
+}
+html body #view-tools .home-square-row.home-row-60-40 > .home-quiz-card .home-quiz-copy {
+  top: 3px !important;
+}
+
+/* Replace the prayer zigzag with a live, slim progress indicator. */
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact > .prayer-home-trace {
+  display: flex !important;
+  align-items: center !important;
+  overflow: visible !important;
+  color: inherit !important;
+  opacity: 1 !important;
+}
+#view-tools .prayer-home-progress-track {
+  display: block !important;
+  width: 100% !important;
+  height: 3px !important;
+  overflow: hidden !important;
+  border-radius: 999px !important;
+  background: rgba(96, 106, 76, .2) !important;
+}
+#view-tools #home-prayer-progress-fill {
+  display: block !important;
+  width: 0;
+  height: 100% !important;
+  border-radius: inherit !important;
+  background: linear-gradient(90deg, #a78a48, #64764e) !important;
+  transition: width .8s linear !important;
+}
+body.theme-night #view-tools .prayer-home-progress-track {
+  background: rgba(221, 223, 229, .18) !important;
+}
+body.theme-night #view-tools #home-prayer-progress-fill {
+  background: linear-gradient(90deg, #d0b366, #a9b68a) !important;
+}
+
+/* Slightly enlarge the Live, community and khatma shortcut icons. */
+#view-tools .home-square-row.home-row-60-40 > .home-shortcut-stack > .home-shortcut > svg {
+  flex-basis: 27px !important;
+  width: 27px !important;
+  height: 27px !important;
+  padding: 3px !important;
+}
+body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact {
+  background: linear-gradient(132deg, #302536 0%, #241d2b 54%, #19151e 100%) !important;
+  border-color: rgba(190, 156, 202, .24) !important;
+  box-shadow: inset 0 1px 0 rgba(239, 222, 246, .055), 0 8px 20px rgba(0, 0, 0, .24) !important;
+}
+body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact .prayer-home-countdown,
+body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact .prayer-home-time {
+  color: #d9c4e2 !important;
+}
+
+/* Sunnah hub: replace oversized colorful icon blocks with a calm, uniform set. */
+#explore-category-content > .nav-grid[data-explore-home="sunnah"] .sunnah-hub-grid .settings-card-icon {
+  width: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  flex: 0 0 44px !important;
+  border: 1px solid rgba(100, 115, 75, .12) !important;
+  border-radius: 14px !important;
+  background: #eff2e9 !important;
+  color: #66734f !important;
+  box-shadow: none !important;
+}
+#explore-category-content > .nav-grid[data-explore-home="sunnah"] .sunnah-hub-grid .settings-card-icon :is(svg, img) {
+  width: 23px !important;
+  height: 23px !important;
+  filter: none !important;
+}
+body.theme-night #explore-category-content > .nav-grid[data-explore-home="sunnah"] .sunnah-hub-grid .settings-card-icon {
+  border-color: rgba(202, 211, 169, .11) !important;
+  background: #252820 !important;
+  color: #c4ce9e !important;
+}
+
+/* =========================================================================
+   Modern Live Radio Page Redesign (#view-live)
+   Inspired by modern streaming apps (Apple Music / Spotify / Pocket Casts):
+   clean header, editorial hero banner, pill search & segmented tabs,
+   floating mini-player bar, and sleek horizontal station rows.
+   Respects neutral obsidian OLED Dark Mode and crisp ivory Light Mode.
+   ========================================================================= */
+#view-live {
+  --lv-bg: #F8F8F6;
+  --lv-surface: #FFFFFF;
+  --lv-surface-2: #F1F2EE;
+  --lv-line: rgba(32, 36, 30, .08);
+  --lv-ink: #171916;
+  --lv-muted: #666B63;
+  --lv-accent: #1F2420;
+  --lv-accent-ink: #FFFFFF;
+  --lv-gold: #B88B36;
+  --lv-live: #D64550;
+  --lv-live-soft: rgba(214, 69, 80, .10);
+  --lv-hero-bg:
+    radial-gradient(circle at 86% 18%, rgba(214, 69, 80, .20), transparent 44%),
+    radial-gradient(circle at 14% 88%, rgba(196, 154, 68, .22), transparent 50%),
+    linear-gradient(135deg, #1E2220 0%, #141716 58%, #1C1A16 100%);
+  --lv-shadow: 0 6px 20px rgba(20, 24, 20, .055);
+}
+body.theme-night #view-live,
+body.theme-night.oled-true-black #view-live {
+  --lv-bg: #050505;
+  --lv-surface: #121213;
+  --lv-surface-2: #1A1A1C;
+  --lv-line: rgba(255, 255, 255, .085);
+  --lv-ink: #F4F4F2;
+  --lv-muted: #9C9CA2;
+  --lv-accent: #F2F2EE;
+  --lv-accent-ink: #111112;
+  --lv-gold: #E0BD6E;
+  --lv-live: #EF6B73;
+  --lv-live-soft: rgba(239, 107, 115, .14);
+  --lv-hero-bg:
+    radial-gradient(circle at 88% 16%, rgba(239, 107, 115, .20), transparent 46%),
+    radial-gradient(circle at 12% 86%, rgba(224, 189, 110, .16), transparent 52%),
+    linear-gradient(135deg, #18181A 0%, #0E0E10 58%, #161411 100%);
+  --lv-shadow: 0 10px 28px rgba(0, 0, 0, .38);
+}
+
+#view-live,
+#view-live .list-page.live-radio-page,
+body.theme-night #view-live,
+body.theme-night.oled-true-black #view-live,
+body.theme-night.oled-true-black #view-live .list-page.live-radio-page {
+  background: var(--lv-bg) !important;
+  color: var(--lv-ink) !important;
+}
+#view-live .list-page.live-radio-page {
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(38px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Header */
+#view-live .page-topbar {
+  margin: 0 0 6px !important;
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+}
+#view-live .page-close-btn {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  border: 1px solid var(--lv-line) !important;
+  background: var(--lv-surface) !important;
+  color: var(--lv-ink) !important;
+  box-shadow: var(--lv-shadow) !important;
+}
+#view-live .live-radio-head {
+  padding: 2px 2px 16px !important;
+  text-align: start !important;
+}
+#view-live[dir="ltr"] .live-radio-head { text-align: left !important; }
+#view-live .live-radio-eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 4px 10px !important;
+  margin: 0 0 8px !important;
+  border-radius: 999px !important;
+  background: var(--lv-live-soft) !important;
+  color: var(--lv-live) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0 !important;
+}
+#view-live .live-radio-eyebrow-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: var(--lv-live) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lv-live) 22%, transparent) !important;
+}
+#view-live .live-radio-title {
+  margin: 0 0 4px !important;
+  font-size: clamp(28px, 7.6vw, 34px) !important;
+  font-weight: 900 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -.02em !important;
+  color: var(--lv-ink) !important;
+}
+#view-live .live-radio-subtitle {
+  margin: 0 !important;
+  max-width: none !important;
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+  color: var(--lv-muted) !important;
+}
+
+/* Editorial Hero Banner */
+#view-live .live-radio-feature {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  min-height: 126px !important;
+  margin: 0 0 16px !important;
+  padding: 18px 18px !important;
+  border-radius: 26px !important;
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+  background: var(--lv-hero-bg) !important;
+  color: #F7F7F5 !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .10) !important;
+  overflow: hidden !important;
+}
+#view-live .live-radio-feature::before,
+#view-live .live-radio-feature::after {
+  border-color: rgba(255, 255, 255, .07) !important;
+}
+#view-live .live-radio-feature-kicker {
+  color: #E5C77E !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  margin-bottom: 5px !important;
+}
+#view-live .live-radio-feature-copy h3 {
+  color: #FFFFFF !important;
+  font-size: clamp(17px, 4.6vw, 22px) !important;
+  font-weight: 850 !important;
+  line-height: 1.38 !important;
+  margin: 0 0 12px !important;
+}
+#view-live .live-radio-feature-meta > span {
+  min-height: 26px !important;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, .14) !important;
+  background: rgba(255, 255, 255, .09) !important;
+  color: #EFECE5 !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+}
+#view-live .live-radio-feature-meta i {
+  background: #EF6B73 !important;
+  box-shadow: 0 0 0 4px rgba(239, 107, 115, .20) !important;
+}
+#view-live .live-radio-feature-art {
+  flex: 0 0 88px !important;
+  width: 88px !important;
+  height: 88px !important;
+}
+#view-live .live-radio-feature-orbit {
+  border-color: rgba(255, 255, 255, .18) !important;
+}
+#view-live .live-radio-feature-icon {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, .18) !important;
+  background: rgba(255, 255, 255, .12) !important;
+  color: #F4E0A8 !important;
+}
+#view-live .live-radio-feature-wave i {
+  background: #F4D88A !important;
+}
+
+/* Search Pill */
+#view-live .live-radio-search {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-height: 46px !important;
+  margin: 0 0 12px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--lv-line) !important;
+  background: var(--lv-surface) !important;
+  color: var(--lv-muted) !important;
+  box-shadow: var(--lv-shadow) !important;
+}
+#view-live .live-radio-search input {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--lv-ink) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  padding: 0 !important;
+  min-height: 42px !important;
+}
+#view-live .live-radio-search input::placeholder {
+  color: var(--lv-muted) !important;
+}
+#view-live .live-radio-search:focus-within {
+  border-color: var(--lv-gold) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lv-gold) 14%, transparent) !important;
+}
+
+/* Segmented Filter Pills */
+#view-live .live-radio-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  padding: 5px !important;
+  margin: 0 0 16px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--lv-line) !important;
+  background: var(--lv-surface-2) !important;
+  box-shadow: none !important;
+}
+#view-live .live-radio-tab {
+  min-height: 38px !important;
+  padding: 0 8px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--lv-muted) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  transition: background .18s ease, color .18s ease, transform .12s ease !important;
+}
+#view-live .live-radio-tab b {
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  padding: 1px 6px !important;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--lv-ink) 8%, transparent) !important;
+  color: inherit !important;
+}
+#view-live .live-radio-tab[aria-selected="true"] {
+  background: var(--lv-accent) !important;
+  color: var(--lv-accent-ink) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .14) !important;
+}
+#view-live .live-radio-tab[aria-selected="true"] b {
+  background: color-mix(in srgb, var(--lv-accent-ink) 18%, transparent) !important;
+  color: var(--lv-accent-ink) !important;
+}
+
+/* Floating Now-Playing Mini-Player */
+#view-live .live-now-playing {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin: 0 0 18px !important;
+  padding: 11px 12px !important;
+  border-radius: 22px !important;
+  border: 1px solid color-mix(in srgb, var(--lv-live) 30%, var(--lv-line)) !important;
+  background:
+    radial-gradient(circle at 10% 50%, rgba(239, 107, 115, .14), transparent 55%),
+    var(--lv-surface) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .18) !important;
+}
+#view-live .live-now-playing[hidden] { display: none !important; }
+#view-live .live-now-playing-art {
+  flex: 0 0 48px !important;
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .16) !important;
+}
+#view-live .live-now-playing-label {
+  color: var(--lv-live) !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+}
+#view-live .live-now-playing-name {
+  color: var(--lv-ink) !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+}
+#view-live .live-now-playing-vis span {
+  background: var(--lv-live) !important;
+}
+#view-live .live-now-playing-btn {
+  flex: 0 0 42px !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  background: var(--lv-live) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--lv-live) 36%, transparent) !important;
+}
+
+/* Section Heading */
+#view-live .live-radio-list-heading {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  margin: 0 2px 10px !important;
+}
+#view-live .live-radio-list-kicker {
+  display: block !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: var(--lv-gold) !important;
+  margin-bottom: 2px !important;
+}
+#view-live .live-radio-list-heading h3 {
+  margin: 0 !important;
+  font-size: 17px !important;
+  font-weight: 850 !important;
+  color: var(--lv-ink) !important;
+}
+#view-live .live-radio-station-count {
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  background: var(--lv-surface-2) !important;
+  color: var(--lv-muted) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+}
+
+/* Sleek Horizontal Station Cards (Spotify / Apple Radio Style) */
+#view-live .live-radio-list {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 920px !important;
+  margin-inline: auto !important;
+}
+@media (min-width: 720px) {
+  #view-live .live-radio-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+}
+#view-live .live-radio-card {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 52px minmax(0, 1fr) 40px !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex: none !important;
+  width: 100% !important;
+  min-height: 74px !important;
+  padding: 11px 12px !important;
+  border-radius: 20px !important;
+  border: 1px solid var(--lv-line) !important;
+  background: var(--lv-surface) !important;
+  box-shadow: var(--lv-shadow) !important;
+  text-align: start !important;
+  overflow: hidden !important;
+  transition: transform .14s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease !important;
+}
+#view-live .live-radio-card:active {
+  transform: scale(.985) !important;
+}
+#view-live .live-radio-card::after,
+#view-live .live-radio-card-banner {
+  display: none !important;
+}
+#view-live .live-radio-card-art {
+  position: relative !important;
+  width: 52px !important;
+  max-width: 52px !important;
+  height: 52px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(0, 0, 0, .06) !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .10) !important;
+  flex-shrink: 0 !important;
+}
+#view-live .live-radio-card-body {
+  min-width: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 3px !important;
+}
+#view-live .live-radio-card-name {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 1 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  width: 100% !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+  color: var(--lv-ink) !important;
+  text-align: start !important;
+}
+#view-live .live-radio-card-desc {
+  display: block !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  color: var(--lv-muted) !important;
+  text-align: start !important;
+}
+#view-live .live-radio-card-play {
+  position: static !important;
+  inset: auto !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  background: var(--lv-surface-2) !important;
+  color: var(--lv-ink) !important;
+  box-shadow: none !important;
+  display: grid !important;
+  place-items: center !important;
+  transition: transform .14s ease, background .18s ease, color .18s ease !important;
+}
+#view-live .live-radio-card-play svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+#view-live .live-radio-card-badge {
+  position: absolute !important;
+  top: 7px !important;
+  inset-inline-start: 7px !important;
+  inset-inline-end: auto !important;
+  z-index: 3 !important;
+  padding: 2px 7px !important;
+  border-radius: 999px !important;
+  background: var(--lv-live) !important;
+  color: #FFFFFF !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+}
+
+/* Playing & Loading States */
+#view-live .live-radio-card.playing {
+  border-color: color-mix(in srgb, var(--lv-live) 50%, var(--lv-line)) !important;
+  background:
+    radial-gradient(circle at 0% 50%, var(--lv-live-soft), transparent 58%),
+    var(--lv-surface) !important;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--lv-live) 12%, rgba(0, 0, 0, .18)) !important;
+}
+#view-live .live-radio-card.playing .live-radio-card-name {
+  color: var(--lv-live) !important;
+}
+#view-live .live-radio-card.playing .live-radio-card-play {
+  background: var(--lv-live) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--lv-live) 36%, transparent) !important;
+}
+#view-live .live-radio-card.loading .live-radio-card-loading-overlay {
+  border-radius: 20px !important;
+  flex-direction: row !important;
+  gap: 8px !important;
+  background: color-mix(in srgb, var(--lv-surface) 92%, transparent) !important;
+  color: var(--lv-ink) !important;
+}
+#view-live .live-radio-card.loading .live-radio-card-loading-text {
+  color: var(--lv-ink) !important;
+  font-size: 12px !important;
+}
+
+/* Quiet Footer Disclaimer */
+#view-live .live-radio-note {
+  margin-top: 22px !important;
+  padding: 12px 14px !important;
+  border-radius: 18px !important;
+  border: 1px solid var(--lv-line) !important;
+  background: var(--lv-surface-2) !important;
+  gap: 11px !important;
+}
+#view-live .live-radio-note-icon {
+  width: 38px !important;
+  height: 38px !important;
+  background: color-mix(in srgb, var(--lv-gold) 14%, transparent) !important;
+  color: var(--lv-gold) !important;
+}
+#view-live .live-radio-note-icon svg { width: 20px !important; height: 20px !important; }
+#view-live .live-radio-footnote {
+  font-size: 11px !important;
+  line-height: 1.7 !important;
+  color: var(--lv-muted) !important;
+}
+
+@media (max-width: 380px) {
+  #view-live .live-radio-tab { font-size: 10.5px !important; gap: 3px !important; padding-inline: 5px !important; }
+  #view-live .live-radio-card { grid-template-columns: 46px minmax(0, 1fr) 36px !important; gap: 10px !important; padding: 10px !important; }
+  #view-live .live-radio-card-art { width: 46px !important; max-width: 46px !important; height: 46px !important; }
+  #view-live .live-radio-card-play { width: 34px !important; height: 34px !important; }
+}

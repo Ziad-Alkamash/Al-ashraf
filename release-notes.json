@@ -1,47 +1,47 @@
 {
   "ar": [
-    "أزلنا طبقة اللون الأخضر وأعدنا ألوان الوضع الداكن تمامًا كما كانت قبل التعديل.",
-    "وحدنا خلفية الهيدر مع الصفحة الرئيسية ليظهرا كسطح واحد متصل بدون فاصل.",
-    "حافظنا على سلاسة التعتيم خلف نوافذ الخدمات الإسلامية بدون لاج عند الإغلاق."
+    "حسّنّا كارت الصلاة بخط تقدّم واضح وألوان داكنة متناسقة.",
+    "بسّطنا أيقونات صفحة السنة النبوية واختصارات الرئيسية، وخففنا خلفيات عناصر استكشف الأشرف.",
+    "حسّنّا تدرج الدارك مود، وثبّتنا أرقام الأيام المتبقية للمناسبات بالإنجليزية."
   ],
   "fa": [
-    "لایه سبز حذف شد و رنگ‌های حالت تاریک دقیقاً به حالت قبلی بازگردانده شد.",
-    "رنگ هدر و صفحه اصلی یکپارچه شد تا به‌صورت یک سطح واحد دیده شوند.",
-    "تیرگی روان پس‌زمینه پنجره‌های خدمات اسلامی بدون لگ هنگام بستن حفظ شد."
+    "کارت نماز با نوار پیشرفت واضح و رنگ‌های تیره هماهنگ بهبود یافت.",
+    "آیکون‌های صفحه سنت نبوی و میان‌برهای خانه ساده‌تر شدند و پس‌زمینه بخش کاوش الأشرف شفاف شد.",
+    "گرادیان حالت تاریک بهبود یافت و شمار روزهای باقی‌مانده مناسبت‌ها همیشه انگلیسی نمایش داده می‌شود."
   ],
   "en": [
-    "Removed the green tint layer and restored Dark Mode colors to their previous look.",
-    "Made the Home header share the exact seamless surface as the Home page.",
-    "Kept the smooth, lag-free dimming backdrop behind Islamic Services overlays."
+    "Improved the prayer card with a clear progress bar and coordinated dark colors.",
+    "Simplified the Sunnah page icons and Home shortcuts, and made Explore Al-Ashraf entries transparent.",
+    "Refined the dark-mode gradient and kept occasion countdown numbers in English."
   ],
   "fr": [
-    "Suppression de la teinte verte et retour aux couleurs précédentes du mode sombre.",
-    "L’en-tête et la page d’accueil forment désormais une surface continue sans séparation.",
-    "Maintien du fond assombri fluide et sans latence derrière les services islamiques."
+    "La carte de prière affiche désormais une barre de progression claire et des couleurs sombres harmonisées.",
+    "Les icônes de la page Sunna et les raccourcis d’accueil ont été simplifiés, et les éléments Explorer Al-Ashraf sont transparents.",
+    "Le dégradé du mode sombre a été amélioré et les nombres du compte à rebours restent en anglais."
   ],
   "tr": [
-    "Yeşil ton katmanı kaldırıldı ve Karanlık Mod renkleri önceki haline döndürüldü.",
-    "Üst başlık ve ana sayfa tek bir kesintisiz yüzey olarak birleştirildi.",
-    "İslami hizmetler pencerelerinin arkasındaki akıcı ve takılmasız karartma korundu."
+    "Namaz kartı belirgin bir ilerleme çubuğu ve uyumlu koyu renklerle iyileştirildi.",
+    "Sünnet sayfası simgeleri ve ana sayfa kısayolları sadeleştirildi; Al-Ashraf’ı Keşfet öğeleri şeffaf yapıldı.",
+    "Koyu mod geçişi iyileştirildi ve etkinlik geri sayım sayıları İngilizce bırakıldı."
   ],
   "ur": [
-    "سبز رنگ کی تہہ ہٹا کر ڈارک موڈ کے رنگ پچھلی حالت میں بحال کر دیے گئے۔",
-    "ہیڈر اور ہوم پیج کا پس منظر ایک ہی متصل سطح کی طرح یکساں کر دیا گیا۔",
-    "اسلامی خدمات کی ونڈوز کے پیچھے نرم اور بغیر لیگ کے ڈمنگ بیک ڈراپ برقرار رکھا گیا۔"
+    "نماز کارڈ میں واضح پروگریس بار اور ہم آہنگ گہرے رنگ شامل کیے گئے۔",
+    "سنت صفحے کے آئیکنز اور ہوم شارٹ کٹس سادہ کیے گئے، اور اشرف دریافت کریں کے عناصر شفاف کیے گئے۔",
+    "ڈارک موڈ گریڈینٹ بہتر کیا گیا اور مناسبتوں کے باقی دن ہمیشہ انگریزی ہندسوں میں دکھائے جاتے ہیں۔"
   ],
   "id": [
-    "Lapisan hijau dihapus dan warna Mode Gelap dikembalikan seperti sebelumnya.",
-    "Header dan halaman Beranda kini menyatu sebagai satu permukaan tanpa batas.",
-    "Latar redup halus tanpa lag di balik layanan Islami tetap dipertahankan."
+    "Kartu salat diperbarui dengan bilah progres yang jelas dan warna gelap yang serasi.",
+    "Ikon halaman Sunnah dan pintasan Beranda disederhanakan, sementara elemen Jelajahi Al-Ashraf dibuat transparan.",
+    "Gradien mode gelap diperhalus dan angka hitung mundur acara tetap ditampilkan dalam bahasa Inggris."
   ],
   "ru": [
-    "Убран зелёный оттенок, цвета тёмной темы возвращены к прежнему виду.",
-    "Заголовок и главная страница объединены в одну бесшовную поверхность.",
-    "Сохранено плавное затемнение без лагов за окнами исламских сервисов."
+    "Карточка молитвы получила понятную шкалу прогресса и согласованные тёмные цвета.",
+    "Значки страницы Сунны и ярлыки главного экрана упрощены, а элементы раздела «Обзор Al-Ashraf» сделаны прозрачными.",
+    "Градиент тёмной темы улучшен, а числа обратного отсчёта до событий всегда отображаются английскими цифрами."
   ],
   "es": [
-    "Quitamos la capa verde y restauramos los colores del modo oscuro como estaban antes.",
-    "Unificamos el encabezado y la pantalla de Inicio como una sola superficie continua.",
-    "Mantuvimos el fondo oscuro fluido y sin lag detrás de los servicios islámicos."
+    "La tarjeta de oración ahora tiene una barra de progreso clara y colores oscuros coordinados.",
+    "Simplificamos los iconos de la página de la Sunna y los accesos de Inicio; los elementos de Explorar Al-Ashraf son transparentes.",
+    "Mejoramos el degradado del modo oscuro y mantenemos en inglés los números de la cuenta atrás de los eventos."
   ]
 }

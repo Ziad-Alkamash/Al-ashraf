@@ -145,7 +145,7 @@
       var mode = localStorage.getItem('almus-hraf:theme') || 'system';
       var isNight = mode === 'night' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
       if (isNight) {
-        document.body.classList.add('theme-night', 'oled-true-black');
+        document.body.classList.add('theme-night');
       }
     } catch (e) { /* تجاهل */ }
   })();
@@ -1713,9 +1713,7 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
             <span class="prayer-home-time" id="home-mini-prayer-time">--:--</span>
           </span>
           <span class="prayer-home-trace" aria-hidden="true">
-            <svg viewBox="0 0 120 16" preserveAspectRatio="none" focusable="false">
-              <path d="M1 10h10l5-6 8 10 7-6h12l6 4 7-8 7 10h10l6-5h11l5 4 7-9 7 10h10" />
-            </svg>
+            <span class="prayer-home-progress-track"><span id="home-prayer-progress-fill"></span></span>
           </span>
         </button>
       </div>
@@ -1771,8 +1769,6 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
       </div>
 
       </div>
-
-      <h4 class="nav-section-title" data-i18n="nav.explore_ashraf">استكشف التطبيق</h4>
 
       <!-- بدل ما كل قسم يظهر بأيقوناته كلها على طول، بقى كل قسم أيقونة واحدة
            بس؛ الضغط عليها بيفتح صفحة (explore-category-overlay) فيها كل
