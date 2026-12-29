@@ -3746,10 +3746,10 @@ body.theme-night.oled-true-black :is(#app-main, #view-home, #view-azkar, #view-l
 
 /* The sheet stays fully opaque; only its dimming backdrop lets the previous
    page show through in the uncovered area above the sheet. */
-body.theme-night.oled-true-black :is(#qadaa-overlay, #islamic-occasions-overlay, #stats-overlay) {
+body.theme-night.oled-true-black :is(#qadaa-overlay, #islamic-occasions-overlay, #stats-overlay, #zakat-overlay) {
   background: rgba(0, 0, 0, .24) !important;
 }
-body.theme-night.oled-true-black :is(#qadaa-overlay, #islamic-occasions-overlay, #stats-overlay) > .overlay-sheet {
+body.theme-night.oled-true-black :is(#qadaa-overlay, #islamic-occasions-overlay, #stats-overlay, #zakat-overlay) > .overlay-sheet {
   background: #000 !important;
 }
 
