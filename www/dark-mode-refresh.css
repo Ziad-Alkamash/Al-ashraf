@@ -3753,6 +3753,25 @@ body.theme-night.oled-true-black :is(#qadaa-overlay, #islamic-occasions-overlay,
   background: #000 !important;
 }
 
+/* A quiet separator marks the transition into Explore Ashraf. */
+#view-tools .nav-section-title {
+  position: relative !important;
+  margin-top: 18px !important;
+  padding-top: 14px !important;
+}
+#view-tools .nav-section-title::before {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  inset-inline: 0 !important;
+  top: 0 !important;
+  height: 1px !important;
+  background: linear-gradient(90deg, transparent, rgba(89, 100, 61, .2) 18%, rgba(89, 100, 61, .2) 82%, transparent) !important;
+}
+body.theme-night #view-tools .nav-section-title::before {
+  background: linear-gradient(90deg, transparent, rgba(220, 207, 163, .16) 18%, rgba(220, 207, 163, .16) 82%, transparent) !important;
+}
+
 /* The settings overlay had its own charcoal palette and olive section accents.
    Keep the OLED surface black there too and reserve color for small controls. */
 body.theme-night.oled-true-black #settings-overlay {
