@@ -1,47 +1,47 @@
 {
   "ar": [
     "وضعنا عداد الصلاة بجوار اسم الصلاة مباشرة في الصف نفسه، والوقت أسفل الاسم.",
-    "وسعنا كارت الاختبار ورتبنا اختصارات المباشر والمجتمع والختمة أفقيًا بأيقونات مميزة.",
-    "أعدنا تصميم كارت الختمة بشكل أوضح، مع مساحة مستقلة للاسم والورد والتقدم والمتابعة."
+    "وسّعنا كارت الاختبار إلى 70% وأعدنا ترتيب اختصارات المباشر والمجتمع والختمة رأسيًا.",
+    "صممنا كارت ختمة أنيقًا وواضحًا، ووسّعنا كارت الاختبار إلى 70% وأعدنا اختصارات الخدمات إلى ترتيب رأسي."
   ],
   "fa": [
     "شمارش‌گر نماز در همان ردیف کنار نام قرار دارد و ساعت زیر نام است.",
-    "کارت آزمون حفظ عریض‌تر شد و میان‌برهای جامعه، زنده و ختم با آیکون‌های متمایز در یک ردیف قرار گرفتند.",
-    "کارت ختم را با چیدمانی تازه برای نام، ورد، پیشرفت و ادامه‌دادن بازطراحی کردیم."
+    "کارت آزمون را به ۷۰٪ عرض رساندیم و میان‌برهای زنده، جامعه و ختم را عمودی چیدیم.",
+    "کارت ختم را شکیل‌تر و خواناتر کردیم، کارت آزمون را به ۷۰٪ عرض رساندیم و میان‌برها را عمودی چیدیم."
   ],
   "en": [
     "Placed the prayer countdown directly opposite the prayer name on the same row, with time below the name.",
-    "Widened the quiz card and arranged distinct Community, Live and Khatma icon shortcuts in one row.",
-    "Redesigned the Khatma card with clear space for its title, daily reading, progress and continue action."
+    "Widened the quiz card to 70% and restored the Live, Community and Khatma shortcuts to a vertical stack.",
+    "Refined the Khatma card, widened the quiz to 70% and restored the service shortcuts to a vertical stack."
   ],
   "fr": [
     "Le compteur est placé face au nom de la prière sur la même ligne, avec l’heure sous le nom.",
-    "La carte de mémorisation est plus large et les icônes Communauté, Direct et Khatma sont alignées sur une rangée.",
-    "Nous avons repensé la carte Khatma avec des espaces clairs pour le titre, la lecture, la progression et la reprise."
+    "Carte de mémorisation élargie à 70 % et raccourcis Direct, Communauté et Khatma remis en colonne.",
+    "Carte Khatma raffinée, carte de mémorisation élargie à 70 % et raccourcis des services remis en colonne."
   ],
   "tr": [
     "Namaz sayacı, namaz adının karşısında aynı satırda; saat adın altında konumlandı.",
-    "Ezber kartını genişlettik; Topluluk, Canlı ve Hatim farklı simgeli yatay kısayollar oldu.",
-    "Hatim kartını başlık, günlük okuma, ilerleme ve devam alanları net olacak şekilde yeniledik."
+    "Ezber kartını %70 genişlettik; Canlı, Topluluk ve Hatim kısayollarını dikey sıraladık.",
+    "Hatim kartını yeniledik, ezber kartını %70 genişlettik ve hizmet kısayollarını dikey sıraladık."
   ],
   "ur": [
     "نماز کا ٹائمر اسی قطار میں نماز کے نام کے سامنے ہے، اور وقت نام کے نیچے ہے۔",
-    "حفظ کا کارڈ چوڑا کیا اور کمیونٹی، لائیو، ختمہ کے الگ آئیکن افقی قطار میں رکھے۔",
-    "ختم کے کارڈ کو عنوان، روزانہ ورد، پیش رفت اور جاری رکھنے کے واضح حصوں کے ساتھ نئے سرے سے بنایا۔"
+    "حفظ کارڈ کو 70٪ چوڑا کیا اور لائیو، کمیونٹی اور ختمہ شارٹ کٹس کو عمودی ترتیب میں رکھا۔",
+    "ختم کارڈ کو بہتر کیا، حفظ کارڈ کو 70٪ چوڑا کیا اور سروس شارٹ کٹس عمودی ترتیب میں رکھے۔"
   ],
   "id": [
     "Hitung mundur salat ditempatkan tepat di seberang nama pada baris yang sama; waktunya di bawah nama.",
-    "Kartu hafalan diperlebar; pintasan ikon Komunitas, Live, dan Khatam yang berbeda disusun sejajar.",
-    "Kartu Khatam didesain ulang dengan ruang jelas untuk judul, wirid, progres, dan tombol lanjut."
+    "Kartu hafalan diperlebar menjadi 70%, dan pintasan Live, Komunitas, serta Khatam disusun vertikal.",
+    "Kartu Khatam diperhalus, kartu hafalan diperlebar menjadi 70%, dan pintasan layanan dikembalikan ke susunan vertikal."
   ],
   "ru": [
     "Таймер расположен напротив названия молитвы в той же строке, время — под названием.",
-    "Карточка проверки памяти стала шире; значки сообщества, эфира и хатма расположены в один ряд.",
-    "Карточка хатма обновлена: заголовок, вирд, прогресс и продолжение теперь размещены раздельно."
+    "Карточку проверки расширили до 70%, а ярлыки эфира, сообщества и хатма вернули в вертикальный столбец.",
+    "Карточку хатма обновили, карточку проверки расширили до 70%, ярлыки служб вернули в вертикальный столбец."
   ],
   "es": [
     "Colocamos la cuenta frente al nombre en la misma fila, con la hora debajo del nombre.",
-    "Ampliamos la tarjeta de memorización y alineamos los iconos distintos de Comunidad, Directo y Jatma en una fila.",
-    "Rediseñamos la tarjeta de Jatma con espacios claros para el título, la lectura, el progreso y continuar."
+    "Ampliamos la tarjeta de memorización al 70 % y ordenamos los accesos a Directo, Comunidad y Jatma en vertical.",
+    "Renovamos la tarjeta Jatma, ampliamos la de memorización al 70 % y devolvimos los accesos a una columna vertical."
   ]
 }
