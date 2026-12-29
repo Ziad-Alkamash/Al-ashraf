@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.52",
-  "versionCode": 195,
+  "versionName": "6.1.53",
+  "versionCode": 196,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.52",
+  "tagName": "v6.1.53",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "1c8ae355531a23424d226eefe0d57526985dc95b578b1cde1533a0a7b9bf6596",
+  "sha256": "5590799308b1d18efdd6ee275ec599c2c0f505048a3069d4f4a377156924a239",
   "releaseNotes": [
     "وضعنا عداد الصلاة بجوار اسم الصلاة مباشرة في الصف نفسه، والوقت أسفل الاسم.",
-    "قللنا كارت الختمة إلى 104px ورتبنا النص والتقدم والشارة في صفوف واضحة.",
-    "وسّطنا علامة مباشر وكلمتها، وكبرنا ورتل القرآن رأسيًا دون ميلان داخل كارت الاختبار."
+    "وسعنا كارت اختبر حفظك، وحولنا المباشر والمجتمع والختمة لاختصارات أيقونية بسيطة ومميزة.",
+    "أزلنا زر صفحة الختمة من كارت ختمتي ليبقى مخصصًا لعرض تقدم الختمات والتنقل بينها."
   ],
   "localizedReleaseNotes": {
     "ar": [
       "وضعنا عداد الصلاة بجوار اسم الصلاة مباشرة في الصف نفسه، والوقت أسفل الاسم.",
-      "قللنا كارت الختمة إلى 104px ورتبنا النص والتقدم والشارة في صفوف واضحة.",
-      "وسّطنا علامة مباشر وكلمتها، وكبرنا ورتل القرآن رأسيًا دون ميلان داخل كارت الاختبار."
+      "وسعنا كارت اختبر حفظك، وحولنا المباشر والمجتمع والختمة لاختصارات أيقونية بسيطة ومميزة.",
+      "أزلنا زر صفحة الختمة من كارت ختمتي ليبقى مخصصًا لعرض تقدم الختمات والتنقل بينها."
     ],
     "fa": [
       "شمارش‌گر نماز در همان ردیف کنار نام قرار دارد و ساعت زیر نام است.",
-      "کارت ختم را به ۱۰۴ پیکسل کاهش دادیم و متن، پیشرفت و نشان را جدا کردیم.",
-      "نشان و واژه زنده را وسط گذاشتیم و خط قرآنی آزمون را عمودی و بدون چرخش بزرگ کردیم."
+      "کارت آزمون حفظ را عریض‌تر کردیم و جامعه، پخش زنده و ختم را به میان‌برهای آیکونی ساده و متمایز تبدیل کردیم.",
+      "دکمه صفحه ختم را از کارت ختمتی برداشتیم تا کارت فقط پیشرفت ختم‌ها و جابه‌جایی میان آن‌ها را نشان دهد."
     ],
     "en": [
       "Placed the prayer countdown directly opposite the prayer name on the same row, with time below the name.",
-      "Reduced the Khatma card to 104px and separated its text, progress and type marker.",
-      "Centered the Live mark and label, and enlarged the upright Quiz calligraphy vertically."
+      "Widened the memorization card and changed Community, Live and Khatma into simple, distinct icon shortcuts.",
+      "Removed the Khatma page button from the progress card, leaving it focused on active progress and swiping."
     ],
     "fr": [
       "Le compteur est placé face au nom de la prière sur la même ligne, avec l’heure sous le nom.",
-      "La carte Khatma passe à 104 px avec texte, progression et type séparés.",
-      "Live est centré et la calligraphie du Quiz agrandie verticalement sans inclinaison."
+      "La carte de mémorisation est plus large ; Communauté, Direct et Khatma deviennent des raccourcis à icône distincts.",
+      "Le bouton de la page Khatma quitte la carte de progression, dédiée au suivi et au balayage."
     ],
     "tr": [
       "Namaz sayacı, namaz adının karşısında aynı satırda; saat adın altında konumlandı.",
-      "Hatim kartı 104 piksele indirildi ve metin, ilerleme, tür ayrıldı.",
-      "Canlı simgesi ve etiketi ortalandı; Quiz hat yazısı dikey büyütülüp eğim kaldırıldı."
+      "Ezber kartını genişlettik; Topluluk, Canlı ve Hatim farklı simgeli basit kısayollara dönüştü.",
+      "Hatim sayfası düğmesini ilerleme kartından kaldırdık; kart artık takip ve kaydırma için ayrıldı."
     ],
     "ur": [
       "نماز کا ٹائمر اسی قطار میں نماز کے نام کے سامنے ہے، اور وقت نام کے نیچے ہے۔",
-      "ختم کارڈ 104 پکسل کیا اور متن، پیش رفت اور نشان الگ رکھے۔",
-      "لائیو نشان اور لفظ درمیان میں کیے؛ قرآنی خط کو بغیر جھکاؤ عمودی بڑا کیا۔"
+      "حفظ کا کارڈ چوڑا کیا اور کمیونٹی، لائیو، ختمہ کو الگ رنگ کے سادہ آئیکن شارٹ کٹس بنایا۔",
+      "ختمہ صفحے کا بٹن ترقی کارڈ سے ہٹا دیا؛ اب کارڈ ختموں کی پیش رفت اور سوائپ کے لیے ہے۔"
     ],
     "id": [
       "Hitung mundur salat ditempatkan tepat di seberang nama pada baris yang sama; waktunya di bawah nama.",
-      "Kartu Khatam diperkecil menjadi 104px dengan teks, progres, dan penanda jenis terpisah.",
-      "Tanda dan label Live dipusatkan; kaligrafi Quiz diperbesar vertikal tanpa kemiringan."
+      "Kartu hafalan diperlebar; Komunitas, Live, dan Khatam menjadi pintasan ikon sederhana yang berbeda.",
+      "Tombol halaman Khatam dihapus dari kartu progres agar kartu fokus pada progres dan geser antar-khatam."
     ],
     "ru": [
       "Таймер расположен напротив названия молитвы в той же строке, время — под названием.",
-      "Карточка хатма уменьшена до 104 px; текст, прогресс и тип разделены.",
-      "Знак и надпись Live по центру; каллиграфия теста увеличена по вертикали без наклона."
+      "Карточка проверки памяти стала шире; сообщество, эфир и хатм стали простыми отличающимися значками.",
+      "Кнопка страницы хатма удалена из карточки прогресса, оставив ей показ прогресса и перелистывание."
     ],
     "es": [
       "Colocamos la cuenta frente al nombre en la misma fila, con la hora debajo del nombre.",
-      "Reducimos Jatma a 104 px y separamos texto, progreso e indicador.",
-      "Centramos la marca y texto de Live; ampliamos la caligrafía del Quiz verticalmente y sin giro."
+      "Ampliamos la tarjeta de memorización; Comunidad, Directo y Jatma son accesos con iconos simples y distintos.",
+      "Quitamos el botón de la página Jatma de la tarjeta de progreso, dedicada al avance y al deslizamiento."
     ]
   }
 }
