@@ -2961,3 +2961,109 @@ body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.pray
   background: transparent !important;
   color: #c7d0de !important;
 }
+
+/* Use explicit grid lines so the live countdown cannot collapse or land in
+   the wrong cell when RTL direction is applied to the inner copy. */
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact {
+  grid-template-columns: clamp(60px, 17vw, 68px) minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) 10px !important;
+  grid-template-areas: none !important;
+  direction: ltr !important;
+  column-gap: 8px !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact > .prayer-home-countdown {
+  grid-column: 1 !important;
+  grid-row: 1 / 3 !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  z-index: 2 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  justify-self: center !important;
+  align-self: center !important;
+  min-width: 58px !important;
+  color: #526b90 !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact > .prayer-home-primary {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact > .prayer-home-trace {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+}
+
+/* The Khatma showcase uses a short, explicit vertical stack. */
+#view-tools #btn-menu-khatma-card.khatma-reference-card {
+  grid-template-columns: minmax(0, 3fr) minmax(68px, 1fr) !important;
+  grid-template-rows: 104px !important;
+  height: 104px !important;
+  min-height: 104px !important;
+  max-height: 104px !important;
+  gap: 6px !important;
+  padding: 5px !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 4px !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 7px 9px !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase > .khatma-reference-text {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  justify-content: center !important;
+  min-height: 0 !important;
+  height: auto !important;
+  overflow: hidden !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-name {
+  flex: 0 0 auto !important;
+  min-height: 18px !important;
+  line-height: 1.2 !important;
+}
+#view-tools #btn-menu-khatma-card #khatma-home-card-next {
+  flex: 0 1 auto !important;
+  min-height: 0 !important;
+  line-height: 1.2 !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-progress {
+  flex: 0 0 5px !important;
+  align-self: stretch !important;
+  width: 100% !important;
+  height: 5px !important;
+  min-height: 5px !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-meta {
+  flex: 0 0 18px !important;
+  height: 18px !important;
+  min-height: 18px !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-kind-badge {
+  flex-basis: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-kind-badge img {
+  width: 16px !important;
+  height: 16px !important;
+}
+#view-tools #btn-menu-khatma-card > .khatma-reference-hub {
+  min-height: 0 !important;
+  height: 100% !important;
+  gap: 2px !important;
+  padding: 4px 3px !important;
+}
+#view-tools #home-cards-group > #khatma-home-card-dots {
+  min-height: 10px !important;
+  margin-top: -3px !important;
+}
