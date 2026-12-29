@@ -18114,10 +18114,11 @@ body.theme-night .mushaf-quick-bar .tools-bar-indicator {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: rgba(0, 0, 0, .6);
+  background: rgba(0, 0, 0, .52);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 240ms cubic-bezier(.22, .72, .25, 1);
+  transition: opacity 180ms cubic-bezier(.22, .72, .25, 1);
+  will-change: opacity;
 }
 .overlay > :not(.tools-bottom-bar) {
   position: relative;
@@ -18132,6 +18133,10 @@ body.theme-night .mushaf-quick-bar .tools-bar-indicator {
   visibility: visible !important;
   pointer-events: none;
   transition: none !important;
+}
+.overlay.overlay-closing:not(.open)::before {
+  opacity: 0;
+  transition: opacity 150ms ease-out;
 }
 .overlay.overlay-closing:not(.open) .overlay-sheet {
   will-change: transform;

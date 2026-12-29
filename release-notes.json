@@ -1,47 +1,38 @@
 {
   "ar": [
-    "أعدنا بناء الوضع الداكن بالكامل بدرجات أفتح وتدرجات ناعمة مريحة للعين بدون مربعات حادة.",
-    "وحدنا الرئيسية والمصحف والمواقيت والقبلة والمسبحة والإعدادات بتدرجات زبرجدية وذهبية هادئة.",
-    "حسنّا تباين النصوص والمفاتيح والأزرار وشريط التنقل لتجربة عصرية وبسيطة."
+    "ضبطنا تعتيم الخلفية خلف نوافذ الخدمات الإسلامية وأزلنا التقطيع عند الإغلاق.",
+    "أعدنا تصميم كارت الصلاة بأسلوب هادئ وفني مع تدرجات مريحة للعين وكبسولة عداد ناعمة."
   ],
   "fa": [
-    "حالت تاریک با گرادیانت‌های ملایم و کمی روشن‌تر بدون کادرهای تند و خسته‌کننده بازطراحی شد.",
-    "صفحه اصلی، مصحف، اوقات نماز، قبله، تسبیح و تنظیمات با گرادیانت‌های آرام یکپارچه شدند.",
-    "خوانایی متن‌ها، کلیدها، دکمه‌ها و نوار پایین برای تجربه‌ای مدرن و چشم‌نواز بهبود یافت."
+    "تیرگی پس‌زمینه پنجره‌های خدمات اسلامی اصلاح و لگ هنگام بستن آن‌ها برطرف شد.",
+    "کارت نماز با طراحی هنری، آرام و گرادیانت‌های چشم‌نواز و شمارنده کپسولی بازطراحی شد."
   ],
   "en": [
-    "Rebuilt Dark Mode with a lighter, eye-comfortable twilight gradient palette and soft borderless cards.",
-    "Unified Home, Mushaf, Prayer, Qibla, Tasbih, and Settings with calm sage and warm gold gradients.",
-    "Removed harsh dark boxes and refined typography, switches, and dock contrast."
+    "Fixed dimming backdrops behind Islamic Services overlays and removed close lag.",
+    "Redesigned the Home prayer card with calm twilight gradients, subtle art accents, and a soft countdown pill."
   ],
   "fr": [
-    "Mode sombre repensé avec une palette dégradée plus claire, douce pour les yeux et sans cadres durs.",
-    "Accueil, Mushaf, Prière, Qibla, Tasbih et Réglages unifiés avec des dégradés sauge et or discret.",
-    "Suppression des bordures sombres marquées et meilleur contraste des boutons et textes."
+    "Assombrissement corrigé derrière les services islamiques et fermeture rendue fluide.",
+    "Carte de prière repensée avec des dégradés doux, des touches discrètes et un compteur épuré."
   ],
   "tr": [
-    "Karanlık Mod gözü yormayan daha açık yumuşak geçişli palet ve çerçevesiz kartlarla yenilendi.",
-    "Ana sayfa, Mushaf, Namaz, Kıble, Tesbih ve Ayarlar uyumlu adaçayı ve altın geçişleriyle birleştirildi.",
-    "Sert koyu kutular kaldırıldı; metinler, düğmeler ve alt çubuk modernleştirildi."
+    "İslami hizmetler pencerelerinin arka plan karartması düzeltildi ve kapanış takılması giderildi.",
+    "Namaz kartı sakin geçişler, zarif dokunuşlar ve göz yormayan sayaç kapsülüyle yenilendi."
   ],
   "ur": [
-    "ڈارک موڈ کو ہلکے، آنکھوں کے لیے آرام دہ گریڈینٹ رنگوں اور نرم کارڈز کے ساتھ نئے سرے سے بنایا گیا۔",
-    "ہوم، مصحف، نماز، قبلہ، تسبیح اور سیٹنگز کو یکساں سیج اور سنہری گریڈینٹس میں ڈھالا۔",
-    "سخت چوکور باکسز ختم کر کے متن، بٹنز اور نیویگیشن بار کو سادہ اور جدید بنایا۔"
+    "اسلامی خدمات کی ونڈوز کے پیچھے کا ڈمنگ بیک ڈراپ درست کر کے بند ہونے کا لیگ ختم کیا۔",
+    "نماز کارڈ کو پرسکون گریڈینٹس، ہلکے فنی انداز اور نرم کاؤنٹ ڈاؤن کیپسول کے ساتھ دوبارہ ڈیزائن کیا۔"
   ],
   "id": [
-    "Mode Gelap dibangun ulang dengan palet gradien lebih cerah, nyaman di mata, dan tanpa kotak kaku.",
-    "Beranda, Mushaf, Salat, Kiblat, Tasbih, dan Pengaturan diselaraskan dengan gradien sage dan emas lembut.",
-    "Menghilangkan garis kotak keras serta meningkatkan keterbacaan teks dan tombol."
+    "Latar redup di balik layanan Islami diperbaiki dan lag saat menutup telah dihilangkan.",
+    "Kartu salat didesain ulang dengan gradien tenang, aksen halus, dan kapsul hitung mundur nyaman di mata."
   ],
   "ru": [
-    "Тёмная тема переработана с более светлой, мягкой для глаз градиентной палитрой без резких рамок.",
-    "Главная, Мусхаф, Намаз, Кибла, Тасбих и Настройки объединены спокойными градиентами.",
-    "Убраны грубые тёмные блоки, улучшен контраст текста, переключателей и нижней панели."
+    "Исправлено затемнение за окнами исламских сервисов и убраны лаги при закрытии.",
+    "Карточка молитвы переработана со спокойными градиентами и мягкой капсулой таймера."
   ],
   "es": [
-    "Modo oscuro reconstruido con degradados más claros, cómodos a la vista y tarjetas suaves sin marcos duros.",
-    "Inicio, Mushaf, Oración, Qibla, Tasbih y Ajustes unificados con degradados salvia y oro tenue.",
-    "Eliminamos los cuadros rígidos y mejoramos el contraste de textos y controles."
+    "Corregimos el fondo oscuro de los servicios islámicos y eliminamos el lag al cerrar.",
+    "Rediseñamos la tarjeta de oración con degradados suaves, detalles sutiles y contador elegante."
   ]
 }
