@@ -22265,7 +22265,6 @@
     const kindEl = $('#khatma-home-card-kind');
     const kindDarkEl = $('#khatma-home-card-kind-dark');
     const kindBadgeEl = kindEl ? kindEl.closest('.khatma-reference-kind-badge') : null;
-    const kindLabelEl = $('#khatma-home-card-kind-label');
     const dotsEl = $('#khatma-home-card-dots');
     const ringFgEl = $('#khatma-home-card-ring-fg');
     const pctBadgeEl = $('#khatma-home-card-pct-badge');
@@ -22313,7 +22312,6 @@
       kindDarkEl.src = isGroup ? 'images/khatma/khatma-group-avatar-dark.png' : 'images/khatma/khatma-solo-person.png';
     }
     if (kindBadgeEl) kindBadgeEl.setAttribute('aria-label', isGroup ? 'ختمة جماعية' : 'ختمة فردية');
-    if (kindLabelEl) kindLabelEl.textContent = tUI(isGroup ? 'khatma_group.type_group' : 'khatma_group.type_solo', isGroup ? 'ختمة جماعية' : 'ختمة فردية');
     // شريط التقدّم + النسبة بيتحدّثوا مع كل شريحة فردية أو جماعية.
     const pct = Math.max(0, Math.min(100, entry.pct || 0));
     if (progressFillEl) progressFillEl.style.width = `${pct}%`;
