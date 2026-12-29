@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.49",
-  "versionCode": 192,
+  "versionName": "6.1.50",
+  "versionCode": 193,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.49",
+  "tagName": "v6.1.50",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "579167b4885ff81a2a6af8827dab91664fd37f8f1d904a701989036ae3bb2f01",
+  "sha256": "550ec337d9d8101adb70bb5df7ff99ca1c9db812b3be749a013cf3e9faf02c78",
   "releaseNotes": [
-    "صغّرنا كارت الختمة ورتبنا الاسم والوصف وشريط التقدم والشارة داخل مساحة واضحة.",
-    "أزلنا الزخارف المتداخلة وأبقينا زر صفحة الختمة ونقاط التنقل بمحاذاة مناسبة.",
-    "أزلنا إطار العدّاد الأزرق؛ العدّاد يسارًا واسم الصلاة يمينًا ووقتها أسفل الاسم."
+    "ثبّتنا مكان عدّاد الصلاة وأظهرناه على اليسار بلا إطار أزرق؛ الاسم والوقت على اليمين.",
+    "خفضنا كارت الختمة إلى 104px ورتبنا الاسم والوصف والتقدم والشارة في صفوف منفصلة.",
+    "حافظنا على زر صفحة الختمة ونقاط التنقل مع إبقاء محتوى الكارت ظاهرًا."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "صغّرنا كارت الختمة ورتبنا الاسم والوصف وشريط التقدم والشارة داخل مساحة واضحة.",
-      "أزلنا الزخارف المتداخلة وأبقينا زر صفحة الختمة ونقاط التنقل بمحاذاة مناسبة.",
-      "أزلنا إطار العدّاد الأزرق؛ العدّاد يسارًا واسم الصلاة يمينًا ووقتها أسفل الاسم."
+      "ثبّتنا مكان عدّاد الصلاة وأظهرناه على اليسار بلا إطار أزرق؛ الاسم والوقت على اليمين.",
+      "خفضنا كارت الختمة إلى 104px ورتبنا الاسم والوصف والتقدم والشارة في صفوف منفصلة.",
+      "حافظنا على زر صفحة الختمة ونقاط التنقل مع إبقاء محتوى الكارت ظاهرًا."
     ],
     "fa": [
-      "کارت ختم کوتاه‌تر شد و عنوان، توضیح، پیشرفت و نشان مرتب شدند.",
-      "تزئینات مزاحم حذف شدند و دکمه و نقاط پیمایش با اندازه تازه هماهنگ شدند.",
-      "قاب آبی شمارش‌گر حذف شد؛ شمارش‌گر چپ و نام نماز راست است و ساعت زیر نام می‌آید."
+      "جای شمارش‌گر نماز ثابت شد و قاب آبی حذف شد؛ شمارش‌گر چپ، نام و ساعت راست هستند.",
+      "کارت ختم را به ۱۰۴ پیکسل کاهش دادیم و محتوا را در ردیف‌های جدا چیدیم.",
+      "دکمه صفحه ختم و نقاط پیمایش حفظ شدند و محتوا قابل مشاهده ماند."
     ],
     "en": [
-      "Shortened the Khatma card and clearly arranged its title, description, progress bar and type marker.",
-      "Removed overlapping ornaments and aligned the Khatma page button and navigation dots.",
-      "Removed the blue timer frame; countdown is on the left, prayer name on the right and time below it."
+      "Pinned the prayer countdown on the left without a blue frame; the name and time sit on the right.",
+      "Reduced the Khatma card to 104px and separated its title, description, progress and type marker.",
+      "Kept the Khatma page button and navigation dots while keeping the showcase content visible."
     ],
     "fr": [
-      "La carte Khatma est plus basse ; titre, description, progression et type sont clairement alignés.",
-      "Les ornements superposés ont été retirés et le bouton ainsi que les points sont alignés.",
-      "Le cadre bleu du compteur est retiré ; compteur à gauche, prière à droite et heure dessous."
+      "Le compteur de prière est fixé à gauche sans cadre bleu ; nom et heure sont à droite.",
+      "La carte Khatma passe à 104 px avec titre, description, progression et type séparés.",
+      "Le bouton Khatma et les points restent présents, avec un contenu visible."
     ],
     "tr": [
-      "Hatim kartı kısaltıldı; başlık, açıklama, ilerleme ve tür işareti düzenlendi.",
-      "Çakışan süsler kaldırıldı; sayfa düğmesi ve gezinme noktaları hizalandı.",
-      "Mavi sayaç çerçevesi kaldırıldı; sayaç solda, namaz adı sağda ve saat adın altında."
+      "Namaz sayacı mavi çerçevesiz solda sabitlendi; ad ve saat sağda yer alıyor.",
+      "Hatim kartı 104 piksele indirildi; başlık, açıklama, ilerleme ve tür ayrıldı.",
+      "Hatim düğmesi ve gezinme noktaları korundu, kart içeriği görünür tutuldu."
     ],
     "ur": [
-      "ختم کارڈ چھوٹا کیا اور عنوان، تفصیل، پیش رفت اور قسم کے نشان کو ترتیب دیا۔",
-      "آرائش ہٹا کر ختم صفحے کے بٹن اور نیویگیشن نقاط کو مناسب جگہ دی۔",
-      "نیلا ٹائمر فریم ہٹا دیا؛ ٹائمر بائیں، نماز کا نام دائیں اور وقت نام کے نیچے ہے۔"
+      "نماز کا ٹائمر نیلے فریم کے بغیر بائیں رکھا؛ نام اور وقت دائیں جانب ہیں۔",
+      "ختم کارڈ 104 پکسل کیا اور عنوان، تفصیل، پیش رفت اور نشان الگ قطاروں میں رکھے۔",
+      "ختم صفحے کا بٹن اور نیویگیشن نقاط برقرار رکھے اور مواد واضح رکھا۔"
     ],
     "id": [
-      "Kartu Khatam dipendekkan dengan judul, deskripsi, progres, dan penanda jenis tersusun rapi.",
-      "Ornamen tumpang tindih dihapus; tombol halaman dan titik navigasi disejajarkan.",
-      "Bingkai timer biru dihapus; hitung mundur di kiri, nama salat di kanan, waktunya di bawah."
+      "Hitung mundur salat dikunci di kiri tanpa bingkai biru; nama dan waktu ada di kanan.",
+      "Kartu Khatam diperkecil menjadi 104px dengan judul, deskripsi, progres, dan jenis terpisah.",
+      "Tombol Khatam dan titik navigasi dipertahankan dengan isi kartu tetap terlihat."
     ],
     "ru": [
-      "Карточка хатма стала ниже; название, описание, прогресс и тип выровнены.",
-      "Перекрывающийся декор убран, кнопка страницы и точки навигации выровнены.",
-      "Синяя рамка таймера убрана; таймер слева, молитва справа, время под названием."
+      "Таймер молитвы закреплён слева без синей рамки; название и время — справа.",
+      "Карточка хатма уменьшена до 104 px; название, описание, прогресс и тип разделены.",
+      "Кнопка страницы хатма и точки навигации сохранены, содержимое видно."
     ],
     "es": [
-      "Reducimos Jatma y ordenamos título, descripción, progreso e indicador de tipo.",
-      "Quitamos adornos superpuestos y alineamos el botón y los puntos de navegación.",
-      "Quitamos el marco azul; cuenta a la izquierda, oración a la derecha y hora debajo del nombre."
+      "Fijamos la cuenta de oración a la izquierda sin marco azul; nombre y hora quedan a la derecha.",
+      "Reducimos Jatma a 104 px y separamos título, descripción, progreso e indicador.",
+      "Conservamos el botón y los puntos de navegación, con el contenido visible."
     ]
   }
 }
