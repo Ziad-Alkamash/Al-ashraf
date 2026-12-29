@@ -6195,7 +6195,6 @@ body.theme-night #view-tools #home-prayer-progress-fill {
   background: linear-gradient(90deg, #E4B276, #AD704D) !important;
 }
 
-
 /* Explicitly override the homepage's more specific night navigation styles. */
 body.theme-night #view-tools > .tools-bottom-bar,
 body.theme-night.oled-true-black #view-tools > .tools-bottom-bar {
@@ -6538,5 +6537,197 @@ body.theme-night.oled-true-black :is(#qadaa-overlay, #zakat-overlay, #islamic-oc
 body.theme-night.oled-true-black :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay) > .overlay-sheet {
   background:linear-gradient(155deg,#080808 0%,#000 58%,#060606 100%) !important;
 }
+
+/* Final dark-surface overrides: internal pages use precisely the Home
+   gradient, while controls retain only restrained charcoal surfaces. */
+body.theme-night :is(.overlay.overlay-fullpage, .overlay.overlay-fullpage > .overlay-sheet, .overlay.overlay-fullpage .fullpage-scroll, #qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay, #settings-overlay, #settings-overlay > .settings-sheet, #downloaded-audio-overlay, #downloaded-audio-overlay > .overlay-sheet, #community-overlay, #community-overlay > .community-shell, #community-overlay .community-content),
+body.theme-night.oled-true-black :is(.overlay.overlay-fullpage, .overlay.overlay-fullpage > .overlay-sheet, .overlay.overlay-fullpage .fullpage-scroll, #qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay, #settings-overlay, #settings-overlay > .settings-sheet, #downloaded-audio-overlay, #downloaded-audio-overlay > .overlay-sheet, #community-overlay, #community-overlay > .community-shell, #community-overlay .community-content) {
+  background: linear-gradient(155deg, #11120f 0%, #0b0c0a 58%, #10110e 100%) !important;
+  background-color: #0b0c0a !important;
+}
+body.theme-night :is(#app-main, .view, .list-page),
+body.theme-night.oled-true-black :is(#app-main, .view, .list-page) {
+  background: linear-gradient(155deg, #11120f 0%, #0b0c0a 58%, #10110e 100%) !important;
+}
+
+body.theme-night #settings-overlay :is(.settings-section, .settings-card, .settings-section-trigger, .settings-card-row, .settings-card-row--column),
+body.theme-night.oled-true-black #settings-overlay :is(.settings-section, .settings-card, .settings-section-trigger, .settings-card-row, .settings-card-row--column) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body.theme-night #settings-overlay .settings-card-row + .settings-card-row,
+body.theme-night.oled-true-black #settings-overlay .settings-card-row + .settings-card-row {
+  border-top: 1px solid rgba(235, 234, 222, .075) !important;
+}
+body.theme-night #settings-overlay .settings-section-trigger,
+body.theme-night.oled-true-black #settings-overlay .settings-section-trigger {
+  border-radius: 0 !important;
+  border-bottom: 1px solid rgba(235, 234, 222, .11) !important;
+}
+body.theme-night #settings-overlay :is(.settings-section-mark, .settings-section-chevron),
+body.theme-night.oled-true-black #settings-overlay :is(.settings-section-mark, .settings-section-chevron) {
+  background: rgba(235, 234, 222, .055) !important;
+  border-color: transparent !important;
+}
+
+body.theme-night #downloaded-audio-overlay,
+body.theme-night.oled-true-black #downloaded-audio-overlay {
+  --ap-bg: #0b0c0a !important;
+  --ap-card: #191a1d !important;
+  --ap-line: rgba(235, 234, 222, .09) !important;
+  --ap-olive-soft: #202124 !important;
+  --ap-hl: #25262a !important;
+}
+body.theme-night #downloaded-audio-overlay :is(.ap-sheet, .ap-panel, #selected-reciter-section, #selected-reciter-card, #user-playlists-section, #downloaded-audio-list, #user-playlists-list),
+body.theme-night.oled-true-black #downloaded-audio-overlay :is(.ap-sheet, .ap-panel, #selected-reciter-section, #selected-reciter-card, #user-playlists-section, #downloaded-audio-list, #user-playlists-list) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: rgba(235, 234, 222, .09) !important;
+  box-shadow: none !important;
+}
+body.theme-night #downloaded-audio-overlay :is(.ap-row, .ap-reciter-card, .ap-playlist-card, .ap-list-item),
+body.theme-night.oled-true-black #downloaded-audio-overlay :is(.ap-row, .ap-reciter-card, .ap-playlist-card, .ap-list-item) {
+  background: #191a1d !important;
+  border-color: rgba(235, 234, 222, .09) !important;
+}
+
+body.theme-night #community-overlay,
+body.theme-night.oled-true-black #community-overlay {
+  --c-bg: #0b0c0a;
+  --c-soft: #191a1d;
+  --c-accent: #d4b86b;
+}
+body.theme-night #community-overlay :is(.c-feed-heading, .c-card, .c-hero, .c-post, .community-nav),
+body.theme-night.oled-true-black #community-overlay :is(.c-feed-heading, .c-card, .c-hero, .c-post, .community-nav) {
+  background-color: #141517 !important;
+  border-color: var(--dm-line) !important;
+}
+
+body.theme-night #zakat-overlay :is(.zakat-sheet, .zakat-body),
+body.theme-night.oled-true-black #zakat-overlay :is(.zakat-sheet, .zakat-body) {
+  background: linear-gradient(155deg, #11120f 0%, #0b0c0a 58%, #10110e 100%) !important;
+}
+body.theme-night #zakat-overlay :is(.zakat-tabs, .zakat-card, .zakat-metals-card, .zakat-summary-card, .zakat-price-editor, .zakat-karat-group, .zakat-nisab-group),
+body.theme-night.oled-true-black #zakat-overlay :is(.zakat-tabs, .zakat-card, .zakat-metals-card, .zakat-summary-card, .zakat-price-editor, .zakat-karat-group, .zakat-nisab-group) {
+  background: #191a1d !important;
+  border-color: rgba(235, 234, 222, .1) !important;
+  box-shadow: none !important;
+}
+body.theme-night #zakat-overlay :is(.zakat-amount-wrap, .zakat-icon-action, .zakat-currency-pill, .zakat-karat-btn, .zakat-nisab-btn),
+body.theme-night.oled-true-black #zakat-overlay :is(.zakat-amount-wrap, .zakat-icon-action, .zakat-currency-pill, .zakat-karat-btn, .zakat-nisab-btn) {
+  background: #222327 !important;
+  border-color: rgba(235, 234, 222, .1) !important;
+  color: var(--dm-ink) !important;
+}
+body.theme-night #zakat-overlay :is(.zakat-tab.active, .zakat-karat-btn.selected, .zakat-nisab-btn.selected),
+body.theme-night.oled-true-black #zakat-overlay :is(.zakat-tab.active, .zakat-karat-btn.selected, .zakat-nisab-btn.selected) {
+  background: #34302a !important;
+  color: #e0c47b !important;
+  border-color: rgba(212, 184, 107, .38) !important;
+}
+
+#view-tools .prayer-home-progress-track,
+#view-prayer .pt-progress-track { direction: inherit !important; }
+:is(html[dir="rtl"], body[dir="rtl"]) #view-tools .prayer-home-progress-track,
+:is(html[dir="rtl"], body[dir="rtl"]) #view-prayer .pt-progress-track { direction: rtl !important; }
+:is(html[dir="ltr"], body[dir="ltr"]) #view-tools .prayer-home-progress-track,
+:is(html[dir="ltr"], body[dir="ltr"]) #view-prayer .pt-progress-track { direction: ltr !important; }
+
+#sunnah-hadith-detail-overlay .overlay-sheet {
+  contain: layout paint;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+#sunnah-hadith-detail-overlay .fullpage-scroll {
+  overflow-anchor: none !important;
+  scroll-behavior: auto !important;
+  overscroll-behavior-y: contain !important;
+  -webkit-overflow-scrolling: touch;
+}
+#sunnah-hadith-detail-overlay .fullpage-shell > .overlay-head {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Audio-library search: keep the wrapper invisible and give the input a
+   clear charcoal field, readable placeholder, and visible focus state. */
+body.theme-night #downloaded-audio-overlay .ap-search,
+body.theme-night.oled-true-black #downloaded-audio-overlay .ap-search {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+body.theme-night #downloaded-audio-overlay .ap-search input,
+body.theme-night.oled-true-black #downloaded-audio-overlay .ap-search input {
+  box-sizing: border-box !important;
+  border: 1px solid #303136 !important;
+  background: #0c0d0f !important;
+  color: #f0f0f1 !important;
+  caret-color: #d0bb7d !important;
+  box-shadow: none !important;
+}
+body.theme-night #downloaded-audio-overlay .ap-search input::placeholder,
+body.theme-night.oled-true-black #downloaded-audio-overlay .ap-search input::placeholder {
+  color: #92949a !important;
+  opacity: 1 !important;
+}
+body.theme-night #downloaded-audio-overlay .ap-search input:focus,
+body.theme-night.oled-true-black #downloaded-audio-overlay .ap-search input:focus {
+  border-color: #77736a !important;
+  box-shadow: 0 0 0 3px rgba(208, 187, 125, .08) !important;
+}
+body.theme-night #downloaded-audio-overlay .ap-search svg,
+body.theme-night.oled-true-black #downloaded-audio-overlay .ap-search svg { stroke: #a6a7ab !important; }
+
+/* Al-Ashraf Community uses a true OLED black canvas and quiet neutral
+   surfaces. Its accent is muted champagne; no olive tones remain. */
+body.theme-night #community-overlay,
+body.theme-night.oled-true-black #community-overlay {
+  --c-bg: #000000 !important;
+  --c-soft: #111214 !important;
+  --c-line: #242528 !important;
+  --c-ink: #eeeeef !important;
+  --c-muted: #a3a4a8 !important;
+  --c-accent: #c8b77b !important;
+  --c-gold: #c8b77b !important;
+  background: #000000 !important;
+  color: #eeeeef !important;
+}
+body.theme-night #community-overlay :is(.community-shell, .community-content, .c-screen-foreground, .c-screen-underlay, .community-header, .community-nav, .c-profile-tabs),
+body.theme-night.oled-true-black #community-overlay :is(.community-shell, .community-content, .c-screen-foreground, .c-screen-underlay, .community-header, .community-nav, .c-profile-tabs) {
+  background: #000000 !important;
+  border-color: #242528 !important;
+  color: #eeeeef !important;
+}
+body.theme-night #community-overlay :is(.c-feed-heading, .c-card, .c-hero, .c-post, .c-state, .c-link-prompt, .c-region-card, .c-khatma-card, .c-poll-card, .c-poll-editor),
+body.theme-night.oled-true-black #community-overlay :is(.c-feed-heading, .c-card, .c-hero, .c-post, .c-state, .c-link-prompt, .c-region-card, .c-khatma-card, .c-poll-card, .c-poll-editor) {
+  background: #101113 !important;
+  background-image: none !important;
+  border-color: #242528 !important;
+  box-shadow: none !important;
+  color: #eeeeef !important;
+}
+body.theme-night #community-overlay :is(.c-avatar, .c-region-mark, .c-poll-edit-option > span),
+body.theme-night.oled-true-black #community-overlay :is(.c-avatar, .c-region-mark, .c-poll-edit-option > span) {
+  background: #17181a !important;
+  color: #c8b77b !important;
+  border-color: #2a2b2e !important;
+}
+body.theme-night #community-overlay :is(.c-chip.active, .c-primary, .c-profile-follow:not(.following)),
+body.theme-night.oled-true-black #community-overlay :is(.c-chip.active, .c-primary, .c-profile-follow:not(.following)) {
+  background: #c8b77b !important;
+  color: #171613 !important;
+  border-color: transparent !important;
+}
+body.theme-night #community-overlay :is(.c-feed-kicker, .c-filters .c-chip.active, .c-region-heading small),
+body.theme-night.oled-true-black #community-overlay :is(.c-feed-kicker, .c-filters .c-chip.active, .c-region-heading small) {
+  color: #c8b77b !important;
+}
+body.theme-night #community-overlay .c-feed-heading :is(h2, p),
+body.theme-night.oled-true-black #community-overlay .c-feed-heading :is(h2, p) { color: #eeeeef !important; }
 
 
