@@ -3709,3 +3709,28 @@ body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item[data-
   background-color: var(--dm-bg) !important;
   box-shadow: none !important;
 }
+
+/* Give the memorization action and its shortcut icons more presence. */
+#view-tools .home-square-row.home-row-60-40 > .home-quiz-card .home-quiz-heading strong {
+  font-size: clamp(20px, 5.8vw, 26px) !important;
+  line-height: 1.25 !important;
+}
+#view-tools .home-square-row.home-row-60-40 > .home-quiz-card .home-quiz-cta {
+  min-height: 32px !important;
+  height: 32px !important;
+  padding-inline: 12px !important;
+  gap: 6px !important;
+  font-size: clamp(11px, 3vw, 14px) !important;
+  font-weight: 800 !important;
+}
+body.theme-night #view-tools .home-square-row.home-row-60-40 > .home-quiz-card .home-quiz-cta {
+  color: #17180f !important;
+  background: linear-gradient(135deg, #d2b55f, #a88c43) !important;
+  border: 1px solid rgba(239, 207, 123, .4) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .28) !important;
+}
+#view-tools .home-square-row.home-row-60-40 > .home-shortcut-stack > .home-shortcut > svg {
+  flex-basis: 27px !important;
+  width: 27px !important;
+  height: 27px !important;
+}

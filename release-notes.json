@@ -1,56 +1,47 @@
 {
   "ar": [
-    "وضعنا عداد الصلاة بجوار اسم الصلاة مباشرة في الصف نفسه، والوقت أسفل الاسم.",
-    "وسّعنا كارت الاختبار إلى 70% وأعدنا ترتيب اختصارات المباشر والمجتمع والختمة رأسيًا.",
-    "سمّينا اختصار صفحة الختمة «الختمات». كارت الختمة محذوف، والاختبار بعرض 70% مع اختصارات رأسية.",
-    "أزلنا الخلفية الرمادية عن صفوف استكشف التطبيق لتطابق خلفية الشاشة الرئيسية في الوضع الداكن."
+    "رتبنا عداد الصلاة بجوار اسمها والوقت أسفله.",
+    "وسعنا بطاقة الاختبار إلى 70%، وحذفنا بطاقة الختمة مع إبقاء اختصار الختمات والاختصارات الرأسية.",
+    "أزلنا رمادي صفوف الاستكشاف، وكبرنا عنوان الاختبار وزره وأيقوناته، وغيّرنا عنوان القسم إلى استكشف الأشرف."
   ],
   "fa": [
-    "شمارش‌گر نماز در همان ردیف کنار نام قرار دارد و ساعت زیر نام است.",
-    "کارت آزمون را به ۷۰٪ عرض رساندیم و میان‌برهای زنده، جامعه و ختم را عمودی چیدیم.",
-    "Renamed the Khatma page shortcut to “Khatmas”. The Home Khatma card is removed; the quiz is 70% wide with vertical shortcuts.",
-    "پس‌زمینه خاکستری ردیف‌های کاوش برنامه حذف شد تا در حالت تاریک با پس‌زمینه صفحه اصلی یکسان باشد."
+    "شمارش‌گر نماز را کنار نام آن و زمان را زیر آن گذاشتیم.",
+    "کارت آزمون را به ۷۰٪ رساندیم و کارت ختم را حذف کردیم؛ میان‌بر ختم‌ها و میان‌برهای عمودی باقی ماندند.",
+    "پس‌زمینه خاکستری ردیف‌ها حذف شد؛ عنوان، دکمه و نمادها بزرگ شدند و نام بخش تغییر کرد."
   ],
   "en": [
-    "Placed the prayer countdown directly opposite the prayer name on the same row, with time below the name.",
-    "Widened the quiz card to 70% and restored the Live, Community and Khatma shortcuts to a vertical stack.",
-    "Renamed the Khatma page shortcut to “Khatmas”. The Home Khatma card is removed; the quiz is 70% wide with vertical shortcuts.",
-    "Removed the gray fill from Explore rows so they match the Home background in dark mode."
+    "Placed the prayer countdown beside the prayer name, with its time below.",
+    "Expanded the quiz to 70%, removed the Home Khatma card, and kept the Khatmas shortcut and vertical shortcuts.",
+    "Removed gray Explore row backgrounds, enlarged the quiz title, button and icons, and renamed the section Explore Al-Ashraf."
   ],
   "fr": [
-    "Le compteur est placé face au nom de la prière sur la même ligne, avec l’heure sous le nom.",
-    "Carte de mémorisation élargie à 70 % et raccourcis Direct, Communauté et Khatma remis en colonne.",
-    "Renamed the Khatma page shortcut to “Khatmas”. The Home Khatma card is removed; the quiz is 70% wide with vertical shortcuts.",
-    "Le fond gris des lignes Explorer a été retiré et correspond au fond principal en mode sombre."
+    "Compteur placé à côté du nom de la prière, avec l’heure en dessous.",
+    "Carte de mémorisation à 70 %, carte Khatma retirée; raccourci Khatmas et raccourcis verticaux conservés.",
+    "Fond gris retiré des lignes Explorer; titre, bouton et icônes agrandis; section renommée Découvrir Al-Ashraf."
   ],
   "tr": [
-    "Namaz sayacı, namaz adının karşısında aynı satırda; saat adın altında konumlandı.",
-    "Ezber kartını %70 genişlettik; Canlı, Topluluk ve Hatim kısayollarını dikey sıraladık.",
-    "Renamed the Khatma page shortcut to “Khatmas”. The Home Khatma card is removed; the quiz is 70% wide with vertical shortcuts.",
-    "Keşfet satırlarındaki gri arka plan kaldırıldı; koyu modda ana ekranla aynı oldu."
+    "Namaz sayacı adın yanına, saat ise altına taşındı.",
+    "Ezber kartı %70 oldu, ana sayfa Hatim kartı kaldırıldı; Hatimler ve dikey kısayollar korundu.",
+    "Keşfet satırlarındaki gri arka plan kaldırıldı; başlık, düğme ve simgeler büyütüldü; bölüm adı değişti."
   ],
   "ur": [
-    "نماز کا ٹائمر اسی قطار میں نماز کے نام کے سامنے ہے، اور وقت نام کے نیچے ہے۔",
-    "حفظ کارڈ کو 70٪ چوڑا کیا اور لائیو، کمیونٹی اور ختمہ شارٹ کٹس کو عمودی ترتیب میں رکھا۔",
-    "Renamed the Khatma page shortcut to “Khatmas”. The Home Khatma card is removed; the quiz is 70% wide with vertical shortcuts.",
-    "ایکسپلور قطاروں کا سرمئی پس منظر ہٹا دیا تاکہ ڈارک موڈ میں ہوم اسکرین جیسا ہو۔"
+    "نماز کا ٹائمر نام کے ساتھ اور وقت نام کے نیچے رکھا۔",
+    "حفظ کارڈ 70٪ چوڑا کیا، ہوم ختمہ کارڈ ہٹایا، اور ختمات و عمودی شارٹ کٹس رکھے۔",
+    "ایکسپلور قطاروں کا سرمئی پس منظر ہٹایا، عنوان، بٹن اور آئیکنز بڑے کیے، سیکشن کا نام بدلا۔"
   ],
   "id": [
-    "Hitung mundur salat ditempatkan tepat di seberang nama pada baris yang sama; waktunya di bawah nama.",
-    "Kartu hafalan diperlebar menjadi 70%, dan pintasan Live, Komunitas, serta Khatam disusun vertikal.",
-    "Renamed the Khatma page shortcut to “Khatmas”. The Home Khatma card is removed; the quiz is 70% wide with vertical shortcuts.",
-    "Latar abu-abu pada baris Jelajahi dihapus agar sama dengan latar Beranda dalam mode gelap."
+    "Hitung mundur salat diletakkan di samping nama, dengan waktu di bawahnya.",
+    "Kartu hafalan menjadi 70%, kartu Khatam Beranda dihapus, pintasan Khatam dan pintasan vertikal dipertahankan.",
+    "Latar abu-abu baris Jelajahi dihapus; judul, tombol, ikon diperbesar dan nama bagian diubah."
   ],
   "ru": [
-    "Таймер расположен напротив названия молитвы в той же строке, время — под названием.",
-    "Карточку проверки расширили до 70%, а ярлыки эфира, сообщества и хатма вернули в вертикальный столбец.",
-    "Renamed the Khatma page shortcut to “Khatmas”. The Home Khatma card is removed; the quiz is 70% wide with vertical shortcuts.",
-    "Серый фон строк «Обзор» убран, чтобы он совпадал с фоном главного экрана в тёмном режиме."
+    "Таймер молитвы размещён рядом с названием, время — под ним.",
+    "Карточка проверки расширена до 70%, карточка хатма удалена; ярлык хатмов и вертикальные ярлыки сохранены.",
+    "Серый фон строк убран; заголовок, кнопка и значки увеличены; название раздела изменено."
   ],
   "es": [
-    "Colocamos la cuenta frente al nombre en la misma fila, con la hora debajo del nombre.",
-    "Ampliamos la tarjeta de memorización al 70 % y ordenamos los accesos a Directo, Comunidad y Jatma en vertical.",
-    "Renamed the Khatma page shortcut to “Khatmas”. The Home Khatma card is removed; the quiz is 70% wide with vertical shortcuts.",
-    "Quitamos el fondo gris de las filas Explorar para igualarlo al Inicio en modo oscuro."
+    "Pusimos el contador junto al nombre de la oración y la hora debajo.",
+    "La tarjeta de memorización ocupa 70%; quitamos la tarjeta Jatma y conservamos el acceso a Jatmas y los accesos verticales.",
+    "Quitamos el fondo gris de Explorar, ampliamos el título, botón e iconos y cambiamos el nombre de la sección."
   ]
 }
