@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.40",
-  "versionCode": 183,
+  "versionName": "6.1.41",
+  "versionCode": 184,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.40",
+  "tagName": "v6.1.41",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "6ba58d7508af2948cf2ab5cc226ea5c71b2f675ec4c48dc607bf989bde649038",
+  "sha256": "8bd21aa32e9ba47e2e410b95ca3da2587b09551d5c9c6a6f93572fbd68b69862",
   "releaseNotes": [
     "بدّلنا موضعي كارت المجتمع واختبر حفظك: المجتمع 65% يسار واختبر حفظك 35% يمين، مع استعادة حركته الناعمة.",
     "قسمنا كارت الختمة بين عرض متحرك لختماتك بنسبة 75% وزر رئيسي للإنشاء والمتابعة بنسبة 25%، وأعدنا نقطتي التنقل أسفله.",
-    "أبرزنا عداد المناسبة واسمها، وصغّرنا كارت الصلاة ورتّبنا الختمة ونقطتيها، ووسّعنا آية الاختبار تحت عنوانها ووصفها دون صورة المصحف."
+    "ساوينا ارتفاع الصلاة والمناسبة والمباشر، ووضحنا عناصر المباشر، ووسّطنا زر الاختبار ورتبنا الانضمام تحت وصف المجتمع بحركة هادئة."
   ],
   "localizedReleaseNotes": {
     "ar": [
       "بدّلنا موضعي كارت المجتمع واختبر حفظك: المجتمع 65% يسار واختبر حفظك 35% يمين، مع استعادة حركته الناعمة.",
       "قسمنا كارت الختمة بين عرض متحرك لختماتك بنسبة 75% وزر رئيسي للإنشاء والمتابعة بنسبة 25%، وأعدنا نقطتي التنقل أسفله.",
-      "أبرزنا عداد المناسبة واسمها، وصغّرنا كارت الصلاة ورتّبنا الختمة ونقطتيها، ووسّعنا آية الاختبار تحت عنوانها ووصفها دون صورة المصحف."
+      "ساوينا ارتفاع الصلاة والمناسبة والمباشر، ووضحنا عناصر المباشر، ووسّطنا زر الاختبار ورتبنا الانضمام تحت وصف المجتمع بحركة هادئة."
     ],
     "fa": [
       "جای کارت انجمن و حفظ را عوض کردیم: انجمن ۶۵٪ در چپ و حفظ ۳۵٪ در راست، همراه با انیمیشن نرم.",
       "کارت ختم به نمایش لغزشی ختم‌های شما و دکمه ساخت و پیگیری تقسیم شد؛ نقطه‌های جابه‌جایی زیر کارت برگشتند.",
-      "نام و شمارش مناسبت برجسته شد؛ کارت نماز کوتاه‌تر و ختم مرتب با دو نقطه در زیر شد. آیه آزمون زیر عنوان و توضیح بزرگ شد؛ تصویر قرآن حذف شد."
+      "ارتفاع کارت نماز، مناسبت و پخش زنده یکسان شد؛ اجزای زنده واضح‌تر، دکمه آزمون وسط و پیوستن زیر توضیح انجمن با حرکتی نرم قرار گرفت."
     ],
     "en": [
       "Swapped the Community and Quiz cards: Community is 65% on the left and Quiz 35% on the right, with the soft Community animation restored.",
       "Split the Khatma card into a 75% swipeable Khatma showcase and a 25% button for creating and managing Khatmas; its dots are back below.",
-      "Occasion count and name stand out; Prayer is smaller, Khatma is tighter with dots below, and the Quiz phrase fills its card under the title without Quran art."
+      "Prayer, Occasion and Live now share one height; Live is clearer, Quiz is centered, and Community join sits under its copy with a soft animation."
     ],
     "fr": [
       "Les cartes Communauté et Quiz ont changé de place : Communauté à 65 % à gauche, Quiz à 35 % à droite, avec son animation douce.",
       "La carte Khatma affiche vos khatmas sur 75 % et un accès de gestion sur 25 % ; les points de navigation sont de retour dessous.",
-      "Compte et nom de l’événement mis en avant ; carte prière réduite, Khatma resserrée avec points dessous, calligraphie du Quiz agrandie sans image du Coran."
+      "Prière, occasion et direct ont la même hauteur ; contenu Live clarifié, bouton Quiz centré et accès Communauté sous le texte avec animation douce."
     ],
     "tr": [
       "Topluluk ve Ezber kartlarının yeri değişti: Topluluk solda %65, Ezber sağda %35; yumuşak Topluluk animasyonu geri geldi.",
       "Hatim kartı, hatimleriniz için kaydırılabilir %75 alan ve oluşturma/yönetim için %25 düğme olarak düzenlendi; noktalar alta döndü.",
-      "Etkinlik sayacı ve adı öne çıktı; namaz kartı kısaldı, Hatim kartı ve altındaki noktalar düzenlendi. Ezber yazısı büyütüldü, Kur’an resmi kaldırıldı."
+      "Namaz, etkinlik ve canlı kartlarının yüksekliği eşitlendi; canlı içerik netleşti, Ezber düğmesi ortalandı, Topluluk katılımı açıklama altına alındı."
     ],
     "ur": [
       "کمیونٹی اور حفظ کارڈ کی جگہ بدلی: کمیونٹی بائیں 65٪ اور حفظ دائیں 35٪، نرم کمیونٹی اینیمیشن بھی بحال ہے۔",
       "ختم کارڈ میں 75٪ جگہ ختموں کی سلائیڈنگ فہرست اور 25٪ مرکزی صفحے کے بٹن کے لیے ہے؛ نیچے کے نقاط واپس آگئے۔",
-      "تقریب کا شمار اور نام نمایاں؛ نماز کارڈ چھوٹا، ختم کارڈ مرتب اور نقطے نیچے۔ حفظ کی عبارت عنوان کے نیچے بڑی ہے، قرآن کی تصویر ہٹا دی۔"
+      "نماز، تقریب اور براہ راست کارڈ برابر اونچے ہیں؛ لائیو مواد واضح، حفظ کا بٹن درمیان اور کمیونٹی میں شمولیت متن کے نیچے نرم حرکت کے ساتھ ہے۔"
     ],
     "id": [
       "Posisi kartu Komunitas dan Hafalan ditukar: Komunitas 65% di kiri, Hafalan 35% di kanan; animasi Komunitas yang lembut kembali.",
       "Kartu Khatam kini memiliki area geser 75% untuk daftar khatam dan tombol 25% untuk membuat serta mengelola; titik navigasi kembali di bawah.",
-      "Hitung mundur dan nama acara ditonjolkan; kartu salat dipendekkan, kartu Khatam dirapikan dengan titik bawah. Kaligrafi Quiz diperbesar tanpa gambar Al-Qur’an."
+      "Tinggi kartu salat, acara, dan Live disamakan; isi Live diperjelas, tombol kuis dipusatkan, dan gabung Komunitas ditaruh di bawah teks dengan animasi lembut."
     ],
     "ru": [
       "Карточки сообщества и заучивания поменялись местами: сообщество слева занимает 65%, заучивание справа — 35%; мягкая анимация возвращена.",
       "В карточке хатма 75% занимает прокручиваемый список хатмов, а 25% — кнопка создания и управления; точки снова под карточкой.",
-      "Название события и отсчёт заметнее; карточка молитвы ниже, хатма компактнее с точками под ней. Каллиграфия теста увеличена, изображение Корана удалено."
+      "Высота карточек молитвы, события и эфира выровнена; эфир понятнее, кнопка теста по центру, вход в сообщество под текстом с мягкой анимацией."
     ],
     "es": [
       "Se intercambiaron Comunidad y Memorización: Comunidad ocupa el 65% a la izquierda y Memorización el 35% a la derecha; volvió su animación suave.",
       "La tarjeta de Jatma reserva un 75% para deslizar entre tus jatmas y un 25% para crearlas y gestionarlas; los puntos vuelven debajo.",
-      "La cuenta y el nombre destacan; oración más baja, Jatma compacta con puntos debajo y caligrafía del Quiz ampliada bajo el título, sin la imagen del Corán."
+      "Oración, evento y directo tienen igual altura; directo más claro, test centrado y Comunidad bajo su texto con animación suave."
     ]
   }
 }
