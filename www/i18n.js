@@ -640,6 +640,8 @@
       'home.khatma_card_continue': 'صفحة الختمة',
       'home.khatma_card_dot': 'عرض الختمة',
       'home.khatma_hub_sub': 'أنشئ وتابع ختماتك',
+      'home.khatma_hub_title': 'الختمات',
+
       'home.khatma_hub_aria': 'افتح صفحة الختمة لإنشاء ختمة ومتابعة ختماتك',
       'home.quiz_start': "ابدأ الاختبار",
       'occ.next_label': "المناسبة القادمة",
@@ -1323,6 +1325,8 @@
       'home.khatma_card_continue': 'صفحه ختم',
       'home.khatma_card_dot': 'نمایش ختم',
       'home.khatma_hub_sub': 'بسازید و پیگیری کنید',
+      'home.khatma_hub_title': 'فهرست ختم‌ها',
+
       'home.khatma_hub_aria': 'برای ساخت و پیگیری ختم‌ها، صفحه ختم را باز کنید',
       'home.quiz_start': "شروع آزمون",
       'occ.next_label': "مناسبت پیشِ رو",
@@ -2502,6 +2506,8 @@
       'home.khatma_card_continue': 'Khatma home',
       'home.khatma_card_dot': 'Show Khatma',
       'home.khatma_hub_sub': 'Create and follow',
+      'home.khatma_hub_title': 'Khatmas',
+
       'home.khatma_hub_aria': 'Open Khatma home to create and follow Khatmas',
       'home.quiz_start': "Start Test",
       'occ.next_label': "Upcoming Occasion",
@@ -3204,6 +3210,8 @@
       'home.khatma_card_continue': 'Espace khatma',
       'home.khatma_card_dot': 'Afficher la khatma',
       'home.khatma_hub_sub': 'Créer et suivre',
+      'home.khatma_hub_title': 'Khatmas',
+
       'home.khatma_hub_aria': 'Ouvrir les khatmas pour en créer et en suivre',
       'home.quiz_start': "Commencer le test",
       'occ.next_label': "Prochaine occasion",
@@ -4082,6 +4090,8 @@
       'home.khatma_card_continue': 'Hatim sayfası',
       'home.khatma_card_dot': 'Hatmi göster',
       'home.khatma_hub_sub': 'Oluştur ve takip et',
+      'home.khatma_hub_title': 'Hatimler',
+
       'home.khatma_hub_aria': 'Hatim oluşturup takip etmek için ana sayfayı aç',
       'home.quiz_start': "Sınavı Başlat",
       'occ.next_label': "Yaklaşan Özel Gün",
@@ -4946,6 +4956,8 @@
       'home.khatma_card_continue': 'ختم قرآن صفحہ',
       'home.khatma_card_dot': 'ختم دکھائیں',
       'home.khatma_hub_sub': 'بنائیں اور فالو کریں',
+      'home.khatma_hub_title': 'ختمات',
+
       'home.khatma_hub_aria': 'ختم بنانے اور فالو کرنے کے لیے مرکزی صفحہ کھولیں',
       'home.quiz_start': "آزمائش شروع کریں",
       'occ.next_label': "آنے والی مناسبت",
@@ -5810,6 +5822,8 @@
       'home.khatma_card_continue': 'Halaman Khatam',
       'home.khatma_card_dot': 'Tampilkan Khatam',
       'home.khatma_hub_sub': 'Buat dan ikuti',
+      'home.khatma_hub_title': 'Daftar Khatam',
+
       'home.khatma_hub_aria': 'Buka halaman Khatam untuk membuat dan mengikuti Khatam',
       'home.quiz_start': "Mulai Ujian",
       'occ.next_label': "Peringatan Mendatang",
@@ -6674,6 +6688,8 @@
       'home.khatma_card_continue': 'Страница хатма',
       'home.khatma_card_dot': 'Показать хатму',
       'home.khatma_hub_sub': 'Создать и следить',
+      'home.khatma_hub_title': 'Хатмы',
+
       'home.khatma_hub_aria': 'Открыть страницу хатма для создания и отслеживания',
       'home.quiz_start': "Начать тест",
       'occ.next_label': "Ближайшее событие",
@@ -7538,6 +7554,8 @@
       'home.khatma_card_continue': 'Página de jatma',
       'home.khatma_card_dot': 'Mostrar jatma',
       'home.khatma_hub_sub': 'Crear y seguir',
+      'home.khatma_hub_title': 'Jatmas',
+
       'home.khatma_hub_aria': 'Abrir la página de jatma para crear y seguir tus jatmas',
       'home.quiz_start': "Empezar prueba",
       'occ.next_label': "Próxima ocasión",

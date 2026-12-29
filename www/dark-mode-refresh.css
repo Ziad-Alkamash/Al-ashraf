@@ -3700,3 +3700,10 @@ body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-mihrab { op
   overflow: hidden !important;
   text-overflow: ellipsis !important;
 }
+
+/* Keep the explore category rows on the same dark surface as the home page. */
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item {
+  background: var(--dm-bg) !important;
+  background-color: var(--dm-bg) !important;
+  box-shadow: none !important;
+}
