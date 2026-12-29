@@ -20645,8 +20645,9 @@
     homeOccasionTargetMs = startDiff > 0
       ? next.startDate.getTime()
       : next.endDate.getTime() + 86400000;
-    const { text: badgeText, state } = occCountdownText(next, today);
+    const { state } = occCountdownText(next, today);
     const hijriText = occHijriRangeText(next);
+    const gregorianText = occGregorianRangeText(next.startDate, next.endDate);
     const { dayLabel, clock } = computeHomeOccasionParts(homeOccasionTargetMs);
     card.classList.remove('hidden');
     card.innerHTML = `
@@ -20657,7 +20658,7 @@
         </span>
         <span class="occ-next-info">
           <span class="occ-next-name">${escapeHTML(occName(next))}</span>
-          <span class="occ-next-date">${escapeHTML(hijriText)} · ${escapeHTML(badgeText)}</span>
+          <span class="occ-next-date">${escapeHTML(hijriText)} · ${escapeHTML(gregorianText)}</span>
         </span>
         <span class="occ-next-badge occ-status-${state} home-occ-live-pill">
           <span class="home-occ-live-dot" aria-hidden="true"></span>

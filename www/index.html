@@ -1700,21 +1700,8 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
       <!-- صف المربعين العلوي: مربع المناسبات الإسلامية + العداد وبجانبه مربع مواقيت الصلاة -->
       <div class="home-top-square-row">
         <button type="button" class="home-occ-card hidden" id="home-occasion-card"></button>
-
-        <button type="button" class="prayer-mini-card" id="btn-menu-prayer-widget" data-tab="prayer">
-          <span class="prayer-mini-top">
-            <span class="prayer-mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-mosque"></use></svg></span>
-            <span class="prayer-mini-label" data-i18n="prayer.next_label">الصلاة القادمة</span>
-          </span>
-          <span class="prayer-mini-city" id="home-mini-city-name">موقعي</span>
-          <span class="prayer-mini-mid">
-            <span class="prayer-mini-name" id="home-mini-prayer-name">--</span>
-            <span class="prayer-mini-time" id="home-mini-prayer-time">--:--</span>
-          </span>
-          <span class="prayer-mini-countdown">
-            <span class="prayer-mini-countdown-label" data-i18n="prayer.remaining_label">متبقي</span>
-            <span id="home-mini-prayer-countdown">--:--:--</span>
-          </span>
+        <button class="nav-item nav-live-entry" data-tab="live">
+          <span class="nav-live-badge"><img class="nav-live-art" src="images/explore-svg/live-signal.svg" alt="" aria-hidden="true"><span data-i18n="nav.explore_live_badge">مباشر</span></span>
         </button>
       </div>
 
@@ -1744,7 +1731,7 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
         </span>
       </button>
 
-      <!-- صف المربعين المتجاورين: مربع اختبر حفظك وبجانبه مربع مباشر -->
+      <!-- صف اختبر حفظك ومربع مواقيت الصلاة -->
       <div class="home-square-row home-row-60-40">
         <button type="button" class="home-quiz-card nav-item" data-action="memorization-mode" data-i18n-aria="home.quiz_title" aria-label="اختبر حفظك">
           <span class="home-quiz-copy">
@@ -1757,8 +1744,20 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
           <img class="home-quiz-image" src="images/home/memorization-quran.png" alt="" aria-hidden="true">
         </button>
 
-        <button class="nav-item nav-live-entry" data-tab="live">
-          <span class="nav-live-badge"><img class="nav-live-art" src="images/explore-svg/live-signal.svg" alt="" aria-hidden="true"><span data-i18n="nav.explore_live_badge">مباشر</span></span>
+        <button type="button" class="prayer-mini-card" id="btn-menu-prayer-widget" data-tab="prayer">
+          <span class="prayer-mini-top">
+            <span class="prayer-mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-mosque"></use></svg></span>
+            <span class="prayer-mini-label" data-i18n="prayer.next_label">الصلاة القادمة</span>
+          </span>
+          <span class="prayer-mini-city" id="home-mini-city-name">موقعي</span>
+          <span class="prayer-mini-mid">
+            <span class="prayer-mini-name" id="home-mini-prayer-name">--</span>
+            <span class="prayer-mini-time" id="home-mini-prayer-time">--:--</span>
+          </span>
+          <span class="prayer-mini-countdown">
+            <span class="prayer-mini-countdown-label" data-i18n="prayer.remaining_label">متبقي</span>
+            <span id="home-mini-prayer-countdown">--:--:--</span>
+          </span>
         </button>
       </div>
 
@@ -1775,16 +1774,15 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
         </div>
         <div class="khatma-reference-meta">
           <span class="khatma-home-card-pct-badge khatma-reference-pct" id="khatma-home-card-pct-badge">٠٪</span>
+          <span class="khatma-reference-kind-badge" aria-label="نوع الختمة">
+            <img class="khatma-home-card-kind khatma-home-card-kind-light is-solo" id="khatma-home-card-kind" src="images/khatma/khatma-solo-person.png" alt="" aria-hidden="true" />
+            <img class="khatma-home-card-kind khatma-home-card-kind-dark is-solo" id="khatma-home-card-kind-dark" src="images/khatma/khatma-solo-person.png" alt="" aria-hidden="true" />
+          </span>
           <button type="button" class="khatma-reference-continue" data-i18n-aria="home.khatma_card_continue" aria-label="متابعة تفاصيل الختمة المعروضة">
             <svg aria-hidden="true"><use href="#icon-chevron-left"></use></svg>
             <span data-i18n="home.khatma_card_continue">متابعة الختمة</span>
           </button>
         </div>
-
-        <span class="khatma-reference-kind-badge" aria-label="نوع الختمة">
-          <img class="khatma-home-card-kind khatma-home-card-kind-light is-solo" id="khatma-home-card-kind" src="images/khatma/khatma-solo-person.png" alt="" aria-hidden="true" />
-          <img class="khatma-home-card-kind khatma-home-card-kind-dark is-solo" id="khatma-home-card-kind-dark" src="images/khatma/khatma-solo-person.png" alt="" aria-hidden="true" />
-        </span>
 
         <span class="khatma-reference-art" aria-hidden="true">
           <img class="khatma-reference-mihrab" src="images/khatma/khatma-mihrab.svg" alt="" loading="eager" decoding="sync" />
