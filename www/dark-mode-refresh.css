@@ -3900,6 +3900,64 @@ body.theme-night.oled-true-black #view-tools > .tools-bottom-bar .tools-bar-btn.
   box-shadow: inset 0 0 0 1px rgba(190, 166, 104, .13) !important;
 }
 
+/* Reminders use the same OLED surfaces with a warm, quiet gold accent. */
+body.theme-night.oled-true-black #reminders-overlay {
+  --ap-bg: #000 !important;
+  --ap-card: #0b0b0b !important;
+  --ap-line: rgba(255, 255, 255, .09) !important;
+  --ap-ink: #f1f0eb !important;
+  --ap-ink-2: #aaa9a2 !important;
+  --ap-ink-3: #77766f !important;
+  --ap-olive: #c1a75f !important;
+  --ap-olive-2: #8f7a43 !important;
+  --ap-olive-soft: #19160e !important;
+  --ap-gold: #d7bb70 !important;
+  background: rgba(0, 0, 0, .28) !important;
+}
+body.theme-night.oled-true-black #reminders-overlay > .settings-sheet {
+  background: linear-gradient(160deg, #080808 0%, #000 60%, #060606 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .08) !important;
+  color: #f1f0eb !important;
+}
+body.theme-night.oled-true-black #reminders-overlay .settings-section {
+  background: transparent !important;
+}
+body.theme-night.oled-true-black #reminders-overlay .settings-card {
+  background: linear-gradient(145deg, #0e0e0d, #080808) !important;
+  border-color: #24231f !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .28) !important;
+}
+body.theme-night.oled-true-black #reminders-overlay .settings-card-row {
+  background: transparent !important;
+  border-bottom-color: rgba(255, 255, 255, .075) !important;
+}
+body.theme-night.oled-true-black #reminders-overlay :is(.settings-card-title, .overlay-head h3) {
+  color: #f1f0eb !important;
+}
+body.theme-night.oled-true-black #reminders-overlay :is(.settings-card-sub, .settings-mini-note) {
+  color: #aaa9a2 !important;
+}
+body.theme-night.oled-true-black #reminders-overlay .time-input,
+body.theme-night.oled-true-black #reminders-overlay :is(.interval-num-input, .interval-unit-select) {
+  color: #eeeae0 !important;
+  background: #12110e !important;
+  border-color: #302b1e !important;
+  color-scheme: dark;
+}
+body.theme-night.oled-true-black #reminders-overlay :is(.switch-track, .toggle-track) {
+  background: #26251f !important;
+  border-color: #3a3629 !important;
+}
+body.theme-night.oled-true-black #reminders-overlay :is(.switch input:checked + .switch-track, .switch.is-on .switch-track) {
+  background: #8e7842 !important;
+  border-color: #aa9254 !important;
+}
+body.theme-night.oled-true-black #reminders-overlay :is(.chip-btn, .reminder-test-btn) {
+  color: #e3cf98 !important;
+  background: #1a1710 !important;
+  border-color: #3d3420 !important;
+}
+
 /* Final OLED overrides: keep sheets opaque and let only the backdrop reveal
    the page beneath. These rules stay after the legacy black-surface rules. */
 body.theme-night.oled-true-black {
