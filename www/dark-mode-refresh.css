@@ -2903,3 +2903,61 @@ body.theme-night #view-tools #btn-menu-khatma-card .khatma-home-card-kind-dark {
   margin: -2px 0 0 !important;
   gap: 7px !important;
 }
+
+/* Final prayer alignment: countdown sits unframed on the left, while the
+   prayer name and its time form a readable two-line block on the right. */
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact {
+  grid-template-columns: minmax(0, 1fr) clamp(52px, 16vw, 62px) !important;
+  grid-template-rows: minmax(0, 1fr) 10px !important;
+  grid-template-areas: "primary countdown" "trace countdown" !important;
+  gap: 0 8px !important;
+  padding: 6px 9px !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact > .prayer-home-primary {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  direction: rtl !important;
+  text-align: right !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact .prayer-home-name {
+  align-self: stretch !important;
+  width: 100% !important;
+  font-size: clamp(15px, 4.2vw, 20px) !important;
+  text-align: right !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact .prayer-home-time {
+  align-self: stretch !important;
+  font-size: clamp(9px, 2.4vw, 11px) !important;
+  text-align: right !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact > .prayer-home-countdown {
+  align-self: center !important;
+  justify-self: center !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 0 !important;
+  gap: 3px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact .prayer-home-countdown small {
+  font-size: clamp(7.5px, 1.9vw, 9px) !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact #home-mini-prayer-countdown {
+  font-size: clamp(8px, 2.15vw, 10px) !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact > .prayer-home-trace {
+  align-self: end !important;
+  width: min(100%, 130px) !important;
+  height: 9px !important;
+}
+body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact > .prayer-home-countdown {
+  background: transparent !important;
+  color: #c7d0de !important;
+}
