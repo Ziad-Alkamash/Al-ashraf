@@ -6907,10 +6907,139 @@ body.theme-night.oled-true-black #zakat-overlay :is(.zakat-karat-btn.selected, .
   color: #dfca83 !important;
   border-color: #a28b4d !important;
 }
+/* Keep the calculator header and pinned result bar on the same home-page
+   gradient, and remove browser/global input fills that appear as black boxes. */
+body.theme-night #zakat-overlay .zakat-header,
+body.theme-night.oled-true-black #zakat-overlay .zakat-header,
+body.theme-night #zakat-overlay .zakat-bottom-bar,
+body.theme-night.oled-true-black #zakat-overlay .zakat-bottom-bar {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: rgba(235, 234, 222, .09) !important;
+  box-shadow: none !important;
+}
+body.theme-night #zakat-overlay .zakat-amount-wrap input,
+body.theme-night.oled-true-black #zakat-overlay .zakat-amount-wrap input {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: #1a1a1a !important;
+  background-color: #1a1a1a !important;
+  border: 0 !important;
+  border-radius: 5px !important;
+  box-shadow: none !important;
+  color: #eee !important;
+  min-width: 0;
+}
 body.theme-night :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay)::before,
 body.theme-night.oled-true-black :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay)::before {
   background: transparent !important;
   opacity: 0 !important;
+}
+
+/* Zakat is a floating panel over the home screen. Keep the panel shell clear
+   so its top bar, scrolling area, and pinned total reveal one continuous page
+   background instead of restarting a darker gradient inside the panel. */
+body.theme-night #zakat-overlay > .zakat-sheet,
+body.theme-night.oled-true-black #zakat-overlay > .zakat-sheet {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body.theme-night #zakat-overlay :is(.zakat-header, .zakat-body, .zakat-bottom-bar),
+body.theme-night.oled-true-black #zakat-overlay :is(.zakat-header, .zakat-body, .zakat-bottom-bar) {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Give modal sheets focus with a controlled scrim, not a solid black field. */
+.overlay::before {
+  background: rgba(24, 22, 16, .16) !important;
+  opacity: 0 !important;
+}
+.overlay.open::before {
+  opacity: 1 !important;
+}
+body.theme-night .overlay::before,
+body.theme-night.oled-true-black .overlay::before {
+  background: rgba(0, 0, 0, .38) !important;
+}
+
+/* The dark utility overlays also had a separate opaque background on the
+   overlay root and on the sheet. Clear those explicitly so the home screen
+   remains visible behind the actual content panel. */
+body.theme-night #qadaa-overlay.open,
+body.theme-night #zakat-overlay.open,
+body.theme-night #islamic-occasions-overlay.open,
+body.theme-night #stats-overlay.open,
+body.theme-night.oled-true-black #qadaa-overlay.open,
+body.theme-night.oled-true-black #zakat-overlay.open,
+body.theme-night.oled-true-black #islamic-occasions-overlay.open,
+body.theme-night.oled-true-black #stats-overlay.open,
+body.theme-night #ayah-overlay.overlay,
+body.theme-night #ayah-share-popup.tilawa-popup-overlay,
+body.theme-night #ayah-note-popup.ayah-note-popup-overlay,
+body.theme-night #feature-tour-overlay,
+body.theme-night.oled-true-black #ayah-overlay.overlay,
+body.theme-night.oled-true-black #ayah-share-popup.tilawa-popup-overlay,
+body.theme-night.oled-true-black #ayah-note-popup.ayah-note-popup-overlay,
+body.theme-night.oled-true-black #feature-tour-overlay {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.theme-night #qadaa-overlay.open > .overlay-sheet.qadaa-sheet,
+body.theme-night #zakat-overlay.open > .overlay-sheet.zakat-sheet,
+body.theme-night #islamic-occasions-overlay.open > .overlay-sheet,
+body.theme-night #stats-overlay.open > .overlay-sheet.stats-sheet,
+body.theme-night.oled-true-black #qadaa-overlay.open > .overlay-sheet.qadaa-sheet,
+body.theme-night.oled-true-black #zakat-overlay.open > .overlay-sheet.zakat-sheet,
+body.theme-night.oled-true-black #islamic-occasions-overlay.open > .overlay-sheet,
+body.theme-night.oled-true-black #stats-overlay.open > .overlay-sheet.stats-sheet {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+/* The Zakat sheet itself must be a solid, clearly bounded surface. Only its
+   surrounding backdrop stays clear so the home page remains visible there. */
+body.theme-night #zakat-overlay.open > .overlay-sheet.zakat-sheet,
+body.theme-night.oled-true-black #zakat-overlay.open > .overlay-sheet.zakat-sheet {
+  background: linear-gradient(155deg, #1a1b1b 0%, #131414 56%, #101111 100%) !important;
+  background-color: #141515 !important;
+  border: 1px solid rgba(235, 234, 222, .14) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .32) !important;
+}
+body.theme-night #qadaa-overlay.open > .overlay-sheet.qadaa-sheet,
+body.theme-night #islamic-occasions-overlay.open > .overlay-sheet.occ-sheet,
+body.theme-night #stats-overlay.open > .overlay-sheet.stats-sheet,
+body.theme-night.oled-true-black #qadaa-overlay.open > .overlay-sheet.qadaa-sheet,
+body.theme-night.oled-true-black #islamic-occasions-overlay.open > .overlay-sheet.occ-sheet,
+body.theme-night.oled-true-black #stats-overlay.open > .overlay-sheet.stats-sheet {
+  background: linear-gradient(155deg, #1a1b1b 0%, #131414 56%, #101111 100%) !important;
+  background-color: #141515 !important;
+  border: 1px solid rgba(235, 234, 222, .14) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .32) !important;
+}
+/* These four utility overlays have ID-level backdrop rules earlier in the
+   sheet, so override those exact selectors to restore the focus scrim. */
+body.theme-night :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay).open::before,
+body.theme-night.oled-true-black :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay).open::before {
+  background: rgba(0, 0, 0, .38) !important;
+  opacity: 1 !important;
+}
+body:not(.theme-night) :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay).open::before {
+  background: rgba(24, 22, 16, .16) !important;
+  opacity: 1 !important;
+}
+body.theme-night #zakat-overlay.open :is(.zakat-header, .zakat-body, .zakat-bottom-bar),
+body.theme-night.oled-true-black #zakat-overlay.open :is(.zakat-header, .zakat-body, .zakat-bottom-bar) {
+  background: transparent !important;
+  background-color: transparent !important;
 }
 
 
