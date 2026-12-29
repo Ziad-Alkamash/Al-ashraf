@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.64",
-  "versionCode": 207,
+  "versionName": "6.1.65",
+  "versionCode": 208,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.64",
+  "tagName": "v6.1.65",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "eb93d72a3f9ba3084f479428d012330fccc22bc41ba3e24bfa112f450539949f",
+  "sha256": "1292c582ce0a4edc128319bdd44563c15b91ff709a003261ad1b8d2009ae3393",
   "releaseNotes": [
     "رتبنا عداد الصلاة بجوار اسمها والوقت أسفله.",
     "وسعنا بطاقة الاختبار إلى 70%، وحذفنا بطاقة الختمة مع إبقاء اختصار الختمات والاختصارات الرأسية.",
-    "اعتمدنا الأسود الكامل في الدارك مود، وأزلنا خيار OLED، ووحّدنا ألوان الإعدادات والزكاة وقضاء رمضان والمناسبات."
+    "اعتمدنا الأسود الكامل في الوضع الداكن، وأزلنا خيار OLED، ووحّدنا ألوان الإعدادات والمجتمع والزكاة وقضاء رمضان والمناسبات."
   ],
   "localizedReleaseNotes": {
     "ar": [
       "رتبنا عداد الصلاة بجوار اسمها والوقت أسفله.",
       "وسعنا بطاقة الاختبار إلى 70%، وحذفنا بطاقة الختمة مع إبقاء اختصار الختمات والاختصارات الرأسية.",
-      "اعتمدنا الأسود الكامل في الدارك مود، وأزلنا خيار OLED، ووحّدنا ألوان الإعدادات والزكاة وقضاء رمضان والمناسبات."
+      "اعتمدنا الأسود الكامل في الوضع الداكن، وأزلنا خيار OLED، ووحّدنا ألوان الإعدادات والمجتمع والزكاة وقضاء رمضان والمناسبات."
     ],
     "fa": [
       "شمارش‌گر نماز را کنار نام آن و زمان را زیر آن گذاشتیم.",
       "کارت آزمون را به ۷۰٪ رساندیم و کارت ختم را حذف کردیم؛ میان‌بر ختم‌ها و میان‌برهای عمودی باقی ماندند.",
-      "حالت OLED مشکی را پیش‌فرض کردیم و تنظیم آن را حذف کردیم؛ رنگ تنظیمات، زکات، قضای رمضان و مناسبت‌ها یکپارچه شد."
+      "حالت OLED مشکی را پیش‌فرض کردیم و گزینه را برداشتیم؛ رنگ تنظیمات، جامعه، زکات، قضای رمضان و مناسبت‌ها یکپارچه شد."
     ],
     "en": [
       "Placed the prayer countdown beside the prayer name, with its time below.",
       "Expanded the quiz to 70%, removed the Home Khatma card, and kept the Khatmas shortcut and vertical shortcuts.",
-      "Made pure-black OLED the default dark mode, removed its setting, and unified Settings, Zakat, Ramadan Qadaa and Occasions colors."
+      "Made pure-black OLED the default dark mode, removed its setting, and unified Settings, Community, Zakat, Ramadan Qadaa and Occasions."
     ],
     "fr": [
       "Compteur placé à côté du nom de la prière, avec l’heure en dessous.",
       "Carte de mémorisation à 70 %, carte Khatma retirée; raccourci Khatmas et raccourcis verticaux conservés.",
-      "Mode OLED noir par défaut, option retirée; couleurs unifiées dans Réglages, Zakat, Ramadan et Occasions."
+      "Mode OLED noir par défaut, option retirée; couleurs unifiées dans Réglages, Communauté, Zakat, Ramadan et Occasions."
     ],
     "tr": [
       "Namaz sayacı adın yanına, saat ise altına taşındı.",
       "Ezber kartı %70 oldu, ana sayfa Hatim kartı kaldırıldı; Hatimler ve dikey kısayollar korundu.",
-      "OLED siyahı varsayılan karanlık mod oldu, ayarı kaldırıldı; Ayarlar, Zekat, Ramazan ve özel gün renkleri birleştirildi."
+      "OLED siyahı varsayılan karanlık mod oldu; ayarı kaldırıldı ve Ayarlar, Topluluk, Zekat, Ramazan ile özel gün renkleri birleştirildi."
     ],
     "ur": [
       "نماز کا ٹائمر نام کے ساتھ اور وقت نام کے نیچے رکھا۔",
       "حفظ کارڈ 70٪ چوڑا کیا، ہوم ختمہ کارڈ ہٹایا، اور ختمات و عمودی شارٹ کٹس رکھے۔",
-      "OLED مکمل سیاہ کو ڈیفالٹ ڈارک موڈ بنایا، اس کا آپشن ہٹایا، اور سیٹنگز، زکوٰۃ، رمضان قضا اور مناسبتوں کے رنگ یکساں کیے۔"
+      "OLED مکمل سیاہ کو ڈیفالٹ ڈارک موڈ بنایا اور آپشن ہٹایا؛ سیٹنگز، کمیونٹی، زکوٰۃ، رمضان قضا اور مناسبتوں کے رنگ یکساں کیے۔"
     ],
     "id": [
       "Hitung mundur salat diletakkan di samping nama, dengan waktu di bawahnya.",
       "Kartu hafalan menjadi 70%, kartu Khatam Beranda dihapus, pintasan Khatam dan pintasan vertikal dipertahankan.",
-      "Mode OLED hitam menjadi mode gelap standar, opsinya dihapus, dan warna Pengaturan, Zakat, Qadaa Ramadan serta Hari Besar diselaraskan."
+      "Mode OLED hitam menjadi standar dan opsinya dihapus; warna Pengaturan, Komunitas, Zakat, Qadaa Ramadan serta Hari Besar diselaraskan."
     ],
     "ru": [
       "Таймер молитвы размещён рядом с названием, время — под ним.",
       "Карточка проверки расширена до 70%, карточка хатма удалена; ярлык хатмов и вертикальные ярлыки сохранены.",
-      "Чёрный OLED стал режимом по умолчанию; настройка удалена, цвета параметров, закята, поста и праздников согласованы."
+      "Чёрный OLED стал режимом по умолчанию; настройка удалена, цвета параметров, сообщества, закята, поста и праздников согласованы."
     ],
     "es": [
       "Pusimos el contador junto al nombre de la oración y la hora debajo.",
       "La tarjeta de memorización ocupa 70%; quitamos la tarjeta Jatma y conservamos el acceso a Jatmas y los accesos verticales.",
-      "El OLED negro es el modo oscuro predeterminado; quitamos su ajuste y unificamos Ajustes, Zakat, Ramadán y festividades."
+      "El OLED negro es el modo oscuro predeterminado; quitamos su ajuste y unificamos Ajustes, Comunidad, Zakat, Ramadán y festividades."
     ]
   }
 }
