@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.48",
-  "versionCode": 191,
+  "versionName": "6.1.49",
+  "versionCode": 192,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.48",
+  "tagName": "v6.1.49",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "092fb8317443d796c434dda87129b7604ae2d3a06c4319b8d67fcd66d20dfb2d",
+  "sha256": "579167b4885ff81a2a6af8827dab91664fd37f8f1d904a701989036ae3bb2f01",
   "releaseNotes": [
-    "صغّرنا ارتفاع كارت الختمة وأعدنا ترتيبه: الاسم والوصف بالأعلى، ثم التقدم والشارة بمحاذاة واضحة.",
-    "أظهرنا عناصر الختمة داخل مساحة العرض وأزلنا الزخارف التي كانت تزاحم النص.",
-    "حافظنا على زر صفحة الختمة ونقط التنقل، وضبطنا ارتفاعهما مع الكارت الجديد."
+    "صغّرنا كارت الختمة ورتبنا الاسم والوصف وشريط التقدم والشارة داخل مساحة واضحة.",
+    "أزلنا الزخارف المتداخلة وأبقينا زر صفحة الختمة ونقاط التنقل بمحاذاة مناسبة.",
+    "أزلنا إطار العدّاد الأزرق؛ العدّاد يسارًا واسم الصلاة يمينًا ووقتها أسفل الاسم."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "صغّرنا ارتفاع كارت الختمة وأعدنا ترتيبه: الاسم والوصف بالأعلى، ثم التقدم والشارة بمحاذاة واضحة.",
-      "أظهرنا عناصر الختمة داخل مساحة العرض وأزلنا الزخارف التي كانت تزاحم النص.",
-      "حافظنا على زر صفحة الختمة ونقط التنقل، وضبطنا ارتفاعهما مع الكارت الجديد."
+      "صغّرنا كارت الختمة ورتبنا الاسم والوصف وشريط التقدم والشارة داخل مساحة واضحة.",
+      "أزلنا الزخارف المتداخلة وأبقينا زر صفحة الختمة ونقاط التنقل بمحاذاة مناسبة.",
+      "أزلنا إطار العدّاد الأزرق؛ العدّاد يسارًا واسم الصلاة يمينًا ووقتها أسفل الاسم."
     ],
     "fa": [
-      "ارتفاع کارت ختم را کم کردیم و عنوان، توضیح، پیشرفت و نشان را مرتب و هم‌تراز کردیم.",
-      "جزئیات ختم در فضای نمایش دیده می‌شوند و تزئینات مزاحم متن حذف شدند.",
-      "دکمه صفحه ختم و نقاط پیمایش حفظ شدند و با اندازه جدید هماهنگ شدند."
+      "کارت ختم کوتاه‌تر شد و عنوان، توضیح، پیشرفت و نشان مرتب شدند.",
+      "تزئینات مزاحم حذف شدند و دکمه و نقاط پیمایش با اندازه تازه هماهنگ شدند.",
+      "قاب آبی شمارش‌گر حذف شد؛ شمارش‌گر چپ و نام نماز راست است و ساعت زیر نام می‌آید."
     ],
     "en": [
-      "Shortened the Khatma card and arranged its title, description, progress and type marker in a clear order.",
-      "Made Khatma details visible in the showcase and removed ornaments that crowded the text.",
-      "Kept the Khatma page button and navigation dots, sized to fit the redesigned card."
+      "Shortened the Khatma card and clearly arranged its title, description, progress bar and type marker.",
+      "Removed overlapping ornaments and aligned the Khatma page button and navigation dots.",
+      "Removed the blue timer frame; countdown is on the left, prayer name on the right and time below it."
     ],
     "fr": [
-      "La carte Khatma est plus basse ; titre, description, progression et type sont alignés clairement.",
-      "Les détails de la Khatma sont visibles et les ornements qui gênaient le texte sont retirés.",
-      "Le bouton vers la page Khatma et les points restent adaptés à la nouvelle taille."
+      "La carte Khatma est plus basse ; titre, description, progression et type sont clairement alignés.",
+      "Les ornements superposés ont été retirés et le bouton ainsi que les points sont alignés.",
+      "Le cadre bleu du compteur est retiré ; compteur à gauche, prière à droite et heure dessous."
     ],
     "tr": [
-      "Hatim kartını kısalttık; başlık, açıklama, ilerleme ve tür işaretini düzenli hizaladık.",
-      "Hatim ayrıntıları görünür oldu ve metni kapatan süsler kaldırıldı.",
-      "Hatim sayfası düğmesi ve gezinme noktaları yeni boyuta uyarlandı."
+      "Hatim kartı kısaltıldı; başlık, açıklama, ilerleme ve tür işareti düzenlendi.",
+      "Çakışan süsler kaldırıldı; sayfa düğmesi ve gezinme noktaları hizalandı.",
+      "Mavi sayaç çerçevesi kaldırıldı; sayaç solda, namaz adı sağda ve saat adın altında."
     ],
     "ur": [
-      "ختم کارڈ کی اونچائی کم کی اور عنوان، تفصیل، پیش رفت اور قسم کے نشان کو ترتیب دیا۔",
-      "ختم کی تفصیل واضح کی اور متن کے راستے میں آنے والی آرائش ہٹا دی۔",
-      "ختم صفحے کا بٹن اور نیویگیشن نقاط برقرار رکھ کر نئے سائز سے ملائے۔"
+      "ختم کارڈ چھوٹا کیا اور عنوان، تفصیل، پیش رفت اور قسم کے نشان کو ترتیب دیا۔",
+      "آرائش ہٹا کر ختم صفحے کے بٹن اور نیویگیشن نقاط کو مناسب جگہ دی۔",
+      "نیلا ٹائمر فریم ہٹا دیا؛ ٹائمر بائیں، نماز کا نام دائیں اور وقت نام کے نیچے ہے۔"
     ],
     "id": [
-      "Kartu Khatam dipendekkan; judul, deskripsi, progres, dan penanda jenis ditata dengan jelas.",
-      "Detail Khatam kini terlihat dan ornamen yang mengganggu teks dihapus.",
-      "Tombol halaman Khatam dan titik navigasi dipertahankan sesuai ukuran baru."
+      "Kartu Khatam dipendekkan dengan judul, deskripsi, progres, dan penanda jenis tersusun rapi.",
+      "Ornamen tumpang tindih dihapus; tombol halaman dan titik navigasi disejajarkan.",
+      "Bingkai timer biru dihapus; hitung mundur di kiri, nama salat di kanan, waktunya di bawah."
     ],
     "ru": [
-      "Карточка хатма стала ниже; название, описание, прогресс и тип выровнены в понятном порядке.",
-      "Сведения о хатме теперь видны, а мешавший тексту декор убран.",
-      "Кнопка страницы хатма и точки навигации подогнаны под новый размер."
+      "Карточка хатма стала ниже; название, описание, прогресс и тип выровнены.",
+      "Перекрывающийся декор убран, кнопка страницы и точки навигации выровнены.",
+      "Синяя рамка таймера убрана; таймер слева, молитва справа, время под названием."
     ],
     "es": [
-      "Reducimos la altura de Jatma y ordenamos título, descripción, progreso y tipo con claridad.",
-      "Los detalles de Jatma ya se ven y quitamos adornos que tapaban el texto.",
-      "El botón de Jatma y los puntos de navegación se ajustaron al nuevo tamaño."
+      "Reducimos Jatma y ordenamos título, descripción, progreso e indicador de tipo.",
+      "Quitamos adornos superpuestos y alineamos el botón y los puntos de navegación.",
+      "Quitamos el marco azul; cuenta a la izquierda, oración a la derecha y hora debajo del nombre."
     ]
   }
 }
