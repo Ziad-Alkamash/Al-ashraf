@@ -2,55 +2,46 @@
   "ar": [
     "وسّطنا اسم المناسبة وتاريخها وثبّتنا عداد الأيام إلى يمين الاسم.",
     "أزلنا خلفية التحديد من تبويبي المنشورات وإعادة النشر في الملف الشخصي.",
-    "قلّلنا الحشو العمودي لكارت متابعة القراءة قليلًا.",
-    "طابقنا خلفية شريط أندرويد السفلي مع شاشة البدء لمنع الوميض الأبيض."
+    "خففنا حشو كارت متابعة القراءة وطابقنا شريط أندرويد السفلي مع خلفية البدء."
   ],
   "en": [
     "Centered the occasion name and date, with the day count on the right.",
     "Removed the filled selection background from profile Posts and Reposts tabs.",
-    "Slightly reduced the vertical padding in the reading-resume card.",
-    "Matched Android's bottom navigation area to the launch screen to prevent a white flash."
+    "Trimmed reading-card padding and matched Android's bottom bar to the launch background."
   ],
   "fa": [
     "نام مناسبت و تاریخ آن در مرکز قرار گرفت و شمارش روزها در سمت راست نام نمایش داده می‌شود.",
     "پس‌زمینه انتخاب تب‌های پست‌ها و بازنشر در نمایه حذف شد.",
-    "فاصله عمودی کارت ادامه مطالعه کمی کاهش یافت.",
-    "پس‌زمینه نوار پیمایش پایین اندروید با صفحه آغاز هماهنگ شد تا چشمک سفید حذف شود."
+    "فاصله کارت مطالعه کمتر شد و نوار پایین اندروید با پس‌زمینه آغاز هماهنگ شد."
   ],
   "fr": [
     "Le nom et la date de l’occasion sont centrés, avec le compte des jours à droite.",
     "Suppression du fond de sélection des onglets Publications et Republications du profil.",
-    "L’espacement vertical de la carte de reprise de lecture a été légèrement réduit.",
-    "La barre de navigation Android reprend le fond de l’écran de démarrage pour éviter le flash blanc."
+    "Espacement réduit sur la carte de lecture; la barre Android reprend le fond de démarrage."
   ],
   "tr": [
     "Etkinlik adı ve tarihi ortalandı; gün sayacı adın sağına alındı.",
     "Profildeki Gönderiler ve Yeniden Paylaşımlar sekmelerinin dolu seçili arka planı kaldırıldı.",
-    "Okumaya devam kartının dikey dolgusu biraz azaltıldı.",
-    "Beyaz parlamayı önlemek için Android alt gezinme çubuğu açılış ekranıyla eşleştirildi."
+    "Okuma kartının dolgusu azaltıldı, Android alt çubuğu açılış arka planıyla eşleştirildi."
   ],
   "ur": [
     "موقع کا نام اور تاریخ درمیان میں رکھی، دنوں کی گنتی نام کے دائیں جانب دکھائی۔",
     "پروفائل میں پوسٹس اور ری پوسٹس کے منتخب ٹیب کا بھرا ہوا پس منظر ہٹا دیا۔",
-    "مطالعہ جاری رکھنے والے کارڈ کی عمودی خالی جگہ قدرے کم کی۔",
-    "سفید جھلک روکنے کے لیے اینڈرائیڈ کے نچلے نیویگیشن بار کا پس منظر آغاز کی اسکرین جیسا کیا۔"
+    "مطالعہ کارڈ کی جگہ کم کی اور اینڈرائیڈ نچلی بار کو آغاز کے پس منظر جیسا کیا."
   ],
   "id": [
     "Nama dan tanggal acara dipusatkan, dengan hitungan hari di sebelah kanan nama.",
     "Latar pilihan penuh pada tab Postingan dan Posting Ulang di profil dihapus.",
-    "Padding vertikal kartu lanjutkan membaca sedikit dikurangi.",
-    "Latar bilah navigasi bawah Android disamakan dengan layar pembuka untuk mencegah kilatan putih."
+    "Padding kartu baca dikurangi dan bilah bawah Android disamakan dengan latar pembuka."
   ],
   "ru": [
     "Название и дата события выровнены по центру, счётчик дней расположен справа.",
     "Убран сплошной фон выбранных вкладок публикаций и репостов в профиле.",
-    "Немного уменьшены вертикальные отступы карточки продолжения чтения.",
-    "Нижняя панель навигации Android получила фон экрана запуска, чтобы убрать белую вспышку."
+    "Отступы карточки чтения уменьшены, фон нижней панели Android совпадает с экраном запуска."
   ],
   "es": [
     "Se centraron el nombre y la fecha del evento, y el contador de días quedó a la derecha.",
     "Se quitó el fondo sólido de selección en las pestañas Publicaciones y Republicaciones del perfil.",
-    "Se redujo ligeramente el relleno vertical de la tarjeta para continuar leyendo.",
-    "La barra inferior de Android ahora coincide con la pantalla de inicio para evitar el destello blanco."
+    "Se redujo el relleno de lectura y la barra inferior de Android coincide con el fondo de inicio."
   ]
 }
