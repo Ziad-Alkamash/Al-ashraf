@@ -1,47 +1,47 @@
 {
-  "ar": [
-    "أصبح التبديل بين «لك» و«أتابعهم» فوريًا حتى مع استمرار تحميل منشور سابق.",
-    "أزلنا الخلفية الزيتية من تبويبي المنشورات وإعادات النشر في الملف الشخصي وأبقينا خط التحديد.",
-    "حسّنا ترتيب منشورات مجتمع الأشرف حسب اهتماماتك وتفاعلاتك على هذا الجهاز."
-  ],
   "fa": [
-    "جابجایی میان «برای شما» و «دنبال‌شده‌ها» حتی هنگام بارگذاری قبلی فوری شد.",
-    "پس‌زمینه زیتونی تب‌های پست‌ها و بازنشرها در نمایه حذف شد و فقط خط انتخاب باقی ماند.",
-    "مرتب‌سازی نوشته‌های جامعه الأشرف بر اساس علاقه‌ها و تعامل‌های شما در این دستگاه بهتر شد."
+    "رنگ صفحات داخلی صوتی در حالت تاریک یکپارچه شد و پس‌زمینه‌های زیتونی حذف شدند.",
+    "رنگ فهرست، جزءها، جستجوی آیات، نشانک‌ها و یادداشت‌ها بهبود یافت.",
+    "پس‌زمینه تیره داخل کادر جستجوی نام سوره حذف شد."
   ],
-  "en": [
-    "Switching between For You and Following is now immediate, even while an earlier feed request is still running.",
-    "Removed the olive active fill from the profile Posts and Reposts tabs, keeping only the underline.",
-    "Improved Community feed ranking using your interests and interactions on this device."
-  ],
-  "fr": [
-    "Le passage entre Pour vous et Abonnements est immédiat, même si une ancienne requête est encore en cours.",
-    "Le fond olive des onglets Publications et Republis du profil a été retiré ; seul le trait reste.",
-    "Le classement du fil communautaire tient mieux compte de vos centres d’intérêt et interactions sur cet appareil."
+  "ar": [
+    "وحّدنا ألوان صفحات الصوتيات الداخلية في الوضع الداكن وأزلنا الخلفيات الزيتية.",
+    "حسّنا ألوان الفهرس والأجزاء والبحث في الآيات والعلامات المرجعية والملاحظات.",
+    "أزلنا الخلفية الداكنة داخل حقل البحث عن أسماء السور."
   ],
   "tr": [
-    "Önceki bir akış isteği sürerken bile Sana Özel ve Takip Edilenler arasında geçiş artık anında.",
-    "Profildeki Gönderiler ve Yeniden Paylaşımlar sekmelerinin zeytin arka planı kaldırıldı; yalnızca alt çizgi kaldı.",
-    "Topluluk akışı, bu cihazdaki ilgi alanlarınız ve etkileşimlerinize göre daha iyi sıralanıyor."
+    "Ses sayfalarının koyu renkleri birleştirildi ve zeytin tonlu arka planlar kaldırıldı.",
+    "Dizin, cüzler, ayet araması, yer imleri ve notların koyu renkleri iyileştirildi.",
+    "Sure arama alanının içindeki koyu arka plan kaldırıldı."
   ],
   "ur": [
-    "پچھلی فیڈ درخواست جاری ہونے کے باوجود آپ کے لیے اور فالو کیے گئے ٹیبز کے درمیان تبدیلی فوری ہے۔",
-    "پروفائل کے پوسٹس اور ری پوسٹس ٹیبز سے زیتونی پس منظر ہٹا دیا؛ صرف انڈر لائن باقی ہے۔",
-    "کمیونٹی فیڈ کی ترتیب اس ڈیوائس پر آپ کی دلچسپیوں اور تعاملات کے مطابق بہتر کی گئی۔"
+    "آڈیو صفحات کے ڈارک رنگ یکساں کیے اور زیتونی پس منظر ہٹا دیے۔",
+    "فہرست، پاروں، آیات کی تلاش، بک مارکس اور نوٹس کے ڈارک رنگ بہتر کیے۔",
+    "سورت کے نام کی تلاش کے اندرونی گہرے پس منظر کو ہٹا دیا۔"
   ],
   "id": [
-    "Peralihan antara Untuk Anda dan Mengikuti kini langsung, meski permintaan feed sebelumnya masih berjalan.",
-    "Latar zaitun pada tab Postingan dan Repost profil dihapus; hanya garis bawah yang tersisa.",
-    "Peringkat feed Komunitas ditingkatkan berdasarkan minat dan interaksi Anda di perangkat ini."
+    "Warna gelap halaman audio diseragamkan dan latar zaitun dihapus.",
+    "Warna gelap indeks, juz, pencarian ayat, bookmark, dan catatan diperbaiki.",
+    "Latar gelap di dalam kolom pencarian surah dihapus."
   ],
-  "ru": [
-    "Переключение между рекомендациями и подписками стало мгновенным, даже пока выполняется предыдущий запрос.",
-    "Оливковый фон вкладок публикаций и репостов профиля убран; осталась только линия выделения.",
-    "Лента сообщества лучше учитывает ваши интересы и взаимодействия на этом устройстве."
+  "fr": [
+    "Harmonisation des couleurs sombres des pages audio et suppression des fonds olive.",
+    "Amélioration du thème sombre de index, des juz, de la recherche de versets, des favoris et des notes.",
+    "Suppression du fond sombre intérieur du champ de recherche des sourates."
   ],
   "es": [
-    "Cambiar entre Para ti y Siguiendo ahora es inmediato, aunque siga activa una solicitud anterior.",
-    "Quitamos el fondo oliva de Publicaciones y Reposts del perfil; solo queda la línea inferior.",
-    "La clasificación del feed comunitario mejora según tus intereses e interacciones en este dispositivo."
+    "Se unificaron los colores oscuros de audio y se quitaron los fondos oliva.",
+    "Se mejoraron los colores del índice, los juz, la búsqueda de aleyas, los marcadores y las notas.",
+    "Se quitó el fondo oscuro dentro del campo de búsqueda de suras."
+  ],
+  "ru": [
+    "Цвета аудиостраниц в тёмной теме унифицированы, оливковые фоны убраны.",
+    "Улучшены цвета индекса, джузов, поиска аятов, закладок и заметок.",
+    "Убрана тёмная подложка внутри поля поиска сур."
+  ],
+  "en": [
+    "Unified dark colors across audio pages and removed olive backgrounds.",
+    "Improved dark colors for the Quran index, juz list, verse search, bookmarks, and notes.",
+    "Removed the dark inset from the surah search field."
   ]
 }
