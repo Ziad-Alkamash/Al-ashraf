@@ -2,46 +2,46 @@
   "ar": [
     "وضعنا عداد الصلاة بجوار اسم الصلاة مباشرة في الصف نفسه، والوقت أسفل الاسم.",
     "وسعنا كارت الاختبار ورتبنا اختصارات المباشر والمجتمع والختمة أفقيًا بأيقونات مميزة.",
-    "أعدنا تكوين كارت الختمة السابق، وأبقينا دخول صفحة الختمة في أيقونة مستقلة بجانب الاختصارات."
+    "رتبنا كارت الختمة في مناطق مستقلة للاسم والورد والرسم والتقدم والمتابعة، وأبقينا صفحة الختمة اختصارًا مستقلًا."
   ],
   "fa": [
     "شمارش‌گر نماز در همان ردیف کنار نام قرار دارد و ساعت زیر نام است.",
     "کارت آزمون حفظ عریض‌تر شد و میان‌برهای جامعه، زنده و ختم با آیکون‌های متمایز در یک ردیف قرار گرفتند.",
-    "چیدمان قبلی کارت ختم را بازگرداندیم و ورود به صفحه اصلی ختم را در میان‌بری جداگانه گذاشتیم."
+    "عنوان، ورد، تصویر و پیشرفت ختم را در جایگاه‌های جدا مرتب کردیم و میان‌بر صفحه ختم را مستقل نگه داشتیم."
   ],
   "en": [
     "Placed the prayer countdown directly opposite the prayer name on the same row, with time below the name.",
     "Widened the quiz card and arranged distinct Community, Live and Khatma icon shortcuts in one row.",
-    "Restored the earlier Khatma card layout and kept the Khatma home page in its own shortcut."
+    "Gave the Khatma title, wird, artwork and progress separate spaces, and kept the Khatma home page as its own shortcut."
   ],
   "fr": [
     "Le compteur est placé face au nom de la prière sur la même ligne, avec l’heure sous le nom.",
     "La carte de mémorisation est plus large et les icônes Communauté, Direct et Khatma sont alignées sur une rangée.",
-    "Nous avons restauré l’ancienne carte Khatma et gardé l’accès à sa page principale dans un raccourci séparé."
+    "Le titre, le wird, l’illustration et la progression ont chacun leur place ; l’accès à la page Khatma reste séparé."
   ],
   "tr": [
     "Namaz sayacı, namaz adının karşısında aynı satırda; saat adın altında konumlandı.",
     "Ezber kartını genişlettik; Topluluk, Canlı ve Hatim farklı simgeli yatay kısayollar oldu.",
-    "Önceki Hatim kartı düzenini geri getirdik ve Hatim ana sayfasını ayrı bir kısayolda tuttuk."
+    "Hatim başlığı, wirdi, çizimi ve ilerlemesi ayrı alanlara yerleşti; Hatim ana sayfası ayrı kısayolda kaldı."
   ],
   "ur": [
     "نماز کا ٹائمر اسی قطار میں نماز کے نام کے سامنے ہے، اور وقت نام کے نیچے ہے۔",
     "حفظ کا کارڈ چوڑا کیا اور کمیونٹی، لائیو، ختمہ کے الگ آئیکن افقی قطار میں رکھے۔",
-    "ختمہ کارڈ کی پچھلی ترتیب بحال کی اور ختمہ صفحے کا راستہ الگ آئیکن میں رکھا۔"
+    "ختمہ عنوان، ورد، تصویر اور پیش رفت کو الگ جگہ دی؛ ختمہ صفحہ الگ شارٹ کٹ میں رکھا۔"
   ],
   "id": [
     "Hitung mundur salat ditempatkan tepat di seberang nama pada baris yang sama; waktunya di bawah nama.",
     "Kartu hafalan diperlebar; pintasan ikon Komunitas, Live, dan Khatam yang berbeda disusun sejajar.",
-    "Tata letak kartu Khatam sebelumnya dipulihkan; pintasan halaman utama Khatam tetap terpisah."
+    "Judul, wirid, ilustrasi, dan progres kartu Khatam kini memiliki ruang masing-masing; pintasan halaman tetap terpisah."
   ],
   "ru": [
     "Таймер расположен напротив названия молитвы в той же строке, время — под названием.",
     "Карточка проверки памяти стала шире; значки сообщества, эфира и хатма расположены в один ряд.",
-    "Восстановлен прежний вид карточки хатма, а переход на главную страницу хатма вынесен в отдельный значок."
+    "Название, вирд, рисунок и прогресс хатма размещены отдельно; переход на страницу хатма оставлен в отдельном значке."
   ],
   "es": [
     "Colocamos la cuenta frente al nombre en la misma fila, con la hora debajo del nombre.",
     "Ampliamos la tarjeta de memorización y alineamos los iconos distintos de Comunidad, Directo y Jatma en una fila.",
-    "Restauramos el diseño anterior de Jatma y dejamos el acceso a su página principal en un icono aparte."
+    "Separamos título, wird, ilustración y progreso de Jatma; el acceso a su página principal queda en un icono aparte."
   ]
 }

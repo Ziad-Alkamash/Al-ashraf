@@ -3513,3 +3513,117 @@ body.theme-night #view-tools .home-square-row.home-row-60-40 > .home-quiz-card .
   height: auto !important;
   max-width: 78% !important;
 }
+
+/* Rebuild the showcase contents in a stable grid so text, artwork, progress,
+   and actions each have their own measured space. */
+#view-tools #btn-menu-khatma-card.khatma-reference-card {
+  display: grid !important;
+  grid-template-columns: clamp(64px, 24%, 92px) minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) 5px clamp(24px, 7cqi, 30px) !important;
+  grid-template-areas: "art copy" "art progress" "art meta" !important;
+  direction: ltr !important;
+  align-items: stretch !important;
+  column-gap: 8px !important;
+  padding: 9px 11px !important;
+  aspect-ratio: 3.05 / 1 !important;
+  overflow: visible !important;
+}
+#view-tools #btn-menu-khatma-card > .khatma-reference-text {
+  position: relative !important;
+  inset: auto !important;
+  grid-area: copy !important;
+  align-self: stretch !important;
+  justify-content: center !important;
+  align-items: flex-end !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  direction: rtl !important;
+  text-align: right !important;
+}
+#view-tools #btn-menu-khatma-card #khatma-home-card-name {
+  position: static !important;
+  inset: auto !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  max-height: 1.35em !important;
+  overflow: hidden !important;
+  font-size: clamp(14px, 4.2cqi, 22px) !important;
+  line-height: 1.25 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  text-align: right !important;
+}
+#view-tools #btn-menu-khatma-card #khatma-home-card-next {
+  position: static !important;
+  inset: auto !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  max-height: 1.4em !important;
+  overflow: hidden !important;
+  font-size: clamp(8px, 2.5cqi, 12px) !important;
+  line-height: 1.25 !important;
+  text-align: right !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+#view-tools #btn-menu-khatma-card > .khatma-reference-progress {
+  position: relative !important;
+  inset: auto !important;
+  grid-area: progress !important;
+  align-self: center !important;
+  width: 100% !important;
+  height: 5px !important;
+  min-height: 5px !important;
+  max-height: 5px !important;
+  margin: 0 !important;
+}
+#view-tools #btn-menu-khatma-card > .khatma-reference-meta {
+  position: relative !important;
+  inset: auto !important;
+  grid-area: meta !important;
+  align-self: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  transform: none !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-kind-badge {
+  position: relative !important;
+  flex: 0 0 24px !important;
+  width: 24px !important;
+  height: 24px !important;
+  margin: 0 !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-kind-badge img { width: 22px !important; height: 22px !important; }
+#view-tools #btn-menu-khatma-card .khatma-reference-continue { min-height: 22px !important; height: 22px !important; max-width: 80% !important; padding-inline: 9px !important; }
+#view-tools #btn-menu-khatma-card > .khatma-reference-art {
+  position: relative !important;
+  inset: auto !important;
+  grid-area: art !important;
+  align-self: stretch !important;
+  justify-self: stretch !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  border-radius: 19px !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-mihrab { inset: 5% !important; width: 90% !important; height: 90% !important; object-fit: contain !important; opacity: .7 !important; }
+#view-tools #btn-menu-khatma-card .khatma-reference-quran { inset: auto !important; position: relative !important; z-index: 2 !important; width: min(76%, 65px) !important; height: min(76%, 65px) !important; object-fit: contain !important; }
+#view-tools #btn-menu-khatma-card .khatma-reference-ornament { z-index: 0 !important; width: 22% !important; opacity: .7 !important; }
+#view-tools #btn-menu-khatma-card > .khatma-reference-dots { bottom: -17px !important; }
+body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-mihrab { opacity: .38 !important; }
