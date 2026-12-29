@@ -1,60 +1,60 @@
 {
   "enabled": true,
-  "versionName": "6.1.51",
-  "versionCode": 194,
+  "versionName": "6.1.52",
+  "versionCode": 195,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.51",
+  "tagName": "v6.1.52",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "728016aeabd9cb4e163cf3a92c7f0420f5f965cfd98d00cfc68519fddcb0135a",
+  "sha256": "1c8ae355531a23424d226eefe0d57526985dc95b578b1cde1533a0a7b9bf6596",
   "releaseNotes": [
-    "ثبّتنا عداد الصلاة على اليسار بلا إطار، واسم الصلاة يمينًا ووقتها أسفل الاسم.",
+    "وضعنا عداد الصلاة بجوار اسم الصلاة مباشرة في الصف نفسه، والوقت أسفل الاسم.",
     "قللنا كارت الختمة إلى 104px ورتبنا النص والتقدم والشارة في صفوف واضحة.",
     "وسّطنا علامة مباشر وكلمتها، وكبرنا ورتل القرآن رأسيًا دون ميلان داخل كارت الاختبار."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "ثبّتنا عداد الصلاة على اليسار بلا إطار، واسم الصلاة يمينًا ووقتها أسفل الاسم.",
+      "وضعنا عداد الصلاة بجوار اسم الصلاة مباشرة في الصف نفسه، والوقت أسفل الاسم.",
       "قللنا كارت الختمة إلى 104px ورتبنا النص والتقدم والشارة في صفوف واضحة.",
       "وسّطنا علامة مباشر وكلمتها، وكبرنا ورتل القرآن رأسيًا دون ميلان داخل كارت الاختبار."
     ],
     "fa": [
-      "شمارش‌گر نماز بدون قاب آبی در چپ است؛ نام در راست و ساعت زیر نام قرار دارد.",
+      "شمارش‌گر نماز در همان ردیف کنار نام قرار دارد و ساعت زیر نام است.",
       "کارت ختم را به ۱۰۴ پیکسل کاهش دادیم و متن، پیشرفت و نشان را جدا کردیم.",
       "نشان و واژه زنده را وسط گذاشتیم و خط قرآنی آزمون را عمودی و بدون چرخش بزرگ کردیم."
     ],
     "en": [
-      "Pinned the prayer countdown on the left without a frame; the name is on the right with time below.",
+      "Placed the prayer countdown directly opposite the prayer name on the same row, with time below the name.",
       "Reduced the Khatma card to 104px and separated its text, progress and type marker.",
       "Centered the Live mark and label, and enlarged the upright Quiz calligraphy vertically."
     ],
     "fr": [
-      "Le compteur est à gauche sans cadre ; nom et heure sont à droite, l’heure sous le nom.",
+      "Le compteur est placé face au nom de la prière sur la même ligne, avec l’heure sous le nom.",
       "La carte Khatma passe à 104 px avec texte, progression et type séparés.",
       "Live est centré et la calligraphie du Quiz agrandie verticalement sans inclinaison."
     ],
     "tr": [
-      "Namaz sayacı çerçevesiz solda; ad sağda, saat adın altında konumlandı.",
+      "Namaz sayacı, namaz adının karşısında aynı satırda; saat adın altında konumlandı.",
       "Hatim kartı 104 piksele indirildi ve metin, ilerleme, tür ayrıldı.",
       "Canlı simgesi ve etiketi ortalandı; Quiz hat yazısı dikey büyütülüp eğim kaldırıldı."
     ],
     "ur": [
-      "نماز کا ٹائمر بغیر فریم بائیں ہے؛ نام دائیں اور وقت نام کے نیچے ہے۔",
+      "نماز کا ٹائمر اسی قطار میں نماز کے نام کے سامنے ہے، اور وقت نام کے نیچے ہے۔",
       "ختم کارڈ 104 پکسل کیا اور متن، پیش رفت اور نشان الگ رکھے۔",
       "لائیو نشان اور لفظ درمیان میں کیے؛ قرآنی خط کو بغیر جھکاؤ عمودی بڑا کیا۔"
     ],
     "id": [
-      "Hitung mundur salat berada di kiri tanpa bingkai; nama di kanan dan waktu di bawah nama.",
+      "Hitung mundur salat ditempatkan tepat di seberang nama pada baris yang sama; waktunya di bawah nama.",
       "Kartu Khatam diperkecil menjadi 104px dengan teks, progres, dan penanda jenis terpisah.",
       "Tanda dan label Live dipusatkan; kaligrafi Quiz diperbesar vertikal tanpa kemiringan."
     ],
     "ru": [
-      "Таймер молитвы слева без рамки; название справа, время под названием.",
+      "Таймер расположен напротив названия молитвы в той же строке, время — под названием.",
       "Карточка хатма уменьшена до 104 px; текст, прогресс и тип разделены.",
       "Знак и надпись Live по центру; каллиграфия теста увеличена по вертикали без наклона."
     ],
     "es": [
-      "Fijamos la cuenta a la izquierda sin marco; nombre a la derecha y hora debajo del nombre.",
+      "Colocamos la cuenta frente al nombre en la misma fila, con la hora debajo del nombre.",
       "Reducimos Jatma a 104 px y separamos texto, progreso e indicador.",
       "Centramos la marca y texto de Live; ampliamos la caligrafía del Quiz verticalmente y sin giro."
     ]
