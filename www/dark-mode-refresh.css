@@ -3734,3 +3734,51 @@ body.theme-night #view-tools .home-square-row.home-row-60-40 > .home-quiz-card .
   width: 27px !important;
   height: 27px !important;
 }
+
+/* The settings overlay had its own charcoal palette and olive section accents.
+   Keep the OLED surface black there too and reserve color for small controls. */
+body.theme-night.oled-true-black #settings-overlay {
+  --ap-bg: #000 !important;
+  --ap-card: #0a0a0a !important;
+  --ap-line: rgba(255, 255, 255, .09) !important;
+  --ap-ink: #f1f0eb !important;
+  --ap-ink-2: #b9b8b1 !important;
+  --ap-ink-3: #85847e !important;
+  --ap-olive: #b5b5a8 !important;
+  --ap-olive-2: #85847e !important;
+  --ap-olive-soft: #151512 !important;
+  --ap-hl: #1c1b16 !important;
+  --paper: #000 !important;
+  --paper-deep: #090909 !important;
+  --surface: #0a0a0a !important;
+  background: #000 !important;
+  color: #f1f0eb !important;
+}
+body.theme-night.oled-true-black #settings-overlay .settings-sheet,
+body.theme-night.oled-true-black #settings-overlay .settings-panel {
+  background: #000 !important;
+}
+body.theme-night.oled-true-black #settings-overlay .settings-card {
+  background: #090909 !important;
+  border-color: #202020 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .45) !important;
+}
+body.theme-night.oled-true-black #settings-overlay .settings-card-icon {
+  background: #141412 !important;
+  color: #b7ad83 !important;
+}
+body.theme-night.oled-true-black #settings-overlay .settings-section-title::before {
+  background: #a99356 !important;
+}
+body.theme-night.oled-true-black #settings-overlay :is(.switch.is-on, .toggle-track.is-on, .settings-toggle-track.is-on) {
+  background: #8e7842 !important;
+}
+body.theme-night.oled-true-black #settings-overlay .settings-segmented,
+body.theme-night.oled-true-black #settings-overlay .settings-control {
+  background: #0b0b0b !important;
+  border-color: #242420 !important;
+}
+body.theme-night.oled-true-black #settings-overlay .settings-segmented .chip-btn.active {
+  background: #252216 !important;
+  color: #e3cb8b !important;
+}

@@ -2,46 +2,46 @@
   "ar": [
     "رتبنا عداد الصلاة بجوار اسمها والوقت أسفله.",
     "وسعنا بطاقة الاختبار إلى 70%، وحذفنا بطاقة الختمة مع إبقاء اختصار الختمات والاختصارات الرأسية.",
-    "أزلنا رمادي صفوف الاستكشاف، وكبرنا عنوان الاختبار وزره وأيقوناته، وغيّرنا عنوان القسم إلى استكشف الأشرف."
+    "جعلنا الدارك مود أسود OLED افتراضيًا بكل الصفحات وحذفنا خياره، وكبرنا الاختبار وزره وأيقوناته وسمينا القسم استكشف الأشرف."
   ],
   "fa": [
     "شمارش‌گر نماز را کنار نام آن و زمان را زیر آن گذاشتیم.",
     "کارت آزمون را به ۷۰٪ رساندیم و کارت ختم را حذف کردیم؛ میان‌بر ختم‌ها و میان‌برهای عمودی باقی ماندند.",
-    "پس‌زمینه خاکستری ردیف‌ها حذف شد؛ عنوان، دکمه و نمادها بزرگ شدند و نام بخش تغییر کرد."
+    "حالت تیره OLED را برای همه صفحات پیش‌فرض کردیم و گزینه‌اش را برداشتیم؛ کارت و میان‌برها نیز بهبود یافتند."
   ],
   "en": [
     "Placed the prayer countdown beside the prayer name, with its time below.",
     "Expanded the quiz to 70%, removed the Home Khatma card, and kept the Khatmas shortcut and vertical shortcuts.",
-    "Removed gray Explore row backgrounds, enlarged the quiz title, button and icons, and renamed the section Explore Al-Ashraf."
+    "Made pure-black OLED the default dark mode across the app, removed its setting, and enlarged the quiz title, button and icons."
   ],
   "fr": [
     "Compteur placé à côté du nom de la prière, avec l’heure en dessous.",
     "Carte de mémorisation à 70 %, carte Khatma retirée; raccourci Khatmas et raccourcis verticaux conservés.",
-    "Fond gris retiré des lignes Explorer; titre, bouton et icônes agrandis; section renommée Découvrir Al-Ashraf."
+    "Le mode sombre OLED noir devient la valeur par défaut; option supprimée et éléments du quiz agrandis."
   ],
   "tr": [
     "Namaz sayacı adın yanına, saat ise altına taşındı.",
     "Ezber kartı %70 oldu, ana sayfa Hatim kartı kaldırıldı; Hatimler ve dikey kısayollar korundu.",
-    "Keşfet satırlarındaki gri arka plan kaldırıldı; başlık, düğme ve simgeler büyütüldü; bölüm adı değişti."
+    "OLED siyahı varsayılan karanlık mod oldu; ayarı kaldırıldı ve ezber kartı öğeleri büyütüldü."
   ],
   "ur": [
     "نماز کا ٹائمر نام کے ساتھ اور وقت نام کے نیچے رکھا۔",
     "حفظ کارڈ 70٪ چوڑا کیا، ہوم ختمہ کارڈ ہٹایا، اور ختمات و عمودی شارٹ کٹس رکھے۔",
-    "ایکسپلور قطاروں کا سرمئی پس منظر ہٹایا، عنوان، بٹن اور آئیکنز بڑے کیے، سیکشن کا نام بدلا۔"
+    "OLED مکمل سیاہ کو ہر صفحے کا ڈیفالٹ ڈارک موڈ بنایا، اس کا آپشن ہٹایا، اور حفظ کارڈ کے عناصر بڑے کیے۔"
   ],
   "id": [
     "Hitung mundur salat diletakkan di samping nama, dengan waktu di bawahnya.",
     "Kartu hafalan menjadi 70%, kartu Khatam Beranda dihapus, pintasan Khatam dan pintasan vertikal dipertahankan.",
-    "Latar abu-abu baris Jelajahi dihapus; judul, tombol, ikon diperbesar dan nama bagian diubah."
+    "Mode gelap OLED hitam penuh dijadikan standar di semua halaman; opsinya dihapus dan elemen kartu hafalan diperbesar."
   ],
   "ru": [
     "Таймер молитвы размещён рядом с названием, время — под ним.",
     "Карточка проверки расширена до 70%, карточка хатма удалена; ярлык хатмов и вертикальные ярлыки сохранены.",
-    "Серый фон строк убран; заголовок, кнопка и значки увеличены; название раздела изменено."
+    "Чёрный OLED стал режимом по умолчанию; его настройка удалена, элементы карточки проверки увеличены."
   ],
   "es": [
     "Pusimos el contador junto al nombre de la oración y la hora debajo.",
     "La tarjeta de memorización ocupa 70%; quitamos la tarjeta Jatma y conservamos el acceso a Jatmas y los accesos verticales.",
-    "Quitamos el fondo gris de Explorar, ampliamos el título, botón e iconos y cambiamos el nombre de la sección."
+    "El modo oscuro OLED negro será el predeterminado; quitamos su ajuste y ampliamos los elementos de memorización."
   ]
 }

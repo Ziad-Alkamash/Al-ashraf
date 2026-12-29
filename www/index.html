@@ -144,9 +144,8 @@
       window.__splashStartedAt = Date.now() - (window.__skipSplashAfterShellRefresh ? 1250 : 0);
       var mode = localStorage.getItem('almus-hraf:theme') || 'system';
       var isNight = mode === 'night' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      if (isNight) document.body.classList.add('theme-night');
-      if (isNight && localStorage.getItem('almus-hraf:oledBlack') !== '0') {
-        document.body.classList.add('oled-true-black');
+      if (isNight) {
+        document.body.classList.add('theme-night', 'oled-true-black');
       }
     } catch (e) { /* تجاهل */ }
   })();
@@ -3015,20 +3014,6 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
             <button class="theme-mode-btn theme-choice" data-theme="night" data-i18n="settings.theme_dark">داكن</button>
             <button class="theme-mode-btn theme-choice" data-theme="system" data-i18n="settings.theme_system">النظام</button>
           </div>
-        </div>
-
-        <div class="settings-card-row" id="oled-black-row">
-          <div class="settings-card-label">
-            <span class="settings-card-icon">🌑</span>
-            <div class="settings-card-text">
-              <span class="settings-card-title" data-i18n="settings.oled_title">خلفية سوداء تمامًا</span>
-              <span class="settings-card-sub" data-i18n="settings.oled_sub">أسود كامل في الوضع الداكن (الأفضل لشاشات OLED)</span>
-            </div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="toggle-oled-black">
-            <span class="switch-track"><span class="switch-thumb"></span></span>
-          </label>
         </div>
 
         <div class="settings-card-row settings-card-row--column">

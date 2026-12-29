@@ -14727,27 +14727,10 @@
     // (وقتها بيتخزن هنا ويتفضّل بغض النظر عن مظهر الجهاز بعد كده)
     let savedTheme = localStorage.getItem(THEME_KEY) || 'system';
 
-    // ---- خلفية سوداء تمامًا (OLED): متاحة فقط فعليًا لما الوضع الداكن
-    // شغّال (مباشرة أو عبر "النظام")؛ بتتخزن مستقلة عن اختيار المظهر نفسه
-    // عشان لو رجع فاتح وبعدين داكن تاني، يفضل اختياره محفوظ ----
-    const OLED_KEY = 'almus-hraf:oledBlack';
-    const oledToggle = $('#toggle-oled-black');
-    const oledRow = $('#oled-black-row');
-    // الافتراضي هنا "مفعّلة" (مش "متعطّلة") لأن أغلب الأجهزة الحديثة اللي
-    // بتستخدم أصلاً الوضع الداكن بقت شاشات OLED، فبنفترض إنها مفعّلة من
-    // أول مرة ونسيب للمستخدم يقفلها يدويًا لو جهازه شاشة LCD وحاب يرجّعها
-    // رمادي غامق بدل أسود بحت
-    let oledEnabled = localStorage.getItem(OLED_KEY) !== '0';
-    if (oledToggle) oledToggle.checked = oledEnabled;
-    const applyOledBlack = (mode) => {
-      const night = resolveIsNight(mode);
-      document.body.classList.toggle('oled-true-black', night && oledEnabled);
-      if (oledRow) oledRow.classList.toggle('is-disabled', !night);
-      if (oledToggle) oledToggle.disabled = !night;
-    };
-
     const applyThemeMode = (mode) => {
-      document.body.classList.toggle('theme-night', resolveIsNight(mode));
+      const isNight = resolveIsNight(mode);
+      document.body.classList.toggle('theme-night', isNight);
+      document.body.classList.toggle('oled-true-black', isNight);
       $$('.theme-choice').forEach((x) => x.classList.toggle('active', x.dataset.theme === mode));
       const themeSwitch = $('#btn-theme-switch');
       const isNightNow = document.body.classList.contains('theme-night');
@@ -14756,7 +14739,6 @@
         themeSwitch.setAttribute('aria-label', isNightNow ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن');
         themeSwitch.setAttribute('aria-pressed', String(isNightNow));
       }
-      applyOledBlack(mode);
       // Keep the detached Mushaf footer's copied palette in sync with the
       // active theme, including when the compact theme switch is used.
       document.dispatchEvent(new Event('mushaf-theme-applied'));
@@ -14819,13 +14801,6 @@
       localStorage.setItem(THEME_KEY, savedTheme);
       animateThemeMode(savedTheme);
     });
-    if (oledToggle) {
-      oledToggle.addEventListener('change', () => {
-        oledEnabled = oledToggle.checked;
-        localStorage.setItem(OLED_KEY, oledEnabled ? '1' : '0');
-        applyOledBlack(savedTheme);
-      });
-    }
     // لو مختار "النظام"، تابع تغيّر مظهر نظام التشغيل لحظيًا من غير ما
     // المستخدم يحتاج يقفل ويفتح التطبيق تاني
     darkMQ.addEventListener('change', () => {
