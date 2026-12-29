@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.42",
-  "versionCode": 185,
+  "versionName": "6.1.43",
+  "versionCode": 186,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.42",
+  "tagName": "v6.1.43",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "99090ff21c163fb99938d127268c4fbc948b4f98263ed2bc6c6aa13ff2775502",
+  "sha256": "34ce2243acdab59d560f581a73ec0dfcc3704ae4337313f8e521a1dd5efa6e22",
   "releaseNotes": [
     "بدّلنا موضعي كارت المجتمع واختبر حفظك: المجتمع 65% يسار واختبر حفظك 35% يمين، مع استعادة حركته الناعمة.",
     "قسمنا كارت الختمة بين عرض متحرك لختماتك بنسبة 75% وزر رئيسي للإنشاء والمتابعة بنسبة 25%، وأعدنا نقطتي التنقل أسفله.",
-    "أظهرنا آية الاختبار بالأبيض الشفاف في الداكن، ووحّدنا موضع وشكل علامة الفردية والجماعية في كارت الختمة."
+    "خصصنا الصف العلوي للمناسبة والصلاة، ونقلنا المباشر بين المجتمع والاختبار، وأظهرنا عناصر الختمة ووحّدنا علامتها، مع خط أبيض شفاف للاختبار في الداكن."
   ],
   "localizedReleaseNotes": {
     "ar": [
       "بدّلنا موضعي كارت المجتمع واختبر حفظك: المجتمع 65% يسار واختبر حفظك 35% يمين، مع استعادة حركته الناعمة.",
       "قسمنا كارت الختمة بين عرض متحرك لختماتك بنسبة 75% وزر رئيسي للإنشاء والمتابعة بنسبة 25%، وأعدنا نقطتي التنقل أسفله.",
-      "أظهرنا آية الاختبار بالأبيض الشفاف في الداكن، ووحّدنا موضع وشكل علامة الفردية والجماعية في كارت الختمة."
+      "خصصنا الصف العلوي للمناسبة والصلاة، ونقلنا المباشر بين المجتمع والاختبار، وأظهرنا عناصر الختمة ووحّدنا علامتها، مع خط أبيض شفاف للاختبار في الداكن."
     ],
     "fa": [
       "جای کارت انجمن و حفظ را عوض کردیم: انجمن ۶۵٪ در چپ و حفظ ۳۵٪ در راست، همراه با انیمیشن نرم.",
       "کارت ختم به نمایش لغزشی ختم‌های شما و دکمه ساخت و پیگیری تقسیم شد؛ نقطه‌های جابه‌جایی زیر کارت برگشتند.",
-      "آیه آزمون در حالت شب سفید و نیمه‌شفاف شد؛ جایگاه و شکل نشان ختم فردی و گروهی در کارت ختم یکسان شد."
+      "رد بالا فقط برای مناسبت و نماز است؛ پخش زنده بین انجمن و آزمون قرار گرفت، محتوای ختم نمایان شد و آیه آزمون در شب سفید و شفاف شد."
     ],
     "en": [
       "Swapped the Community and Quiz cards: Community is 65% on the left and Quiz 35% on the right, with the soft Community animation restored.",
       "Split the Khatma card into a 75% swipeable Khatma showcase and a 25% button for creating and managing Khatmas; its dots are back below.",
-      "Quiz calligraphy is now a soft white Night-mode watermark; solo and group Khatma marks share one centered slot and size."
+      "Top row keeps Occasion and Prayer; Live moves between Community and Quiz, Khatma content is visible, and Quiz calligraphy is a soft white Night-mode watermark."
     ],
     "fr": [
       "Les cartes Communauté et Quiz ont changé de place : Communauté à 65 % à gauche, Quiz à 35 % à droite, avec son animation douce.",
       "La carte Khatma affiche vos khatmas sur 75 % et un accès de gestion sur 25 % ; les points de navigation sont de retour dessous.",
-      "La calligraphie du Quiz devient un filigrane blanc discret en mode nuit ; les marques Khatma individuelle et collective sont alignées."
+      "En haut : occasion et prière ; Live entre Communauté et Quiz, contenu Khatma visible et calligraphie du Quiz blanche et discrète la nuit."
     ],
     "tr": [
       "Topluluk ve Ezber kartlarının yeri değişti: Topluluk solda %65, Ezber sağda %35; yumuşak Topluluk animasyonu geri geldi.",
       "Hatim kartı, hatimleriniz için kaydırılabilir %75 alan ve oluşturma/yönetim için %25 düğme olarak düzenlendi; noktalar alta döndü.",
-      "Ezber kaligrafisi gece modunda yarı saydam beyaz oldu; bireysel ve toplu Hatim işaretleri kartta aynı yerde ve boyutta."
+      "Üst sırada etkinlik ve namaz kaldı; Canlı, Topluluk ile Ezber arasına taşındı, Hatim içeriği görünür ve Ezber yazısı gece modunda yumuşak beyaz oldu."
     ],
     "ur": [
       "کمیونٹی اور حفظ کارڈ کی جگہ بدلی: کمیونٹی بائیں 65٪ اور حفظ دائیں 35٪، نرم کمیونٹی اینیمیشن بھی بحال ہے۔",
       "ختم کارڈ میں 75٪ جگہ ختموں کی سلائیڈنگ فہرست اور 25٪ مرکزی صفحے کے بٹن کے لیے ہے؛ نیچے کے نقاط واپس آگئے۔",
-      "حفظ کی خطاطی نائٹ موڈ میں نرم سفید واٹرمارک ہے؛ انفرادی اور اجتماعی ختم کے نشان ایک ہی جگہ اور سائز پر ہیں۔"
+      "اوپر والی قطار میں تقریب اور نماز ہیں؛ لائیو کمیونٹی اور حفظ کے بیچ ہے، ختم کا مواد واضح ہے اور حفظ کی خطاطی نائٹ موڈ میں نرم سفید ہے۔"
     ],
     "id": [
       "Posisi kartu Komunitas dan Hafalan ditukar: Komunitas 65% di kiri, Hafalan 35% di kanan; animasi Komunitas yang lembut kembali.",
       "Kartu Khatam kini memiliki area geser 75% untuk daftar khatam dan tombol 25% untuk membuat serta mengelola; titik navigasi kembali di bawah.",
-      "Kaligrafi Quiz menjadi watermark putih lembut dalam mode malam; tanda Khatam pribadi dan grup kini sejajar dengan ukuran sama."
+      "Baris atas kini hanya untuk acara dan salat; Live berada di antara Komunitas dan Hafalan, isi Khatam terlihat, dan kaligrafi Quiz putih lembut pada mode malam."
     ],
     "ru": [
       "Карточки сообщества и заучивания поменялись местами: сообщество слева занимает 65%, заучивание справа — 35%; мягкая анимация возвращена.",
       "В карточке хатма 75% занимает прокручиваемый список хатмов, а 25% — кнопка создания и управления; точки снова под карточкой.",
-      "Каллиграфия теста стала мягким белым водяным знаком в ночном режиме; значки личной и групповой хатмы выровнены."
+      "Сверху остались событие и молитва; эфир перенесён между сообществом и тестом, содержимое хатмы видно, а каллиграфия теста стала мягкой белой ночью."
     ],
     "es": [
       "Se intercambiaron Comunidad y Memorización: Comunidad ocupa el 65% a la izquierda y Memorización el 35% a la derecha; volvió su animación suave.",
       "La tarjeta de Jatma reserva un 75% para deslizar entre tus jatmas y un 25% para crearlas y gestionarlas; los puntos vuelven debajo.",
-      "La caligrafía del test es una marca de agua blanca tenue en modo noche; los iconos de Jatma individual y grupal quedan alineados."
+      "Arriba quedan evento y oración; Directo va entre Comunidad y Quiz, el contenido de Jatma se ve y su caligrafía es blanca y tenue en modo noche."
     ]
   }
 }
