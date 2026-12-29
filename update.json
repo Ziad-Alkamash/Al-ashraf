@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.46",
-  "versionCode": 189,
+  "versionName": "6.1.47",
+  "versionCode": 190,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.46",
+  "tagName": "v6.1.47",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "400268f0d01eafed7a235a02f2e23e575faaae5665729046f1606eda27a4c76b",
+  "sha256": "55d79cc492f3b327b289bc26b92237d159557dd5a46728af50e454308898982b",
   "releaseNotes": [
-    "أصلحنا كارت الصلاة: اسم الصلاة ووقتها بارزان مع عدّاد رقمي وخط متعرج متحرك.",
-    "حذفنا العنوان والموقع من بنية الكارت حتى لا يعودا بعد تحديث بيانات المدينة.",
-    "حافظنا على الارتفاع الصغير ورتبنا الصلاة والعدّاد والخط المتحرك داخله."
+    "أعدنا بناء كارت الصلاة من الصفر باسم كبير ووقت واضح وعدّاد رقمي داخل كبسولة مستقلة.",
+    "حذفنا العنوان والموقع القديمين وأضفنا خطًا متعرجًا أسفل محتوى الصلاة.",
+    "رتبنا المجتمع ثم المباشر في عمود، والاختبار بكامل الارتفاع في العمود المقابل مع تكبير الخط القرآني وميله."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "أصلحنا كارت الصلاة: اسم الصلاة ووقتها بارزان مع عدّاد رقمي وخط متعرج متحرك.",
-      "حذفنا العنوان والموقع من بنية الكارت حتى لا يعودا بعد تحديث بيانات المدينة.",
-      "حافظنا على الارتفاع الصغير ورتبنا الصلاة والعدّاد والخط المتحرك داخله."
+      "أعدنا بناء كارت الصلاة من الصفر باسم كبير ووقت واضح وعدّاد رقمي داخل كبسولة مستقلة.",
+      "حذفنا العنوان والموقع القديمين وأضفنا خطًا متعرجًا أسفل محتوى الصلاة.",
+      "رتبنا المجتمع ثم المباشر في عمود، والاختبار بكامل الارتفاع في العمود المقابل مع تكبير الخط القرآني وميله."
     ],
     "fa": [
-      "کارت نماز اصلاح شد: نام و ساعت واضح، شمارش‌گر دیجیتال و خط زیگزاگ متحرک.",
-      "عنوان و مکان از ساختار کارت حذف شدند تا پس از به‌روزرسانی شهر بازنگردند.",
-      "چیدمان در ارتفاع کم کارت حفظ و مرتب شد."
+      "کارت نماز از نو ساخته شد: نام بزرگ، ساعت واضح و شمارش‌گر دیجیتال در کپسولی جدا.",
+      "عنوان و مکان قدیمی حذف شدند و خط زیگزاگ زیر محتوای نماز اضافه شد.",
+      "انجمن و پخش زنده در یک ستون و آزمون در ستون کامل روبه‌رو قرار گرفت؛ خط قرآنی بزرگ‌تر و کمی چرخیده شد."
     ],
     "en": [
-      "Fixed the Prayer card with a prominent prayer name and time, a digital countdown and a moving zigzag trace.",
-      "Removed the heading and location from the card markup so city updates cannot bring them back.",
-      "Kept the compact height and aligned the prayer, timer and animated line within it."
+      "Rebuilt the Prayer card with a large name, clear time and a digital countdown in its own capsule.",
+      "Removed the old heading and location and added a zigzag trace below the prayer details.",
+      "Stacked Community and Live beside the full-height Quiz card, with larger, tilted Quran calligraphy."
     ],
     "fr": [
-      "Carte Prière corrigée : nom et heure visibles, compteur numérique et ligne zigzag animée.",
-      "Le titre et le lieu ont été retirés du HTML pour éviter leur réapparition après une mise à jour de ville.",
-      "La hauteur compacte et l’alignement du contenu sont conservés."
+      "Carte Prière reconstruite avec un grand nom, une heure claire et un compteur numérique dans sa capsule.",
+      "L’ancien titre et le lieu ont été retirés ; une ligne zigzag apparaît sous les détails.",
+      "Communauté et Live sont empilés à côté du Quiz pleine hauteur, avec une calligraphie agrandie et inclinée."
     ],
     "tr": [
-      "Namaz kartı düzeltildi: belirgin namaz adı ve saati, dijital sayaç ve hareketli zikzak çizgisi.",
-      "Başlık ve konum kart yapısından kaldırıldı; şehir güncellemesi bunları geri getirmeyecek.",
-      "Kompakt yükseklik korundu ve öğeler düzgün hizalandı."
+      "Namaz kartı baştan kuruldu: büyük ad, net saat ve ayrı kapsülde dijital sayaç.",
+      "Eski başlık ve konum kaldırıldı; namaz bilgilerinin altına zikzak çizgisi eklendi.",
+      "Topluluk ve Canlı bir sütunda, tam boy Ezber kartı yanında; Kur’an yazısı büyütülüp eğildi."
     ],
     "ur": [
-      "نماز کارڈ درست کیا: نمایاں نام اور وقت، ڈیجیٹل الٹی گنتی اور متحرک ٹیڑھی لکیر۔",
-      "عنوان اور مقام کارڈ کی ساخت سے ہٹا دیے تاکہ شہر بدلنے پر واپس نہ آئیں۔",
-      "کم اونچائی برقرار رکھتے ہوئے نماز، ٹائمر اور لکیر کو ترتیب دیا۔"
+      "نماز کارڈ از سر نو بنایا: بڑا نام، واضح وقت اور الگ گولی میں ڈیجیٹل الٹی گنتی۔",
+      "پرانا عنوان اور مقام ہٹا کر نماز کی تفصیل کے نیچے ٹیڑھی لکیر شامل کی۔",
+      "کمیونٹی اور لائیو ایک کالم میں، مکمل قد کے حفظ کارڈ کے ساتھ؛ قرآنی خط بڑا اور ترچھا کیا۔"
     ],
     "id": [
-      "Kartu Salat diperbaiki dengan nama dan waktu yang jelas, hitung mundur digital, serta garis zigzag bergerak.",
-      "Judul dan lokasi dihapus dari struktur kartu agar tidak muncul kembali saat kota diperbarui.",
-      "Tinggi kartu tetap ringkas dengan elemen yang tersusun rapi."
+      "Kartu Salat dibangun ulang dengan nama besar, waktu jelas, dan hitung mundur digital dalam kapsul terpisah.",
+      "Judul dan lokasi lama dihapus; garis zigzag ditambahkan di bawah detail salat.",
+      "Komunitas dan Live ditumpuk di samping kartu Quiz penuh, dengan kaligrafi Quran lebih besar dan miring."
     ],
     "ru": [
-      "Карточка молитвы исправлена: крупное название, время, цифровой таймер и движущаяся зигзагообразная линия.",
-      "Заголовок и местоположение удалены из разметки, чтобы обновление города их не возвращало.",
-      "Компактная высота карточки сохранена, элементы выровнены."
+      "Карточка молитвы создана заново: крупное название, время и цифровой таймер в отдельной капсуле.",
+      "Старые заголовок и местоположение удалены, под деталями добавлена зигзагообразная линия.",
+      "Сообщество и эфир стоят друг над другом рядом с тестом во всю высоту; каллиграфия стала крупнее и наклонена."
     ],
     "es": [
-      "La tarjeta de Oración se corrigió con un nombre destacado, hora, cuenta digital y línea zigzag animada.",
-      "Quitamos el encabezado y la ubicación del HTML para que no vuelvan al actualizar la ciudad.",
-      "Se mantiene la altura compacta con todos los elementos alineados."
+      "La tarjeta de Oración se rehízo con nombre grande, hora clara y cuenta digital en una cápsula propia.",
+      "Quitamos el encabezado y la ubicación antiguos; añadimos una línea zigzag bajo los detalles.",
+      "Comunidad y Directo quedan apilados junto al Quiz completo, con caligrafía coránica más grande e inclinada."
     ]
   }
 }
