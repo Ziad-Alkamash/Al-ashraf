@@ -223,32 +223,38 @@ body.theme-night #view-tools .nav-community-join { background: linear-gradient(1
 #view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-name,
 #view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-time { font-size: 15px !important; }
 #view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-countdown { padding-inline: 6px !important; font-size: 9px !important; }
-
-/* Main-home order: quick cards, reading resume, Khatma, then Quiz + Community. */
-#view-tools #home-cards-group > #btn-resume-reading { order: 2 !important; }
-#view-tools #home-cards-group > #btn-menu-khatma-card { order: 3 !important; }
-#view-tools #home-cards-group > .home-square-row { order: 4 !important; }
+#view-tools .home-top-square-row > .nav-live-entry .nav-live-hint {
+  display: block !important;
+  max-width: 100% !important;
+  color: #8b8174 !important;
+  font: 600 clamp(9px, 2.45vw, 10.5px)/1.2 var(--hm-font) !important;
+  white-space: nowrap !important;
+  opacity: .9 !important;
+}
+body.theme-night #view-tools .home-top-square-row > .nav-live-entry .nav-live-hint { color: #c3bda9 !important; }
 
 /* Community becomes a matching square feature beside the Quiz card. */
 #view-tools .home-square-row > .nav-community-entry {
   position: relative !important;
   isolation: isolate !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 4px !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: 50px max-content max-content 24px !important;
+  align-content: center !important;
+  justify-items: center !important;
+  row-gap: 2px !important;
   width: 100% !important;
   min-height: 0 !important;
   aspect-ratio: 1 / 1 !important;
-  padding: 12px 10px !important;
+  padding: 9px 9px !important;
   overflow: hidden !important;
   border: 1px solid rgba(89, 112, 76, .22) !important;
   border-radius: 22px !important;
   background: linear-gradient(145deg, #edf3ed, #e6eee6) !important;
-  box-shadow: 0 7px 18px rgba(36, 57, 38, .08) !important;
+  box-shadow: 0 7px 18px rgba(36, 57, 38, .08), inset 0 1px 0 rgba(255, 255, 255, .72) !important;
   color: #263528 !important;
   text-align: center !important;
+  animation: community-card-glow 4.8s ease-in-out infinite !important;
   transition: transform .16s ease, box-shadow .2s ease, border-color .2s ease !important;
 }
 #view-tools .home-square-row > .nav-community-entry::before {
@@ -257,17 +263,17 @@ body.theme-night #view-tools .nav-community-join { background: linear-gradient(1
   z-index: -1 !important;
   inset: -30% !important;
   border-radius: inherit !important;
-  background: radial-gradient(circle at 50% 25%, rgba(165, 179, 126, .23), transparent 36%), radial-gradient(circle at 82% 84%, rgba(222, 185, 99, .13), transparent 38%) !important;
+  background: radial-gradient(circle at 50% 22%, rgba(165, 179, 126, .28), transparent 35%), radial-gradient(circle at 82% 84%, rgba(222, 185, 99, .16), transparent 38%) !important;
   animation: community-card-breathe 5.2s ease-in-out infinite !important;
 }
 #view-tools .home-square-row > .nav-community-entry::after {
   content: "" !important;
   position: absolute !important;
   z-index: 0 !important;
-  top: 13px !important;
+  top: 8px !important;
   left: 50% !important;
-  width: 66px !important;
-  height: 66px !important;
+  width: 58px !important;
+  height: 58px !important;
   border: 1px solid rgba(89, 112, 76, .11) !important;
   border-radius: 50% !important;
   background: rgba(165, 179, 126, .1) !important;
@@ -277,33 +283,38 @@ body.theme-night #view-tools .nav-community-join { background: linear-gradient(1
 #view-tools .home-square-row > .nav-community-entry .nav-community-art {
   position: relative !important;
   z-index: 1 !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
   order: -1 !important;
   display: block !important;
-  width: 62px !important;
-  height: 52px !important;
+  justify-self: center !important;
+  align-self: center !important;
+  width: 58px !important;
+  height: 42px !important;
   object-fit: contain !important;
   border: 0 !important;
   background: transparent !important;
   animation: community-art-float 4s ease-in-out infinite !important;
 }
 #view-tools .home-square-row > .nav-community-entry .nav-community-copy {
-  position: relative !important;
-  z-index: 1 !important;
-  display: flex !important;
-  flex: 0 1 auto !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  gap: 3px !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  text-align: center !important;
+  display: contents !important;
 }
 #view-tools .home-square-row > .nav-community-entry .nav-community-copy strong {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  position: relative !important;
+  z-index: 1 !important;
+  align-self: end !important;
   color: #344b36 !important;
   font-size: clamp(13px, 3.5vw, 16px) !important;
   line-height: 1.25 !important;
 }
 #view-tools .home-square-row > .nav-community-entry .nav-community-copy small {
+  grid-column: 1 !important;
+  grid-row: 3 !important;
+  position: relative !important;
+  z-index: 1 !important;
+  align-self: start !important;
   display: -webkit-box !important;
   max-width: 100% !important;
   overflow: hidden !important;
@@ -313,7 +324,18 @@ body.theme-night #view-tools .nav-community-join { background: linear-gradient(1
   -webkit-box-orient: vertical !important;
   -webkit-line-clamp: 2 !important;
 }
-#view-tools .home-square-row > .nav-community-entry .nav-community-meta { margin-top: 2px !important; }
+#view-tools .home-square-row > .nav-community-entry .nav-community-meta {
+  grid-column: 1 !important;
+  grid-row: 4 !important;
+  z-index: 1 !important;
+  display: flex !important;
+  align-self: end !important;
+  justify-self: center !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  margin: 0 !important;
+}
 #view-tools .home-square-row > .nav-community-entry .nav-community-join {
   display: inline-flex !important;
   align-items: center !important;
@@ -327,7 +349,19 @@ body.theme-night #view-tools .nav-community-join { background: linear-gradient(1
   font-weight: 800 !important;
   white-space: nowrap !important;
 }
+#view-tools .home-square-row > .nav-community-entry .nav-community-join::before {
+  content: "" !important;
+  width: 5px !important;
+  height: 5px !important;
+  border-radius: 50% !important;
+  background: currentColor !important;
+  animation: community-join-pulse 1.7s ease-in-out infinite !important;
+}
 #view-tools .home-square-row > .nav-community-entry:active { transform: scale(.975) !important; }
+@keyframes community-card-glow {
+  0%, 100% { border-color: rgba(89, 112, 76, .17); }
+  50% { border-color: rgba(89, 112, 76, .34); }
+}
 @keyframes community-card-breathe {
   0%, 100% { opacity: .55; transform: scale(.98); }
   50% { opacity: .95; transform: scale(1.02); }
@@ -336,13 +370,23 @@ body.theme-night #view-tools .nav-community-join { background: linear-gradient(1
   0%, 100% { transform: translateY(1px); }
   50% { transform: translateY(-3px); }
 }
+@keyframes community-join-pulse {
+  0%, 100% { opacity: .5; transform: scale(.82); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
 body.theme-night #view-tools .home-square-row > .nav-community-entry {
   border-color: rgba(165, 179, 126, .2) !important;
   background: linear-gradient(145deg, #1b211a, #141912) !important;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, .25) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .035) !important;
   color: var(--dm-ink) !important;
 }
-body.theme-night #view-tools .home-square-row > .nav-community-entry::after { border-color: rgba(165, 179, 126, .13) !important; background: rgba(165, 179, 126, .08) !important; }
+body.theme-night #view-tools .home-square-row > .nav-community-entry::after { border-color: rgba(165, 179, 126, .16) !important; background: rgba(165, 179, 126, .11) !important; }
+body.theme-night #view-tools .home-square-row > .nav-community-entry::before { background: radial-gradient(circle at 50% 22%, rgba(165, 179, 126, .26), transparent 35%), radial-gradient(circle at 82% 84%, rgba(222, 185, 99, .15), transparent 38%) !important; }
+body.theme-night #view-tools .home-square-row > .nav-community-entry { animation-name: community-card-glow-night !important; }
+@keyframes community-card-glow-night {
+  0%, 100% { border-color: rgba(165, 179, 126, .15); }
+  50% { border-color: rgba(165, 179, 126, .36); }
+}
 body.theme-night #view-tools .home-square-row > .nav-community-entry .nav-community-copy strong { color: var(--dm-ink) !important; }
 body.theme-night #view-tools .home-square-row > .nav-community-entry .nav-community-copy small { color: var(--dm-muted) !important; }
 body.theme-night #view-tools .home-square-row > .nav-community-entry .nav-community-join { background: linear-gradient(135deg, #a5b37e, #7c8b5d) !important; color: #11130d !important; }
@@ -352,6 +396,371 @@ body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-occasi
 body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-stats .nav-item-icon { background: #18221d !important; color: #98b8a2 !important; border-color: rgba(152, 184, 162, .18) !important; }
 body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-item .nav-item-icon img { filter: brightness(1.1) saturate(1.08) !important; }
 body.theme-night #view-tools .nav-explore-reference-layout .nav-quran-logo { background-color: #a5b37e !important; }
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-qadaa > span:last-child { color: #d9bdb4 !important; }
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-zakat > span:last-child { color: #e0c57c !important; }
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-occasions > span:last-child { color: #becb96 !important; }
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-stats > span:last-child { color: #b1c8b6 !important; }
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-explore-daily { grid-row: auto !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  #view-tools .home-square-row > .nav-community-entry,
+  #view-tools .home-square-row > .nav-community-entry::before,
+  #view-tools .home-square-row > .nav-community-entry .nav-community-art,
+  #view-tools .home-square-row > .nav-community-entry .nav-community-join::before {
+    animation: none !important;
+  }
+}
+
+/* Occasion card: make the remaining-day count and occasion name the first
+   things people notice, while keeping the icon, dates and live clock visible. */
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-square-inner {
+  grid-template-columns: minmax(0, 1fr) clamp(45px, 13vw, 54px) !important;
+  grid-template-rows: 14px minmax(0, 1fr) !important;
+  gap: 2px 5px !important;
+  align-items: center !important;
+  justify-items: stretch !important;
+  padding: 3px 4px !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-top {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  justify-content: flex-start !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+  height: 14px !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-icon {
+  flex: 0 0 13px !important;
+  width: 13px !important;
+  height: 13px !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-icon svg {
+  width: 9px !important;
+  height: 9px !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-label {
+  display: block !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  font-size: clamp(6.5px, 1.75vw, 7.8px) !important;
+  line-height: 1.1 !important;
+  text-overflow: ellipsis !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+  text-align: start !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-name {
+  width: 100% !important;
+  overflow: hidden !important;
+  color: var(--hm-olive) !important;
+  font-size: clamp(10px, 2.9vw, 13px) !important;
+  font-weight: 900 !important;
+  line-height: 1.12 !important;
+  text-align: start !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-date {
+  align-self: flex-start !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  color: var(--hm-ink-2) !important;
+  font-size: clamp(6px, 1.65vw, 7.5px) !important;
+  line-height: 1.12 !important;
+  text-align: start !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill {
+  position: relative !important;
+  grid-column: 2 !important;
+  grid-row: 1 / 3 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  justify-self: stretch !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 58px !important;
+  gap: 0 !important;
+  padding: 4px 2px 3px !important;
+  border: 1px solid rgba(117, 128, 79, .22) !important;
+  border-radius: 13px !important;
+  background: linear-gradient(155deg, rgba(117, 128, 79, .11), rgba(174, 135, 56, .1)) !important;
+  white-space: normal !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-dot {
+  position: absolute !important;
+  top: 4px !important;
+  inset-inline-end: 5px !important;
+  display: block !important;
+  width: 4px !important;
+  height: 4px !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-cd-days {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  max-width: 100% !important;
+  color: var(--hm-olive) !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-cd-days[hidden] {
+  display: none !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-cd-number {
+  display: block !important;
+  color: inherit !important;
+  font: 900 clamp(19px, 5.8vw, 25px)/.95 var(--hm-font) !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -.045em !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-cd-unit {
+  display: block !important;
+  margin-top: 2px !important;
+  color: var(--hm-ink-2) !important;
+  font: 700 clamp(6px, 1.7vw, 7.5px)/1 var(--hm-font) !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-cd-clock {
+  display: block !important;
+  margin-top: 3px !important;
+  color: var(--hm-ink-2) !important;
+  font-size: clamp(5.8px, 1.5vw, 6.8px) !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  opacity: .9 !important;
+}
+body.theme-night #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-name {
+  color: #c2cb9a !important;
+}
+body.theme-night #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill {
+  border-color: rgba(165, 179, 126, .2) !important;
+  background: linear-gradient(155deg, rgba(165, 179, 126, .12), rgba(212, 177, 97, .09)) !important;
+}
+body.theme-night #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-cd-days {
+  color: #d1d9a6 !important;
+}
+
+/* The three quick cards are half-height horizontal tiles; their contents stay
+   aligned in a compact three-row rhythm instead of being squeezed vertically. */
+#view-tools .home-top-square-row > :is(#home-occasion-card:not(.hidden), #btn-menu-prayer-widget, .nav-live-entry) {
+  aspect-ratio: auto !important;
+  height: clamp(64px, 18vw, 74px) !important;
+  min-height: clamp(64px, 18vw, 74px) !important;
+  max-height: clamp(64px, 18vw, 74px) !important;
+  padding: 4px 6px !important;
+  border-radius: 18px !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-square-inner {
+  display: grid !important;
+  grid-template-rows: 14px minmax(0, 1fr) 16px !important;
+  align-content: center !important;
+  align-items: center !important;
+  justify-items: center !important;
+  gap: 1px !important;
+  height: 100% !important;
+  padding: 2px 3px !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-top {
+  justify-content: center !important;
+  gap: 3px !important;
+  height: 14px !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-icon {
+  flex-basis: 14px !important;
+  width: 14px !important;
+  height: 14px !important;
+  border-radius: 5px !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-icon svg { width: 10px !important; height: 10px !important; }
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-label { display: none !important; }
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 0 !important;
+  min-height: 0 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-name {
+  display: block !important;
+  font-size: clamp(9px, 2.45vw, 11px) !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+  -webkit-line-clamp: unset !important;
+  text-overflow: ellipsis !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-date {
+  font-size: clamp(7.2px, 1.95vw, 9px) !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill {
+  height: 16px !important;
+  min-height: 16px !important;
+  gap: 3px !important;
+  padding-inline: 5px !important;
+  font-size: clamp(7.5px, 2vw, 9px) !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-dot { width: 4px !important; height: 4px !important; }
+
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-mini-card {
+  gap: 2px !important;
+  justify-content: center !important;
+  padding: 4px 5px !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-top {
+  min-height: 13px !important;
+  gap: 3px !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-icon,
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-open-cue,
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-city { display: none !important; }
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-label { font-size: clamp(8px, 2.1vw, 9.5px) !important; }
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-mid {
+  flex-direction: row !important;
+  gap: 4px !important;
+  margin: 0 !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-name { font-size: clamp(9px, 2.5vw, 11.5px) !important; }
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-time { font-size: clamp(8px, 2.2vw, 10px) !important; }
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-countdown {
+  height: 16px !important;
+  min-height: 16px !important;
+  gap: 3px !important;
+  padding-inline: 5px !important;
+  font-size: clamp(7px, 1.9vw, 8.5px) !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-countdown-label { font-size: inherit !important; }
+
+#view-tools .home-top-square-row > .nav-live-entry { padding: 3px 4px !important; }
+#view-tools .home-top-square-row > .nav-live-entry .nav-live-badge {
+  height: 100% !important;
+  gap: 1px !important;
+  justify-content: center !important;
+  padding: 0 !important;
+}
+#view-tools .home-top-square-row > .nav-live-entry .nav-live-art {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  min-height: 22px !important;
+  margin: 0 !important;
+  padding: 2px !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+}
+#view-tools .home-top-square-row > .nav-live-entry .nav-live-badge > span {
+  height: 16px !important;
+  min-height: 16px !important;
+  gap: 3px !important;
+  padding-inline: 7px !important;
+  font-size: clamp(8px, 2.1vw, 9.5px) !important;
+}
+#view-tools .home-top-square-row > .nav-live-entry .nav-live-badge > span::before { width: 4px !important; height: 4px !important; }
+#view-tools .home-top-square-row > .nav-live-entry .nav-live-hint {
+  display: block !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  font-size: clamp(6.8px, 1.8vw, 8.2px) !important;
+  line-height: 1.1 !important;
+  text-overflow: ellipsis !important;
+}
+#view-tools .home-top-square-row > .nav-live-entry::after { display: none !important; }
+
+/* Occasion keeps every detail while giving the remaining-day number and
+   occasion name the visual lead inside its shortened horizontal tile. */
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-square-inner {
+  grid-template-columns: minmax(0, 1fr) clamp(38px, 11vw, 46px) !important;
+  grid-template-rows: 14px minmax(0, 1fr) !important;
+  gap: 1px 4px !important;
+  padding: 3px 4px !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-top {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  justify-content: flex-start !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-icon {
+  flex-basis: 13px !important;
+  width: 13px !important;
+  height: 13px !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-label {
+  display: block !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  font-size: clamp(6.8px, 1.8vw, 8px) !important;
+  line-height: 1.1 !important;
+  text-overflow: ellipsis !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 1px !important;
+  text-align: start !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-name {
+  font-size: clamp(10.5px, 2.9vw, 13px) !important;
+  font-weight: 850 !important;
+  line-height: 1.12 !important;
+  text-align: start !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-date {
+  align-self: flex-start !important;
+  font-size: clamp(6.5px, 1.72vw, 7.8px) !important;
+  line-height: 1.1 !important;
+  text-align: start !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill {
+  grid-column: 2 !important;
+  grid-row: 1 / 3 !important;
+  flex-direction: column !important;
+  align-self: center !important;
+  justify-self: stretch !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 58px !important;
+  gap: 0 !important;
+  padding: 2px !important;
+  border-radius: 13px !important;
+  white-space: normal !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-dot { display: none !important; }
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-cd-days {
+  display: block !important;
+  max-width: 100% !important;
+  color: inherit !important;
+  font-size: clamp(14px, 4.4vw, 20px) !important;
+  line-height: .98 !important;
+  letter-spacing: -.04em !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-cd-days:not([hidden])::after {
+  content: none !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-cd-clock {
+  display: block !important;
+  margin-top: 1px !important;
+  font-size: clamp(5.8px, 1.5vw, 7px) !important;
+  line-height: 1 !important;
+  opacity: .86 !important;
+}
 
 /* Keep the prayer page's proven olive and warm-gold accents. */
 body.theme-night #view-prayer .prayer-ap-page {
@@ -430,5 +839,310 @@ body.theme-night :focus-visible { outline-color: rgba(194, 207, 153, .72) !impor
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* Final home composition: Community (65%) on the left, Quiz (35%) on the
+   right, then the Khatma showcase split into 75% reading and 25% dashboard. */
+#view-tools #home-cards-group > .home-square-row {
+  order: 3 !important;
+  direction: ltr !important;
+  grid-template-columns: minmax(0, 13fr) minmax(0, 7fr) !important;
+  grid-auto-rows: clamp(158px, 44vw, 188px) !important;
+  align-items: stretch !important;
+}
+#view-tools #home-cards-group > #btn-menu-khatma-card { order: 4 !important; }
+#view-tools #home-cards-group > #khatma-home-card-dots {
+  order: 5 !important;
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  min-height: 17px !important;
+  margin: -6px 0 0 !important;
+  padding: 0 !important;
+  justify-content: center !important;
+  gap: 9px !important;
+}
+#view-tools #khatma-home-card-dots:not(.hidden) { display: flex !important; }
+#view-tools #khatma-home-card-dots.hidden { display: none !important; }
+
+#view-tools .home-square-row > .nav-community-entry {
+  position: relative !important;
+  isolation: isolate !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  display: grid !important;
+  grid-template-columns: clamp(50px, 15vw, 70px) minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  align-items: center !important;
+  justify-items: stretch !important;
+  column-gap: clamp(4px, 1.7vw, 10px) !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  aspect-ratio: auto !important;
+  border-radius: 28px !important;
+  padding: clamp(10px, 3vw, 15px) clamp(9px, 2.8vw, 14px) !important;
+  text-align: right !important;
+  animation: community-card-glow 4.8s ease-in-out infinite !important;
+}
+#view-tools .home-square-row > .nav-community-entry::after {
+  top: 50% !important;
+  left: clamp(14px, 4vw, 24px) !important;
+  width: clamp(56px, 17vw, 76px) !important;
+  height: clamp(56px, 17vw, 76px) !important;
+  transform: translateY(-50%) !important;
+}
+#view-tools .home-square-row > .nav-community-entry .nav-community-art {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  order: initial !important;
+  justify-self: center !important;
+  width: clamp(48px, 14vw, 66px) !important;
+  height: clamp(52px, 16vw, 76px) !important;
+}
+#view-tools .home-square-row > .nav-community-entry .nav-community-copy {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  direction: rtl !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  align-self: stretch !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  text-align: right !important;
+}
+#view-tools .home-square-row > .nav-community-entry .nav-community-copy strong {
+  align-self: stretch !important;
+  text-align: right !important;
+  font-size: clamp(13px, 3.65vw, 17px) !important;
+  line-height: 1.35 !important;
+}
+#view-tools .home-square-row > .nav-community-entry .nav-community-copy small {
+  display: block !important;
+  align-self: stretch !important;
+  margin-top: 3px !important;
+  font-size: clamp(9px, 2.5vw, 11px) !important;
+  line-height: 1.4 !important;
+  -webkit-line-clamp: 2 !important;
+  text-align: right !important;
+}
+#view-tools .home-square-row > .nav-community-entry .nav-community-meta {
+  align-self: flex-end !important;
+  justify-self: stretch !important;
+  justify-content: flex-start !important;
+  width: auto !important;
+  margin-top: clamp(8px, 2.4vw, 13px) !important;
+}
+#view-tools .home-square-row > .nav-community-entry .nav-community-join {
+  min-height: 27px !important;
+  padding: 4px clamp(9px, 2.8vw, 14px) !important;
+  font-size: clamp(9px, 2.55vw, 11px) !important;
+}
+html[dir="ltr"] #view-tools .home-square-row > .nav-community-entry .nav-community-copy,
+#view-tools[dir="ltr"] .home-square-row > .nav-community-entry .nav-community-copy { direction: ltr !important; text-align: left !important; }
+html[dir="ltr"] #view-tools .home-square-row > .nav-community-entry .nav-community-copy strong,
+html[dir="ltr"] #view-tools .home-square-row > .nav-community-entry .nav-community-copy small,
+#view-tools[dir="ltr"] .home-square-row > .nav-community-entry .nav-community-copy strong,
+#view-tools[dir="ltr"] .home-square-row > .nav-community-entry .nav-community-copy small { text-align: left !important; }
+html[dir="ltr"] #view-tools .home-square-row > .nav-community-entry .nav-community-meta,
+#view-tools[dir="ltr"] .home-square-row > .nav-community-entry .nav-community-meta { justify-content: flex-end !important; }
+#view-tools .home-square-row > .home-quiz-card {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  aspect-ratio: auto !important;
+  grid-template-rows: 45px minmax(0, 1fr) auto !important;
+  border-radius: 22px !important;
+}
+#view-tools .home-square-row > .home-quiz-card .home-quiz-copy { gap: 3px !important; }
+#view-tools .home-square-row > .home-quiz-card .home-quiz-heading {
+  flex-direction: column !important;
+  gap: 2px !important;
+  max-width: 100% !important;
+}
+#view-tools .home-square-row > .home-quiz-card .home-quiz-heading strong {
+  max-width: 100% !important;
+  font-size: clamp(10.5px, 2.9vw, 14px) !important;
+  white-space: normal !important;
+  text-align: center !important;
+}
+#view-tools .home-square-row > .home-quiz-card .home-quiz-subtitle { display: none !important; }
+#view-tools .home-square-row > .home-quiz-card .home-quiz-calligraphy {
+  position: absolute !important;
+  top: 46px !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: calc(100% - 18px) !important;
+  max-width: none !important;
+  height: clamp(42px, 12vw, 58px) !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+  transform: translateX(-50%) !important;
+  opacity: .18 !important;
+  filter: none !important;
+}
+body.theme-night #view-tools .home-square-row > .home-quiz-card .home-quiz-calligraphy {
+  opacity: .17 !important;
+  filter: brightness(1.45) saturate(.65) !important;
+}
+#view-tools .home-square-row > .home-quiz-card .home-quiz-image {
+  width: clamp(43px, 13vw, 58px) !important;
+  max-height: 57px !important;
+  margin-bottom: 2px !important;
+}
+#view-tools .home-square-row > .home-quiz-card .home-quiz-cta {
+  justify-self: stretch !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  height: 25px !important;
+  padding-inline: 4px !important;
+  gap: 3px !important;
+  font-size: clamp(8px, 2.1vw, 10px) !important;
+  white-space: nowrap !important;
+}
+
+/* The Khatma card keeps its swipeable carousel in the wide 75% zone and
+   dedicates the remaining quarter to a clear route into Khatma management. */
+#view-tools #btn-menu-khatma-card.khatma-reference-card {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  grid-template-areas: none !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  min-height: 144px !important;
+  padding: 10px !important;
+  border-radius: 27px !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase {
+  position: relative !important;
+  isolation: isolate !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) clamp(50px, 16vw, 68px) !important;
+  grid-template-rows: minmax(38px, auto) 7px minmax(24px, auto) !important;
+  grid-template-areas: "head art" "prog art" "meta art" !important;
+  align-content: center !important;
+  align-items: center !important;
+  gap: 7px 7px !important;
+  min-width: 0 !important;
+  min-height: 122px !important;
+  padding: 7px 5px !important;
+  overflow: hidden !important;
+  border-radius: 19px !important;
+  background: rgba(255, 255, 255, .26) !important;
+}
+body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-showcase {
+  background: rgba(8, 9, 7, .17) !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase .khatma-reference-text {
+  grid-area: head !important;
+  min-width: 0 !important;
+  padding-inline-start: 34px !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase .khatma-reference-kind-badge {
+  top: 10px !important;
+  inset-inline-start: 8px !important;
+  width: 24px !important;
+  height: 24px !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase .khatma-reference-kind-badge img {
+  width: 19px !important;
+  height: 19px !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase .khatma-reference-art {
+  grid-area: art !important;
+  width: clamp(50px, 16vw, 68px) !important;
+  height: clamp(64px, 20vw, 86px) !important;
+  align-self: center !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase .khatma-reference-quran {
+  width: clamp(41px, 12vw, 55px) !important;
+  height: clamp(41px, 12vw, 55px) !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase .khatma-reference-progress {
+  grid-area: prog !important;
+  align-self: center !important;
+  height: 5px !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase .khatma-reference-meta {
+  grid-area: meta !important;
+  justify-content: flex-start !important;
+  min-height: 24px !important;
+}
+#view-tools #btn-menu-khatma-card > .khatma-reference-hub {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 122px !important;
+  height: auto !important;
+  gap: 5px !important;
+  padding: 8px 4px !important;
+  border: 1px solid rgba(131, 101, 59, .22) !important;
+  border-radius: 21px !important;
+  background: linear-gradient(155deg, rgba(160, 124, 76, .2), rgba(113, 132, 85, .13)) !important;
+  color: #66533a !important;
+  text-align: center !important;
+  white-space: normal !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38) !important;
+}
+#view-tools #btn-menu-khatma-card > .khatma-reference-hub .khatma-reference-hub-icon {
+  flex: 0 0 auto !important;
+  width: clamp(31px, 9vw, 40px) !important;
+  height: clamp(24px, 7vw, 31px) !important;
+  color: #6c7b4f !important;
+}
+#view-tools #btn-menu-khatma-card > .khatma-reference-hub > span {
+  display: block !important;
+  max-width: 100% !important;
+  color: #4a5436 !important;
+  font: 800 clamp(9.5px, 2.55vw, 12px)/1.25 var(--hm-font) !important;
+  white-space: normal !important;
+}
+#view-tools #btn-menu-khatma-card > .khatma-reference-hub > small {
+  display: block !important;
+  max-width: 100% !important;
+  color: #746b59 !important;
+  font: 600 clamp(8px, 2.1vw, 10px)/1.25 var(--hm-font) !important;
+  white-space: normal !important;
+}
+body.theme-night #view-tools #btn-menu-khatma-card > .khatma-reference-hub {
+  border-color: rgba(222, 185, 99, .2) !important;
+  background: linear-gradient(155deg, #282218, #202319 90%) !important;
+  color: #e0c47e !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04) !important;
+}
+body.theme-night #view-tools #btn-menu-khatma-card > .khatma-reference-hub .khatma-reference-hub-icon,
+body.theme-night #view-tools #btn-menu-khatma-card > .khatma-reference-hub > span { color: #d2dba9 !important; }
+body.theme-night #view-tools #btn-menu-khatma-card > .khatma-reference-hub > small { color: #b1b3a8 !important; }
+
+#view-tools .home-square-row > .nav-community-entry { animation: community-card-glow 4.8s ease-in-out infinite !important; }
+#view-tools .home-square-row > .nav-community-entry::before { animation: community-card-breathe 5.2s ease-in-out infinite !important; }
+#view-tools .home-square-row > .nav-community-entry .nav-community-art { animation: community-art-float 4s ease-in-out infinite !important; }
+#view-tools .home-square-row > .nav-community-entry .nav-community-join {
+  background: linear-gradient(135deg, #a88758, #806342) !important;
+  color: #fff !important;
+}
+body.theme-night #view-tools .home-square-row > .nav-community-entry {
+  background: linear-gradient(135deg, #20251a, #151912 65%, #191c14) !important;
+  border-color: #343a28 !important;
+  animation-name: community-card-glow-night !important;
+}
+body.theme-night #view-tools .home-square-row > .nav-community-entry .nav-community-join {
+  background: linear-gradient(135deg, #9b7950, #765b3c) !important;
+  color: #fff !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #view-tools .home-square-row > .nav-community-entry,
+  #view-tools .home-square-row > .nav-community-entry::before,
+  #view-tools .home-square-row > .nav-community-entry .nav-community-art,
+  #view-tools .home-square-row > .nav-community-entry .nav-community-join::before {
+    animation: none !important;
   }
 }

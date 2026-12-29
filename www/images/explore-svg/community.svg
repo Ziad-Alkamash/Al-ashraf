@@ -1,1 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160" height="112" viewBox="0 0 160 112" fill="none" stroke="#59643d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 28v-8a8 8 0 0 1 8-8h22a8 8 0 0 1 8 8v7a8 8 0 0 1-8 8h-8l-8 7v-7h-6a8 8 0 0 1-8-7Z"/><path d="M82 24h28a8 8 0 0 1 8 8v7a8 8 0 0 1-8 8h-5v8l-9-8h-6a8 8 0 0 1-8-8v-7a8 8 0 0 1 8-8Z"/><circle cx="47" cy="27" r="1.5" fill="#59643d"/><circle cx="55" cy="27" r="1.5" fill="#59643d"/><circle cx="63" cy="27" r="1.5" fill="#59643d"/><circle cx="92" cy="37" r="1.5" fill="#59643d"/><circle cx="100" cy="37" r="1.5" fill="#59643d"/><circle cx="108" cy="37" r="1.5" fill="#59643d"/><circle cx="37" cy="67" r="11"/><path d="M18 99v-4a19 19 0 0 1 38 0v4"/><g transform="translate(56 48) scale(2.05)"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="152" viewBox="0 0 280 152" fill="none" role="img" aria-label="مجتمع الأشرف">
+  <defs>
+    <linearGradient id="olive" x1="54" y1="25" x2="181" y2="130" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#839363"/>
+      <stop offset="1" stop-color="#59643d"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="164" y1="26" x2="221" y2="82" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D7BB80"/>
+      <stop offset="1" stop-color="#A6874F"/>
+    </linearGradient>
+    <filter id="soft" x="0" y="0" width="280" height="152" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation=".7"/>
+    </filter>
+  </defs>
+  <g stroke="#8D9479" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M35 93c19-17 34-24 53-25m34-2c20 2 36 12 53 28m-95 1c17 8 38 8 57 0" opacity=".42"/>
+    <path d="M45 82c-4-21 7-42 25-54 18-12 44-13 64-4 22 10 36 31 36 55" stroke-dasharray="2 7" opacity=".42"/>
+    <path d="M63 60c8-13 22-21 37-21 19 0 35 12 40 29" opacity=".35"/>
+    <path d="M87 115v-9c0-13 10-23 23-23s23 10 23 23v9" fill="#DDE0CE" stroke="url(#olive)" stroke-width="2.6"/>
+    <circle cx="110" cy="67" r="15" fill="#E8E7DA" stroke="url(#olive)" stroke-width="2.6"/>
+    <path d="M45 113v-6c0-10 8-18 18-18 7 0 13 4 16 10" fill="#EEECE1" stroke="#9CA18B" stroke-width="2"/>
+    <circle cx="63" cy="75" r="10" fill="#EFEDE3" stroke="#9CA18B" stroke-width="2"/>
+    <path d="M144 102c3-8 10-13 18-13 10 0 18 8 18 18v6" fill="#EEECE1" stroke="#9CA18B" stroke-width="2"/>
+    <circle cx="162" cy="75" r="10" fill="#EFEDE3" stroke="#9CA18B" stroke-width="2"/>
+    <path d="M79 34v-9c0-5 4-9 9-9h35c5 0 9 4 9 9v13c0 5-4 9-9 9h-12l-11 10v-10H88c-5 0-9-4-9-9v-4Z" fill="#F5F2E8" stroke="#899173" stroke-width="2"/>
+    <path d="M91 32h1m9 0h1m9 0h1" stroke-width="4"/>
+    <path d="M190 53v-6c0-5 4-9 9-9h28c5 0 9 4 9 9v10c0 5-4 9-9 9h-8l-9 8v-8h-11c-5 0-9-4-9-9v-4Z" fill="#F2EEE2" stroke="#A59572" stroke-width="2"/>
+    <path d="M201 53h1m8 0h1m8 0h1" stroke-width="3.5"/>
+  </g>
+  <g fill="url(#gold)">
+    <circle cx="32" cy="54" r="3.5"/>
+    <circle cx="194" cy="98" r="3"/>
+    <circle cx="218" cy="24" r="4"/>
+    <path d="M190 112l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z" opacity=".76"/>
+    <path d="M54 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" opacity=".7"/>
+  </g>
+  <g fill="#8E9C70">
+    <circle cx="24" cy="104" r="2.2"/><circle cx="204" cy="84" r="2.2"/>
+    <circle cx="221" cy="106" r="2.2"/><circle cx="176" cy="28" r="2"/>
+  </g>
+  <circle cx="110" cy="67" r="4" fill="#D8B967" opacity=".8">
+    <animate attributeName="opacity" values=".45;.95;.45" dur="2.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="#C7A96B">
+    <animateMotion dur="12s" repeatCount="indefinite" path="M 24 78 C 48 17, 154 8, 202 58 C 226 84, 190 133, 110 128 C 64 126, 30 108, 24 78"/>
+    <animate attributeName="opacity" values=".2;.95;.2" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <g opacity=".36" filter="url(#soft)">
+    <circle cx="110" cy="67" r="35" stroke="#C7A96B" stroke-width="1" stroke-dasharray="1 8"/>
+  </g>
+</svg>

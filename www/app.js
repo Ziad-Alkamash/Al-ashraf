@@ -1947,6 +1947,13 @@
     const btnKhatmaCard = $('#btn-menu-khatma-card');
     if (btnKhatmaCard) {
       initKhatmaHomeCardSwipe();
+      const khatmaManageButton = btnKhatmaCard.querySelector('.khatma-reference-continue');
+      if (khatmaManageButton) khatmaManageButton.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        khatmaHomeCardSuppressClick = false;
+        switchToTab('home');
+      });
       btnKhatmaCard.addEventListener('click', () => {
         if (khatmaHomeCardSuppressClick) { khatmaHomeCardSuppressClick = false; return; }
         // لو التاب ده اتنفّذ بالفعل مباشرة من touchend (شوف initKhatmaHomeCardSwipe)
@@ -20583,8 +20590,13 @@
   function homeOccasionDayLabel(days) {
     if (days <= 0) return '';
     const lang = (window.appI18n && window.appI18n.getSavedLang) ? window.appI18n.getSavedLang() : 'ar';
-    const unit = { ar: 'يوم', fa: 'روز', ur: 'دن', en: 'd', fr: 'j', tr: 'g', id: 'h', ru: 'д', es: 'd' }[lang] || 'd';
+    const unit = homeOccasionDayUnit(lang);
     return lang === 'ar' || lang === 'fa' || lang === 'ur' ? `${days} ${unit}` : `${days}${unit}`;
+  }
+
+  function homeOccasionDayUnit(lang) {
+    const activeLang = lang || ((window.appI18n && window.appI18n.getSavedLang) ? window.appI18n.getSavedLang() : 'ar');
+    return { ar: 'يوم', fa: 'روز', ur: 'دن', en: 'd', fr: 'j', tr: 'g', id: 'h', ru: 'д', es: 'd' }[activeLang] || 'd';
   }
 
   function computeHomeOccasionParts(targetMs) {
@@ -20595,6 +20607,7 @@
     const mins = Math.floor((diff % 3600000) / 60000);
     const secs = Math.floor((diff % 60000) / 1000);
     return {
+      days,
       dayLabel: homeOccasionDayLabel(days),
       clock: `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
     };
@@ -20608,9 +20621,13 @@
       renderHomeOccasionCard();
       return;
     }
-    const { dayLabel, clock } = computeHomeOccasionParts(homeOccasionTargetMs);
+    const { days, dayLabel, clock } = computeHomeOccasionParts(homeOccasionTargetMs);
     if (daysEl) {
-      daysEl.textContent = dayLabel;
+      const numberEl = daysEl.querySelector('.home-occ-cd-number');
+      const unitEl = daysEl.querySelector('.home-occ-cd-unit');
+      if (numberEl) numberEl.textContent = String(days);
+      if (unitEl) unitEl.textContent = homeOccasionDayUnit();
+      if (!numberEl) daysEl.textContent = dayLabel;
       daysEl.hidden = !dayLabel;
     }
     clockEl.textContent = clock;
@@ -20648,7 +20665,7 @@
     const { state } = occCountdownText(next, today);
     const hijriText = occHijriRangeText(next);
     const gregorianText = occGregorianRangeText(next.startDate, next.endDate);
-    const { dayLabel, clock } = computeHomeOccasionParts(homeOccasionTargetMs);
+    const { days, dayLabel, clock } = computeHomeOccasionParts(homeOccasionTargetMs);
     card.classList.remove('hidden');
     card.innerHTML = `
       <div class="occ-next-row home-occ-square-inner" data-occ="${next.id}">
@@ -20662,7 +20679,7 @@
         </span>
         <span class="occ-next-badge occ-status-${state} home-occ-live-pill">
           <span class="home-occ-live-dot" aria-hidden="true"></span>
-          <span class="home-occ-cd-days" id="home-occ-live-days"${dayLabel ? '' : ' hidden'}>${escapeHTML(dayLabel)}</span>
+          <span class="home-occ-cd-days" id="home-occ-live-days"${dayLabel ? '' : ' hidden'}><strong class="home-occ-cd-number">${days}</strong><small class="home-occ-cd-unit">${escapeHTML(homeOccasionDayUnit())}</small></span>
           <span class="home-occ-cd-clock" id="home-occ-live-clock" dir="ltr">${clock}</span>
         </span>
       </div>`;
@@ -22375,6 +22392,9 @@
     const textEl = () => card.querySelector('.khatma-home-card-text');
 
     card.addEventListener('touchstart', (ev) => {
+      // زر إنشاء/متابعة الختمات له مساره الخاص، فلا يعتبره لمس الكارت سحبًا
+      // أو نقرةً على الشريحة المعروضة.
+      if (ev.target && ev.target.closest('.khatma-reference-continue')) return;
       if (!ev.touches || !ev.touches.length || animating) return;
       startX = ev.touches[0].clientX;
       startY = ev.touches[0].clientY;

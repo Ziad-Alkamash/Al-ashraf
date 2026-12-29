@@ -1,56 +1,47 @@
 {
   "ar": [
-    "توحيد ألوان الوضع الداكن مع صفحات الصلاة والقبلة بدرجات سوداء دافئة ولمسات زيتونية وذهبية.",
-    "إعادة تلوين البطاقات لتكون مميزة ومتناسقة، مع تحسين ألوان البوتومبار في الوضع الداكن.",
-    "ترتيب الرئيسية: المناسبة والصلاة ومباشر في صف واحد، ثم متابعة القراءة والختمة، ثم كارتا الاختبار والمجتمع المربعان.",
-    "زر الختمة في استكشف التطبيق يفتح صفحة ختمتك الرئيسية مباشرة."
-  ],
-  "en": [
-    "Aligned dark mode with the Prayer and Qibla pages using warm black shades with olive and gold accents.",
-    "Recolored cards with distinct coordinated tones and matched the dark bottom bars to the page palette.",
-    "Reordered Home: Occasion, Prayer, and Live share a row, followed by reading, Khatma, and square Quiz and Community cards.",
-    "The Khatma shortcut in Explore now opens the main Khatma page directly."
+    "بدّلنا موضعي كارت المجتمع واختبر حفظك: المجتمع 65% يسار واختبر حفظك 35% يمين، مع استعادة حركته الناعمة.",
+    "قسمنا كارت الختمة بين عرض متحرك لختماتك بنسبة 75% وزر رئيسي للإنشاء والمتابعة بنسبة 25%، وأعدنا نقطتي التنقل أسفله.",
+    "أبرزنا رقم الأيام واسم المناسبة مع التواريخ والساعة والأيقونة، وصغرنا الكروت العلوية وأظهرنا الآية كاملة في كارت الاختبار."
   ],
   "fa": [
-    "حالت شب با صفحه‌های نماز و قبله در طیف‌های مشکی گرم با جزئیات زیتونی و طلایی هماهنگ شد.",
-    "کارت‌ها با رنگ‌های متمایز و هماهنگ بازطراحی شدند و نوار پایین با رنگ صفحه هماهنگ شد.",
-    "صفحه اصلی مرتب شد: مناسبت، نماز و پخش زنده در یک ردیف، سپس ادامه مطالعه، ختم و کارت‌های مربعی آزمون و انجمن.",
-    "میانبر ختم در بخش کاوش مستقیماً صفحه اصلی ختم را باز می‌کند."
+    "جای کارت انجمن و حفظ را عوض کردیم: انجمن ۶۵٪ در چپ و حفظ ۳۵٪ در راست، همراه با انیمیشن نرم.",
+    "کارت ختم به نمایش لغزشی ختم‌های شما و دکمه ساخت و پیگیری تقسیم شد؛ نقطه‌های جابه‌جایی زیر کارت برگشتند.",
+    "شمارش روزها و نام مناسبت برجسته شد و تاریخ‌ها، ساعت و نماد حفظ شدند؛ کارت‌های بالا کوتاه‌تر شدند و آیه کامل دیده می‌شود."
+  ],
+  "en": [
+    "Swapped the Community and Quiz cards: Community is 65% on the left and Quiz 35% on the right, with the soft Community animation restored.",
+    "Split the Khatma card into a 75% swipeable Khatma showcase and a 25% button for creating and managing Khatmas; its dots are back below.",
+    "The Occasion card highlights the day count and event name while keeping its dates, clock and icon; top cards are half-height and the Quiz text fits."
   ],
   "fr": [
-    "Le mode sombre reprend les couleurs des pages Prière et Qibla : noirs chauds, olive et or.",
-    "Les cartes ont des teintes distinctes et coordonnées, et la barre inférieure suit la palette de la page.",
-    "Accueil réorganisé : occasion, prière et direct sur une ligne, puis lecture, khatma et cartes carrées Quiz et Communauté.",
-    "Le raccourci Khatma dans Explorer ouvre maintenant la page principale de Khatma."
+    "Les cartes Communauté et Quiz ont changé de place : Communauté à 65 % à gauche, Quiz à 35 % à droite, avec son animation douce.",
+    "La carte Khatma affiche vos khatmas sur 75 % et un accès de gestion sur 25 % ; les points de navigation sont de retour dessous.",
+    "Le compte à rebours et le nom de l’occasion ressortent, avec dates, horloge et icône conservées ; cartes du haut réduites, texte du Quiz entier."
   ],
   "tr": [
-    "Koyu tema, sıcak siyah tonları ve zeytin yeşili ile altın vurgular kullanarak Namaz ve Kıble sayfalarıyla uyumlandı.",
-    "Kartlara uyumlu ve birbirinden farklı tonlar verildi; koyu alt gezinme çubuğu sayfa paletine uyarlandı.",
-    "Ana sayfa düzenlendi: Özel gün, Namaz ve Canlı aynı sırada; ardından okuma, Hatim ve kare Test ile Topluluk kartları.",
-    "Keşfet bölümündeki Hatim kısayolu artık ana Hatim sayfasını açıyor."
+    "Topluluk ve Ezber kartlarının yeri değişti: Topluluk solda %65, Ezber sağda %35; yumuşak Topluluk animasyonu geri geldi.",
+    "Hatim kartı, hatimleriniz için kaydırılabilir %75 alan ve oluşturma/yönetim için %25 düğme olarak düzenlendi; noktalar alta döndü.",
+    "Etkinlik kartında gün sayısı ve adı öne çıktı; tarihler, saat ve simge korundu. Üst kartlar kısaldı, Kur’an sözü Ezber kartına sığıyor."
   ],
   "ur": [
-    "ڈارک موڈ کو نماز اور قبلہ صفحات کے گرم سیاہ رنگوں، زیتونی اور سنہری جھلکوں سے ہم آہنگ کیا گیا۔",
-    "کارڈز کو الگ مگر ہم آہنگ رنگ دیے گئے اور ڈارک باٹم بار کو صفحے کے رنگوں سے ملایا گیا۔",
-    "ہوم ترتیب دیا گیا: مناسبت، نماز اور لائیو ایک قطار میں، پھر مطالعہ، ختم اور مربع کوئز و کمیونٹی کارڈز۔",
-    "Explore میں ختم کا شارٹ کٹ اب مرکزی ختم صفحہ کھولتا ہے۔"
+    "کمیونٹی اور حفظ کارڈ کی جگہ بدلی: کمیونٹی بائیں 65٪ اور حفظ دائیں 35٪، نرم کمیونٹی اینیمیشن بھی بحال ہے۔",
+    "ختم کارڈ میں 75٪ جگہ ختموں کی سلائیڈنگ فہرست اور 25٪ مرکزی صفحے کے بٹن کے لیے ہے؛ نیچے کے نقاط واپس آگئے۔",
+    "تقریب کے کارڈ پر دنوں کی گنتی اور نام نمایاں ہیں، جبکہ تاریخیں، گھڑی اور آئیکن برقرار ہیں؛ اوپری کارڈ چھوٹے اور قرآنی عبارت مکمل ہے۔"
   ],
   "id": [
-    "Mode gelap diselaraskan dengan halaman Salat dan Kiblat memakai hitam hangat serta aksen zaitun dan emas.",
-    "Kartu diberi warna berbeda yang serasi dan bilah navigasi bawah mengikuti palet halaman.",
-    "Beranda ditata ulang: Hari penting, Salat, dan Live dalam satu baris, lalu bacaan, Khatam, serta kartu Quiz dan Komunitas berbentuk persegi.",
-    "Pintasan Khatam di Jelajahi kini langsung membuka halaman Khatam utama."
+    "Posisi kartu Komunitas dan Hafalan ditukar: Komunitas 65% di kiri, Hafalan 35% di kanan; animasi Komunitas yang lembut kembali.",
+    "Kartu Khatam kini memiliki area geser 75% untuk daftar khatam dan tombol 25% untuk membuat serta mengelola; titik navigasi kembali di bawah.",
+    "Kartu acara menonjolkan hitung mundur dan nama acara sambil mempertahankan tanggal, jam, dan ikon; kartu atas dipendekkan dan teks Quiz utuh."
   ],
   "ru": [
-    "Тёмная тема согласована со страницами молитвы и киблы: тёплые чёрные оттенки, оливковые и золотые акценты.",
-    "Карточки получили разные сочетающиеся оттенки, а нижняя панель согласована с палитрой страниц.",
-    "Главная перестроена: событие, молитва и эфир в одном ряду, затем чтение, хатм и квадратные карточки викторины и сообщества.",
-    "Ярлык хатма в разделе «Обзор» теперь открывает основную страницу хатма."
+    "Карточки сообщества и заучивания поменялись местами: сообщество слева занимает 65%, заучивание справа — 35%; мягкая анимация возвращена.",
+    "В карточке хатма 75% занимает прокручиваемый список хатмов, а 25% — кнопка создания и управления; точки снова под карточкой.",
+    "В карточке события выделены число дней и название; даты, часы и значок сохранены. Верхние карточки стали ниже, а текст помещается целиком."
   ],
   "es": [
-    "El modo oscuro adopta los colores de las páginas de oración y Qibla: negros cálidos con acentos oliva y dorados.",
-    "Las tarjetas ahora tienen tonos distintos y coordinados, y la barra inferior combina con la paleta de la página.",
-    "Inicio reorganizado: ocasión, oración y directo en una fila; después lectura, khatma y tarjetas cuadradas de Quiz y Comunidad.",
-    "El acceso a Khatma en Explorar ahora abre directamente la página principal de Khatma."
+    "Se intercambiaron Comunidad y Memorización: Comunidad ocupa el 65% a la izquierda y Memorización el 35% a la derecha; volvió su animación suave.",
+    "La tarjeta de Jatma reserva un 75% para deslizar entre tus jatmas y un 25% para crearlas y gestionarlas; los puntos vuelven debajo.",
+    "La tarjeta de eventos destaca los días restantes y el nombre, conservando fechas, reloj e icono; las tarjetas superiores son más bajas y el texto cabe entero."
   ]
 }

@@ -1719,7 +1719,7 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
           </span>
         </button>
         <button class="nav-item nav-live-entry" data-tab="live">
-          <span class="nav-live-badge"><img class="nav-live-art" src="images/explore-svg/live-signal.svg" alt="" aria-hidden="true"><span data-i18n="nav.explore_live_badge">مباشر</span></span>
+          <span class="nav-live-badge"><img class="nav-live-art" src="images/explore-svg/live-signal.svg" alt="" aria-hidden="true"><span data-i18n="nav.explore_live_badge">مباشر</span><small class="nav-live-hint" data-i18n="nav.explore_live_hint">إذاعات قرآنية وإسلامية</small></span>
         </button>
       </div>
 
@@ -1767,53 +1767,56 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
         </button>
       </div>
 
-      <!-- كارت الختمة: الضغط يفتح تفاصيل الختمة المعروضة، والسحب أو نقاط
-           الشرائح ينقلان بين الختمات الفردية والجماعية. -->
+      <!-- كارت الختمة: مساحة ٧٥٪ لعرض الختمات والتنقل بينها، و٢٥٪ لفتح
+           صفحة الختمة الرئيسية لإنشاء ختمة أو متابعة الختمات. -->
       <div class="khatma-home-card khatma-home-card-full khatma-reference-card" id="btn-menu-khatma-card" role="group" tabindex="0" aria-label="الختمة المعروضة">
-        <div class="khatma-home-card-text khatma-reference-text">
-          <span class="khatma-home-card-name khatma-reference-name" id="khatma-home-card-name" data-i18n="home.khatma_card_title">ختمتي</span>
-          <span class="khatma-home-card-sub khatma-reference-sub" id="khatma-home-card-next" data-i18n="home.khatma_card_sub">تابع وردك اليومي</span>
-        </div>
+        <div class="khatma-reference-showcase">
+          <div class="khatma-home-card-text khatma-reference-text">
+            <span class="khatma-home-card-name khatma-reference-name" id="khatma-home-card-name" data-i18n="home.khatma_card_title">ختمتي</span>
+            <span class="khatma-home-card-sub khatma-reference-sub" id="khatma-home-card-next" data-i18n="home.khatma_card_sub">تابع وردك اليومي</span>
+          </div>
 
-        <div class="khatma-reference-progress" id="khatma-home-card-progress" role="progressbar" aria-label="تقدم الختمة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <span class="khatma-reference-progress-fill" id="khatma-home-card-progress-fill"></span>
-        </div>
-        <div class="khatma-reference-meta">
-          <button type="button" class="khatma-reference-continue" data-i18n-aria="home.khatma_card_continue" aria-label="متابعة تفاصيل الختمة المعروضة">
-            <svg aria-hidden="true"><use href="#icon-chevron-left"></use></svg>
-            <span data-i18n="home.khatma_card_continue">متابعة الختمة</span>
-          </button>
-          <span class="khatma-reference-kind-badge" aria-label="نوع الختمة">
-            <img class="khatma-home-card-kind khatma-home-card-kind-light is-solo" id="khatma-home-card-kind" src="images/khatma/khatma-solo-person.png" alt="" aria-hidden="true" />
-            <img class="khatma-home-card-kind khatma-home-card-kind-dark is-solo" id="khatma-home-card-kind-dark" src="images/khatma/khatma-solo-person.png" alt="" aria-hidden="true" />
+          <div class="khatma-reference-progress" id="khatma-home-card-progress" role="progressbar" aria-label="تقدم الختمة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="khatma-reference-progress-fill" id="khatma-home-card-progress-fill"></span>
+          </div>
+          <div class="khatma-reference-meta">
+            <span class="khatma-reference-kind-badge" aria-label="نوع الختمة">
+              <img class="khatma-home-card-kind khatma-home-card-kind-light is-solo" id="khatma-home-card-kind" src="images/khatma/khatma-solo-person.png" alt="" aria-hidden="true" />
+              <img class="khatma-home-card-kind khatma-home-card-kind-dark is-solo" id="khatma-home-card-kind-dark" src="images/khatma/khatma-solo-person.png" alt="" aria-hidden="true" />
+            </span>
+          </div>
+
+          <span class="khatma-reference-art" aria-hidden="true">
+            <img class="khatma-reference-mihrab" src="images/khatma/khatma-mihrab.svg" alt="" loading="eager" decoding="sync" />
+            <img class="khatma-reference-quran khatma-reference-quran-light" src="images/khatma/quran-rehal.png" alt="" loading="eager" fetchpriority="high" decoding="sync" />
+            <img class="khatma-reference-quran khatma-reference-quran-dark" src="images/khatma/1quran-rehal.png" alt="" loading="eager" decoding="sync" />
           </span>
+
+          <span class="khatma-reference-ornament" aria-hidden="true">
+            <svg viewBox="0 0 180 140" preserveAspectRatio="none" focusable="false">
+              <g transform="translate(148 139)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M0 0C-24-20-24-50 0-91 24-50 24-20 0 0Z"/>
+                <path d="M0 0C-24-20-24-50 0-91 24-50 24-20 0 0Z" transform="rotate(45)"/>
+                <path d="M0 0C-24-20-24-50 0-91 24-50 24-20 0 0Z" transform="rotate(90)"/>
+                <path d="M0 0C-24-20-24-50 0-91 24-50 24-20 0 0Z" transform="rotate(135)"/>
+                <path d="M0 0C-24-20-24-50 0-91 24-50 24-20 0 0Z" transform="rotate(180)"/>
+                <path d="M0 0C-24-20-24-50 0-91 24-50 24-20 0 0Z" transform="rotate(225)"/>
+                <path d="M0 0C-24-20-24-50 0-91 24-50 24-20 0 0Z" transform="rotate(270)"/>
+                <path d="M0 0C-24-20-24-50 0-91 24-50 24-20 0 0Z" transform="rotate(315)"/>
+                <circle r="18"/>
+                <circle r="7"/>
+              </g>
+            </svg>
+          </span>
+
         </div>
-
-        <span class="khatma-reference-art" aria-hidden="true">
-          <img class="khatma-reference-mihrab" src="images/khatma/khatma-mihrab.svg" alt="" loading="eager" decoding="sync" />
-          <img class="khatma-reference-quran khatma-reference-quran-light" src="images/khatma/quran-rehal.png" alt="" loading="eager" fetchpriority="high" decoding="sync" />
-          <img class="khatma-reference-quran khatma-reference-quran-dark" src="images/khatma/1quran-rehal.png" alt="" loading="eager" decoding="sync" />
-        </span>
-
-        <span class="khatma-reference-ornament" aria-hidden="true">
-          <svg viewBox="0 0 180 140" preserveAspectRatio="none" focusable="false">
-            <g transform="translate(148 139)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M0 0C-24-20-24-50 0-91 24-50 24-20 0 0Z"/>
-              <path d="M0 0C-24-20-24-50 0-91 24-50 24-20 0 0Z" transform="rotate(45)"/>
-              <path d="M0 0C-24-20-24-50 0-91 24-50 24-20 0 0Z" transform="rotate(90)"/>
-              <path d="M0 0C-24-20-24-50 0-91 24-50 24-20 0 0Z" transform="rotate(135)"/>
-              <path d="M0 0C-24-20-24-50 0-91 24-50 24-20 0 0Z" transform="rotate(180)"/>
-              <path d="M0 0C-24-20-24-50 0-91 24-50 24-20 0 0Z" transform="rotate(225)"/>
-              <path d="M0 0C-24-20-24-50 0-91 24-50 24-20 0 0Z" transform="rotate(270)"/>
-              <path d="M0 0C-24-20-24-50 0-91 24-50 24-20 0 0Z" transform="rotate(315)"/>
-              <circle r="18"/>
-              <circle r="7"/>
-            </g>
-          </svg>
-        </span>
-
-        <span class="khatma-home-card-dots khatma-reference-dots hidden" id="khatma-home-card-dots" aria-label="شرائح الختمة"></span>
+        <button type="button" class="khatma-reference-continue khatma-reference-hub" data-i18n-aria="home.khatma_hub_aria" aria-label="افتح صفحة الختمة لإنشاء ختمة ومتابعة ختماتك">
+          <svg class="khatma-reference-hub-icon" viewBox="0 0 76 56" aria-hidden="true"><use href="#icon-khatma-emblem"></use></svg>
+          <span data-i18n="home.khatma_card_continue">صفحة الختمة</span>
+          <small data-i18n="home.khatma_hub_sub">أنشئ وتابع ختماتك</small>
+        </button>
       </div>
+      <span class="khatma-home-card-dots khatma-reference-dots hidden" id="khatma-home-card-dots" aria-label="شرائح الختمة"></span>
 
       </div>
 
@@ -1827,11 +1830,6 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
            اللي متربطة بيها عند initApp تفضل شغالة زي ما هي من غير أي تكرار
            لكود الربط (شوف openExploreCategory في app.js) -->
       <div class="nav-grid nav-cat-grid nav-explore-reference-layout">
-        <h5 class="nav-explore-subheading nav-explore-worship" data-i18n="nav.explore_worship">ابدأ يومك بالعبادة</h5>
-        <button type="button" class="nav-item nav-khatma-entry" id="khatma-entry" data-tab="home">
-          <span class="nav-feature-art nav-feature-art-svg" aria-hidden="true"><svg viewBox="0 0 76 56"><use href="#icon-khatma-emblem"></use></svg></span>
-          <span class="nav-feature-copy"><strong data-i18n="nav.explore_khatma">الختمة</strong><small data-i18n="nav.explore_khatma_sub">ختمتك الخاصة • وردك اليومي</small><i aria-hidden="true"><b></b></i></span>
-        </button>
         <h5 class="nav-explore-subheading nav-explore-daily" data-i18n="nav.explore_daily">الأذكار والأدعية اليومية</h5>
         <button class="nav-item nav-cat-item" data-explore-cat="quran">
           <span class="nav-item-icon clr-6">
