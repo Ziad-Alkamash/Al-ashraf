@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.37",
-  "versionCode": 180,
+  "versionName": "6.1.39",
+  "versionCode": 182,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.37",
+  "tagName": "v6.1.39",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "1671c7aa6993f13d78d93dc566112412d6dce58ff91bfecac2acf6f1b9b89601",
+  "sha256": "1a1539cdeab0942f19eeefc3feaaf055c0bb88da95d8bc7234664ad914273b39",
   "releaseNotes": [
-    "خفض الحشو الرأسي لكارتي المناسبة ومباشر إلى 60% من القياس الأصلي.",
-    "تدوير بطاقة مجتمع الأشرف بالكامل بإطار موحد وخلفية متدرجة متناسقة.",
-    "تحسين درجات كروت الوضع الداكن إلى فحمي متوازن مع تباين أريح للعين."
+    "بدّلنا موضعي كارت المجتمع واختبر حفظك: المجتمع 65% يسار واختبر حفظك 35% يمين، مع استعادة حركته الناعمة.",
+    "قسمنا كارت الختمة بين عرض متحرك لختماتك بنسبة 75% وزر رئيسي للإنشاء والمتابعة بنسبة 25%، وأعدنا نقطتي التنقل أسفله.",
+    "أبرزنا رقم الأيام واسم المناسبة مع التواريخ والساعة والأيقونة، وصغرنا الكروت العلوية وأظهرنا الآية كاملة في كارت الاختبار."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "خفض الحشو الرأسي لكارتي المناسبة ومباشر إلى 60% من القياس الأصلي.",
-      "تدوير بطاقة مجتمع الأشرف بالكامل بإطار موحد وخلفية متدرجة متناسقة.",
-      "تحسين درجات كروت الوضع الداكن إلى فحمي متوازن مع تباين أريح للعين."
-    ],
-    "en": [
-      "Reduced vertical padding on Occasion and Live cards to 60% of its original size.",
-      "Rounded the full Community card with a consistent frame and coordinated gradient.",
-      "Balanced dark card colors with layered charcoal shades and easier contrast."
+      "بدّلنا موضعي كارت المجتمع واختبر حفظك: المجتمع 65% يسار واختبر حفظك 35% يمين، مع استعادة حركته الناعمة.",
+      "قسمنا كارت الختمة بين عرض متحرك لختماتك بنسبة 75% وزر رئيسي للإنشاء والمتابعة بنسبة 25%، وأعدنا نقطتي التنقل أسفله.",
+      "أبرزنا رقم الأيام واسم المناسبة مع التواريخ والساعة والأيقونة، وصغرنا الكروت العلوية وأظهرنا الآية كاملة في كارت الاختبار."
     ],
     "fa": [
-      "فاصله عمودی کارت مناسبت و پخش زنده به ۶۰٪ اندازه اصلی کاهش یافت.",
-      "کارت انجمن با قاب گرد یکدست و گرادینت هماهنگ بازطراحی شد.",
-      "رنگ کارت‌های شب با طیف زغالی متعادل و کنتراست راحت‌تر تنظیم شد."
+      "جای کارت انجمن و حفظ را عوض کردیم: انجمن ۶۵٪ در چپ و حفظ ۳۵٪ در راست، همراه با انیمیشن نرم.",
+      "کارت ختم به نمایش لغزشی ختم‌های شما و دکمه ساخت و پیگیری تقسیم شد؛ نقطه‌های جابه‌جایی زیر کارت برگشتند.",
+      "شمارش روزها و نام مناسبت برجسته شد و تاریخ‌ها، ساعت و نماد حفظ شدند؛ کارت‌های بالا کوتاه‌تر شدند و آیه کامل دیده می‌شود."
+    ],
+    "en": [
+      "Swapped the Community and Quiz cards: Community is 65% on the left and Quiz 35% on the right, with the soft Community animation restored.",
+      "Split the Khatma card into a 75% swipeable Khatma showcase and a 25% button for creating and managing Khatmas; its dots are back below.",
+      "The Occasion card highlights the day count and event name while keeping its dates, clock and icon; top cards are half-height and the Quiz text fits."
     ],
     "fr": [
-      "Espacement vertical des cartes Occasion et Direct réduit à 60 % de sa valeur initiale.",
-      "Carte Communauté arrondie avec cadre uniforme et dégradé harmonisé.",
-      "Couleurs sombres équilibrées en charbon avec un contraste plus confortable."
+      "Les cartes Communauté et Quiz ont changé de place : Communauté à 65 % à gauche, Quiz à 35 % à droite, avec son animation douce.",
+      "La carte Khatma affiche vos khatmas sur 75 % et un accès de gestion sur 25 % ; les points de navigation sont de retour dessous.",
+      "Le compte à rebours et le nom de l’occasion ressortent, avec dates, horloge et icône conservées ; cartes du haut réduites, texte du Quiz entier."
     ],
     "tr": [
-      "Özel gün ve canlı kartlarının dikey dolgusu ilk boyutun yüzde 60 değerine indirildi.",
-      "Topluluk kartı tutarlı çerçeve ve uyumlu gradyanla yuvarlatıldı.",
-      "Koyu kart renkleri daha rahat kontrastlı dengeli kömür tonlarına getirildi."
+      "Topluluk ve Ezber kartlarının yeri değişti: Topluluk solda %65, Ezber sağda %35; yumuşak Topluluk animasyonu geri geldi.",
+      "Hatim kartı, hatimleriniz için kaydırılabilir %75 alan ve oluşturma/yönetim için %25 düğme olarak düzenlendi; noktalar alta döndü.",
+      "Etkinlik kartında gün sayısı ve adı öne çıktı; tarihler, saat ve simge korundu. Üst kartlar kısaldı, Kur’an sözü Ezber kartına sığıyor."
     ],
     "ur": [
-      "مناسبت اور لائیو کارڈ کی عمودی جگہ اصل مقدار کے ۶۰٪ تک کم کی۔",
-      "کمیونٹی کارڈ کو یکساں گول فریم اور ہم آہنگ گریڈینٹ دیا۔",
-      "ڈارک کارڈز کے رنگ آرام دہ کنٹراسٹ والے متوازن فحمی رنگ کیے۔"
+      "کمیونٹی اور حفظ کارڈ کی جگہ بدلی: کمیونٹی بائیں 65٪ اور حفظ دائیں 35٪، نرم کمیونٹی اینیمیشن بھی بحال ہے۔",
+      "ختم کارڈ میں 75٪ جگہ ختموں کی سلائیڈنگ فہرست اور 25٪ مرکزی صفحے کے بٹن کے لیے ہے؛ نیچے کے نقاط واپس آگئے۔",
+      "تقریب کے کارڈ پر دنوں کی گنتی اور نام نمایاں ہیں، جبکہ تاریخیں، گھڑی اور آئیکن برقرار ہیں؛ اوپری کارڈ چھوٹے اور قرآنی عبارت مکمل ہے۔"
     ],
     "id": [
-      "Padding vertikal kartu Acara dan Live dikurangi menjadi 60% dari ukuran awal.",
-      "Kartu Komunitas dibulatkan dengan bingkai seragam dan gradien yang serasi.",
-      "Warna kartu gelap diseimbangkan dengan arang berlapis dan kontras nyaman."
+      "Posisi kartu Komunitas dan Hafalan ditukar: Komunitas 65% di kiri, Hafalan 35% di kanan; animasi Komunitas yang lembut kembali.",
+      "Kartu Khatam kini memiliki area geser 75% untuk daftar khatam dan tombol 25% untuk membuat serta mengelola; titik navigasi kembali di bawah.",
+      "Kartu acara menonjolkan hitung mundur dan nama acara sambil mempertahankan tanggal, jam, dan ikon; kartu atas dipendekkan dan teks Quiz utuh."
     ],
     "ru": [
-      "Вертикальные отступы карточек события и эфира снижены до 60% от исходных.",
-      "Карточка сообщества получила скруглённую рамку и согласованный градиент.",
-      "Тёмные карточки оформлены сбалансированными угольными оттенками с мягким контрастом."
+      "Карточки сообщества и заучивания поменялись местами: сообщество слева занимает 65%, заучивание справа — 35%; мягкая анимация возвращена.",
+      "В карточке хатма 75% занимает прокручиваемый список хатмов, а 25% — кнопка создания и управления; точки снова под карточкой.",
+      "В карточке события выделены число дней и название; даты, часы и значок сохранены. Верхние карточки стали ниже, а текст помещается целиком."
     ],
     "es": [
-      "El relleno vertical de Ocasión y En vivo se redujo al 60% del tamaño original.",
-      "Comunidad ahora tiene bordes redondeados uniformes y un degradado coordinado.",
-      "Colores oscuros equilibrados con tonos carbón y un contraste más cómodo."
+      "Se intercambiaron Comunidad y Memorización: Comunidad ocupa el 65% a la izquierda y Memorización el 35% a la derecha; volvió su animación suave.",
+      "La tarjeta de Jatma reserva un 75% para deslizar entre tus jatmas y un 25% para crearlas y gestionarlas; los puntos vuelven debajo.",
+      "La tarjeta de eventos destaca los días restantes y el nombre, conservando fechas, reloj e icono; las tarjetas superiores son más bajas y el texto cabe entero."
     ]
   }
 }
