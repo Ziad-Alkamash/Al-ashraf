@@ -3067,3 +3067,43 @@ body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.pray
   min-height: 10px !important;
   margin-top: -3px !important;
 }
+
+/* Live tile stays quiet: remove the large signal illustration and center the
+   existing pulse mark with the Live label. */
+#view-tools .home-square-row.home-row-60-40 > .nav-live-entry .nav-live-badge {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 0 !important;
+}
+#view-tools .home-square-row.home-row-60-40 > .nav-live-entry .nav-live-art {
+  display: none !important;
+}
+#view-tools .home-square-row.home-row-60-40 > .nav-live-entry .nav-live-badge > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 auto !important;
+}
+#view-tools .home-square-row.home-row-60-40 > .nav-live-entry .nav-live-hint {
+  display: none !important;
+}
+
+/* Let the Quiz calligraphy fill the tile vertically without a tilt. */
+#view-tools .home-square-row.home-row-60-40 > .home-quiz-card .home-quiz-calligraphy {
+  top: 50% !important;
+  right: 9px !important;
+  bottom: auto !important;
+  left: 9px !important;
+  width: calc(100% - 18px) !important;
+  height: calc(100% - 54px) !important;
+  max-height: none !important;
+  object-fit: fill !important;
+  transform: translateY(-50%) !important;
+}
+body.theme-night #view-tools .home-square-row.home-row-60-40 > .home-quiz-card .home-quiz-calligraphy {
+  opacity: .26 !important;
+  filter: brightness(0) invert(1) !important;
+}

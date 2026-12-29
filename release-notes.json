@@ -1,47 +1,47 @@
 {
   "ar": [
-    "ثبّتنا مكان عدّاد الصلاة وأظهرناه على اليسار بلا إطار أزرق؛ الاسم والوقت على اليمين.",
-    "خفضنا كارت الختمة إلى 104px ورتبنا الاسم والوصف والتقدم والشارة في صفوف منفصلة.",
-    "حافظنا على زر صفحة الختمة ونقاط التنقل مع إبقاء محتوى الكارت ظاهرًا."
+    "ثبّتنا عداد الصلاة على اليسار بلا إطار، واسم الصلاة يمينًا ووقتها أسفل الاسم.",
+    "قللنا كارت الختمة إلى 104px ورتبنا النص والتقدم والشارة في صفوف واضحة.",
+    "وسّطنا علامة مباشر وكلمتها، وكبرنا ورتل القرآن رأسيًا دون ميلان داخل كارت الاختبار."
   ],
   "fa": [
-    "جای شمارش‌گر نماز ثابت شد و قاب آبی حذف شد؛ شمارش‌گر چپ، نام و ساعت راست هستند.",
-    "کارت ختم را به ۱۰۴ پیکسل کاهش دادیم و محتوا را در ردیف‌های جدا چیدیم.",
-    "دکمه صفحه ختم و نقاط پیمایش حفظ شدند و محتوا قابل مشاهده ماند."
+    "شمارش‌گر نماز بدون قاب آبی در چپ است؛ نام در راست و ساعت زیر نام قرار دارد.",
+    "کارت ختم را به ۱۰۴ پیکسل کاهش دادیم و متن، پیشرفت و نشان را جدا کردیم.",
+    "نشان و واژه زنده را وسط گذاشتیم و خط قرآنی آزمون را عمودی و بدون چرخش بزرگ کردیم."
   ],
   "en": [
-    "Pinned the prayer countdown on the left without a blue frame; the name and time sit on the right.",
-    "Reduced the Khatma card to 104px and separated its title, description, progress and type marker.",
-    "Kept the Khatma page button and navigation dots while keeping the showcase content visible."
+    "Pinned the prayer countdown on the left without a frame; the name is on the right with time below.",
+    "Reduced the Khatma card to 104px and separated its text, progress and type marker.",
+    "Centered the Live mark and label, and enlarged the upright Quiz calligraphy vertically."
   ],
   "fr": [
-    "Le compteur de prière est fixé à gauche sans cadre bleu ; nom et heure sont à droite.",
-    "La carte Khatma passe à 104 px avec titre, description, progression et type séparés.",
-    "Le bouton Khatma et les points restent présents, avec un contenu visible."
+    "Le compteur est à gauche sans cadre ; nom et heure sont à droite, l’heure sous le nom.",
+    "La carte Khatma passe à 104 px avec texte, progression et type séparés.",
+    "Live est centré et la calligraphie du Quiz agrandie verticalement sans inclinaison."
   ],
   "tr": [
-    "Namaz sayacı mavi çerçevesiz solda sabitlendi; ad ve saat sağda yer alıyor.",
-    "Hatim kartı 104 piksele indirildi; başlık, açıklama, ilerleme ve tür ayrıldı.",
-    "Hatim düğmesi ve gezinme noktaları korundu, kart içeriği görünür tutuldu."
+    "Namaz sayacı çerçevesiz solda; ad sağda, saat adın altında konumlandı.",
+    "Hatim kartı 104 piksele indirildi ve metin, ilerleme, tür ayrıldı.",
+    "Canlı simgesi ve etiketi ortalandı; Quiz hat yazısı dikey büyütülüp eğim kaldırıldı."
   ],
   "ur": [
-    "نماز کا ٹائمر نیلے فریم کے بغیر بائیں رکھا؛ نام اور وقت دائیں جانب ہیں۔",
-    "ختم کارڈ 104 پکسل کیا اور عنوان، تفصیل، پیش رفت اور نشان الگ قطاروں میں رکھے۔",
-    "ختم صفحے کا بٹن اور نیویگیشن نقاط برقرار رکھے اور مواد واضح رکھا۔"
+    "نماز کا ٹائمر بغیر فریم بائیں ہے؛ نام دائیں اور وقت نام کے نیچے ہے۔",
+    "ختم کارڈ 104 پکسل کیا اور متن، پیش رفت اور نشان الگ رکھے۔",
+    "لائیو نشان اور لفظ درمیان میں کیے؛ قرآنی خط کو بغیر جھکاؤ عمودی بڑا کیا۔"
   ],
   "id": [
-    "Hitung mundur salat dikunci di kiri tanpa bingkai biru; nama dan waktu ada di kanan.",
-    "Kartu Khatam diperkecil menjadi 104px dengan judul, deskripsi, progres, dan jenis terpisah.",
-    "Tombol Khatam dan titik navigasi dipertahankan dengan isi kartu tetap terlihat."
+    "Hitung mundur salat berada di kiri tanpa bingkai; nama di kanan dan waktu di bawah nama.",
+    "Kartu Khatam diperkecil menjadi 104px dengan teks, progres, dan penanda jenis terpisah.",
+    "Tanda dan label Live dipusatkan; kaligrafi Quiz diperbesar vertikal tanpa kemiringan."
   ],
   "ru": [
-    "Таймер молитвы закреплён слева без синей рамки; название и время — справа.",
-    "Карточка хатма уменьшена до 104 px; название, описание, прогресс и тип разделены.",
-    "Кнопка страницы хатма и точки навигации сохранены, содержимое видно."
+    "Таймер молитвы слева без рамки; название справа, время под названием.",
+    "Карточка хатма уменьшена до 104 px; текст, прогресс и тип разделены.",
+    "Знак и надпись Live по центру; каллиграфия теста увеличена по вертикали без наклона."
   ],
   "es": [
-    "Fijamos la cuenta de oración a la izquierda sin marco azul; nombre y hora quedan a la derecha.",
-    "Reducimos Jatma a 104 px y separamos título, descripción, progreso e indicador.",
-    "Conservamos el botón y los puntos de navegación, con el contenido visible."
+    "Fijamos la cuenta a la izquierda sin marco; nombre a la derecha y hora debajo del nombre.",
+    "Reducimos Jatma a 104 px y separamos texto, progreso e indicador.",
+    "Centramos la marca y texto de Live; ampliamos la caligrafía del Quiz verticalmente y sin giro."
   ]
 }
