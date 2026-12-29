@@ -2097,21 +2097,21 @@ body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-item >
 
 /* More visible vertical breathing room reduction for the two compact tiles. */
 #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-square-inner {
-  padding-top: 6px !important;
-  padding-bottom: 5px !important;
+  padding-top: clamp(6px, 1.68vw, 9px) !important;
+  padding-bottom: clamp(5.4px, 1.44vw, 7.8px) !important;
   gap: 5px !important;
 }
 #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info {
   min-height: 0 !important;
 }
 #view-tools .home-top-square-row > .nav-live-entry {
-  padding-top: 5px !important;
-  padding-bottom: 5px !important;
+  padding-top: clamp(6px, 1.68vw, 9px) !important;
+  padding-bottom: clamp(5.4px, 1.44vw, 7.8px) !important;
 }
 #view-tools .home-top-square-row > .nav-live-entry .nav-live-badge {
   justify-content: center !important;
   gap: 7px !important;
-  padding-top: 5px !important;
+  padding-top: clamp(6.6px, 1.8vw, 9px) !important;
 }
 
 /* Prayer gets a quiet blue-gray identity distinct from the green quiz tile. */
@@ -2266,4 +2266,60 @@ body.theme-night #view-tools #btn-menu-khatma-card.khatma-reference-card {
 }
 body.theme-night #view-tools .nav-explore-reference-layout > .nav-community-entry {
   background-image: linear-gradient(125deg, #242629 0%, #202225 56%, #25272a 100%) !important;
+}
+
+/* Balance dark card surfaces around soft charcoal layers, with no olive wash. */
+body.theme-night #view-tools .home-top-square-row > #home-occasion-card.home-occ-card:not(.hidden),
+body.theme-night #view-tools :is(.home-square-row, .home-top-square-row) > .nav-live-entry,
+body.theme-night #view-tools .home-square-row > .home-quiz-card,
+body.theme-night #view-tools #btn-resume-reading.resume-card {
+  border-color: rgba(220, 224, 230, .095) !important;
+  background: linear-gradient(145deg, #25272a 0%, #202225 100%) !important;
+  box-shadow: 0 7px 19px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .025) !important;
+}
+body.theme-night #view-tools #btn-menu-prayer-widget.prayer-mini-card {
+  border-color: rgba(164, 178, 198, .13) !important;
+  background: linear-gradient(145deg, #272b32 0%, #21252b 100%) !important;
+  box-shadow: 0 7px 19px rgba(0, 0, 0, .19), inset 0 1px 0 rgba(255, 255, 255, .025) !important;
+}
+body.theme-night #view-tools .home-square-row > .home-quiz-card .home-quiz-cta,
+body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-continue {
+  background: #aeb4bc !important;
+  color: #202225 !important;
+}
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item[data-explore-cat="quran"],
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item[data-explore-cat="azkar_duas"],
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item[data-explore-cat="sunnah"] {
+  border-color: rgba(220, 224, 230, .09) !important;
+  background: linear-gradient(145deg, #25272a, #202225) !important;
+}
+body.theme-night #view-tools .nav-explore-reference-layout .nav-quran-logo {
+  background-color: #bdc2c8 !important;
+}
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-community-entry::before,
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-community-entry::after {
+  opacity: .56 !important;
+  filter: grayscale(.62) !important;
+}
+
+/* A complete, rounded community card frame with consistent inset spacing. */
+body:not(.theme-night) #view-tools .nav-explore-reference-layout > .nav-community-entry {
+  border: 1px solid rgba(92, 107, 65, .2) !important;
+  border-radius: 26px !important;
+  padding: 14px 16px !important;
+  background-color: #f6f5ef !important;
+  background-image: linear-gradient(125deg, #f0f1e9 0%, #f8f7f2 55%, #f3efe5 100%) !important;
+  background-size: 100% 100% !important;
+  animation: none !important;
+  box-shadow: 0 8px 20px rgba(43, 50, 31, .065), inset 0 1px 0 rgba(255, 255, 255, .72) !important;
+}
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-community-entry {
+  border: 1px solid rgba(222, 225, 230, .13) !important;
+  border-radius: 26px !important;
+  padding: 14px 16px !important;
+  background-color: #202225 !important;
+  background-image: linear-gradient(125deg, #25272a 0%, #202225 55%, #222427 100%) !important;
+  background-size: 100% 100% !important;
+  animation: none !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .035) !important;
 }
