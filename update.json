@@ -1,12 +1,12 @@
 {
   "enabled": true,
-  "versionName": "6.1.69",
-  "versionCode": 212,
+  "versionName": "6.1.70",
+  "versionCode": 213,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.69",
+  "tagName": "v6.1.70",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "e52de1de599ac1ec39eca40bf9b344af65743ed2e4403ca7444eb34b19ea8271",
+  "sha256": "a90ad19a663a0c61a7151160f27f9116251691be51662b101e464990717e3673",
   "releaseNotes": [
     "رتبنا عداد الصلاة بجوار اسمها والوقت أسفله.",
     "وسعنا بطاقة الاختبار إلى 70%، وحذفنا بطاقة الختمة مع إبقاء اختصار الختمات والاختصارات الرأسية.",
