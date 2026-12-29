@@ -1949,6 +1949,14 @@
     const btnKhatmaCard = $('#btn-menu-khatma-card');
     if (btnKhatmaCard) {
       initKhatmaHomeCardSwipe();
+      const khatmaContinueButton = btnKhatmaCard.querySelector('.khatma-reference-continue');
+      if (khatmaContinueButton) khatmaContinueButton.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        khatmaHomeCardSuppressClick = false;
+        khatmaHomeCardTouchHandledAt = Date.now();
+        openHomeCardEntryDetails(btnKhatmaCard);
+      });
       btnKhatmaCard.addEventListener('click', () => {
         if (khatmaHomeCardSuppressClick) { khatmaHomeCardSuppressClick = false; return; }
         // لو التاب ده اتنفّذ بالفعل مباشرة من touchend (شوف initKhatmaHomeCardSwipe)

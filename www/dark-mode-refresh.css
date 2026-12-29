@@ -3175,6 +3175,199 @@ body.theme-night #view-tools .home-square-row.home-row-60-40 > .home-shortcut-st
   width: 100% !important;
 }
 
+/* Restore the earlier Khatma card composition: full-width artwork at one end,
+   centered title and daily wird, a clear progress line and a single follow-up
+   action. The Khatma home page itself is opened by its separate shortcut. */
+#view-tools #btn-menu-khatma-card.khatma-reference-card {
+  container-type: inline-size !important;
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 3.23 / 1 !important;
+  margin: 8px 0 28px !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: clamp(22px, 6.5vw, 34px) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #284638 !important;
+  isolation: isolate !important;
+}
+#view-tools #btn-menu-khatma-card.khatma-reference-card::before {
+  content: '' !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  inset: 0 !important;
+  border: 1px solid rgba(112, 123, 82, .2) !important;
+  border-radius: inherit !important;
+  background: radial-gradient(ellipse at 100% 7%, rgba(235,231,214,.3), transparent 37%), linear-gradient(120deg, #f1f2e9, #f7f3e7) !important;
+  box-shadow: 0 10px 26px rgba(91,82,60,.08), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  pointer-events: none !important;
+}
+#view-tools #btn-menu-khatma-card > .khatma-reference-text {
+  position: absolute !important;
+  z-index: 2 !important;
+  top: 8% !important;
+  right: 30% !important;
+  left: 5% !important;
+  width: auto !important;
+  height: 48% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(3px, .8cqi, 6px) !important;
+  padding: 0 !important;
+  text-align: center !important;
+  overflow: hidden !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-name {
+  position: static !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  max-height: 2.5em !important;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  overflow: hidden !important;
+  color: #344a36 !important;
+  font-size: clamp(13px, 4cqi, 21px) !important;
+  font-weight: 900 !important;
+  line-height: 1.25 !important;
+  overflow-wrap: anywhere !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-sub {
+  position: static !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 1 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  color: #767d68 !important;
+  font-size: clamp(8px, 2.35cqi, 12px) !important;
+  line-height: 1.2 !important;
+  text-overflow: ellipsis !important;
+}
+#view-tools #btn-menu-khatma-card > .khatma-reference-progress {
+  position: absolute !important;
+  z-index: 3 !important;
+  top: 62% !important;
+  right: 30% !important;
+  left: 5% !important;
+  width: auto !important;
+  height: clamp(4px, 1.2cqi, 6px) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  border-radius: 999px !important;
+  background: rgba(100, 115, 78, .18) !important;
+  box-shadow: none !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-progress-fill {
+  position: absolute !important;
+  inset: 0 0 0 auto !important;
+  height: 100% !important;
+  border-radius: inherit !important;
+  background: linear-gradient(270deg, #92784b, #64784d) !important;
+}
+#view-tools #btn-menu-khatma-card > .khatma-reference-meta {
+  position: absolute !important;
+  z-index: 3 !important;
+  top: 80% !important;
+  right: 30% !important;
+  left: 5% !important;
+  width: auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  transform: translateY(-50%) !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-kind-badge {
+  position: static !important;
+  flex: 0 0 clamp(25px, 7.5cqi, 34px) !important;
+  width: clamp(25px, 7.5cqi, 34px) !important;
+  height: clamp(25px, 7.5cqi, 34px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-kind-badge img {
+  position: absolute !important;
+  inset: 50% auto auto 50% !important;
+  display: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  transform: translate(-50%, -50%) !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-kind-badge img.is-solo,
+#view-tools #btn-menu-khatma-card .khatma-reference-kind-badge img.is-group { display: block !important; }
+#view-tools #btn-menu-khatma-card .khatma-reference-continue {
+  position: relative !important;
+  z-index: 4 !important;
+  display: inline-flex !important;
+  flex: 0 1 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+  max-width: 78% !important;
+  min-height: clamp(20px, 5.5cqi, 25px) !important;
+  height: auto !important;
+  padding: 2px 9px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #6c8055, #405d45) !important;
+  color: #fff !important;
+  font-size: clamp(8px, 2.4cqi, 11px) !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-continue svg { width: 12px !important; height: 12px !important; flex: 0 0 12px !important; }
+#view-tools #btn-menu-khatma-card .khatma-reference-art {
+  position: absolute !important;
+  z-index: 1 !important;
+  top: 7% !important;
+  right: 2.5% !important;
+  width: 24% !important;
+  height: 86% !important;
+  display: block !important;
+  overflow: visible !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-mihrab { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: fill !important; opacity: .82 !important; }
+#view-tools #btn-menu-khatma-card .khatma-reference-quran { position: absolute !important; z-index: 2 !important; left: 8% !important; bottom: 7% !important; width: 84% !important; height: 61% !important; display: block !important; object-fit: contain !important; opacity: 1 !important; }
+#view-tools #btn-menu-khatma-card .khatma-reference-quran-dark { display: none !important; }
+#view-tools #btn-menu-khatma-card .khatma-reference-ornament { position: absolute !important; z-index: 0 !important; right: 0 !important; bottom: 0 !important; width: 24% !important; height: 100% !important; color: rgba(129, 120, 83, .17) !important; pointer-events: none !important; }
+#view-tools #btn-menu-khatma-card .khatma-reference-ornament svg { width: 100% !important; height: 100% !important; }
+#view-tools #btn-menu-khatma-card > .khatma-reference-dots { position: absolute !important; z-index: 5 !important; right: 50% !important; bottom: -18px !important; display: flex !important; transform: translateX(50%) !important; }
+#view-tools #btn-menu-khatma-card > .khatma-reference-dots.hidden { display: none !important; }
+body.theme-night #view-tools #btn-menu-khatma-card.khatma-reference-card::before { border-color: rgba(180, 183, 164, .18) !important; background: linear-gradient(120deg, #20211f, #181917) !important; box-shadow: 0 10px 26px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.035) !important; }
+body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-name { color: #e5e5df !important; }
+body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-sub { color: #b4b5ae !important; }
+body.theme-night #view-tools #btn-menu-khatma-card > .khatma-reference-progress { background: rgba(205, 207, 192, .16) !important; }
+body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-progress-fill { background: linear-gradient(270deg, #b79a62, #90a174) !important; }
+body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-continue { background: linear-gradient(135deg, #657750, #47583c) !important; }
+body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-ornament { color: rgba(222, 210, 170, .14) !important; }
+body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-quran-light { display: none !important; }
+body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-quran-dark { display: block !important; }
+
 /* The Khatma showcase uses a short, explicit vertical stack. */
 #view-tools #btn-menu-khatma-card.khatma-reference-card {
   grid-template-columns: minmax(0, 3fr) minmax(68px, 1fr) !important;
@@ -3283,4 +3476,40 @@ body.theme-night #view-tools .home-square-row.home-row-60-40 > .home-shortcut-st
 body.theme-night #view-tools .home-square-row.home-row-60-40 > .home-quiz-card .home-quiz-calligraphy {
   opacity: .26 !important;
   filter: brightness(0) invert(1) !important;
+}
+
+/* Final Khatma compatibility overrides after the compact-card rules above. */
+#view-tools #btn-menu-khatma-card.khatma-reference-card {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 3.23 / 1 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+#view-tools #btn-menu-khatma-card > .khatma-reference-meta {
+  top: 80% !important;
+  right: 30% !important;
+  left: 5% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  flex: initial !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-kind-badge {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  inset: auto !important;
+  flex: 0 0 clamp(25px, 7.5cqi, 34px) !important;
+  width: clamp(25px, 7.5cqi, 34px) !important;
+  height: clamp(25px, 7.5cqi, 34px) !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-kind-badge img {
+  width: 100% !important;
+  height: 100% !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-continue {
+  min-height: clamp(20px, 5.5cqi, 25px) !important;
+  height: auto !important;
+  max-width: 78% !important;
 }
