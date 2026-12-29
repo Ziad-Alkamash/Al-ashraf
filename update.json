@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.45",
-  "versionCode": 188,
+  "versionName": "6.1.46",
+  "versionCode": 189,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.45",
+  "tagName": "v6.1.46",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "bc9431cc946758756d340061a1d01afcdc8e3975067907ad4f98f01a1b3eb858",
+  "sha256": "400268f0d01eafed7a235a02f2e23e575faaae5665729046f1606eda27a4c76b",
   "releaseNotes": [
-    "كبرنا اسم الصلاة داخل الكارت وأظهرنا وقتها بوضوح مع عدّاد رقمي وخط متعرج متحرك.",
-    "حذفنا عنوان الصلاة القادمة واسم الموقع لتقليل الزحام والتركيز على الصلاة والوقت والعدّاد.",
-    "ثبتنا العناصر داخل ارتفاع الكارت الصغير ووازنّا ألوانه بين الوضعين الفاتح والداكن."
+    "أصلحنا كارت الصلاة: اسم الصلاة ووقتها بارزان مع عدّاد رقمي وخط متعرج متحرك.",
+    "حذفنا العنوان والموقع من بنية الكارت حتى لا يعودا بعد تحديث بيانات المدينة.",
+    "حافظنا على الارتفاع الصغير ورتبنا الصلاة والعدّاد والخط المتحرك داخله."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "كبرنا اسم الصلاة داخل الكارت وأظهرنا وقتها بوضوح مع عدّاد رقمي وخط متعرج متحرك.",
-      "حذفنا عنوان الصلاة القادمة واسم الموقع لتقليل الزحام والتركيز على الصلاة والوقت والعدّاد.",
-      "ثبتنا العناصر داخل ارتفاع الكارت الصغير ووازنّا ألوانه بين الوضعين الفاتح والداكن."
+      "أصلحنا كارت الصلاة: اسم الصلاة ووقتها بارزان مع عدّاد رقمي وخط متعرج متحرك.",
+      "حذفنا العنوان والموقع من بنية الكارت حتى لا يعودا بعد تحديث بيانات المدينة.",
+      "حافظنا على الارتفاع الصغير ورتبنا الصلاة والعدّاد والخط المتحرك داخله."
     ],
     "fa": [
-      "نام نماز را بزرگ‌تر کردیم و ساعت، شمارش‌گر دیجیتال و خط زیگزاگ متحرک را واضح نشان می‌دهیم.",
-      "عنوان نماز بعدی و نام مکان حذف شد تا کارت خلوت‌تر و متمرکزتر باشد.",
-      "عناصر در ارتفاع کم کارت مرتب و رنگ‌ها در حالت روشن و تیره هماهنگ شدند."
+      "کارت نماز اصلاح شد: نام و ساعت واضح، شمارش‌گر دیجیتال و خط زیگزاگ متحرک.",
+      "عنوان و مکان از ساختار کارت حذف شدند تا پس از به‌روزرسانی شهر بازنگردند.",
+      "چیدمان در ارتفاع کم کارت حفظ و مرتب شد."
     ],
     "en": [
-      "Made the prayer name prominent, with its time, a digital countdown and a moving zigzag trace.",
-      "Removed the next-prayer heading and location label to keep the compact card focused and uncluttered.",
-      "Aligned every element within the short card and balanced its light and dark colors."
+      "Fixed the Prayer card with a prominent prayer name and time, a digital countdown and a moving zigzag trace.",
+      "Removed the heading and location from the card markup so city updates cannot bring them back.",
+      "Kept the compact height and aligned the prayer, timer and animated line within it."
     ],
     "fr": [
-      "Le nom de la prière ressort avec son heure, un compteur numérique et une ligne en zigzag animée.",
-      "Le titre de la prochaine prière et le lieu ont été retirés pour alléger la petite carte.",
-      "Les éléments tiennent dans la carte compacte et ses couleurs sont équilibrées en clair et sombre."
+      "Carte Prière corrigée : nom et heure visibles, compteur numérique et ligne zigzag animée.",
+      "Le titre et le lieu ont été retirés du HTML pour éviter leur réapparition après une mise à jour de ville.",
+      "La hauteur compacte et l’alignement du contenu sont conservés."
     ],
     "tr": [
-      "Namaz adını büyüttük; saat, dijital geri sayım ve hareketli zikzak çizgisi artık belirgin.",
-      "Kartı sadeleştirmek için sonraki namaz başlığını ve konum adını kaldırdık.",
-      "Öğeleri kısa kartın içine hizaladık ve açık/koyu renkleri dengeledik."
+      "Namaz kartı düzeltildi: belirgin namaz adı ve saati, dijital sayaç ve hareketli zikzak çizgisi.",
+      "Başlık ve konum kart yapısından kaldırıldı; şehir güncellemesi bunları geri getirmeyecek.",
+      "Kompakt yükseklik korundu ve öğeler düzgün hizalandı."
     ],
     "ur": [
-      "نماز کا نام نمایاں کیا، ساتھ وقت، ڈیجیٹل الٹی گنتی اور متحرک ٹیڑھی لکیر دکھائی۔",
-      "کارڈ کو سادہ رکھنے کے لیے اگلی نماز کا عنوان اور مقام ہٹا دیا۔",
-      "مختصر کارڈ میں تمام عناصر ترتیب دیے اور روشن و تاریک رنگوں میں توازن رکھا۔"
+      "نماز کارڈ درست کیا: نمایاں نام اور وقت، ڈیجیٹل الٹی گنتی اور متحرک ٹیڑھی لکیر۔",
+      "عنوان اور مقام کارڈ کی ساخت سے ہٹا دیے تاکہ شہر بدلنے پر واپس نہ آئیں۔",
+      "کم اونچائی برقرار رکھتے ہوئے نماز، ٹائمر اور لکیر کو ترتیب دیا۔"
     ],
     "id": [
-      "Nama salat dibuat menonjol, dengan waktu, hitung mundur digital, dan garis zigzag yang bergerak.",
-      "Judul salat berikutnya dan lokasi dihapus agar kartu kecil tetap rapi.",
-      "Semua elemen dirapikan dalam kartu pendek dengan warna terang dan gelap yang seimbang."
+      "Kartu Salat diperbaiki dengan nama dan waktu yang jelas, hitung mundur digital, serta garis zigzag bergerak.",
+      "Judul dan lokasi dihapus dari struktur kartu agar tidak muncul kembali saat kota diperbarui.",
+      "Tinggi kartu tetap ringkas dengan elemen yang tersusun rapi."
     ],
     "ru": [
-      "Название молитвы стало крупнее; рядом отображаются время, цифровой таймер и движущаяся зигзагообразная линия.",
-      "Заголовок следующей молитвы и местоположение убраны для чистоты компактной карточки.",
-      "Элементы выровнены в небольшой карточке, светлые и тёмные цвета сбалансированы."
+      "Карточка молитвы исправлена: крупное название, время, цифровой таймер и движущаяся зигзагообразная линия.",
+      "Заголовок и местоположение удалены из разметки, чтобы обновление города их не возвращало.",
+      "Компактная высота карточки сохранена, элементы выровнены."
     ],
     "es": [
-      "El nombre de la oración destaca junto a su hora, una cuenta digital y una línea zigzag animada.",
-      "Quitamos el encabezado de próxima oración y la ubicación para despejar la tarjeta compacta.",
-      "Alineamos todos los elementos y equilibramos los colores claros y oscuros."
+      "La tarjeta de Oración se corrigió con un nombre destacado, hora, cuenta digital y línea zigzag animada.",
+      "Quitamos el encabezado y la ubicación del HTML para que no vuelvan al actualizar la ciudad.",
+      "Se mantiene la altura compacta con todos los elementos alineados."
     ]
   }
 }
