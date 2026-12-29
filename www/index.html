@@ -1747,7 +1747,7 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
         </span>
       </button>
 
-      <!-- صف اختبر حفظك ومجتمع الأشرف -->
+      <!-- اختبار الحفظ مع اختصارات بسيطة للمباشر والمجتمع والختمة -->
       <div class="home-square-row home-row-60-40">
         <button type="button" class="home-quiz-card nav-item" data-action="memorization-mode" data-i18n-aria="home.quiz_title" aria-label="اختبر حفظك">
           <span class="home-quiz-copy">
@@ -1758,13 +1758,17 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
           <span class="home-quiz-cta"><svg aria-hidden="true"><use href="#icon-skip-back"></use></svg><span data-i18n="home.quiz_start">ابدأ الاختبار</span></span>
           <svg class="home-quiz-rays" viewBox="0 0 100 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"><path d="M18 23 10 15M37 15V5M58 19l6-9M78 31l9-5M10 42H2M87 49l9 2"/></g></svg>
         </button>
-        <button class="nav-item nav-live-entry" data-tab="live">
-          <span class="nav-live-badge"><img class="nav-live-art" src="images/explore-svg/live-signal.svg" alt="" aria-hidden="true"><span data-i18n="nav.explore_live_badge">مباشر</span><small class="nav-live-hint" data-i18n="nav.explore_live_hint">إذاعات قرآنية وإسلامية</small></span>
-        </button>
-        <button type="button" class="nav-item nav-community-entry" data-action="community" aria-label="مجتمع الأشرف">
-          <span class="nav-community-copy"><strong data-i18n="bar.community">مجتمع الأشرف</strong><small data-i18n="nav.community_subtitle">تواصل وتفاعل مع الآخرين</small><span class="nav-community-meta"><span class="nav-community-join" data-i18n="nav.community_join">انضم الآن</span></span></span>
-          <img class="nav-community-art" src="images/explore-svg/community.svg" alt="" aria-hidden="true">
-        </button>
+        <div class="home-shortcut-stack" aria-label="اختصارات سريعة">
+          <button type="button" class="nav-item home-shortcut" data-tab="live" data-i18n-aria="nav.explore_live_badge" aria-label="مباشر">
+            <svg aria-hidden="true"><use href="#icon-live-radio"></use></svg><span data-i18n="nav.explore_live_badge">مباشر</span>
+          </button>
+          <button type="button" class="nav-item home-shortcut" data-action="community" data-i18n-aria="bar.community" aria-label="مجتمع الأشرف">
+            <svg aria-hidden="true"><use href="#icon-users"></use></svg><span data-i18n="bar.community">مجتمع الأشرف</span>
+          </button>
+          <button type="button" class="nav-item home-shortcut" data-action="khatma-home" data-i18n-aria="home.khatma_hub_aria" aria-label="صفحة الختمة">
+            <svg aria-hidden="true"><use href="#icon-khatma-emblem"></use></svg><span data-i18n="home.khatma_card_continue">صفحة الختمة</span>
+          </button>
+        </div>
       </div>
 
       <!-- كارت الختمة: مساحة ٧٥٪ لعرض الختمات والتنقل بينها، و٢٥٪ لفتح
@@ -1804,11 +1808,6 @@ c-178 285 -307 456 -379 504 -88 58 -163 60 -229 4 -26 -22 -33 -23 -68 -14
           </span>
 
         </div>
-        <button type="button" class="khatma-reference-continue khatma-reference-hub" data-i18n-aria="home.khatma_hub_aria" aria-label="افتح صفحة الختمة لإنشاء ختمة ومتابعة ختماتك">
-          <svg class="khatma-reference-hub-icon" viewBox="0 0 76 56" aria-hidden="true"><use href="#icon-khatma-emblem"></use></svg>
-          <span data-i18n="home.khatma_card_continue">صفحة الختمة</span>
-          <small data-i18n="home.khatma_hub_sub">أنشئ وتابع ختماتك</small>
-        </button>
       </div>
       <span class="khatma-home-card-dots khatma-reference-dots hidden" id="khatma-home-card-dots" aria-label="شرائح الختمة"></span>
 

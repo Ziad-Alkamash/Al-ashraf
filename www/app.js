@@ -1826,6 +1826,8 @@
         } else if (action === 'community') {
           communityOverlayReturnBarKey = bottomBarKeyForTab(currentTab) || 'tools';
           if (window.openIslamicCommunity) window.openIslamicCommunity();
+        } else if (action === 'khatma-home') {
+          switchToTab('home');
         } else if (action === 'group-khatma') {
           if (window.AppBridge && typeof window.AppBridge.kgOpenHub === 'function') window.AppBridge.kgOpenHub();
         } else if (action === 'tasmee') {
@@ -1947,13 +1949,6 @@
     const btnKhatmaCard = $('#btn-menu-khatma-card');
     if (btnKhatmaCard) {
       initKhatmaHomeCardSwipe();
-      const khatmaManageButton = btnKhatmaCard.querySelector('.khatma-reference-continue');
-      if (khatmaManageButton) khatmaManageButton.addEventListener('click', (ev) => {
-        ev.preventDefault();
-        ev.stopPropagation();
-        khatmaHomeCardSuppressClick = false;
-        switchToTab('home');
-      });
       btnKhatmaCard.addEventListener('click', () => {
         if (khatmaHomeCardSuppressClick) { khatmaHomeCardSuppressClick = false; return; }
         // لو التاب ده اتنفّذ بالفعل مباشرة من touchend (شوف initKhatmaHomeCardSwipe)
