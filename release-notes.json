@@ -1,47 +1,47 @@
 {
   "ar": [
-    "حسّنّا البحث في اختياراتك الصوتية ووضّحنا الحقل وألوانه.",
-    "حوّلنا مجتمع الأشرف في الوضع الداكن إلى خلفية OLED سوداء بسطوح محايدة هادئة.",
-    "أزلنا درجات الزيتوني من المجتمع وحدّثنا تنسيق الواجهة الداكنة."
+    "وحّدنا خلفية صفحة الصوتيات مع تدرج الرئيسية في الوضع الداكن.",
+    "أزلنا الأسطح الرمادية من مجتمع الأشرف وأكملنا خلفيته السوداء OLED.",
+    "عدّلنا ألوان قائمة التذكيرات لتتناسق مع خلفية التطبيق الداكنة."
   ],
   "fa": [
-    "جست‌وجوی صوتی را بهبود دادیم و کادر و رنگ‌های آن را واضح‌تر کردیم.",
-    "پس‌زمینه جامعه الأشرف در حالت تاریک را به OLED مشکی با سطوح خنثی و آرام تغییر دادیم.",
-    "رنگ‌های زیتونی جامعه حذف و ظاهر تیره به‌روزرسانی شد."
+    "پس‌زمینه صفحه صوتی در حالت تاریک با گرادیان صفحه اصلی هماهنگ شد.",
+    "سطوح خاکستری جامعه الأشرف حذف و پس‌زمینه OLED مشکی کامل شد.",
+    "رنگ‌های یادآوری‌ها برای هماهنگی با پس‌زمینه تیره برنامه اصلاح شد."
   ],
   "en": [
-    "Improved the audio library search field and made its text and focus state clearer.",
-    "Changed Al-Ashraf Community in dark mode to an OLED black canvas with calm neutral surfaces.",
-    "Removed olive tones from the community and refreshed its dark styling."
+    "Matched the audio page background to the home gradient in dark mode.",
+    "Removed gray surfaces from Al-Ashraf Community and completed its OLED-black background.",
+    "Adjusted reminder-list colors to match the app's dark background."
   ],
   "fr": [
-    "La recherche de la bibliothèque audio est plus lisible, avec un champ et un état de focus améliorés.",
-    "La communauté Al-Ashraf utilise désormais un fond OLED noir et des surfaces neutres en mode sombre.",
-    "Les tons olive ont été retirés de la communauté et son thème sombre a été actualisé."
+    "Le fond de la page audio correspond désormais au dégradé de l’accueil en mode sombre.",
+    "Les surfaces grises ont été retirées de la communauté Al-Ashraf pour un fond OLED noir.",
+    "Les couleurs des rappels ont été harmonisées avec le fond sombre de l’application."
   ],
   "tr": [
-    "Ses kitaplığı araması iyileştirildi; alan ve odak durumu daha görünür hale getirildi.",
-    "Al-Ashraf Topluluğu karanlık modda OLED siyah arka plan ve sakin nötr yüzeyler kullanıyor.",
-    "Topluluktaki zeytin tonları kaldırıldı ve koyu görünüm yenilendi."
+    "Koyu modda ses sayfası arka planı ana sayfa gradyanıyla eşitlendi.",
+    "Al-Ashraf Topluluğu'ndaki gri yüzeyler kaldırılarak OLED siyah arka plan tamamlandı.",
+    "Hatırlatma listesinin renkleri uygulamanın koyu arka planına uyarlandı."
   ],
   "ur": [
-    "آڈیو لائبریری کی تلاش بہتر کی اور فیلڈ اور فوکس کی حالت زیادہ واضح کی۔",
-    "الاشرف کمیونٹی کے ڈارک موڈ کو پرسکون نیوٹرل سطحوں کے ساتھ OLED سیاہ پس منظر دیا۔",
-    "کمیونٹی سے زیتونی رنگ ہٹا کر ڈارک ڈیزائن تازہ کیا۔"
+    "ڈارک موڈ میں آڈیو صفحے کا پس منظر ہوم گریڈینٹ جیسا کیا۔",
+    "الاشرف کمیونٹی سے سرمئی سطحیں ہٹا کر OLED سیاہ پس منظر مکمل کیا۔",
+    "یاد دہانیوں کے رنگ ایپ کے گہرے پس منظر سے ہم آہنگ کیے۔"
   ],
   "id": [
-    "Pencarian perpustakaan audio diperbaiki dengan kolom dan status fokus yang lebih jelas.",
-    "Komunitas Al-Ashraf kini memakai latar OLED hitam dan permukaan netral yang tenang dalam mode gelap.",
-    "Warna zaitun di komunitas dihapus dan tampilan gelap diperbarui."
+    "Latar halaman audio disamakan dengan gradasi beranda dalam mode gelap.",
+    "Permukaan abu-abu di Komunitas Al-Ashraf dihapus dan latar OLED hitam disempurnakan.",
+    "Warna daftar pengingat disesuaikan dengan latar gelap aplikasi."
   ],
   "ru": [
-    "Улучшен поиск в аудиотеке: поле ввода и состояние фокуса стали заметнее.",
-    "В тёмном режиме у сообщества Al-Ashraf теперь чёрный OLED-фон и спокойные нейтральные поверхности.",
-    "Оливковые оттенки сообщества удалены, тёмное оформление обновлено."
+    "Фон аудиостраницы в тёмном режиме теперь совпадает с градиентом главной страницы.",
+    "Серые поверхности сообщества Al-Ashraf удалены, OLED-чёрный фон завершён.",
+    "Цвета списка напоминаний приведены в соответствие с тёмным фоном приложения."
   ],
   "es": [
-    "Mejoramos la búsqueda de la biblioteca de audio y aclaramos el campo y su estado de enfoque.",
-    "La comunidad Al-Ashraf ahora usa un fondo OLED negro y superficies neutras en el modo oscuro.",
-    "Eliminamos los tonos oliva de la comunidad y renovamos su estilo oscuro."
+    "El fondo de la página de audio ahora coincide con el degradado de inicio en modo oscuro.",
+    "Quitamos las superficies grises de la comunidad Al-Ashraf y completamos su fondo OLED negro.",
+    "Ajustamos los colores de los recordatorios para combinar con el fondo oscuro de la aplicación."
   ]
 }

@@ -254,6 +254,31 @@
     }, { once: true });
   }
 
+  function playBottomBarPopEnter(targetEl, originEl) {
+    if (!targetEl || !originEl?.getBoundingClientRect) return;
+    const targetRect = targetEl.getBoundingClientRect();
+    const originRect = originEl.getBoundingClientRect();
+    targetEl.style.setProperty('--bottom-pop-x', `${originRect.left + originRect.width / 2 - targetRect.left}px`);
+    targetEl.style.setProperty('--bottom-pop-y', `${originRect.top + originRect.height / 2 - targetRect.top}px`);
+    targetEl.classList.remove('bottom-bar-pop-enter');
+    void targetEl.offsetWidth;
+    targetEl.classList.add('bottom-bar-pop-enter');
+    const finish = (event) => {
+      if (event && (event.target !== targetEl || event.animationName !== 'app-bottom-bar-pop')) return;
+      targetEl.classList.remove('bottom-bar-pop-enter');
+      targetEl.style.removeProperty('--bottom-pop-x');
+      targetEl.style.removeProperty('--bottom-pop-y');
+    };
+    targetEl.addEventListener('animationend', finish, { once: true });
+    setTimeout(finish, 720);
+  }
+
+  function playBottomBarOverlayPop(overlaySelector, originEl) {
+    const overlay = $(overlaySelector);
+    const target = overlay?.querySelector('.overlay-sheet') || overlay;
+    playBottomBarPopEnter(target, originEl);
+  }
+
   /* -------- انتقال "الزووم من الزرار" لصفحة أدوات المسلم --------
      بنقرا مكان الزرار اللي اتضغط على الشاشة ونحوّله لنسبة مئوية، ونحطها
      كمتغيّرات CSS على #view-tools عشان .tools-page تتفتّح من نفس النقطة دي
@@ -1331,7 +1356,7 @@
     return true;
   }
 
-  function switchToTab(tab, viaPopstate, skipEnterAnim, instantTransition) {
+  function switchToTab(tab, viaPopstate, skipEnterAnim, instantTransition, bottomBarOrigin) {
     if (tab !== 'quran') clearQcfSvgMetaControls();
     else requestAnimationFrame(() => {
       if (document.body.classList.contains('header-hidden')) return;
@@ -1492,7 +1517,9 @@
       && !!previousView
       && previousView.classList.contains('view-card-overlay')
       && $('#view-tools').classList.contains('active');
-    if (instantTransition && previousView && tab !== previousView.id.replace('view-', '')) {
+    if (bottomBarOrigin && nextView) {
+      playBottomBarPopEnter(nextView, bottomBarOrigin);
+    } else if (instantTransition && previousView && tab !== previousView.id.replace('view-', '')) {
       playViewFadeEnterAnim(nextView);
     } else if (!instantTransition && !skipEnterAnim && !returningToVisibleTools) {
       const enterFromHome = previousView?.id === 'view-tools' && !viaPopstate;
@@ -1949,10 +1976,10 @@
           // عند الدخول للمصحف من البار ابدأ بوضع القراءة الهادئ؛ تظهر
           // الأشرطة والأدوات العائمة فقط بعد لمسة المستخدم داخل الصفحة.
           setMushafChromeOpen(false);
-          switchToTab('quran', false, true, true);
+          switchToTab('quran', false, true, true, btn);
         } else if (target === 'prayer') {
           closeAudioOverlayInstant();
-          switchToTab('prayer', false, true, true);
+          switchToTab('prayer', false, true, true, btn);
         } else if (target === 'settings') {
           // الإعدادات تُفتح فوق الصوتيات، حتى يكون إغلاقها رجوعًا للصوتيات
           // بدل الرجوع للتبويب الأقدم الذي كان تحت صفحة الصوتيات.
@@ -1960,6 +1987,7 @@
           if (audioOverlayOpen) setToolsBarSelection('audio');
           else closeAudioOverlayInstant();
           openOverlay('#settings-overlay');
+          playBottomBarOverlayPop('#settings-overlay', btn);
           safeCall(syncReminderUI, 'syncReminderUI');
           safeCall(refreshExactAlarmPermissionUI, 'refreshExactAlarmPermissionUI');
         } else if (target === 'audio') {
@@ -1982,18 +2010,20 @@
           }
           resetAudioPageToLibraryTab();
           openDownloadedAudioOverlay({ fade: true, deferSelection: true });
+          playBottomBarOverlayPop('#downloaded-audio-overlay', btn);
         } else if (target === 'tools') {
           closeAudioOverlayInstant();
-          switchToTab('tools', false, true, true);
+          switchToTab('tools', false, true, true, btn);
         } else if (target === 'community') {
           const activeButton = document.querySelector('.tools-bottom-bar .tools-bar-btn.active, .mushaf-quick-bar .tools-bar-btn.active');
           communityOverlayReturnBarKey = activeButton?.dataset.toolsBar || bottomBarKeyForTab(currentTab) || 'tools';
           closeAudioOverlayInstant();
           setToolsBarSelection('community');
           if (window.openIslamicCommunity) window.openIslamicCommunity();
+          requestAnimationFrame(() => playBottomBarOverlayPop('#community-overlay', btn));
         } else if (target === 'khatma') {
           closeAudioOverlayInstant();
-          switchToTab('home', false, true, true);
+          switchToTab('home', false, true, true, btn);
         } else if (target === 'tafsir') {
           closeAudioOverlayInstant();
           safeCall(openPageTafsirOverlay, 'openPageTafsirOverlay');

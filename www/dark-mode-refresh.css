@@ -6730,4 +6730,145 @@ body.theme-night.oled-true-black #community-overlay :is(.c-feed-kicker, .c-filte
 body.theme-night #community-overlay .c-feed-heading :is(h2, p),
 body.theme-night.oled-true-black #community-overlay .c-feed-heading :is(h2, p) { color: #eeeeef !important; }
 
+/* Match the audio library canvas to the home-page OLED gradient. */
+body.theme-night :is(#downloaded-audio-overlay, #downloaded-audio-overlay > .overlay-sheet),
+body.theme-night.oled-true-black :is(#downloaded-audio-overlay, #downloaded-audio-overlay > .overlay-sheet) {
+  background: linear-gradient(155deg, #111 0%, #030303 52%, #0b0b0b 100%) !important;
+  background-color: #030303 !important;
+}
+body.theme-night #downloaded-audio-overlay :is(.ap-page, .ap-content, .ap-scroll, .ap-library, .ap-main),
+body.theme-night.oled-true-black #downloaded-audio-overlay :is(.ap-page, .ap-content, .ap-scroll, .ap-library, .ap-main) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* OLED community: remove the remaining charcoal fills from feed and profile
+   surfaces while keeping separators and text contrast. */
+body.theme-night #community-overlay,
+body.theme-night.oled-true-black #community-overlay,
+body.theme-night #community-overlay :is(.community-shell, .community-content, .c-screen-foreground, .c-screen-underlay, .community-header, .community-nav, .c-profile-tabs, .c-feed-heading, .c-card, .c-hero, .c-post, .c-state, .c-link-prompt, .c-region-card, .c-khatma-card, .c-poll-card, .c-poll-editor, .c-avatar, .c-region-mark, .c-poll-edit-option > span),
+body.theme-night.oled-true-black #community-overlay :is(.community-shell, .community-content, .c-screen-foreground, .c-screen-underlay, .community-header, .community-nav, .c-profile-tabs, .c-feed-heading, .c-card, .c-hero, .c-post, .c-state, .c-link-prompt, .c-region-card, .c-khatma-card, .c-poll-card, .c-poll-editor, .c-avatar, .c-region-mark, .c-poll-edit-option > span) {
+  background: #000 !important;
+  background-color: #000 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+body.theme-night #community-overlay :is(.c-chip.active, .c-primary, .c-profile-follow:not(.following)),
+body.theme-night.oled-true-black #community-overlay :is(.c-chip.active, .c-primary, .c-profile-follow:not(.following)) {
+  background: #171717 !important;
+  color: #d4c27f !important;
+  border: 1px solid #303030 !important;
+}
+
+/* Reminder settings use the same near-black canvas and restrained neutral
+   controls as the home page; no olive surfaces remain. */
+body.theme-night #reminders-overlay,
+body.theme-night.oled-true-black #reminders-overlay {
+  --ap-bg: #030303 !important;
+  --ap-card: #101010 !important;
+  --ap-line: rgba(255, 255, 255, .11) !important;
+  --ap-ink: #f1f1f1 !important;
+  --ap-ink-2: #a7a7a7 !important;
+  --ap-ink-3: #777 !important;
+  --ap-olive: #c7b779 !important;
+  --ap-olive-2: #9b8a53 !important;
+  --ap-olive-soft: #171717 !important;
+  --ap-gold: #d6c27d !important;
+  background: rgba(0, 0, 0, .22) !important;
+}
+body.theme-night #reminders-overlay > .settings-sheet,
+body.theme-night.oled-true-black #reminders-overlay > .settings-sheet {
+  background: linear-gradient(155deg, #111 0%, #030303 52%, #0b0b0b 100%) !important;
+  border-color: rgba(255, 255, 255, .09) !important;
+}
+body.theme-night #reminders-overlay :is(.settings-section, .settings-card, .settings-card-row),
+body.theme-night.oled-true-black #reminders-overlay :is(.settings-section, .settings-card, .settings-card-row) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: rgba(255, 255, 255, .09) !important;
+  box-shadow: none !important;
+}
+body.theme-night #reminders-overlay :is(.time-input, .interval-num-input, .interval-unit-select),
+body.theme-night.oled-true-black #reminders-overlay :is(.time-input, .interval-num-input, .interval-unit-select) {
+  color: #ededed !important;
+  background: #111 !important;
+  border-color: #303030 !important;
+}
+body.theme-night #reminders-overlay :is(.switch-track, .toggle-track),
+body.theme-night.oled-true-black #reminders-overlay :is(.switch-track, .toggle-track) {
+  background: #262626 !important;
+  border-color: #3b3b3b !important;
+}
+body.theme-night #reminders-overlay :is(.switch input:checked + .switch-track, .switch.is-on .switch-track),
+body.theme-night.oled-true-black #reminders-overlay :is(.switch input:checked + .switch-track, .switch.is-on .switch-track) {
+  background: #85744a !important;
+  border-color: #b09a5f !important;
+}
+body.theme-night #reminders-overlay :is(.chip-btn, .reminder-test-btn),
+body.theme-night.oled-true-black #reminders-overlay :is(.chip-btn, .reminder-test-btn) {
+  color: #e0cf95 !important;
+  background: #171717 !important;
+  border-color: #333 !important;
+}
+
+/* Use one quiet charcoal family throughout Zakat instead of mixed olive and
+   gray panels. Gold is reserved for the selected option and small accents. */
+body.theme-night #zakat-overlay,
+body.theme-night.oled-true-black #zakat-overlay {
+  --zakat-bg: #030303 !important;
+  --zakat-card: #171719 !important;
+  --zakat-line: #303033 !important;
+  --zakat-ink: #f0f0f0 !important;
+  --zakat-muted: #a3a3a6 !important;
+  --zakat-accent: #d1bd78 !important;
+}
+body.theme-night #zakat-overlay :is(.zakat-tabs, .zakat-card, .zakat-metals-card, .zakat-summary-card, .zakat-price-editor, .zakat-karat-group, .zakat-nisab-group),
+body.theme-night.oled-true-black #zakat-overlay :is(.zakat-tabs, .zakat-card, .zakat-metals-card, .zakat-summary-card, .zakat-price-editor, .zakat-karat-group, .zakat-nisab-group) {
+  background: #171719 !important;
+  background-color: #171719 !important;
+  border-color: #303033 !important;
+  box-shadow: none !important;
+}
+body.theme-night #zakat-overlay :is(.zakat-amount-wrap, .zakat-icon-action, .zakat-currency-pill, .zakat-karat-btn, .zakat-nisab-btn),
+body.theme-night.oled-true-black #zakat-overlay :is(.zakat-amount-wrap, .zakat-icon-action, .zakat-currency-pill, .zakat-karat-btn, .zakat-nisab-btn) {
+  background: #202023 !important;
+  background-color: #202023 !important;
+  border-color: #343438 !important;
+  color: #e7e7e8 !important;
+}
+body.theme-night #zakat-overlay :is(.zakat-tab.active, .zakat-karat-btn.selected, .zakat-nisab-btn.selected),
+body.theme-night.oled-true-black #zakat-overlay :is(.zakat-tab.active, .zakat-karat-btn.selected, .zakat-nisab-btn.selected) {
+  background: #292724 !important;
+  color: #e0cd8d !important;
+  border-color: rgba(209, 189, 120, .5) !important;
+}
+
+/* Reduce the heavy black scrim behind the full-screen utility pages so the
+   home gradient remains visible around them. */
+body.theme-night :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay) {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.theme-night :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay)::before {
+  background: rgba(0, 0, 0, .18) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Bottom-bar destinations expand from the pressed icon until they fill the
+   display, while preserving their normal layout after the entrance. */
+.bottom-bar-pop-enter {
+  animation: app-bottom-bar-pop 520ms cubic-bezier(.18, .82, .2, 1) both !important;
+  will-change: clip-path, opacity;
+}
+@keyframes app-bottom-bar-pop {
+  from { clip-path: circle(0 at var(--bottom-pop-x, 50%) var(--bottom-pop-y, 50%)); opacity: .72; }
+  to { clip-path: circle(160vmax at var(--bottom-pop-x, 50%) var(--bottom-pop-y, 50%)); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bottom-bar-pop-enter { animation-duration: 1ms !important; }
+}
+
 
