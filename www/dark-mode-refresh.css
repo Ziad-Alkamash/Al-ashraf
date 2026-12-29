@@ -3716,8 +3716,8 @@ body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item[data-
   line-height: 1.25 !important;
 }
 #view-tools .home-square-row.home-row-60-40 > .home-quiz-card .home-quiz-cta {
-  min-height: 26px !important;
-  height: 26px !important;
+  min-height: 24px !important;
+  height: 24px !important;
   padding-inline: 12px !important;
   padding-block: 0 !important;
   gap: 6px !important;
@@ -3905,7 +3905,7 @@ body.theme-night.oled-true-black #view-tools > .tools-bottom-bar .tools-bar-btn.
 body.theme-night.oled-true-black {
   background: linear-gradient(155deg, #111 0%, #030303 52%, #0b0b0b 100%) !important;
 }
-body.theme-night.oled-true-black :is(#app-main, #view-home, #view-azkar, #view-live, #view-duas, #view-hadith, #view-prayer, #view-qibla, #view-tasbih, #view-mosque, #view-tools, .list-page) {
+body.theme-night.oled-true-black :is(#app-main, #view-home, #view-azkar, #view-live, #view-duas, #view-hadith, #view-prayer, #view-qibla, #view-tasbih, #view-mosque, #view-tools, #view-tools .tools-page, .list-page) {
   background: linear-gradient(155deg, #111 0%, #030303 52%, #0b0b0b 100%) !important;
 }
 body.theme-night.oled-true-black :is(#qadaa-overlay, #islamic-occasions-overlay, #stats-overlay, #zakat-overlay) {
@@ -3913,4 +3913,8 @@ body.theme-night.oled-true-black :is(#qadaa-overlay, #islamic-occasions-overlay,
 }
 body.theme-night.oled-true-black :is(#qadaa-overlay, #islamic-occasions-overlay, #stats-overlay, #zakat-overlay) > .overlay-sheet {
   background: #000 !important;
+}
+html body #view-tools .nav-section-title {
+  margin-top: 18px !important;
+  padding: 18px 2px 0 !important;
 }
