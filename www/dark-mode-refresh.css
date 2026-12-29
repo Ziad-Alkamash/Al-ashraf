@@ -2716,3 +2716,190 @@ body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.pray
     animation: none !important;
   }
 }
+
+/* Khatma card: compact four-line layout with every live content element
+   inside the visible showcase. */
+#view-tools #btn-menu-khatma-card.khatma-reference-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 3fr) minmax(74px, 1fr) !important;
+  grid-template-rows: 112px !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  height: 112px !important;
+  min-height: 112px !important;
+  max-height: 112px !important;
+  padding: 6px !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) 5px 20px !important;
+  grid-template-areas: "head" "prog" "meta" !important;
+  align-content: stretch !important;
+  align-items: center !important;
+  justify-items: stretch !important;
+  gap: 4px !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  padding: 8px 10px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase > .khatma-reference-text {
+  position: relative !important;
+  inset: auto !important;
+  grid-area: head !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  align-self: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 2px !important;
+  text-align: start !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-name {
+  position: static !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 18px !important;
+  overflow: hidden !important;
+  color: var(--hm-ink) !important;
+  font: 850 clamp(13px, 3.5vw, 17px)/1.2 var(--hm-font) !important;
+  text-align: start !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+#view-tools #btn-menu-khatma-card #khatma-home-card-next {
+  position: static !important;
+  display: -webkit-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: 2.5em !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  color: var(--hm-ink-2) !important;
+  font: 600 clamp(8px, 2.15vw, 10.5px)/1.25 var(--hm-font) !important;
+  text-align: start !important;
+  white-space: normal !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-progress {
+  position: relative !important;
+  inset: auto !important;
+  grid-area: prog !important;
+  display: block !important;
+  align-self: center !important;
+  width: 100% !important;
+  height: 5px !important;
+  min-height: 5px !important;
+  max-height: 5px !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-meta {
+  position: relative !important;
+  inset: auto !important;
+  grid-area: meta !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  align-self: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 20px !important;
+  min-height: 20px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-kind-badge {
+  position: relative !important;
+  inset: auto !important;
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 20px !important;
+  width: 20px !important;
+  height: 20px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-kind-badge img {
+  position: absolute !important;
+  inset: 50% auto auto 50% !important;
+  display: none !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+  transform: translate(-50%, -50%) !important;
+}
+body:not(.theme-night) #view-tools #btn-menu-khatma-card .khatma-home-card-kind-light { display: block !important; }
+body.theme-night #view-tools #btn-menu-khatma-card .khatma-home-card-kind-light { display: none !important; }
+body.theme-night #view-tools #btn-menu-khatma-card .khatma-home-card-kind-dark {
+  display: block !important;
+  filter: brightness(0) invert(1) !important;
+}
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase > .khatma-reference-art,
+#view-tools #btn-menu-khatma-card .khatma-reference-showcase > .khatma-reference-ornament {
+  display: none !important;
+}
+#view-tools #btn-menu-khatma-card > .khatma-reference-hub {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  gap: 3px !important;
+  padding: 5px 4px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+#view-tools #btn-menu-khatma-card > .khatma-reference-hub .khatma-reference-hub-icon {
+  width: 30px !important;
+  height: 22px !important;
+}
+#view-tools #btn-menu-khatma-card > .khatma-reference-hub > span {
+  font-size: clamp(8px, 2.1vw, 10px) !important;
+  line-height: 1.15 !important;
+}
+#view-tools #btn-menu-khatma-card > .khatma-reference-hub > small {
+  font-size: clamp(7px, 1.8vw, 8.5px) !important;
+  line-height: 1.15 !important;
+}
+#view-tools #home-cards-group > #khatma-home-card-dots {
+  min-height: 12px !important;
+  margin: -2px 0 0 !important;
+  gap: 7px !important;
+}
