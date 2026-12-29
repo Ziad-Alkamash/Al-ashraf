@@ -165,18 +165,27 @@ body.theme-night #view-tools .nav-cat-grid > .nav-cat-item[data-explore-cat="sun
 
 /* ---- الوضع الليلي ---- */
 body.theme-night {
-  --paper: #121212;
-  --paper-deep: #242424;
-  --paper-line: #363636;
-  --ink: #EAEAEA;
-  --ink-soft: #AAAAAA;
-  --mushaf-ink: #F5F5F0;
-  --shadow: rgba(0, 0, 0, 0.55);
+  --paper: #17191B;
+  --paper-deep: #24272A;
+  --paper-line: #393D42;
+  --ink: #E2E5E8;
+  --ink-soft: #B3B8BF;
+  --mushaf-ink: #E9E7E2;
+  --shadow: rgba(0, 0, 0, 0.45);
+  --olive: #858E97;
+  --olive-soft: #BFC5CB;
+  --olive-deep: #616971;
+  --olive-bright: #D6DADF;
+  --beige: #9DA4AA;
+  --gold: #AFA98F;
+  --gold-soft: #CBC6B0;
+  --gold-deep: #827C66;
+  --gold-bright: #D8D3BE;
   /* في هذا التصميم الكبسولات (اسم السورة والجزء) سطح مرتفع أفتح من خلفية
      الصفحة (زي --paper-deep بالظبط)، مطابقةً لدرجة الكبسولات في المرجع
      بدل ما تكون أغمق من الصفحة */
   --pill-shade: var(--paper-deep);
-  --surface: #232323;
+  --surface: #222528;
 }
 
 /* ---- خلفية سوداء تمامًا (OLED): تفعّل فوق الوضع الداكن. متغيرات صفحة
@@ -1822,16 +1831,16 @@ body.theme-night #mushaf-wrap.page-color-classic, body.theme-night #app-header.p
   --pill-shade: #F2E7CF;
 }
 /* "داكن" هنا لازم يبقى بنفس درجة الوضع الليلي المطبّق على باقي صفحات
-   التطبيق بالظبط (body.theme-night: --paper:#121212 / --paper-deep:#242424
+   التطبيق بالظبط (body.theme-night: --paper:#17191B / --paper-deep:#24272A
    أعلى الملف)، مش درجة بنّية مستقلة زي قبل، عشان صفحة القرآن متبانش
    بلون مختلف عن باقي الواجهة وهي في نفس الوضع الداكن */
 #mushaf-wrap.page-color-dark, #app-header.page-color-dark {
-  --paper: #121212;
-  --paper-deep: #242424;
-  --mushaf-ink: #F5F5F0;
-  --ink-soft: #AAAAAA;
-  --page-accent: #D8BE7C;
-  --pill-shade: #242424;
+  --paper: #17191B;
+  --paper-deep: #24272A;
+  --mushaf-ink: #E9E7E2;
+  --ink-soft: #B3B8BF;
+  --page-accent: #AFA98F;
+  --pill-shade: #24272A;
 }
 
 /* ملحوظة مهمة: #mushaf-wrap.page-color-classic و #mushaf-wrap.page-color-dark
@@ -1934,16 +1943,16 @@ body.theme-night #autoscroll-wrap.page-color-classic {
   --pill-shade: #F2E7CF;
 }
 /* "داكن" هنا لازم يبقى بنفس درجة الوضع الليلي المطبّق على باقي صفحات
-   التطبيق بالظبط (body.theme-night: --paper:#121212 / --paper-deep:#242424
+   التطبيق بالظبط (body.theme-night: --paper:#17191B / --paper-deep:#24272A
    أعلى الملف)، مش درجة بنّية مستقلة زي قبل، عشان صفحة القرآن متبانش
    بلون مختلف عن باقي الواجهة وهي في نفس الوضع الداكن */
 #autoscroll-wrap.page-color-dark {
-  --paper: #121212;
-  --paper-deep: #242424;
-  --mushaf-ink: #F5F5F0;
-  --ink-soft: #AAAAAA;
-  --page-accent: #D8BE7C;
-  --pill-shade: #242424;
+  --paper: #17191B;
+  --paper-deep: #24272A;
+  --mushaf-ink: #E9E7E2;
+  --ink-soft: #B3B8BF;
+  --page-accent: #AFA98F;
+  --pill-shade: #24272A;
 }
 
 /* نفس تصحيح أسود الـOLED اللي فوق (#mushaf-wrap) بس هنا لحاوية التمرير

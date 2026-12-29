@@ -2142,6 +2142,26 @@ body.theme-night #view-tools #btn-menu-prayer-widget .prayer-mini-city {
 }
 body.theme-night #view-tools #btn-menu-prayer-widget .prayer-mini-time { color: #c1cde0 !important; }
 body.theme-night #view-tools #btn-menu-prayer-widget .prayer-mini-countdown { background: #aebbd0 !important; color: #20242b !important; }
+#view-tools #btn-menu-prayer-widget .prayer-mini-open-cue {
+  display: block !important;
+  flex: 0 0 17px !important;
+  width: 17px !important;
+  height: 17px !important;
+  margin-inline-start: 1px !important;
+  padding: 3px !important;
+  border: 1px solid currentColor !important;
+  border-radius: 50% !important;
+  color: var(--hm-olive) !important;
+  opacity: .76 !important;
+  transition: transform .18s ease, opacity .18s ease !important;
+}
+#view-tools #btn-menu-prayer-widget:hover .prayer-mini-open-cue,
+#view-tools #btn-menu-prayer-widget:focus-visible .prayer-mini-open-cue {
+  opacity: 1 !important;
+  transform: translate(1px, -1px) !important;
+}
+body:not(.theme-night) #view-tools #btn-menu-prayer-widget .prayer-mini-open-cue { color: #60799e !important; }
+body.theme-night #view-tools #btn-menu-prayer-widget .prayer-mini-open-cue { color: #c4d1e4 !important; }
 
 /* Khatma: title stays legible within two lines, with the action chip lower. */
 #view-tools #btn-menu-khatma-card .khatma-reference-name,
@@ -2194,4 +2214,56 @@ body.theme-night #view-tools .nav-explore-reference-layout > .nav-community-entr
   border-color: rgba(222, 225, 230, .15) !important;
   background-image: linear-gradient(125deg, #202123 0%, #191a1c 56%, #1d1e20 100%) !important;
   box-shadow: 0 8px 22px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .035) !important;
+}
+
+/* Quran calligraphy becomes a broad, low-contrast watermark behind the quiz. */
+#view-tools .home-square-row .home-quiz-card .home-quiz-calligraphy {
+  position: absolute !important;
+  inset-block-start: 16% !important;
+  inset-inline-start: 50% !important;
+  width: 132% !important;
+  max-width: none !important;
+  height: 70% !important;
+  margin: 0 !important;
+  transform: translateX(-50%) !important;
+  z-index: 0 !important;
+  opacity: .16 !important;
+  filter: grayscale(1) contrast(.88) brightness(.72) !important;
+}
+body.theme-night #view-tools .home-square-row .home-quiz-card .home-quiz-calligraphy {
+  opacity: .12 !important;
+  filter: grayscale(1) contrast(.9) brightness(1.42) !important;
+}
+
+/* Comfortable charcoal palette: lifted backgrounds and softened text contrast. */
+body.theme-night #view-tools {
+  --hm-bg: #17191b;
+  --hm-wash: #202225;
+  --hm-wash-sage: rgba(204, 209, 216, .07);
+  --hm-wash-sage-2: rgba(204, 209, 216, .04);
+  --hm-surface: rgba(255, 255, 255, .055);
+  --hm-line: rgba(224, 228, 234, .12);
+  --hm-line-soft: rgba(224, 228, 234, .07);
+  --hm-ink: #e4e6e9;
+  --hm-ink-2: #b9bdc3;
+  --hm-ink-3: #92979e;
+  --hm-olive: #b8bec6;
+  --hm-olive-deep: #d5d9df;
+  --hm-olive-soft: rgba(190, 198, 208, .11);
+  --hm-gold: #c4c9d1;
+  --hm-gold-soft: rgba(190, 198, 208, .08);
+  color: var(--hm-ink) !important;
+}
+body.theme-night #view-tools .home-top-square-row > #home-occasion-card.home-occ-card:not(.hidden),
+body.theme-night #view-tools :is(.home-square-row, .home-top-square-row) > .nav-live-entry,
+body.theme-night #view-tools .home-square-row > .home-quiz-card,
+body.theme-night #view-tools #btn-menu-khatma-card.khatma-reference-card,
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-community-entry {
+  background-color: #202225 !important;
+}
+body.theme-night #view-tools #btn-menu-khatma-card.khatma-reference-card {
+  background-image: linear-gradient(135deg, #222427 0%, #282a2e 54%, #202225 100%) !important;
+}
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-community-entry {
+  background-image: linear-gradient(125deg, #242629 0%, #202225 56%, #25272a 100%) !important;
 }

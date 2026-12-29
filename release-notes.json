@@ -1,47 +1,47 @@
 {
   "ar": [
-    "تقليل الحشو الرأسي لكارت المناسبة ومباشر مع إبقاء كبسولة العد التنازلي.",
-    "تمييز لون كارت الصلاة وترتيب كارت الختمة بعنوان أصغر وكبسولة متابعة وعلامة نوع بلا خلفية.",
-    "إزالة نسبة الختمة الرقمية وتحسين اندماج بطاقة مجتمع الأشرف مع خلفية الصفحة."
+    "خفض الحشو الرأسي للمناسبة والمباشر، وتمييز كارت الصلاة بعلامة واضحة لفتح المواقيت والقبلة.",
+    "تنظيم كارت الختمة: عنوان أصغر، متابعة أسفل، علامة فردي أو جماعي بلا خلفية، وحذف النسبة الرقمية.",
+    "عبارة ورتل صارت خلفية خافتة، وألوان الوضع الداكن صارت فحمية أهدأ ومريحة للعين."
   ],
   "en": [
-    "Reduced vertical padding in the Occasion and Live cards while keeping the countdown capsule.",
-    "Gave Prayer a distinct color and tidied Khatma with a smaller title, follow-up chip, and unboxed type icon.",
-    "Removed the numeric Khatma percentage and blended the Community card into the page gradient."
+    "Reduced Occasion and Live vertical padding; Prayer now signals its prayer times and Qibla link.",
+    "Tidied Khatma with a smaller title, lower follow button, unboxed type icon, and no numeric percentage.",
+    "Made Quran calligraphy a subtle watermark and softened the dark theme with comfortable charcoal shades."
   ],
   "fa": [
-    "کاهش فاصله عمودی کارت مناسبت و پخش زنده با حفظ کپسول شمارش معکوس.",
-    "رنگ اوقات نماز متمایز شد و کارت ختم با عنوان کوچک‌تر و کنترل‌های مرتب‌تر بازچینی شد.",
-    "درصد عددی ختم حذف شد و کارت انجمن با گرادینت صفحه هماهنگ‌تر شد."
+    "فاصله عمودی مناسبت و پخش زنده کم شد؛ کارت نماز راه ورود به اوقات نماز و قبله را نشان می‌دهد.",
+    "کارت ختم مرتب شد: عنوان کوچک‌تر، دکمه پایین‌تر، نماد نوع بدون پس‌زمینه و حذف درصد عددی.",
+    "خط قرآنی به پس‌زمینه‌ای محو تبدیل شد و رنگ‌های شب خاکستری و آرام‌تر شدند."
   ],
   "fr": [
-    "Réduction du remplissage vertical des cartes Occasion et Direct; la capsule du compte à rebours reste.",
-    "Couleur distincte pour la prière et carte Khatma réorganisée avec un titre plus petit.",
-    "Pourcentage Khatma supprimé et carte Communauté mieux fondue dans le dégradé de la page."
+    "Réduction du remplissage des cartes Occasion et Direct; Prières indique les horaires et la Qibla.",
+    "Carte Khatma rangée: titre réduit, bouton abaissé, icône sans fond et pourcentage supprimé.",
+    "La calligraphie devient un filigrane discret et le thème sombre adopte un charbon plus doux."
   ],
   "tr": [
-    "Özel gün ve canlı yayın kartlarının dikey boşluğu azaltıldı; geri sayım kapsülü korundu.",
-    "Namaz kartına farklı renk verildi, Hatim kartı daha küçük başlıkla düzenlendi.",
-    "Hatim yüzdesi kaldırıldı ve Topluluk kartı sayfa gradyanına daha iyi uyarlandı."
+    "Özel gün ve canlı kartlarının dikey boşluğu azaltıldı; Namaz kartı vakit ve kıble bağlantısını belirginleştirir.",
+    "Hatim kartı düzenlendi: küçük başlık, aşağıda takip düğmesi, zeminsiz tür simgesi ve yüzde kaldırıldı.",
+    "Kuran yazısı soluk filigran oldu; koyu tema daha rahat kömür tonlarına geçti."
   ],
   "ur": [
-    "مناسبت اور لائیو کارڈ کی عمودی جگہ کم کی گئی؛ الٹی گنتی کیپسول برقرار ہے۔",
-    "نماز کارڈ کا رنگ الگ کیا اور ختمہ کارڈ کو چھوٹے عنوان کے ساتھ بہتر ترتیب دی۔",
-    "ختمہ کا عددی فیصد ہٹایا اور کمیونٹی کارڈ کو صفحے کے گریڈینٹ سے ہم آہنگ کیا۔"
+    "مناسبت اور لائیو کارڈ کی عمودی جگہ کم ہوئی؛ نماز کارڈ اوقات اور قبلہ کھولنے کی علامت دکھاتا ہے۔",
+    "ختمہ کارڈ منظم: چھوٹا عنوان، نیچے بٹن، بغیر پس منظر نوعیت کا نشان، عددی فیصد ختم۔",
+    "قرآنی خط ہلکا واٹرمارک بنا اور ڈارک تھیم نرم فحمی رنگوں میں بدلا۔"
   ],
   "id": [
-    "Padding vertikal kartu Acara dan Live dikurangi; kapsul hitung mundur tetap dipertahankan.",
-    "Warna kartu Salat dibedakan dan kartu Khatam dirapikan dengan judul yang lebih kecil.",
-    "Persentase angka Khatam dihapus dan kartu Komunitas lebih menyatu dengan gradien halaman."
+    "Padding vertikal Acara dan Live dikurangi; kartu Salat menandai tautan jadwal dan arah kiblat.",
+    "Kartu Khatam dirapikan: judul kecil, tombol lebih bawah, ikon jenis tanpa latar, dan tanpa persentase.",
+    "Kaligrafi Quran menjadi watermark lembut dan tema gelap memakai warna arang yang lebih nyaman."
   ],
   "ru": [
-    "Уменьшены вертикальные отступы карточек события и эфира; таймер сохранён.",
-    "Цвет молитвенной карточки выделен, карточка хатма упорядочена и заголовок уменьшен.",
-    "Числовой процент хатма удалён, карточка сообщества мягче вписана в фон страницы."
+    "Уменьшены вертикальные отступы событий и эфира; карточка молитвы показывает переход к времени и кибле.",
+    "Карточка хатма упорядочена: заголовок меньше, кнопка ниже, значок без фона, процент убран.",
+    "Каллиграфия стала лёгким фоном, а тёмная тема получила мягкие угольные оттенки."
   ],
   "es": [
-    "Se redujo el espacio vertical en Ocasión y En vivo; se conserva la cápsula de cuenta atrás.",
-    "Oraciones tiene un color distinto y la tarjeta Khatma se ordenó con un título más pequeño.",
-    "Se quitó el porcentaje numérico de Khatma y Comunidad se integró mejor con el degradado."
+    "Menos espacio vertical en Ocasión y En vivo; Oraciones indica los horarios y la Qibla.",
+    "Khatma más ordenada: título pequeño, botón abajo, icono sin fondo y sin porcentaje numérico.",
+    "La caligrafía es una marca sutil y el tema oscuro usa tonos carbón más cómodos."
   ]
 }
