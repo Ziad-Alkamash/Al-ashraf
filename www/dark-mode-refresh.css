@@ -2299,3 +2299,115 @@ body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-kind-badge 
 #view-tools #btn-menu-khatma-card .khatma-reference-showcase > .khatma-reference-art {
   display: none !important;
 }
+
+/* Final prayer card treatment: large prayer name, digital timer and a quiet
+   zigzag activity trace. The descriptive heading and location are redundant. */
+#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-mini-card {
+  grid-template-columns: clamp(52px, 16vw, 60px) minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) 14px !important;
+  grid-template-areas: "countdown mid" "countdown zigzag" !important;
+  gap: 0 7px !important;
+  padding: 6px 8px !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-top,
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-label,
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-city {
+  display: none !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-mid {
+  position: relative !important;
+  inset: auto !important;
+  grid-area: mid !important;
+  display: flex !important;
+  align-self: stretch !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  padding: 0 !important;
+  gap: 5px !important;
+  direction: rtl !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-name {
+  flex: 0 1 auto !important;
+  font-size: clamp(15px, 4.5vw, 20px) !important;
+  font-weight: 900 !important;
+  line-height: 1.1 !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-time {
+  flex: 0 0 auto !important;
+  font-size: clamp(8.5px, 2.35vw, 10.5px) !important;
+  font-weight: 800 !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-countdown {
+  position: relative !important;
+  inset: auto !important;
+  grid-area: countdown !important;
+  align-self: center !important;
+  justify-self: stretch !important;
+  width: 100% !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  max-height: 46px !important;
+  padding: 3px 2px !important;
+  border-radius: 15px !important;
+  gap: 3px !important;
+  background: rgba(96, 121, 158, .14) !important;
+  color: #526b90 !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-countdown-label {
+  font-size: clamp(7px, 1.9vw, 8.5px) !important;
+  font-weight: 700 !important;
+  opacity: .8 !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget #home-mini-prayer-countdown {
+  font-size: clamp(7.2px, 1.95vw, 8.5px) !important;
+  font-weight: 900 !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -.02em !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-zigzag {
+  position: relative !important;
+  grid-area: zigzag !important;
+  display: block !important;
+  align-self: end !important;
+  width: 100% !important;
+  height: 12px !important;
+  overflow: hidden !important;
+  color: #7589a7 !important;
+  opacity: .75 !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-zigzag svg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: visible !important;
+}
+#view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-zigzag path {
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  stroke-dasharray: 120 !important;
+  animation: prayer-zigzag-flow 3.8s linear infinite !important;
+}
+@keyframes prayer-zigzag-flow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -120; }
+}
+body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-countdown {
+  background: rgba(176, 190, 211, .13) !important;
+  color: #c7d0de !important;
+}
+body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-zigzag {
+  color: #aebbd0 !important;
+  opacity: .62 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-tools .home-top-square-row > #btn-menu-prayer-widget .prayer-mini-zigzag path {
+    animation: none !important;
+  }
+}
