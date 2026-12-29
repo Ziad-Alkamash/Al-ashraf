@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.33",
-  "versionCode": 176,
+  "versionName": "6.1.34",
+  "versionCode": 177,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.33",
+  "tagName": "v6.1.34",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "1266025bebecddab65321da750723018ff454857056063c954335c9e8e9d23f5",
+  "sha256": "731c81bf9ac2b3f2d6265bbf996e28efef6f60ffa60618202aed3cac2cf5db94",
   "releaseNotes": [
-    "مربعان متناسقان في الأعلى للمناسبات الإسلامية بعدّاد حي بالثواني وبجانبه مربع مواقيت الصلاة.",
-    "تحويل «اختبر حفظك» إلى مربع متكامل مع «ورتل القرآن ترتيلا» وبجانبه مربع «مباشر» المتحرك.",
-    "إعادة تصميم مستطيل الختمة بتدرّج لوني خفيف وجذاب، مع الحفاظ على «القرآن الكريم» وحركة المجتمع."
+    "تبديل موضعي كارتَي مباشر ومواقيت الصلاة مع الحفاظ على تصميم كل منهما.",
+    "يعرض كارت المناسبة التاريخ الهجري والميلادي مع إبقاء كبسولة العد التنازلي.",
+    "ألوان أوضح للخدمات الإسلامية، كارت ختمة منظم، ووضع داكن رمادي مع حدود أنعم للمجتمع."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "مربعان متناسقان في الأعلى للمناسبات الإسلامية بعدّاد حي بالثواني وبجانبه مربع مواقيت الصلاة.",
-      "تحويل «اختبر حفظك» إلى مربع متكامل مع «ورتل القرآن ترتيلا» وبجانبه مربع «مباشر» المتحرك.",
-      "إعادة تصميم مستطيل الختمة بتدرّج لوني خفيف وجذاب، مع الحفاظ على «القرآن الكريم» وحركة المجتمع."
+      "تبديل موضعي كارتَي مباشر ومواقيت الصلاة مع الحفاظ على تصميم كل منهما.",
+      "يعرض كارت المناسبة التاريخ الهجري والميلادي مع إبقاء كبسولة العد التنازلي.",
+      "ألوان أوضح للخدمات الإسلامية، كارت ختمة منظم، ووضع داكن رمادي مع حدود أنعم للمجتمع."
     ],
     "en": [
-      "Paired top square tiles for Islamic Occasions with a live countdown timer and Prayer Times side by side.",
-      "Turned Memorization Quiz into a square tile beside the animated Live Radio square.",
-      "Redesigned the Khatma card with an attractive soft gradient alongside the animated Community strip."
+      "Swapped the Live and Prayer tiles while preserving each tile's design.",
+      "The upcoming occasion now shows both Hijri and Gregorian dates; the countdown capsule remains.",
+      "Clearer service colors, a tidier Khatma card, a charcoal dark theme, and softer Community borders."
     ],
     "fa": [
-      "دو کاشی مربعی هم‌تراز در بالا برای مناسبت‌های اسلامی با شمارنده زنده در کنار اوقات شرعی.",
-      "تبدیل بخش آزمون حفظ به کاشی مربعی در کنار کاشی مربعی پخش زنده با انیمیشن موج صدا.",
-      "بازطراحی مستطیل ختم با گرادینت ملایم و چشم‌نواز همراه با پس‌زمینه متحرک جامعه."
+      "جای کارت‌های پخش زنده و اوقات نماز عوض شد و طراحی هرکدام حفظ شد.",
+      "کارت مناسبت پیش‌رو تاریخ هجری و میلادی را کنار هم نشان می‌دهد و شمارش‌گر باقی است.",
+      "رنگ‌های روشن‌تر خدمات، کارت ختم منظم‌تر، حالت شب خاکستری و حاشیه نرم‌تر انجمن."
     ],
     "fr": [
-      "Deux tuiles carrées en haut pour les Occasions islamiques avec compte à rebours en direct et Prières.",
-      "Transformation du Quiz de mémorisation en carré juste à côté du carré Direct animé.",
-      "Nouveau rectangle Khatma avec un dégradé doux et harmonieux en plus de la bannière Communauté animée."
+      "Les cartes Direct et Prières ont été permutées en gardant leur design.",
+      "La prochaine occasion affiche les dates hégirienne et grégorienne; le compte à rebours reste.",
+      "Couleurs de services plus claires, carte Khatma mieux rangée, thème sombre gris et bordures douces."
     ],
     "tr": [
-      "Üstte canlı geri sayımlı İslami Günler karesi ile yanında dengeli Namaz Vakitleri karesi.",
-      "Hafızlık Testi kartı kareye dönüştürüldü ve yanına hareketli Canlı Yayın karesi yerleştirildi.",
-      "Hatim dikdörtgeni yumuşak ve şık bir renk geçişiyle yenilendi, hareketli Topluluk alanı korundu."
+      "Canlı yayın ve Namaz kartları, tasarımları korunarak yer değiştirdi.",
+      "Yaklaşan gün kartı Hicri ve Miladi tarihleri birlikte gösterir; geri sayım kalır.",
+      "Daha net hizmet renkleri, düzenli Hatim kartı, gri koyu tema ve yumuşak Topluluk kenarları."
     ],
     "ur": [
-      "اوپر اسلامی مناسبات کا لائیو کاؤنٹ ڈاؤن والا مربع کارڈ اور اس کے ساتھ اوقاتِ نماز کا مربع۔",
-      "حفظ ٹیسٹ کو مربع شکل دے کر اس کے برابر میں اینیمیٹڈ لائیو ریڈیو کا مربع شامل کیا گیا۔",
-      "ختمہ کارڈ کو ہلکے خوبصورت گریڈینٹ کے ساتھ نیا روپ دیا گیا اور کمیونٹی کی متحرک حرکت برقرار رہی۔"
+      "لائیو اور نماز کے کارڈ اپنی موجودہ ساخت کے ساتھ جگہ بدل گئے۔",
+      "آنے والی مناسبت میں ہجری اور عیسوی تاریخ ساتھ دکھتی ہے؛ الٹی گنتی برقرار ہے۔",
+      "خدمات کے واضح رنگ، منظم ختمہ کارڈ، سرمئی ڈارک تھیم اور نرم کمیونٹی بارڈر۔"
     ],
     "id": [
-      "Dua kotak sejajar di atas untuk Hari Besar Islam berpenghitung waktu langsung di samping Jadwal Salat.",
-      "Kartu Tes Hafalan kini berbentuk kotak berdampingan dengan kotak Siaran Langsung yang beranimasi.",
-      "Kartu Khatam didesain ulang dengan gradien lembut yang menarik beserta latar Komunitas yang hidup."
+      "Kartu Siaran Langsung dan Waktu Salat bertukar posisi tanpa mengubah desainnya.",
+      "Kartu acara menampilkan tanggal Hijriah dan Masehi; kapsul hitung mundur tetap ada.",
+      "Warna layanan lebih jelas, kartu Khatam lebih rapi, tema gelap abu-abu, dan tepi Komunitas lebih lembut."
     ],
     "ru": [
-      "Парные квадратные плитки наверху: Исламские события с живым таймером рядом с Временем молитв.",
-      "Карточка проверки запоминания стала квадратной рядом с анимированной плиткой Прямого эфира.",
-      "Карточка Хатма получила привлекательный мягкий градиент, сохранив живую анимацию Сообщества."
+      "Карточки эфира и молитв поменялись местами, сохранив свой дизайн.",
+      "В карточке события показаны даты по хиджре и григорианскому календарю; таймер сохранён.",
+      "Более ясные цвета сервисов, аккуратная карточка хатма, серый тёмный режим и мягкие края сообщества."
     ],
     "es": [
-      "Dos tarjetas cuadradas arriba para Ocasiones Islámicas con cuenta atrás en vivo junto a Horarios de Oración.",
-      "El Quiz de memorización ahora es cuadrado junto al cuadrado animado de En Directo.",
-      "Rectángulo de Jatam rediseñado con un degradado suave y atractivo junto a la banda animada de Comunidad."
+      "Se intercambiaron las tarjetas En vivo y Oraciones sin cambiar sus diseños.",
+      "La próxima ocasión muestra las fechas hijri y gregoriana; se conserva la cuenta atrás.",
+      "Colores de servicios más claros, tarjeta de Khatma ordenada, tema oscuro gris y bordes suaves."
     ]
   }
 }
