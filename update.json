@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.53",
-  "versionCode": 196,
+  "versionName": "6.1.54",
+  "versionCode": 197,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.53",
+  "tagName": "v6.1.54",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "5590799308b1d18efdd6ee275ec599c2c0f505048a3069d4f4a377156924a239",
+  "sha256": "8ceea77dbc4540fa71f2edb77605ac2ac41176c3714c948dd20b43fb0a186c01",
   "releaseNotes": [
     "وضعنا عداد الصلاة بجوار اسم الصلاة مباشرة في الصف نفسه، والوقت أسفل الاسم.",
-    "وسعنا كارت اختبر حفظك، وحولنا المباشر والمجتمع والختمة لاختصارات أيقونية بسيطة ومميزة.",
-    "أزلنا زر صفحة الختمة من كارت ختمتي ليبقى مخصصًا لعرض تقدم الختمات والتنقل بينها."
+    "وسعنا كارت الاختبار ورتبنا اختصارات المباشر والمجتمع والختمة أفقيًا بأيقونات مميزة.",
+    "أعدنا تكوين كارت الختمة السابق، وأبقينا دخول صفحة الختمة في أيقونة مستقلة بجانب الاختصارات."
   ],
   "localizedReleaseNotes": {
     "ar": [
       "وضعنا عداد الصلاة بجوار اسم الصلاة مباشرة في الصف نفسه، والوقت أسفل الاسم.",
-      "وسعنا كارت اختبر حفظك، وحولنا المباشر والمجتمع والختمة لاختصارات أيقونية بسيطة ومميزة.",
-      "أزلنا زر صفحة الختمة من كارت ختمتي ليبقى مخصصًا لعرض تقدم الختمات والتنقل بينها."
+      "وسعنا كارت الاختبار ورتبنا اختصارات المباشر والمجتمع والختمة أفقيًا بأيقونات مميزة.",
+      "أعدنا تكوين كارت الختمة السابق، وأبقينا دخول صفحة الختمة في أيقونة مستقلة بجانب الاختصارات."
     ],
     "fa": [
       "شمارش‌گر نماز در همان ردیف کنار نام قرار دارد و ساعت زیر نام است.",
-      "کارت آزمون حفظ را عریض‌تر کردیم و جامعه، پخش زنده و ختم را به میان‌برهای آیکونی ساده و متمایز تبدیل کردیم.",
-      "دکمه صفحه ختم را از کارت ختمتی برداشتیم تا کارت فقط پیشرفت ختم‌ها و جابه‌جایی میان آن‌ها را نشان دهد."
+      "کارت آزمون حفظ عریض‌تر شد و میان‌برهای جامعه، زنده و ختم با آیکون‌های متمایز در یک ردیف قرار گرفتند.",
+      "چیدمان قبلی کارت ختم را بازگرداندیم و ورود به صفحه اصلی ختم را در میان‌بری جداگانه گذاشتیم."
     ],
     "en": [
       "Placed the prayer countdown directly opposite the prayer name on the same row, with time below the name.",
-      "Widened the memorization card and changed Community, Live and Khatma into simple, distinct icon shortcuts.",
-      "Removed the Khatma page button from the progress card, leaving it focused on active progress and swiping."
+      "Widened the quiz card and arranged distinct Community, Live and Khatma icon shortcuts in one row.",
+      "Restored the earlier Khatma card layout and kept the Khatma home page in its own shortcut."
     ],
     "fr": [
       "Le compteur est placé face au nom de la prière sur la même ligne, avec l’heure sous le nom.",
-      "La carte de mémorisation est plus large ; Communauté, Direct et Khatma deviennent des raccourcis à icône distincts.",
-      "Le bouton de la page Khatma quitte la carte de progression, dédiée au suivi et au balayage."
+      "La carte de mémorisation est plus large et les icônes Communauté, Direct et Khatma sont alignées sur une rangée.",
+      "Nous avons restauré l’ancienne carte Khatma et gardé l’accès à sa page principale dans un raccourci séparé."
     ],
     "tr": [
       "Namaz sayacı, namaz adının karşısında aynı satırda; saat adın altında konumlandı.",
-      "Ezber kartını genişlettik; Topluluk, Canlı ve Hatim farklı simgeli basit kısayollara dönüştü.",
-      "Hatim sayfası düğmesini ilerleme kartından kaldırdık; kart artık takip ve kaydırma için ayrıldı."
+      "Ezber kartını genişlettik; Topluluk, Canlı ve Hatim farklı simgeli yatay kısayollar oldu.",
+      "Önceki Hatim kartı düzenini geri getirdik ve Hatim ana sayfasını ayrı bir kısayolda tuttuk."
     ],
     "ur": [
       "نماز کا ٹائمر اسی قطار میں نماز کے نام کے سامنے ہے، اور وقت نام کے نیچے ہے۔",
-      "حفظ کا کارڈ چوڑا کیا اور کمیونٹی، لائیو، ختمہ کو الگ رنگ کے سادہ آئیکن شارٹ کٹس بنایا۔",
-      "ختمہ صفحے کا بٹن ترقی کارڈ سے ہٹا دیا؛ اب کارڈ ختموں کی پیش رفت اور سوائپ کے لیے ہے۔"
+      "حفظ کا کارڈ چوڑا کیا اور کمیونٹی، لائیو، ختمہ کے الگ آئیکن افقی قطار میں رکھے۔",
+      "ختمہ کارڈ کی پچھلی ترتیب بحال کی اور ختمہ صفحے کا راستہ الگ آئیکن میں رکھا۔"
     ],
     "id": [
       "Hitung mundur salat ditempatkan tepat di seberang nama pada baris yang sama; waktunya di bawah nama.",
-      "Kartu hafalan diperlebar; Komunitas, Live, dan Khatam menjadi pintasan ikon sederhana yang berbeda.",
-      "Tombol halaman Khatam dihapus dari kartu progres agar kartu fokus pada progres dan geser antar-khatam."
+      "Kartu hafalan diperlebar; pintasan ikon Komunitas, Live, dan Khatam yang berbeda disusun sejajar.",
+      "Tata letak kartu Khatam sebelumnya dipulihkan; pintasan halaman utama Khatam tetap terpisah."
     ],
     "ru": [
       "Таймер расположен напротив названия молитвы в той же строке, время — под названием.",
-      "Карточка проверки памяти стала шире; сообщество, эфир и хатм стали простыми отличающимися значками.",
-      "Кнопка страницы хатма удалена из карточки прогресса, оставив ей показ прогресса и перелистывание."
+      "Карточка проверки памяти стала шире; значки сообщества, эфира и хатма расположены в один ряд.",
+      "Восстановлен прежний вид карточки хатма, а переход на главную страницу хатма вынесен в отдельный значок."
     ],
     "es": [
       "Colocamos la cuenta frente al nombre en la misma fila, con la hora debajo del nombre.",
-      "Ampliamos la tarjeta de memorización; Comunidad, Directo y Jatma son accesos con iconos simples y distintos.",
-      "Quitamos el botón de la página Jatma de la tarjeta de progreso, dedicada al avance y al deslizamiento."
+      "Ampliamos la tarjeta de memorización y alineamos los iconos distintos de Comunidad, Directo y Jatma en una fila.",
+      "Restauramos el diseño anterior de Jatma y dejamos el acceso a su página principal en un icono aparte."
     ]
   }
 }
