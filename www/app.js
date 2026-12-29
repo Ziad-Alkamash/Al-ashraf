@@ -20483,7 +20483,7 @@
         <div class="occ-row-icon occ-icon-${o.icon}">${occIconHTML(o)}</div>
         <div class="occ-row-info">
           <span class="occ-row-name">${escapeHTML(occName(o))}</span>
-          <span class="occ-row-date">${escapeHTML(occHijriRangeText(o))} · ${escapeHTML(gDate)}</span>
+          <span class="occ-row-date"><bdi class="occ-date-hijri" dir="auto">${escapeHTML(occHijriRangeText(o))}</bdi><span class="occ-date-separator" aria-hidden="true"> · </span><bdi class="occ-date-gregorian" dir="auto">${escapeHTML(gDate)}</bdi></span>
           ${note ? `<span class="occ-row-note">${escapeHTML(note)}</span>` : ''}
         </div>
         <div class="occ-row-countdown occ-status-${state}">${countdownText}</div>
@@ -20859,7 +20859,7 @@
         <span class="occ-next-info">
           <span class="occ-next-name">${escapeHTML(occName(next))}</span>
           <span class="home-occ-cd-days" id="home-occ-live-days"${dayLabel ? '' : ' hidden'}><strong class="home-occ-cd-number">${occDigits(days)}</strong><small class="home-occ-cd-unit">${escapeHTML(homeOccasionDayUnit())}</small></span>
-          <span class="occ-next-date">${escapeHTML(hijriText)} · ${escapeHTML(gregorianText)}</span>
+          <span class="occ-next-date"><bdi class="occ-date-hijri" dir="auto">${escapeHTML(hijriText)}</bdi><span class="occ-date-separator" aria-hidden="true"> · </span><bdi class="occ-date-gregorian" dir="auto">${escapeHTML(gregorianText)}</bdi></span>
         </span>
       </div>`;
     startHomeOccasionCountdownLoop();

@@ -50,10 +50,8 @@ public class MainActivity extends BridgeActivity {
         // (زي WebView الافتراضي بتاع Capacitor)، فبنستخدم User-Agent
         // قياسي لمتصفح Chrome على أندرويد عشان السيرفر يعاملنا كمتصفح عادي
         WebView webView = (getBridge() != null) ? getBridge().getWebView() : null;
-        // Match the web splash before the first WebView frame, including the
-        // area behind the transparent system navigation bar.
-        getWindow().getDecorView().setBackgroundColor(0xff050807);
-        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0xff050807));
+        // Keep the WebView background aligned with the launch theme while the
+        // first web frame is prepared; the window color comes from the theme.
         if (webView != null) {
             webView.setBackgroundColor(0xff050807);
             WebSettings settings = webView.getSettings();
@@ -79,16 +77,17 @@ public class MainActivity extends BridgeActivity {
         }
 
         // Edge-to-Edge حقيقي: مبنسيبش الـ WebView يتوقف عند حدود شريط الحالة/شريط
-        // التنقل، وخلفية التطبيق (الغامقة) هي اللي بتتمدد وتلف وراهم بدل ما
-        // نخفيهم. ملحوظة مهمة: كنا قبل كده بنعمل hide() لشريط الحالة بالكامل —
+        // التنقل. خلفية التطبيق تتمدّد خلف شريط الحالة، ولون شريط التنقل مطابق
+        // لخلفية التشغيل الغامقة لتجنب الوميض الأبيض أسفل شاشة البدء.
+        // ملحوظة مهمة: كنا قبل كده بنعمل hide() لشريط الحالة بالكامل —
         // ده كان هو سبب الشريط الأسود الفاضي اللي بيبان فوق (النظام بيحجز
         // مساحة شريط الحالة كـ "منطقة سحب مؤقتة" بلون أسود من عنده هو، مش من
         // خلفية التطبيق، عشان تقدر تسحبه يرجع تاني). الحل الصح لـ Edge-to-Edge
-        // إننا نسيب الشريطين ظاهرين لكن شفافين تمامًا، فمحتوى التطبيق (بخلفيته
-        // الغامقة) هو اللي بيبان وراهم مباشرة من غير أي حجز مساحة أو لون غريب.
+        // إننا نسيب شريط الحالة شفافًا ونثبت لون شريط التنقل مع خلفية التطبيق،
+        // من غير حجز مساحة أو لون أبيض افتراضي.
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
-        getWindow().setNavigationBarColor(android.graphics.Color.TRANSPARENT);
+        getWindow().setNavigationBarColor(0xff050807);
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
             // من غير ده، أندرويد بيرسم طبقة شبه شفافة (scrim) لوحده وراء أزرار
             // التنقل عشان يضمن وضوحها فوق أي خلفية — بيبقى شكله وكأنه شريط

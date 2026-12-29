@@ -7710,6 +7710,29 @@ body.theme-night.oled-true-black #settings-overlay > .settings-sheet > .overlay-
   box-shadow: none !important;
 }
 
+/* Keep each calendar date isolated so RTL digits cannot drift into the other
+   date, and tighten the floating app bottom bar slightly in both dimensions. */
+#view-tools .home-top-square-row > #home-occasion-card .occ-next-date,
+#islamic-occasions-overlay .occ-row-date {
+  direction: rtl !important;
+  unicode-bidi: isolate !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card .occ-next-date > bdi,
+#islamic-occasions-overlay .occ-row-date > bdi {
+  unicode-bidi: isolate !important;
+}
+#view-tools > .tools-bottom-bar {
+  width: min(404px, calc(100vw - 44px)) !important;
+  height: 50px !important;
+  min-height: 50px !important;
+  max-height: 50px !important;
+  padding-block: 0 !important;
+}
+.tools-bottom-bar > .tools-bar-btn {
+  height: 48px !important;
+  padding: 2px !important;
+}
+
 /* Reminder controls: strip the square label/input paint and draw only the
    rounded switch track, in both regular dark and OLED modes. */
 body.theme-night #reminders-overlay .settings-control > .switch,
@@ -8365,4 +8388,104 @@ body.theme-night #view-tools .home-top-square-row > #home-occasion-card:not(.hid
   width: 100% !important;
   margin: 0 !important;
   text-align: center !important;
+}
+
+/* Center the occasion name in the card; keep the day count on its right. */
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-square-inner {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: 11px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-top {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  justify-self: center !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 11px !important;
+  margin: 0 !important;
+  text-align: center !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-label {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  text-align: center !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info .occ-next-name {
+  position: absolute !important;
+  left: 50% !important;
+  inset-block-start: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  width: calc(100% - 76px) !important;
+  max-width: calc(100% - 76px) !important;
+  margin: 0 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill {
+  position: absolute !important;
+  right: 0 !important;
+  inset-block-start: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 3 !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  width: 64px !important;
+  min-width: 64px !important;
+  margin: 0 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info .occ-next-date {
+  grid-column: 1 !important;
+  grid-row: 3 !important;
+  justify-self: center !important;
+  align-self: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  text-align: center !important;
+}
+
+/* Slightly reduce vertical whitespace in the reading-resume card. */
+#view-tools #btn-resume-reading.resume-card {
+  padding-block: 11px !important;
+}
+
+/* Profile tabs use only the underline to show selection, never a filled tile. */
+#community-overlay .c-profile-tabs > button,
+#community-overlay .c-profile-tabs > button:is(.active, [aria-selected="true"]),
+#community-overlay .c-profile-tabs > button:active,
+#community-overlay .c-profile-tabs > button:focus,
+#community-overlay .c-profile-tabs > button:focus-visible {
+  appearance: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+#community-overlay .c-profile-tabs > button::before {
+  display: none !important;
+  content: none !important;
+}
+#community-overlay .c-profile-tabs > button.active::after {
+  display: block !important;
+  content: "" !important;
+  position: absolute !important;
+  inset-inline: 18% !important;
+  bottom: 0 !important;
+  height: 2px !important;
+  border-radius: 2px !important;
+  background: var(--c-ink) !important;
 }
