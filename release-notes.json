@@ -1,47 +1,47 @@
 {
   "ar": [
-    "تبديل موضعي كارتَي مباشر ومواقيت الصلاة مع الحفاظ على تصميم كل منهما.",
-    "يعرض كارت المناسبة التاريخ الهجري والميلادي مع إبقاء كبسولة العد التنازلي.",
-    "ألوان أوضح للخدمات الإسلامية، كارت ختمة منظم، ووضع داكن رمادي مع حدود أنعم للمجتمع."
+    "تقليل الحشو الرأسي لكارت المناسبة ومباشر مع إبقاء كبسولة العد التنازلي.",
+    "تمييز لون كارت الصلاة وترتيب كارت الختمة بعنوان أصغر وكبسولة متابعة وعلامة نوع بلا خلفية.",
+    "إزالة نسبة الختمة الرقمية وتحسين اندماج بطاقة مجتمع الأشرف مع خلفية الصفحة."
   ],
   "en": [
-    "Swapped the Live and Prayer tiles while preserving each tile's design.",
-    "The upcoming occasion now shows both Hijri and Gregorian dates; the countdown capsule remains.",
-    "Clearer service colors, a tidier Khatma card, a charcoal dark theme, and softer Community borders."
+    "Reduced vertical padding in the Occasion and Live cards while keeping the countdown capsule.",
+    "Gave Prayer a distinct color and tidied Khatma with a smaller title, follow-up chip, and unboxed type icon.",
+    "Removed the numeric Khatma percentage and blended the Community card into the page gradient."
   ],
   "fa": [
-    "جای کارت‌های پخش زنده و اوقات نماز عوض شد و طراحی هرکدام حفظ شد.",
-    "کارت مناسبت پیش‌رو تاریخ هجری و میلادی را کنار هم نشان می‌دهد و شمارش‌گر باقی است.",
-    "رنگ‌های روشن‌تر خدمات، کارت ختم منظم‌تر، حالت شب خاکستری و حاشیه نرم‌تر انجمن."
+    "کاهش فاصله عمودی کارت مناسبت و پخش زنده با حفظ کپسول شمارش معکوس.",
+    "رنگ اوقات نماز متمایز شد و کارت ختم با عنوان کوچک‌تر و کنترل‌های مرتب‌تر بازچینی شد.",
+    "درصد عددی ختم حذف شد و کارت انجمن با گرادینت صفحه هماهنگ‌تر شد."
   ],
   "fr": [
-    "Les cartes Direct et Prières ont été permutées en gardant leur design.",
-    "La prochaine occasion affiche les dates hégirienne et grégorienne; le compte à rebours reste.",
-    "Couleurs de services plus claires, carte Khatma mieux rangée, thème sombre gris et bordures douces."
+    "Réduction du remplissage vertical des cartes Occasion et Direct; la capsule du compte à rebours reste.",
+    "Couleur distincte pour la prière et carte Khatma réorganisée avec un titre plus petit.",
+    "Pourcentage Khatma supprimé et carte Communauté mieux fondue dans le dégradé de la page."
   ],
   "tr": [
-    "Canlı yayın ve Namaz kartları, tasarımları korunarak yer değiştirdi.",
-    "Yaklaşan gün kartı Hicri ve Miladi tarihleri birlikte gösterir; geri sayım kalır.",
-    "Daha net hizmet renkleri, düzenli Hatim kartı, gri koyu tema ve yumuşak Topluluk kenarları."
+    "Özel gün ve canlı yayın kartlarının dikey boşluğu azaltıldı; geri sayım kapsülü korundu.",
+    "Namaz kartına farklı renk verildi, Hatim kartı daha küçük başlıkla düzenlendi.",
+    "Hatim yüzdesi kaldırıldı ve Topluluk kartı sayfa gradyanına daha iyi uyarlandı."
   ],
   "ur": [
-    "لائیو اور نماز کے کارڈ اپنی موجودہ ساخت کے ساتھ جگہ بدل گئے۔",
-    "آنے والی مناسبت میں ہجری اور عیسوی تاریخ ساتھ دکھتی ہے؛ الٹی گنتی برقرار ہے۔",
-    "خدمات کے واضح رنگ، منظم ختمہ کارڈ، سرمئی ڈارک تھیم اور نرم کمیونٹی بارڈر۔"
+    "مناسبت اور لائیو کارڈ کی عمودی جگہ کم کی گئی؛ الٹی گنتی کیپسول برقرار ہے۔",
+    "نماز کارڈ کا رنگ الگ کیا اور ختمہ کارڈ کو چھوٹے عنوان کے ساتھ بہتر ترتیب دی۔",
+    "ختمہ کا عددی فیصد ہٹایا اور کمیونٹی کارڈ کو صفحے کے گریڈینٹ سے ہم آہنگ کیا۔"
   ],
   "id": [
-    "Kartu Siaran Langsung dan Waktu Salat bertukar posisi tanpa mengubah desainnya.",
-    "Kartu acara menampilkan tanggal Hijriah dan Masehi; kapsul hitung mundur tetap ada.",
-    "Warna layanan lebih jelas, kartu Khatam lebih rapi, tema gelap abu-abu, dan tepi Komunitas lebih lembut."
+    "Padding vertikal kartu Acara dan Live dikurangi; kapsul hitung mundur tetap dipertahankan.",
+    "Warna kartu Salat dibedakan dan kartu Khatam dirapikan dengan judul yang lebih kecil.",
+    "Persentase angka Khatam dihapus dan kartu Komunitas lebih menyatu dengan gradien halaman."
   ],
   "ru": [
-    "Карточки эфира и молитв поменялись местами, сохранив свой дизайн.",
-    "В карточке события показаны даты по хиджре и григорианскому календарю; таймер сохранён.",
-    "Более ясные цвета сервисов, аккуратная карточка хатма, серый тёмный режим и мягкие края сообщества."
+    "Уменьшены вертикальные отступы карточек события и эфира; таймер сохранён.",
+    "Цвет молитвенной карточки выделен, карточка хатма упорядочена и заголовок уменьшен.",
+    "Числовой процент хатма удалён, карточка сообщества мягче вписана в фон страницы."
   ],
   "es": [
-    "Se intercambiaron las tarjetas En vivo y Oraciones sin cambiar sus diseños.",
-    "La próxima ocasión muestra las fechas hijri y gregoriana; se conserva la cuenta atrás.",
-    "Colores de servicios más claros, tarjeta de Khatma ordenada, tema oscuro gris y bordes suaves."
+    "Se redujo el espacio vertical en Ocasión y En vivo; se conserva la cápsula de cuenta atrás.",
+    "Oraciones tiene un color distinto y la tarjeta Khatma se ordenó con un título más pequeño.",
+    "Se quitó el porcentaje numérico de Khatma y Comunidad se integró mejor con el degradado."
   ]
 }
