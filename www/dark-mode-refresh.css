@@ -3701,8 +3701,10 @@ body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-mihrab { op
   text-overflow: ellipsis !important;
 }
 
-/* Keep the explore category rows on the same dark surface as the home page. */
-body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item {
+/* Category gradients have higher specificity, so override each row explicitly. */
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item[data-explore-cat="quran"],
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item[data-explore-cat="azkar_duas"],
+body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item[data-explore-cat="sunnah"] {
   background: var(--dm-bg) !important;
   background-color: var(--dm-bg) !important;
   box-shadow: none !important;
