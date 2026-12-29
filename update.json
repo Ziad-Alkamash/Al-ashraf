@@ -1,12 +1,12 @@
 {
   "enabled": true,
-  "versionName": "6.1.74",
-  "versionCode": 217,
+  "versionName": "6.1.75",
+  "versionCode": 218,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-29",
-  "tagName": "v6.1.74",
+  "tagName": "v6.1.75",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "4693b0901891f89ddf0f3110604baa7ef14bd317e5f9074e6a5d71ae7599ec58",
+  "sha256": "15af6b90bdc90882315823eecb7dc7c419f2b36a64e0768d7dcdb6a6710cfa24",
   "releaseNotes": [
     "حسّنّا كارت الصلاة بخط تقدّم واضح وألوان داكنة متناسقة.",
     "بسّطنا أيقونات صفحة السنة النبوية واختصارات الرئيسية، وخففنا خلفيات عناصر استكشف الأشرف.",
