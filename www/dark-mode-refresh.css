@@ -1,117 +1,76 @@
-/* =========================================================================
-   A-to-Z Dark Mode Token System — Twilight Emerald Slate Gradient
-   Lighter, eye-comfortable atmospheric dark palette with smooth multi-stop
-   gradients, soft borderless depth (no harsh boxes), calm botanical sage,
-   and warm champagne-gold accents.
-   ========================================================================= */
-html:has(> body.theme-night) {
-  background: #151B19 !important;
+/* Shared night palette drawn from the prayer and Qibla pages. */
+body.theme-night {
   color-scheme: dark;
-}
-body.theme-night,
-body.theme-night.oled-true-black {
-  color-scheme: dark;
-  /* L0..L3 Lighter Gradient Elevation Ladder */
-  --dm-bg: #151B19;
-  --dm-page: #1B2320;
-  --dm-surface: #222B27;
-  --dm-raised: #2A3430;
-  --dm-hover: #333F3A;
-  --dm-line: rgba(236, 242, 236, .085);
-  --dm-line-soft: rgba(236, 242, 236, .055);
-  --dm-line-strong: rgba(236, 242, 236, .14);
+  --dm-bg: #0e0f0d;
+  --dm-page: #121310;
+  --dm-surface: #181a16;
+  --dm-raised: #21241e;
+  --dm-hover: #2a2d24;
+  --dm-line: #303229;
+  --dm-line-soft: rgba(233, 233, 218, .075);
+  --dm-line-strong: rgba(233, 233, 218, .14);
+  --dm-ink: #f2f1ea;
+  --dm-muted: #b1b3a8;
+  --dm-subtle: #858679;
+  --dm-olive: #a5b37e;
+  --dm-olive-bright: #d2dba9;
+  --dm-olive-soft: #282c21;
+  --dm-gold: #deb963;
+  --dm-live: #d88789;
+  --dm-good: #aab99a;
 
-  /* Eye-Comfortable Soft Ivory Ink */
-  --dm-ink: #F1F4EF;
-  --dm-muted: #B9C3BA;
-  --dm-subtle: #879289;
-
-  /* Gradient Botanical Sage + Soft Champagne Gold */
-  --dm-olive: #98B68B;
-  --dm-olive-bright: #BBD4AE;
-  --dm-olive-deep: #6C8C62;
-  --dm-olive-soft: rgba(152, 182, 139, .17);
-  --dm-gold: #DEC07E;
-  --dm-gold-bright: #EAD29B;
-  --dm-gold-soft: rgba(222, 192, 126, .16);
-  --dm-live: #E59496;
-  --dm-good: #A4CAA0;
-
-  /* Core App Root Tokens */
   --paper: var(--dm-bg);
   --paper-deep: var(--dm-surface);
   --paper-line: var(--dm-line);
-  --surface: var(--dm-surface);
-  --pill-shade: var(--dm-raised);
   --ink: var(--dm-ink);
   --ink-soft: var(--dm-muted);
-  --ink-muted: var(--dm-subtle);
-  --mushaf-ink: #F1F4EF;
-  --olive: var(--dm-olive);
-  --olive-soft: var(--dm-olive-soft);
-  --olive-deep: var(--dm-olive-deep);
-  --olive-bright: var(--dm-olive-bright);
-  --gold: var(--dm-gold);
-  --gold-soft: var(--dm-gold-bright);
-  --gold-deep: #B59656;
-  --gold-bright: #EAD29B;
-  --emerald: #212C26;
-  --emerald-2: #29362F;
-  --emerald-light: #98B68B;
-  --green: #98B68B;
-  --shadow: rgba(6, 10, 9, .34);
-  --brown-light: #D4C6A6;
-  --brown: #988662;
-  --brown-deep: #362F22;
+  --mushaf-ink: #e9e7e2;
+  --surface: var(--dm-raised);
+  --pill-shade: var(--dm-raised);
+  --olive: #98a278;
+  --olive-soft: #c0ca99;
+  --olive-deep: #6f7550;
+  --olive-bright: #d6dfad;
+  --gold: #c8a353;
+  --gold-soft: #deb963;
+  --gold-deep: #8d7543;
+  --gold-bright: #efcf7b;
+  --emerald: #182019;
+  --emerald-2: #20271c;
+  --emerald-light: #8c9b70;
+  --shadow: rgba(0, 0, 0, .45);
+  --brown-light: #c7b590;
+  --brown: #806d4b;
+  --brown-deep: #392e1c;
+}
 
-  background:
-    radial-gradient(ellipse at 85% 2%, rgba(152, 182, 139, .14), transparent 46%),
-    radial-gradient(ellipse at 12% 36%, rgba(222, 192, 126, .08), transparent 44%),
-    linear-gradient(170deg, #1D2522 0%, #151B19 52%, #181F1D 100%) !important;
+body.theme-night:not(.oled-true-black) {
+  background: linear-gradient(155deg, #11120f 0%, #0b0c0a 58%, #10110e 100%) !important;
   color: var(--dm-ink) !important;
 }
+body.theme-night.oled-true-black {
+  --dm-bg: #000;
+  --dm-page: #070806;
+  --dm-surface: #10110e;
+  --dm-raised: #191a15;
+  --dm-hover: #24261d;
+  --paper: #000;
+  --paper-deep: #10110e;
+  --surface: #191a15;
+}
 body.theme-night :is(#app-main, #view-home, #view-azkar, #view-live, #view-duas, #view-hadith, #view-prayer, #view-qibla, #view-tasbih, #view-mosque, #view-tools, .list-page) {
-  background:
-    radial-gradient(ellipse at 85% 2%, rgba(152, 182, 139, .12), transparent 46%),
-    linear-gradient(170deg, #1C2421 0%, #151B19 55%, #181F1D 100%) !important;
   background-color: var(--dm-bg) !important;
   color: var(--dm-ink) !important;
 }
 body.theme-night #app-header:not([class*="page-color-"]) {
-  background: linear-gradient(180deg, #1E2724, #19201E) !important;
+  background: var(--dm-page) !important;
   border-bottom-color: var(--dm-line-soft) !important;
 }
-body.theme-night :is(.overlay.overlay-fullpage, .overlay.overlay-fullpage > .overlay-sheet, .settings-sheet, .settings-panel) {
+body.theme-night :is(.overlay.overlay-fullpage, .overlay:not(.overlay-fullpage) > .overlay-sheet, .overlay.overlay-fullpage > .overlay-sheet, .settings-sheet, .settings-panel, .settings-group, .settings-section, .settings-card, .settings-card-row, .settings-card-row--column, .ap-card, .ap-panel, .ap-tile, .gate-card, .onb-location-card, .onb-madhab-card, .onb-permit-card, .perm-lang-card, .index-resume-card, .index-tab-panel, .hadith-links-card, .hadith-search-card, .qibla-hero-card, .qibla-tip-card, .qibla-nearest-state, .qibla-nearest-fact, .mosque-add-info-card, .azkar-modern-row, .azkar-quick-card, .azkar-loved-ones-card, .azkar-tasbih-card, .khatma-card, .khatma-details-card, .khatma-reminder-panel, .kg-selected-card, .kg-type-card, .kg-type-card-group, .kg-type-card-solo, .mtt-khatma-overlay-sheet, .playlist-editor-sheet, .playlist-editor-sheet-v2, .playlist-item-menu-panel, .reciter-quick-picker-sheet, .audio-add-choice-sheet, .tilawa-popup-sheet, .written-quiz-sheet, .memorization-mode-sheet, .tasmee-sheet, .tasmee-recite-card, .tasmee-stat-card, .qadaa-year-panel, .zakat-card, .zakat-metals-card, .zakat-summary-card, .stats-sheet, .dhikr-list-sheet, .sunnah-feature-sheet, .tafsir-books-sheet) {
   color: var(--dm-ink) !important;
-  background: linear-gradient(170deg, #1C2421 0%, #151B19 60%, #181F1D 100%) !important;
-}
-body.theme-night :is(.overlay:not(.overlay-fullpage) > .overlay-sheet, .khatma-details-sheet, .khatma-form-sheet, .khatma-preset-sheet, .mtt-khatma-overlay-sheet, .playlist-editor-sheet, .playlist-editor-sheet-v2, .reciter-quick-picker-sheet, .audio-add-choice-sheet, .tilawa-popup-sheet, .written-quiz-sheet, .memorization-mode-sheet, .tasmee-sheet, .stats-sheet, .dhikr-list-sheet, .sunnah-feature-sheet, .tafsir-books-sheet) {
-  color: var(--dm-ink) !important;
-  background: linear-gradient(160deg, #212A26 0%, #181F1D 100%) !important;
-  border-color: var(--dm-line-strong) !important;
-  box-shadow: 0 -14px 36px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .06) !important;
-}
-body.theme-night :is(.settings-group, .settings-card, .ap-card, .ap-panel, .ap-tile, .gate-card, .onb-location-card, .onb-madhab-card, .onb-permit-card, .perm-lang-card, .index-resume-card, .index-tab-panel, .hadith-links-card, .hadith-search-card, .qibla-hero-card, .qibla-nearest-state, .qibla-nearest-fact, .mosque-add-info-card, .azkar-modern-row, .azkar-quick-card, .azkar-loved-ones-card, .azkar-tasbih-card, .khatma-card, .khatma-list-card, .khatma-details-card, .kg-selected-card, .kg-type-card, .kg-type-card-group, .kg-type-card-solo, .playlist-item-menu-panel, .tasmee-recite-card, .tasmee-stat-card, .qadaa-year-panel, .zakat-card, .zakat-metals-card, .zakat-summary-card) {
-  color: var(--dm-ink) !important;
-  background: linear-gradient(145deg, #252E2A 0%, #1D2421 100%) !important;
-  border-color: rgba(236, 242, 236, .055) !important;
-  box-shadow: 0 8px 22px rgba(6, 10, 9, .22), inset 0 1px 0 rgba(255, 255, 255, .04) !important;
-}
-body.theme-night :is(.settings-section, .settings-card-row, .settings-card-row--column) {
-  color: var(--dm-ink) !important;
-  background: transparent !important;
-  border-color: var(--dm-line-soft) !important;
-  box-shadow: none !important;
-}
-body.theme-night .khatma-reminder-panel {
-  color: var(--dm-ink) !important;
-  background: linear-gradient(145deg, #2B3531, #222B27) !important;
+  background-color: var(--dm-surface) !important;
   border-color: var(--dm-line) !important;
-}
-body.theme-night .qibla-tip-card {
-  color: var(--dm-ink) !important;
-  background: linear-gradient(145deg, #252E2A, #1E2522) !important;
-  border-color: rgba(222, 192, 126, .16) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .018) !important;
 }
 body.theme-night :is(h1, h2, h3, h4, .page-title, .section-title, .list-title, .settings-title, .settings-header-title, .overlay-head h3, .tools-page-title-text, .nav-section-title, .nav-explore-subheading, .qadaa-title, .stats-title, .zakat-title, .occ-title) {
   color: var(--dm-ink) !important;
@@ -119,90 +78,110 @@ body.theme-night :is(h1, h2, h3, h4, .page-title, .section-title, .list-title, .
 body.theme-night :is(.settings-card-sub, .settings-card-label, .settings-card-text, .settings-card-row small, .settings-card-row p, .ap-row-sub, .ap-row-text, .gate-card-copy, .qibla-status-lg, .qibla-tip-card p, .mosque-add-info-row, .khatma-card-sub, .c-muted, .list-subtitle, .page-subtitle) {
   color: var(--dm-muted) !important;
 }
-body.theme-night :is(.settings-card-icon, .nav-feature-art, .qibla-nearest-icon, .gate-card-icon, .ap-icon, .prayer-ap-icon) {
-  color: var(--dm-olive-bright) !important;
-  background: linear-gradient(145deg, #2D3833, #232C28) !important;
-  border-color: rgba(236, 242, 236, .06) !important;
+body.theme-night :is(.settings-card-icon, .nav-item-icon, .nav-feature-art, .qibla-nearest-icon, .gate-card-icon, .ap-icon, .prayer-ap-icon) {
+  color: var(--dm-olive) !important;
+  background: #22251c !important;
+  border-color: var(--dm-line) !important;
 }
 
-/* Inset fields and menus stay raised with smooth gradient depth. */
+/* Inset fields and menus borrow the same dark olive surfaces as inner pages. */
 body.theme-night :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select, [role="textbox"], .search-input, .search-field, .settings-select, .community-search) {
   color: var(--dm-ink) !important;
-  background: #27302C !important;
-  border-color: var(--dm-line-strong) !important;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .18) !important;
+  background: #11120f !important;
+  border-color: var(--dm-line) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .24) !important;
 }
 body.theme-night :is(input, textarea, select)::placeholder { color: var(--dm-subtle) !important; opacity: 1; }
 body.theme-night :is(input, textarea, select):focus,
 body.theme-night :is(input, textarea, select):focus-visible {
   border-color: var(--dm-olive) !important;
-  outline-color: rgba(152, 182, 139, .28) !important;
-  box-shadow: 0 0 0 3px rgba(152, 182, 139, .16) !important;
+  outline-color: rgba(165, 179, 126, .25) !important;
+  box-shadow: 0 0 0 3px rgba(165, 179, 126, .1) !important;
 }
 body.theme-night :is(.dropdown-menu, .context-menu, .popover, .tooltip-panel, .select-menu, .language-dropdown-panel, .playlist-item-menu-panel) {
   color: var(--dm-ink) !important;
-  background: linear-gradient(155deg, #29332E, #202825) !important;
-  border-color: var(--dm-line-strong) !important;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, .38) !important;
+  background: var(--dm-raised) !important;
+  border-color: var(--dm-line) !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .42) !important;
 }
 
-/* Navigation & segmented tabs use smooth tonal gradient pills. */
+/* Navigation shares the page's black-green surfaces and olive active state. */
 body.theme-night :is(.tools-bottom-bar, .mushaf-quick-bar, .community-nav, .bottom-nav, .app-bottom-bar, .main-bottom-bar) {
-  background: linear-gradient(135deg, rgba(40, 49, 45, .94), rgba(29, 36, 33, .96)) !important;
-  border-color: rgba(236, 242, 236, .09) !important;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, .36) !important;
+  background: rgba(18, 19, 15, .97) !important;
+  border-color: rgba(165, 179, 126, .18) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .38) !important;
   color: var(--dm-muted) !important;
 }
 body.theme-night :is(.tools-bar-btn.active, .community-nav button.active, .tab.active, [role="tab"][aria-selected="true"], .segmented-btn.active, .filter-chip.active) {
   color: var(--dm-olive-bright) !important;
-  background: linear-gradient(135deg, rgba(152, 182, 139, .24), rgba(152, 182, 139, .12)) !important;
-  border-color: rgba(152, 182, 139, .30) !important;
+  background: #25291e !important;
+  border-color: rgba(165, 179, 126, .25) !important;
 }
 body.theme-night :is(.tools-bar-btn, .community-nav button, .tab, [role="tab"], .segmented-btn, .filter-chip) {
   color: var(--dm-muted) !important;
 }
 body.theme-night :is(.home-icon-grad-a, .home-icon-grad-mid, .home-icon-grad-b) { stop-color: var(--dm-olive-bright) !important; }
-body.theme-night :is(.switch, .toggle-track, .settings-toggle-track, .prayer-ap-switch-track, .switch-track) {
-  background: #333E39 !important;
-  border-color: rgba(236, 242, 236, .14) !important;
+body.theme-night :is(.switch, .toggle-track, .settings-toggle-track, .prayer-ap-switch-track) {
+  background-color: #292c22 !important;
+  border-color: #414532 !important;
 }
-body.theme-night :is(.switch.is-on, .toggle-track.is-on, .settings-toggle-track.is-on, .prayer-ap-switch-track.is-on, .switch input:checked + .switch-track, .switch.is-on .switch-track) {
-  background: linear-gradient(135deg, #7D9F72, #608257) !important;
-  border-color: #98B68B !important;
+body.theme-night :is(.switch.is-on, .toggle-track.is-on, .settings-toggle-track.is-on, .prayer-ap-switch-track.is-on) {
+  background-color: #718052 !important;
+  border-color: #9aaa75 !important;
 }
 
-body.theme-night :is(.btn-primary, .primary-btn, .settings-primary-btn, .settings-save-btn, .settings-submit-btn, .c-primary, .qibla-add-mosque-pill, .qibla-nearest-add, .home-quiz-cta, .khatma-reference-continue, .nav-community-join, .prayer-ap-primary, .submit-btn, .khatma-primary-btn, .written-quiz-primary, .tasmee-nav-primary, .feature-tour-next, .misbaha-manage-add-btn) {
-  color: #F6F8F4 !important;
-  background: linear-gradient(135deg, #76976B, #597950) !important;
-  border-color: rgba(187, 212, 174, .24) !important;
-  box-shadow: 0 6px 16px rgba(10, 16, 13, .26), inset 0 1px 0 rgba(255, 255, 255, .16) !important;
+body.theme-night :is(.btn-primary, .primary-btn, .settings-primary-btn, .settings-save-btn, .settings-submit-btn, .c-primary, .qibla-add-mosque-pill, .qibla-nearest-add, .home-quiz-cta, .khatma-reference-continue, .nav-community-join, .prayer-ap-primary, .submit-btn) {
+  color: #14160f !important;
+  background: linear-gradient(135deg, #bdca91, #98a875) !important;
+  border-color: rgba(222, 233, 188, .25) !important;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, .22) !important;
 }
 body.theme-night :is(.btn-secondary, .secondary-btn, .settings-secondary-btn, .outline-btn, .chip-btn, .ap-chip, .ap-pill) {
   color: var(--dm-olive-bright) !important;
-  background: linear-gradient(145deg, #2B3530, #232B27) !important;
-  border-color: var(--dm-line) !important;
+  background: #22251c !important;
+  border-color: var(--dm-line-strong) !important;
 }
-body.theme-night :is(.live-radio-badge, .nav-live-badge, .live-status, .is-live, .c-live-badge) { color: #E89E9F !important; }
-body.theme-night :is(.error, .error-text, .validation-error, .c-error, .danger-text) { color: #E59496 !important; }
-body.theme-night :is(.success, .success-text, .verified-badge) { color: #B4D4AD !important; }
+body.theme-night :is(.live-radio-badge, .nav-live-badge, .live-status, .is-live, .c-live-badge) { color: #e49a9c !important; }
+body.theme-night :is(.error, .error-text, .validation-error, .c-error, .danger-text) { color: #df898b !important; }
+body.theme-night :is(.success, .success-text, .verified-badge) { color: #b2c69d !important; }
 
-/* Home token bridge */
+/* The homepage cards echo the existing prayer, Qibla and Quran page colors. */
 body.theme-night #view-tools {
   --hm-bg: var(--dm-bg);
-  --hm-wash: var(--dm-surface);
   --hm-surface: var(--dm-surface);
   --hm-ink: var(--dm-ink);
   --hm-ink-2: var(--dm-muted);
   --hm-ink-3: var(--dm-subtle);
   --hm-olive: var(--dm-olive);
-  --hm-olive-deep: var(--dm-olive-bright);
-  --hm-olive-soft: var(--dm-olive-soft);
+  --hm-olive-soft: rgba(165, 179, 126, .13);
   --hm-gold: var(--dm-gold);
-  --hm-gold-soft: var(--dm-gold-soft);
+  --hm-gold-soft: rgba(222, 185, 99, .12);
   --hm-live: var(--dm-live);
   --hm-line: var(--dm-line);
   --hm-line-soft: var(--dm-line-soft);
 }
+body.theme-night #view-tools :is(.home-occ-card, .home-quiz-card, .resume-card, .khatma-reference-card, .nav-community-entry, .nav-khatma-entry, .nav-cat-item, .nav-service-item) {
+  color: var(--dm-ink) !important;
+  border-color: var(--dm-line) !important;
+  box-shadow: 0 7px 20px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .025) !important;
+}
+body.theme-night #view-tools .home-top-square-row > #home-occasion-card { background: linear-gradient(145deg, #211d14, #171610) !important; }
+body.theme-night #view-tools #btn-menu-prayer-widget.prayer-mini-card { background: linear-gradient(145deg, #1c2016, #131710) !important; border-color: #343a28 !important; }
+body.theme-night #view-tools .home-square-row > .home-quiz-card { background: linear-gradient(145deg, #1b211a, #141912) !important; }
+body.theme-night #view-tools .nav-live-entry { background: linear-gradient(145deg, #251719, #171113) !important; border-color: #3e2929 !important; }
+body.theme-night #view-tools .nav-community-entry { background: linear-gradient(135deg, #20251a, #151912 65%, #191c14) !important; border-color: #343a28 !important; }
+body.theme-night #view-tools #btn-menu-khatma-card.khatma-reference-card { background: linear-gradient(135deg, #202218, #171a13 58%, #211d13) !important; border-color: rgba(165, 179, 126, .2) !important; }
+body.theme-night #view-tools .resume-card { background: linear-gradient(135deg, #192019, #131712) !important; border-color: rgba(125, 153, 118, .2) !important; }
+body.theme-night #view-tools .nav-cat-item[data-explore-cat="quran"] { background: linear-gradient(140deg, #18221b, #121812) !important; }
+body.theme-night #view-tools .nav-cat-item[data-explore-cat="azkar_duas"] { background: linear-gradient(140deg, #211d14, #171610) !important; }
+body.theme-night #view-tools .nav-cat-item[data-explore-cat="sunnah"] { background: linear-gradient(140deg, #1e2017, #151710) !important; }
+body.theme-night #view-tools .nav-service-qadaa { background: linear-gradient(145deg, #21191a, #171213) !important; }
+body.theme-night #view-tools .nav-service-zakat { background: linear-gradient(145deg, #211d14, #171510) !important; }
+body.theme-night #view-tools .nav-service-occasions { background: linear-gradient(145deg, #1b2018, #131711) !important; }
+body.theme-night #view-tools .nav-service-stats { background: linear-gradient(145deg, #171f1b, #111713) !important; }
+body.theme-night #view-tools :is(.nav-community-copy strong, .nav-feature-copy strong, .nav-live-label, .nav-cat-copy > span:first-child, .nav-service-item > span:last-child) { color: var(--dm-ink) !important; }
+body.theme-night #view-tools :is(.nav-community-copy small, .nav-feature-copy small) { color: var(--dm-muted) !important; }
+body.theme-night #view-tools .nav-community-join { background: linear-gradient(135deg, #c6d19a, #9ba977) !important; color: #15170f !important; }
 /* Three evenly sized quick cards: Occasion, Prayer, Live. */
 #view-tools .home-top-square-row {
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -3793,937 +3772,231 @@ body.theme-night #view-tools .nav-section-title::before {
   background: linear-gradient(90deg, transparent, rgba(220, 207, 163, .16) 18%, rgba(220, 207, 163, .16) 82%, transparent) !important;
 }
 
-/* =========================================================================
-   A-to-Z Final Dark Mode Override Layer — Lighter Twilight Gradient Edition
-   Soft, elevated twilight charcoal-emerald gradients, smooth borderless cards
-   without rigid boxes or square cages, leaving Light Mode untouched.
-   ========================================================================= */
-
-/* 1. Canvas, Splash & Dimming Backdrops */
-html:has(> body.theme-night) {
-  background: #151B19 !important;
-  color-scheme: dark;
-}
-body.theme-night,
-body.theme-night.oled-true-black {
-  background:
-    radial-gradient(ellipse at 85% 2%, rgba(152, 182, 139, .14), transparent 46%),
-    radial-gradient(ellipse at 12% 36%, rgba(222, 192, 126, .08), transparent 44%),
-    linear-gradient(170deg, #1D2522 0%, #151B19 52%, #181F1D 100%) !important;
-}
-body.theme-night #splash,
-body.theme-night.oled-true-black #splash {
-  background:
-    radial-gradient(ellipse at 50% 40%, rgba(222, 192, 126, .14), transparent 44%),
-    radial-gradient(ellipse at 14% 88%, rgba(152, 182, 139, .16), transparent 48%),
-    linear-gradient(165deg, #1C2521 0%, #131816 100%) !important;
-  color: #F1F4EF !important;
-}
-body.theme-night .splash-brand-kicker { color: #DEC07E !important; }
-body.theme-night :is(#app-main, #view-home, #view-azkar, #view-live, #view-duas, #view-hadith, #view-prayer, #view-qibla, #view-tasbih, #view-mosque, #view-tools, #view-tools .tools-page, .list-page),
-body.theme-night.oled-true-black :is(#app-main, #view-home, #view-azkar, #view-live, #view-duas, #view-hadith, #view-prayer, #view-qibla, #view-tasbih, #view-mosque, #view-tools, #view-tools .tools-page, .list-page) {
-  background:
-    radial-gradient(ellipse at 85% 2%, rgba(152, 182, 139, .12), transparent 46%),
-    radial-gradient(ellipse at 12% 36%, rgba(222, 192, 126, .07), transparent 44%),
-    linear-gradient(170deg, #1C2421 0%, #151B19 55%, #181F1D 100%) !important;
-  background-color: #151B19 !important;
-}
-body.theme-night .overlay:not(.overlay-fullpage),
-body.theme-night.oled-true-black .overlay:not(.overlay-fullpage) {
-  background: rgba(8, 12, 11, .62) !important;
-}
-body.theme-night .overlay:not(.overlay-fullpage) > .overlay-sheet,
-body.theme-night.oled-true-black .overlay:not(.overlay-fullpage) > .overlay-sheet {
-  background: linear-gradient(160deg, #212A26 0%, #181F1D 100%) !important;
-  border-color: rgba(236, 242, 236, .10) !important;
-}
-
-/* 2. Unified --ap-* Token Override for All Views & Overlays */
-body.theme-night :is(#view-prayer, #view-qibla, #view-mosque, #view-hadith, #view-azkar, #view-duas, #view-tasbih, #view-home, #settings-overlay, #reminders-overlay, #index-overlay, #bookmarks-overlay, #notes-overlay, #tasmee-overlay, #tasmee-live-top, #tasmee-live-status, #tasmee-live-transcript, #tasmee-live-bar, #memorization-mode-overlay, #written-quiz-overlay, #explore-category-overlay, #dhikr-list-overlay, #azkar-duas-more-overlay, #nawawi-overlay, #nawawi-detail-overlay, #sunnah-feature-overlay, #sunnah-books-overlay, #sunnah-kutub-overlay, #sunnah-chapters-overlay, #sunnah-hadiths-overlay, #sunnah-hadith-detail-overlay, #downloaded-audio-overlay, #audio-add-choice-overlay, #audio-category-overlay, #mushaf-editions-overlay, #playlist-detail-overlay, #playlist-editor-overlay, #add-full-surahs-overlay, #add-segment-overlay, #listen-segment-overlay, #reciter-quick-picker-overlay, #ibtihalat-tracks-overlay, #reciter-surahs-overlay, #khatma-add-overlay, #khatma-preset-overlay, #khatma-history-overlay, #khatma-details-overlay, #khatma-profile-overlay, #khatma-type-overlay, #khatma-name-prompt-overlay, #khatma-onboarding-overlay, #khatma-restore-overlay, #khatma-group-hub-overlay, #khatma-group-create-overlay, #khatma-group-edit-overlay, #khatma-group-join-overlay, #khatma-group-invite-overlay, #khatma-group-addbyid-overlay, #khatma-group-details-overlay, #khatma-group-assign-overlay, #khatma-group-members-overlay, #khatma-group-myname-overlay, #khatma-group-celebrate-overlay, #mtt-khatma-overlay, #qadaa-overlay, #zakat-overlay, #stats-overlay, #islamic-occasions-overlay, #mosque-add-overlay, #loved-ones-select-overlay, #loved-ones-result-overlay, #page-tafsir-overlay, #tafsir-books-overlay, #quran-guides-overlay, #ayah-overlay, #ayah-listen-popup, #ayah-share-popup, #ayah-note-popup, #misbaha-manage-overlay, #misbaha-editor-overlay, #permissions-overlay, #quran-offline-gate, #update-check-overlay, #feature-tour-overlay, #city-overlay, #calc-method-overlay),
-body.theme-night.oled-true-black :is(#view-prayer, #view-qibla, #view-mosque, #view-hadith, #view-azkar, #view-duas, #view-tasbih, #view-home, #settings-overlay, #reminders-overlay, #index-overlay, #bookmarks-overlay, #notes-overlay, #tasmee-overlay, #tasmee-live-top, #tasmee-live-status, #tasmee-live-transcript, #tasmee-live-bar, #memorization-mode-overlay, #written-quiz-overlay, #explore-category-overlay, #dhikr-list-overlay, #azkar-duas-more-overlay, #nawawi-overlay, #nawawi-detail-overlay, #sunnah-feature-overlay, #sunnah-books-overlay, #sunnah-kutub-overlay, #sunnah-chapters-overlay, #sunnah-hadiths-overlay, #sunnah-hadith-detail-overlay, #downloaded-audio-overlay, #audio-add-choice-overlay, #audio-category-overlay, #mushaf-editions-overlay, #playlist-detail-overlay, #playlist-editor-overlay, #add-full-surahs-overlay, #add-segment-overlay, #listen-segment-overlay, #reciter-quick-picker-overlay, #ibtihalat-tracks-overlay, #reciter-surahs-overlay, #khatma-add-overlay, #khatma-preset-overlay, #khatma-history-overlay, #khatma-details-overlay, #khatma-profile-overlay, #khatma-type-overlay, #khatma-name-prompt-overlay, #khatma-onboarding-overlay, #khatma-restore-overlay, #khatma-group-hub-overlay, #khatma-group-create-overlay, #khatma-group-edit-overlay, #khatma-group-join-overlay, #khatma-group-invite-overlay, #khatma-group-addbyid-overlay, #khatma-group-details-overlay, #khatma-group-assign-overlay, #khatma-group-members-overlay, #khatma-group-myname-overlay, #khatma-group-celebrate-overlay, #mtt-khatma-overlay, #qadaa-overlay, #zakat-overlay, #stats-overlay, #islamic-occasions-overlay, #mosque-add-overlay, #loved-ones-select-overlay, #loved-ones-result-overlay, #page-tafsir-overlay, #tafsir-books-overlay, #quran-guides-overlay, #ayah-overlay, #ayah-listen-popup, #ayah-share-popup, #ayah-note-popup, #misbaha-manage-overlay, #misbaha-editor-overlay, #permissions-overlay, #quran-offline-gate, #update-check-overlay, #feature-tour-overlay, #city-overlay, #calc-method-overlay),
-body.theme-night :is(.memorization-mode-sheet, .written-quiz-sheet) {
-  --ap-bg: #151B19 !important;
-  --ap-card: #212A26 !important;
-  --ap-line: rgba(236, 242, 236, .08) !important;
-  --ap-ink: #F1F4EF !important;
-  --ap-ink-2: #B9C3BA !important;
-  --ap-ink-3: #879289 !important;
-  --ap-olive: #98B68B !important;
-  --ap-olive-2: #7D9E72 !important;
-  --ap-olive-dark: #608257 !important;
-  --ap-olive-soft: rgba(152, 182, 139, .17) !important;
-  --ap-hl: rgba(152, 182, 139, .22) !important;
-  --ap-gold: #DEC07E !important;
-  --ap-gold-soft: rgba(222, 192, 126, .16) !important;
-  --ap-shadow: 0 10px 26px rgba(6, 10, 9, .26) !important;
-}
-
-/* 3. Home Screen (#view-tools) — Smooth Flow, Gradient Surfaces, No Rigid Boxes */
-body.theme-night #view-tools .tools-page-title {
-  background: linear-gradient(180deg, rgba(25, 33, 30, .94) 0%, rgba(21, 27, 25, .88) 100%) !important;
-  backdrop-filter: blur(14px);
-}
-body.theme-night #view-tools .home-collapse-cue {
-  background: rgba(152, 182, 139, .17) !important;
-  color: #BBD4AE !important;
-}
-body.theme-night #view-tools .home-theme-toggle {
-  background: linear-gradient(145deg, #27312D, #1E2522) !important;
-  border-color: rgba(236, 242, 236, .09) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04) !important;
-}
-body.theme-night #view-tools .home-theme-opt { color: #879289 !important; }
-body.theme-night #view-tools .home-theme-opt.is-active {
-  background: linear-gradient(135deg, rgba(152, 182, 139, .24), rgba(222, 192, 126, .14)) !important;
-  color: #EAD29B !important;
-  box-shadow: none !important;
-}
-
-/* Top Quick Cards: Soft Multi-Stop Gradients without harsh rectangular borders */
-body.theme-night #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) {
-  border-color: rgba(222, 192, 126, .12) !important;
-  background:
-    radial-gradient(circle at 86% 12%, rgba(222, 192, 126, .16), transparent 56%),
-    linear-gradient(145deg, #2A2A22 0%, #202521 62%, #1D221F 100%) !important;
-  box-shadow: 0 10px 24px rgba(6, 10, 9, .22), inset 0 1px 0 rgba(255, 255, 255, .045) !important;
-}
-body.theme-night #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-label { color: #DEC07E !important; }
-body.theme-night #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-name { color: #F1F4EF !important; }
-body.theme-night #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-date { color: #B9C3BA !important; }
-body.theme-night #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill {
-  background: rgba(222, 192, 126, .13) !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-body.theme-night #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-cd-days { color: #EAD29B !important; }
-body.theme-night #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-cd-clock { color: #B9C3BA !important; }
-
-body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-mini-card,
-body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact {
-  border-color: rgba(152, 182, 139, .14) !important;
-  background:
-    radial-gradient(circle at 14% 16%, rgba(152, 182, 139, .16), transparent 56%),
-    linear-gradient(145deg, #24302C 0%, #1C2522 60%, #1A211F 100%) !important;
-  box-shadow: 0 10px 24px rgba(6, 10, 9, .22), inset 0 1px 0 rgba(255, 255, 255, .045) !important;
-}
-body.theme-night #view-tools #btn-menu-prayer-widget :is(.prayer-mini-icon, .prayer-mini-city) {
-  background: rgba(152, 182, 139, .16) !important;
-  color: #BBD4AE !important;
-}
-body.theme-night #view-tools #btn-menu-prayer-widget :is(.prayer-mini-name, .prayer-home-name) { color: #F1F4EF !important; }
-body.theme-night #view-tools #btn-menu-prayer-widget :is(.prayer-mini-time, .prayer-home-time) { color: #BBD4AE !important; }
-body.theme-night #view-tools #btn-menu-prayer-widget :is(.prayer-mini-countdown, .prayer-home-countdown) {
-  background: rgba(152, 182, 139, .16) !important;
-  border: 0 !important;
-  color: #EDF3EA !important;
-  box-shadow: none !important;
-}
-body.theme-night #view-tools #btn-menu-prayer-widget :is(.prayer-mini-zigzag, .prayer-home-trace) { color: #98B68B !important; }
-body.theme-night #view-tools #btn-menu-prayer-widget .prayer-mini-open-cue { color: #98B68B !important; }
-
-body.theme-night #view-tools .home-top-square-row > .nav-live-entry,
-body.theme-night #view-tools .home-square-row > .nav-live-entry {
-  border-color: rgba(229, 148, 150, .14) !important;
-  background:
-    radial-gradient(circle at 50% 24%, rgba(229, 148, 150, .14), transparent 58%),
-    linear-gradient(145deg, #2A2426 0%, #1F1F20 100%) !important;
-}
-body.theme-night #view-tools .nav-live-entry .nav-live-badge {
-  background: rgba(229, 148, 150, .15) !important;
-  color: #E89E9F !important;
-}
-body.theme-night #view-tools .nav-live-entry .nav-live-badge > span { color: #E89E9F !important; }
-body.theme-night #view-tools .nav-live-entry .nav-live-hint { color: #B9C3BA !important; }
-
-/* Resume Reading Card */
-body.theme-night #view-tools #btn-resume-reading.resume-card {
-  border-color: rgba(152, 182, 139, .14) !important;
-  background:
-    radial-gradient(circle at 90% 18%, rgba(152, 182, 139, .15), transparent 50%),
-    linear-gradient(135deg, #25302B 0%, #1D2522 55%, #232821 100%) !important;
-  box-shadow: 0 10px 24px rgba(6, 10, 9, .24), inset 0 1px 0 rgba(255, 255, 255, .045) !important;
-}
-body.theme-night #view-tools .resume-card .resume-kicker { color: #98B68B !important; }
-body.theme-night #view-tools .resume-card .resume-title { color: #F1F4EF !important; }
-body.theme-night #view-tools .resume-card .resume-sub { color: #B9C3BA !important; }
-body.theme-night #view-tools .resume-card .resume-ring-num { color: #F1F4EF !important; }
-body.theme-night #view-tools .resume-card .resume-ring-track { stroke: rgba(236, 242, 236, .14) !important; }
-body.theme-night #view-tools .resume-card .resume-ring-fg { stroke: #98B68B !important; }
-body.theme-night #view-tools .resume-card .resume-quran-mark {
-  background-color: transparent !important;
-  background-image: linear-gradient(145deg, #EAD29B 0%, #98B68B 100%) !important;
-}
-body.theme-night #view-tools .resume-card .resume-action {
-  background: linear-gradient(135deg, rgba(152, 182, 139, .22), rgba(152, 182, 139, .12)) !important;
-  color: #BBD4AE !important;
-}
-
-/* Khatma Showcase Card */
-body.theme-night #view-tools #btn-menu-khatma-card.khatma-reference-card,
-body.theme-night #view-tools #btn-menu-khatma-card.khatma-reference-card::before {
-  border-color: rgba(152, 182, 139, .14) !important;
-  background:
-    radial-gradient(circle at 12% 18%, rgba(222, 192, 126, .14), transparent 48%),
-    linear-gradient(135deg, #26302B 0%, #1D2421 56%, #252820 100%) !important;
-  box-shadow: 0 10px 26px rgba(6, 10, 9, .24), inset 0 1px 0 rgba(255, 255, 255, .045) !important;
-}
-body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-name { color: #F1F4EF !important; }
-body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-sub { color: #B9C3BA !important; }
-body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-progress { background: rgba(236, 242, 236, .13) !important; }
-body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-progress-fill { background: linear-gradient(270deg, #DEC07E, #98B68B) !important; }
-body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-continue {
-  background: linear-gradient(135deg, #76976B, #597950) !important;
-  color: #F6F8F4 !important;
-}
-body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-pct,
-body.theme-night #view-tools #btn-menu-khatma-card .khatma-reference-kind-badge {
-  border-color: rgba(236, 242, 236, .10) !important;
-  color: #EAD29B !important;
-}
-body.theme-night #view-tools #btn-menu-khatma-card > .khatma-reference-hub {
-  border-color: rgba(152, 182, 139, .14) !important;
-  background: linear-gradient(155deg, #29342F 0%, #202824 100%) !important;
-  color: #EAD29B !important;
-}
-body.theme-night #view-tools #btn-menu-khatma-card > .khatma-reference-hub .khatma-reference-hub-icon,
-body.theme-night #view-tools #btn-menu-khatma-card > .khatma-reference-hub > span { color: #BBD4AE !important; }
-body.theme-night #view-tools #btn-menu-khatma-card > .khatma-reference-hub > small { color: #B9C3BA !important; }
-body.theme-night #view-tools #home-cards-group > #khatma-home-card-dots .khatma-home-card-dot::before { background: #36423D !important; }
-body.theme-night #view-tools #home-cards-group > #khatma-home-card-dots .khatma-home-card-dot.is-active::before { background: #98B68B !important; }
-
-/* Quiz, Smooth Shortcuts & Community */
-body.theme-night #view-tools .home-square-row > .home-quiz-card {
-  border-color: rgba(236, 242, 236, .06) !important;
-  background:
-    radial-gradient(circle at 30% 85%, rgba(222, 192, 126, .13), transparent 56%),
-    linear-gradient(145deg, #26302B 0%, #1D2421 100%) !important;
-  box-shadow: 0 10px 24px rgba(6, 10, 9, .22), inset 0 1px 0 rgba(255, 255, 255, .045) !important;
-}
-body.theme-night #view-tools .home-square-row > .home-quiz-card .home-quiz-heading strong { color: #F1F4EF !important; }
-body.theme-night #view-tools .home-square-row > .home-quiz-card .home-quiz-subtitle { color: #B9C3BA !important; }
-body.theme-night #view-tools .home-square-row > .home-quiz-card .home-quiz-calligraphy {
-  opacity: .24 !important;
-  filter: brightness(0) invert(1) sepia(.14) saturate(1.1) !important;
-}
-body.theme-night #view-tools .home-square-row > .home-quiz-card .home-quiz-cta {
-  color: #F6F8F4 !important;
-  background: linear-gradient(135deg, #76976B, #597950) !important;
-  border: 0 !important;
-  box-shadow: 0 5px 14px rgba(10, 16, 13, .26) !important;
-}
-body.theme-night #view-tools .home-square-row.home-row-60-40 > .home-shortcut-stack {
-  background: linear-gradient(155deg, rgba(38, 48, 44, .72), rgba(29, 36, 33, .72)) !important;
-  border-radius: 22px !important;
-  padding: 4px !important;
-}
-body.theme-night #view-tools .home-square-row.home-row-60-40 > .home-shortcut-stack > .home-shortcut {
-  color: #F1F4EF !important;
-}
-body.theme-night #view-tools .home-square-row.home-row-60-40 > .home-shortcut-stack > .home-shortcut + .home-shortcut {
-  border-top-color: rgba(236, 242, 236, .06) !important;
-}
-body.theme-night #view-tools .home-square-row.home-row-60-40 > .home-shortcut-stack > .home-shortcut:nth-child(1) > svg {
-  background: rgba(229, 148, 150, .15) !important;
-  color: #E89E9F !important;
-}
-body.theme-night #view-tools .home-square-row.home-row-60-40 > .home-shortcut-stack > .home-shortcut:nth-child(2) > svg {
-  background: rgba(152, 182, 139, .16) !important;
-  color: #BBD4AE !important;
-}
-body.theme-night #view-tools .home-square-row.home-row-60-40 > .home-shortcut-stack > .home-shortcut:nth-child(3) > svg {
-  background: rgba(222, 192, 126, .16) !important;
-  color: #EAD29B !important;
-}
-body.theme-night #view-tools .home-square-row > .nav-community-entry,
-body.theme-night #view-tools .nav-explore-reference-layout > .nav-community-entry {
-  border-color: rgba(152, 182, 139, .14) !important;
-  background-color: #212A26 !important;
-  background-image: linear-gradient(135deg, #25312B 0%, #1D2522 58%, #252820 100%) !important;
-  box-shadow: 0 10px 24px rgba(6, 10, 9, .22), inset 0 1px 0 rgba(255, 255, 255, .045) !important;
-}
-body.theme-night #view-tools .nav-community-entry .nav-community-copy strong { color: #F1F4EF !important; }
-body.theme-night #view-tools .nav-community-entry .nav-community-copy small { color: #B9C3BA !important; }
-body.theme-night #view-tools .nav-community-entry .nav-community-join {
-  background: linear-gradient(135deg, #76976B, #597950) !important;
-  color: #F6F8F4 !important;
-}
-
-/* Explore Categories & Borderless Open Services (NO Square Boxes) */
-body.theme-night #view-tools .nav-section-title::before {
-  background: linear-gradient(90deg, transparent, rgba(236, 242, 236, .12) 18%, rgba(236, 242, 236, .12) 82%, transparent) !important;
-}
-body.theme-night #view-tools .nav-explore-reference-layout > .nav-explore-subheading {
-  color: #98B68B !important;
-}
-body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item[data-explore-cat="quran"],
-body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item[data-explore-cat="azkar_duas"],
-body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item[data-explore-cat="sunnah"] {
-  background: transparent !important;
-  background-color: transparent !important;
-  border-color: rgba(236, 242, 236, .07) !important;
-  box-shadow: none !important;
-}
-body.theme-night #view-tools .nav-explore-reference-layout > .nav-cat-item .nav-item-icon {
-  background: linear-gradient(145deg, #2A3530, #202825) !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  color: #BBD4AE !important;
-}
-body.theme-night #view-tools .nav-explore-reference-layout .nav-quran-logo {
-  background-color: #BBD4AE !important;
-}
-body.theme-night #view-tools .nav-explore-reference-layout .nav-cat-copy > span:first-child { color: #F1F4EF !important; }
-body.theme-night #view-tools .nav-explore-reference-layout .nav-cat-count { color: #879289 !important; opacity: 1 !important; }
-
-body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-item {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-item .nav-item-icon {
-  background: linear-gradient(145deg, #2B3631, #212926) !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  box-shadow: 0 6px 14px rgba(6, 10, 9, .20), inset 0 1px 0 rgba(255, 255, 255, .05) !important;
-  color: #BBD4AE !important;
-}
-body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-qadaa .nav-item-icon { color: #E2B3A8 !important; }
-body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-zakat .nav-item-icon { color: #EAD29B !important; }
-body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-occasions .nav-item-icon { color: #BBD4AE !important; }
-body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-stats .nav-item-icon { color: #A6CAD8 !important; }
-body.theme-night #view-tools .nav-explore-reference-layout > .nav-service-item > span:last-child {
-  color: #E3E9E2 !important;
-}
-body.theme-night #view-tools .azkar-audio-item {
-  background: linear-gradient(145deg, #252E2A, #1D2421) !important;
-  border-color: rgba(236, 242, 236, .06) !important;
-}
-body.theme-night #view-tools .azkar-audio-item.time-active {
-  background: linear-gradient(135deg, rgba(152, 182, 139, .22), rgba(222, 192, 126, .12)) !important;
-  border-color: rgba(222, 192, 126, .35) !important;
-}
-
-/* Home Bottom Navigation Dock */
-body.theme-night #view-tools > .tools-bottom-bar,
-body.theme-night.oled-true-black #view-tools > .tools-bottom-bar {
-  background: linear-gradient(135deg, rgba(40, 49, 45, .94), rgba(29, 36, 33, .96)) !important;
-  border-color: rgba(236, 242, 236, .09) !important;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .05) !important;
-}
-body.theme-night #view-tools > .tools-bottom-bar .tools-bar-btn { color: #9DA89F !important; }
-body.theme-night #view-tools > .tools-bottom-bar .tools-bar-btn.active,
-body.theme-night.oled-true-black #view-tools > .tools-bottom-bar .tools-bar-btn.active {
-  background: linear-gradient(135deg, rgba(152, 182, 139, .24), rgba(152, 182, 139, .12)) !important;
-  color: #C4DAB8 !important;
-  box-shadow: inset 0 0 0 1px rgba(152, 182, 139, .22) !important;
-}
-
-/* 4. Settings & Reminders — Lighter Gradient Groups, Zero Nested Boxes */
-body.theme-night #settings-overlay,
+/* The settings overlay had its own charcoal palette and olive section accents.
+   Keep the OLED surface black there too and reserve color for small controls. */
 body.theme-night.oled-true-black #settings-overlay {
-  background: linear-gradient(170deg, #1C2421 0%, #151B19 60%, #181F1D 100%) !important;
-  color: #F1F4EF !important;
+  --ap-bg: #000 !important;
+  --ap-card: #0a0a0a !important;
+  --ap-line: rgba(255, 255, 255, .09) !important;
+  --ap-ink: #f1f0eb !important;
+  --ap-ink-2: #b9b8b1 !important;
+  --ap-ink-3: #85847e !important;
+  --ap-olive: #b5b5a8 !important;
+  --ap-olive-2: #85847e !important;
+  --ap-olive-soft: #151512 !important;
+  --ap-hl: #1c1b16 !important;
+  --paper: #000 !important;
+  --paper-deep: #090909 !important;
+  --surface: #0a0a0a !important;
+  background: #000 !important;
+  color: #f1f0eb !important;
 }
-body.theme-night #settings-overlay .settings-sheet,
 body.theme-night.oled-true-black #settings-overlay .settings-sheet,
-body.theme-night #settings-overlay .settings-panel,
 body.theme-night.oled-true-black #settings-overlay .settings-panel {
-  background: transparent !important;
+  background: #000 !important;
 }
-body.theme-night #settings-overlay .settings-card,
 body.theme-night.oled-true-black #settings-overlay .settings-card {
-  background: linear-gradient(145deg, #242D29 0%, #1D2421 100%) !important;
-  border-color: rgba(236, 242, 236, .05) !important;
-  box-shadow: 0 8px 22px rgba(6, 10, 9, .22) !important;
+  background: #090909 !important;
+  border-color: #202020 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .45) !important;
 }
-body.theme-night #settings-overlay .settings-section,
-body.theme-night.oled-true-black #settings-overlay .settings-section,
-body.theme-night #settings-overlay .settings-card-row,
+body.theme-night.oled-true-black #settings-overlay .settings-section {
+  background: #000 !important;
+  box-shadow: none !important;
+}
 body.theme-night.oled-true-black #settings-overlay .settings-card-row {
-  background: transparent !important;
-  border-bottom-color: rgba(236, 242, 236, .06) !important;
+  background: #070707 !important;
+  border-bottom-color: #1c1c1c !important;
   box-shadow: none !important;
 }
-body.theme-night #settings-overlay .settings-card-icon,
 body.theme-night.oled-true-black #settings-overlay .settings-card-icon {
-  background: linear-gradient(145deg, #2D3833, #232C28) !important;
-  border: 0 !important;
-  border-radius: 50% !important;
-  color: #BBD4AE !important;
+  background: #141412 !important;
+  color: #b7ad83 !important;
 }
-body.theme-night #settings-overlay .settings-section-title::before,
 body.theme-night.oled-true-black #settings-overlay .settings-section-title::before {
-  background: #98B68B !important;
+  background: #a99356 !important;
 }
-body.theme-night #settings-overlay :is(.switch.is-on, .toggle-track.is-on, .settings-toggle-track.is-on),
 body.theme-night.oled-true-black #settings-overlay :is(.switch.is-on, .toggle-track.is-on, .settings-toggle-track.is-on) {
-  background: linear-gradient(135deg, #7D9F72, #608257) !important;
-  border-color: #98B68B !important;
+  background: #8e7842 !important;
 }
-body.theme-night #settings-overlay :is(.settings-segmented, .settings-control),
-body.theme-night.oled-true-black #settings-overlay :is(.settings-segmented, .settings-control) {
-  background: #27302C !important;
-  border-color: rgba(236, 242, 236, .08) !important;
+body.theme-night.oled-true-black #settings-overlay .settings-segmented,
+body.theme-night.oled-true-black #settings-overlay .settings-control {
+  background: #0b0b0b !important;
+  border-color: #242420 !important;
 }
-body.theme-night #settings-overlay .chip-btn,
-body.theme-night.oled-true-black #settings-overlay .chip-btn {
-  background: #27302C !important;
-  color: #B9C3BA !important;
+body.theme-night.oled-true-black #settings-overlay .settings-segmented .chip-btn.active {
+  background: #252216 !important;
+  color: #e3cb8b !important;
 }
-body.theme-night #settings-overlay .settings-segmented .chip-btn.active,
-body.theme-night.oled-true-black #settings-overlay .settings-segmented .chip-btn.active,
-body.theme-night #settings-overlay .chip-btn.active {
-  background: linear-gradient(135deg, rgba(152, 182, 139, .26), rgba(152, 182, 139, .14)) !important;
-  border-color: rgba(152, 182, 139, .38) !important;
-  color: #D2E5C7 !important;
-}
-body.theme-night #settings-overlay .theme-mode-btn,
 body.theme-night.oled-true-black #settings-overlay .theme-mode-btn {
-  background: #252E2A !important;
-  border-color: rgba(236, 242, 236, .07) !important;
-  color: #B9C3BA !important;
+  background: #090909 !important;
+  border-color: #292929 !important;
+  color: #b9b8b1 !important;
   box-shadow: none !important;
 }
-body.theme-night #settings-overlay .theme-mode-btn.active,
 body.theme-night.oled-true-black #settings-overlay .theme-mode-btn.active {
-  background: linear-gradient(135deg, #2D3D31, #243027) !important;
-  border-color: rgba(152, 182, 139, .45) !important;
-  color: #E2F0DA !important;
-  box-shadow: none !important;
+  background: #1a1811 !important;
+  border-color: #8e7842 !important;
+  color: #e3cb8b !important;
+  box-shadow: inset 0 0 0 1px rgba(227, 203, 139, .08) !important;
 }
 
-body.theme-night #reminders-overlay,
+/* Ramadan, Zakat and occasions keep the same OLED canvas as the app shell. */
+body.theme-night.oled-true-black :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay) {
+  --ap-bg: #000 !important;
+  --ap-card: #0b0b0b !important;
+  --ap-line: rgba(255, 255, 255, .09) !important;
+  --ap-ink: #f1f0eb !important;
+  --ap-ink-2: #b9b8b1 !important;
+  --ap-ink-3: #85847e !important;
+  --ap-olive: #aa9862 !important;
+  --ap-olive-2: #80734c !important;
+  --ap-olive-soft: #17150f !important;
+  --ap-hl: #211d13 !important;
+  background: #000 !important;
+}
+body.theme-night.oled-true-black :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay) > .overlay-sheet,
+body.theme-night.oled-true-black :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay) :is(.qadaa-header, .stats-header, .zakat-header, .occ-header, .qadaa-body, .stats-body, .zakat-body, .occ-body) {
+  background: #000 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body.theme-night.oled-true-black #zakat-overlay :is(.zakat-tabs, .zakat-card, .zakat-metals-card, .zakat-summary-card) {
+  background-color: #0b0b0b !important;
+  border-color: #242424 !important;
+}
+
+/* Community uses the same OLED canvas with restrained warm accents. */
+body.theme-night.oled-true-black #community-overlay {
+  --c-bg: #000 !important;
+  --c-soft: #0a0a0a !important;
+  --c-line: #202020 !important;
+  --c-ink: #f1f0eb !important;
+  --c-muted: #aaa9a2 !important;
+  --c-accent: #b4a36d !important;
+  --c-gold: #c4ad70 !important;
+  background: #000 !important;
+  color: #f1f0eb !important;
+}
+body.theme-night.oled-true-black #community-overlay :is(.community-nav, .c-profile-tabs) {
+  background: #050505 !important;
+  border-color: #202020 !important;
+}
+body.theme-night.oled-true-black #community-overlay .c-profile-tabs button.active {
+  background: #0a0a0a !important;
+  color: #e8e6df !important;
+}
+body.theme-night.oled-true-black #community-overlay .c-profile-tabs button.active::after {
+  background: #b4a36d !important;
+}
+body.theme-night.oled-true-black #view-tools > .tools-bottom-bar {
+  background: linear-gradient(135deg, #171713 0%, #090909 54%, #17130d 100%) !important;
+  border-color: rgba(190, 166, 104, .18) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .62), inset 0 1px 0 rgba(255, 255, 255, .045) !important;
+}
+body.theme-night.oled-true-black #view-tools > .tools-bottom-bar .tools-bar-btn.active {
+  background: linear-gradient(135deg, #272319 0%, #191811 100%) !important;
+  color: #e1d19b !important;
+  box-shadow: inset 0 0 0 1px rgba(190, 166, 104, .13) !important;
+}
+
+/* Reminders use the same OLED surfaces with a warm, quiet gold accent. */
 body.theme-night.oled-true-black #reminders-overlay {
-  background: rgba(8, 12, 11, .62) !important;
+  --ap-bg: #000 !important;
+  --ap-card: #0b0b0b !important;
+  --ap-line: rgba(255, 255, 255, .09) !important;
+  --ap-ink: #f1f0eb !important;
+  --ap-ink-2: #aaa9a2 !important;
+  --ap-ink-3: #77766f !important;
+  --ap-olive: #c1a75f !important;
+  --ap-olive-2: #8f7a43 !important;
+  --ap-olive-soft: #19160e !important;
+  --ap-gold: #d7bb70 !important;
+  background: rgba(0, 0, 0, .28) !important;
 }
-body.theme-night #reminders-overlay > .settings-sheet,
 body.theme-night.oled-true-black #reminders-overlay > .settings-sheet {
-  background: linear-gradient(165deg, #1E2724 0%, #161C1A 100%) !important;
-  border: 0 !important;
-  color: #F1F4EF !important;
+  background: linear-gradient(160deg, #080808 0%, #000 60%, #060606 100%) !important;
+  border: 1px solid rgba(255, 255, 255, .08) !important;
+  color: #f1f0eb !important;
 }
-body.theme-night #reminders-overlay .settings-section,
-body.theme-night.oled-true-black #reminders-overlay .settings-section { background: transparent !important; }
-body.theme-night #reminders-overlay .settings-card,
+body.theme-night.oled-true-black #reminders-overlay .settings-section {
+  background: transparent !important;
+}
 body.theme-night.oled-true-black #reminders-overlay .settings-card {
-  background: linear-gradient(145deg, #252E2A, #1E2522) !important;
-  border-color: rgba(236, 242, 236, .05) !important;
-  box-shadow: 0 8px 22px rgba(6, 10, 9, .22) !important;
+  background: linear-gradient(145deg, #0e0e0d, #080808) !important;
+  border-color: #24231f !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .28) !important;
 }
-body.theme-night #reminders-overlay .settings-card-row,
 body.theme-night.oled-true-black #reminders-overlay .settings-card-row {
   background: transparent !important;
-  border-bottom-color: rgba(236, 242, 236, .06) !important;
+  border-bottom-color: rgba(255, 255, 255, .075) !important;
 }
-body.theme-night #reminders-overlay :is(.settings-card-title, .overlay-head h3) { color: #F1F4EF !important; }
-body.theme-night #reminders-overlay :is(.settings-card-sub, .settings-mini-note) { color: #B9C3BA !important; }
-body.theme-night #reminders-overlay :is(.time-input, .interval-num-input, .interval-unit-select),
-body.theme-night.oled-true-black #reminders-overlay :is(.time-input, .interval-num-input, .interval-unit-select) {
-  color: #F1F4EF !important;
-  background: #29332E !important;
-  border-color: rgba(236, 242, 236, .12) !important;
+body.theme-night.oled-true-black #reminders-overlay :is(.settings-card-title, .overlay-head h3) {
+  color: #f1f0eb !important;
+}
+body.theme-night.oled-true-black #reminders-overlay :is(.settings-card-sub, .settings-mini-note) {
+  color: #aaa9a2 !important;
+}
+body.theme-night.oled-true-black #reminders-overlay .time-input,
+body.theme-night.oled-true-black #reminders-overlay :is(.interval-num-input, .interval-unit-select) {
+  color: #eeeae0 !important;
+  background: #12110e !important;
+  border-color: #302b1e !important;
   color-scheme: dark;
 }
-body.theme-night #reminders-overlay :is(.switch-track, .toggle-track),
 body.theme-night.oled-true-black #reminders-overlay :is(.switch-track, .toggle-track) {
-  background: #333E39 !important;
-  border-color: rgba(236, 242, 236, .12) !important;
+  background: #26251f !important;
+  border-color: #3a3629 !important;
 }
-body.theme-night #reminders-overlay :is(.switch input:checked + .switch-track, .switch.is-on .switch-track),
 body.theme-night.oled-true-black #reminders-overlay :is(.switch input:checked + .switch-track, .switch.is-on .switch-track) {
-  background: linear-gradient(135deg, #7D9F72, #608257) !important;
-  border-color: #98B68B !important;
+  background: #8e7842 !important;
+  border-color: #aa9254 !important;
 }
-body.theme-night #reminders-overlay :is(.chip-btn, .reminder-test-btn),
 body.theme-night.oled-true-black #reminders-overlay :is(.chip-btn, .reminder-test-btn) {
-  color: #D2E5C7 !important;
-  background: linear-gradient(135deg, #2B3630, #232C28) !important;
-  border-color: rgba(152, 182, 139, .24) !important;
+  color: #e3cf98 !important;
+  background: #1a1710 !important;
+  border-color: #3d3420 !important;
 }
 
-/* 5. Prayer Times, Qibla, Tasbih & Live Radio — Rich Gradients */
-body.theme-night #view-prayer .prayer-ap-page,
-body.theme-night.oled-true-black #view-prayer .prayer-ap-page {
-  --pt-bg: #151B19 !important;
-  --pt-surface: #212A26 !important;
-  --pt-surface-soft: #2A3430 !important;
-  --pt-line: rgba(236, 242, 236, .06) !important;
-  --pt-ink: #F1F4EF !important;
-  --pt-ink-2: #B9C3BA !important;
-  --pt-ink-3: #879289 !important;
-  --pt-accent: #98B68B !important;
-  --pt-accent-soft: rgba(152, 182, 139, .17) !important;
-  --pt-gold: #DEC07E !important;
-  --pt-gold-soft: rgba(222, 192, 126, .16) !important;
-  --pt-hero-bg: linear-gradient(150deg, #27372F 0%, #1D2723 56%, #18201E 100%) !important;
+/* Final OLED overrides: keep sheets opaque and let only the backdrop reveal
+   the page beneath. These rules stay after the legacy black-surface rules. */
+body.theme-night.oled-true-black {
+  background: linear-gradient(155deg, #111 0%, #030303 52%, #0b0b0b 100%) !important;
 }
-body.theme-night #view-prayer :is(.pt-hero-card, .pt-bento-card, .pt-prayer-card, .pt-extra-card, .prayer-ap-date-card, .prayer-ap-settings-card, .prayer-ap-settings-panel) {
-  border-color: rgba(236, 242, 236, .055) !important;
-  box-shadow: 0 8px 22px rgba(6, 10, 9, .22) !important;
+body.theme-night.oled-true-black :is(#app-main, #view-home, #view-azkar, #view-live, #view-duas, #view-hadith, #view-prayer, #view-qibla, #view-tasbih, #view-mosque, #view-tools, .list-page) {
+  background: linear-gradient(155deg, #111 0%, #030303 52%, #0b0b0b 100%) !important;
 }
-body.theme-night #view-prayer .prayer-hero-card[class*="sky-"] {
-  background: linear-gradient(150deg, #27372F 0%, #1D2723 58%, #18201E 100%) !important;
-}
-body.theme-night #view-prayer .countdown-pill {
-  background: rgba(152, 182, 139, .17) !important;
+body.theme-night #view-tools .tools-page-title,
+body.theme-night.oled-true-black #view-tools .tools-page-title,
+body.theme-night.oled-true-black #view-tools > .tools-page {
+  background: transparent !important;
   border: 0 !important;
-  color: #EAD29B !important;
+  box-shadow: none !important;
 }
-body.theme-night #view-prayer #prayer-grid .p-card.active {
-  background: linear-gradient(135deg, rgba(152, 182, 139, .25), rgba(152, 182, 139, .12)) !important;
-  border-color: rgba(187, 212, 174, .34) !important;
-  color: #F4F8F2 !important;
-}
-body.theme-night #view-prayer #prayer-grid .p-card.active :is(.ap-row-name, .prayer-ap-time) {
-  color: #F4F8F2 !important;
-}
-body.theme-night #view-prayer #prayer-grid .p-card.active .prayer-ap-avatar {
-  background: rgba(152, 182, 139, .24) !important;
-  color: #D2E5C7 !important;
-}
-body.theme-night .prayer-ap-segmented .segmented-btn.active {
-  background: linear-gradient(135deg, rgba(152, 182, 139, .26), rgba(152, 182, 139, .14)) !important;
-  border-color: rgba(152, 182, 139, .38) !important;
-  color: #E2F0DA !important;
-}
-
-body.theme-night #view-qibla.view.active {
-  background: rgba(8, 12, 11, .62) !important;
-}
-body.theme-night #view-qibla .qibla-prayer-page {
-  color: #F1F4EF !important;
-  background-color: #1A221F !important;
-  background-image:
-    radial-gradient(ellipse 58% 58% at 50% 34%, rgba(152, 182, 139, .20) 0%, rgba(30, 40, 36, .88) 54%, #181F1D 100%) !important;
-  border: 0 !important;
-}
-body.theme-night #view-qibla .qibla-prayer-hero::before {
-  background: radial-gradient(circle, rgba(152, 182, 139, .20) 0%, rgba(152, 182, 139, .07) 56%, transparent 74%) !important;
-}
-body.theme-night #view-qibla .qibla-prayer-heading #btn-qibla-back {
-  background: linear-gradient(145deg, #2A3530, #212A26) !important;
-  color: #F1F4EF !important;
-  box-shadow: inset 0 0 0 1px rgba(152, 182, 139, .24) !important;
-}
-body.theme-night #view-qibla .qibla-prayer-compass-block .nusuk-kaaba-badge {
-  background: linear-gradient(145deg, #28332E, #1F2824) !important;
-  color: #EAD29B !important;
-  box-shadow: 0 0 0 1px rgba(222, 192, 126, .48), 0 6px 16px rgba(0, 0, 0, .34) !important;
-}
-body.theme-night #view-qibla #qibla-prayer-compass-fill stop:first-child {
-  stop-color: #98B68B !important;
-  stop-opacity: .30 !important;
-}
-body.theme-night #view-qibla #qibla-prayer-compass-fill stop:last-child {
-  stop-color: #1D2522 !important;
-  stop-opacity: .14 !important;
-}
-body.theme-night #view-qibla .qibla-prayer-date-card #qibla-page-gregorian-date { color: #B9C3BA !important; }
-body.theme-night #view-qibla .qibla-prayer-date-card #qibla-page-hijri-date { color: #EAD29B !important; }
-body.theme-night #view-qibla .qibla-hero-card {
-  background:
-    radial-gradient(circle at 50% 42%, rgba(152, 182, 139, .14), transparent 62%),
-    linear-gradient(145deg, #252E2A, #1D2421) !important;
-  border-color: rgba(236, 242, 236, .06) !important;
-}
-body.theme-night #view-qibla .qibla-guidance {
-  border-color: rgba(229, 148, 150, .55) !important;
-  color: #E89E9F !important;
-}
-body.theme-night #view-qibla .qibla-guidance.is-aligned {
-  border-color: rgba(152, 182, 139, .65) !important;
-  color: #BBD4AE !important;
-}
-
-body.theme-night #view-tasbih .misbaha-center-btn {
-  background: radial-gradient(circle at 50% 38%, #2A3631, #1D2522) !important;
-  border-color: rgba(152, 182, 139, .24) !important;
-}
-body.theme-night #view-tasbih .misbaha-tool-btn.active .misbaha-tool-icon,
-body.theme-night #view-tasbih .misbaha-quick-chip.active {
-  background: linear-gradient(135deg, rgba(152, 182, 139, .28), rgba(152, 182, 139, .14)) !important;
-  border-color: rgba(152, 182, 139, .40) !important;
-  color: #D2E5C7 !important;
-}
-body.theme-night #view-tasbih .misbaha-beads-track { stroke: rgba(236, 242, 236, .12) !important; }
-body.theme-night #view-tasbih .misbaha-progress-arc { stroke: #DEC07E !important; }
-
-body.theme-night #view-live {
-  --live-forest: #24322B;
-  --live-forest-2: #2B3B33;
-  --live-forest-3: #33453C;
-  --live-surface: #212A26;
-  --live-line: rgba(236, 242, 236, .08);
-  --live-soft-ink: #B9C3BA;
-  --live-gold: #DEC07E;
-}
-body.theme-night #view-live :is(.live-radio-card, .live-radio-search, .live-radio-player, .live-radio-tabs, .live-radio-tab) {
-  border-color: rgba(236, 242, 236, .06) !important;
-  background: linear-gradient(145deg, #252E2A, #1D2421) !important;
-  color: var(--dm-ink) !important;
-}
-body.theme-night #view-live .live-now-playing-btn,
-body.theme-night #view-live .live-radio-card.playing .live-radio-card-play {
-  background: linear-gradient(135deg, #D57D80, #B86064) !important;
-  color: #FFF !important;
-}
-
-/* 6. Explore Azkar/Duas Dashboard, Services, Khatma & Update Check */
-body.theme-night #explore-category-overlay.azkar-duas-dashboard-open .explore-cat-hero {
-  background:
-    radial-gradient(ellipse at 20% 100%, rgba(152, 182, 139, .18), transparent 54%),
-    linear-gradient(150deg, #26352E 0%, #19221F 100%) !important;
-}
-body.theme-night #explore-category-content .azkar-daily-card {
-  background: linear-gradient(135deg, #26352E, #1C2621) !important;
-  border: 0 !important;
-}
-body.theme-night #explore-category-content .azkar-daily-ring {
-  background: conic-gradient(#98B68B 0 var(--azkar-progress, 0%), rgba(236, 242, 236, .14) var(--azkar-progress, 0%) 100%) !important;
-}
-body.theme-night #explore-category-content .azkar-daily-ring-inner { background: #1E2823 !important; }
-body.theme-night #explore-category-content :is(.azkar-quick-card, .azkar-modern-row, .azkar-loved-ones-card, .azkar-tasbih-card) {
-  background: linear-gradient(145deg, #252E2A, #1D2421) !important;
-  border-color: rgba(236, 242, 236, .055) !important;
-}
-body.theme-night #explore-category-content :is(.azkar-quick-icon, .azkar-modern-row .settings-card-icon, .azkar-tasbih-card .settings-card-icon) {
-  background: linear-gradient(145deg, #2E3A34, #242E2A) !important;
-  color: #BBD4AE !important;
-}
-
-body.theme-night :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay),
-body.theme-night.oled-true-black :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay) {
+body.theme-night.oled-true-black :is(#qadaa-overlay, #islamic-occasions-overlay, #stats-overlay, #zakat-overlay) {
   background: transparent !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-body.theme-night :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay)::before,
-body.theme-night.oled-true-black :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay)::before {
-  background: rgba(8, 12, 11, .46) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  will-change: opacity;
-}
-body.theme-night :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay) > .overlay-sheet,
-body.theme-night.oled-true-black :is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay) > .overlay-sheet {
-  background: #1A221F !important;
-  contain: layout paint;
-  will-change: transform;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-body.theme-night #zakat-overlay :is(.zakat-tabs, .zakat-card, .zakat-metals-card, .zakat-summary-card),
-body.theme-night.oled-true-black #zakat-overlay :is(.zakat-tabs, .zakat-card, .zakat-metals-card, .zakat-summary-card) {
-  background: linear-gradient(145deg, #252E2A, #1D2421) !important;
-  border-color: rgba(236, 242, 236, .06) !important;
-}
-body.theme-night #update-check-overlay .update-check-hero {
-  background:
-    radial-gradient(ellipse at 25% 20%, rgba(152, 182, 139, .18), transparent 55%),
-    linear-gradient(150deg, #26352E 0%, #1B2320 100%) !important;
-  color: #F1F4EF !important;
-}
-
-/* 7. Community & Loved Ones */
-body.theme-night #community-overlay,
-body.theme-night.oled-true-black #community-overlay {
-  --c-bg: #151B19 !important;
-  --c-soft: #212A26 !important;
-  --c-line: rgba(236, 242, 236, .07) !important;
-  --c-ink: #F1F4EF !important;
-  --c-muted: #B9C3BA !important;
-  --c-accent: #98B68B !important;
-  --c-gold: #DEC07E !important;
-  background: linear-gradient(170deg, #1C2421 0%, #151B19 60%, #181F1D 100%) !important;
-  color: #F1F4EF !important;
-}
-body.theme-night #community-overlay .c-feed-heading {
-  background: linear-gradient(135deg, #26342D, #1C2420 72%) !important;
-  border: 0 !important;
-}
-body.theme-night #community-overlay :is(.community-nav, .c-profile-tabs),
-body.theme-night.oled-true-black #community-overlay :is(.community-nav, .c-profile-tabs) {
-  background: linear-gradient(145deg, #242E2A, #1D2421) !important;
-  border-color: rgba(236, 242, 236, .08) !important;
-}
-body.theme-night #community-overlay .c-profile-tabs button.active,
-body.theme-night.oled-true-black #community-overlay .c-profile-tabs button.active {
-  background: linear-gradient(135deg, #2D3933, #232C28) !important;
-  color: #F1F4EF !important;
-}
-body.theme-night #community-overlay .c-profile-tabs button.active::after,
-body.theme-night.oled-true-black #community-overlay .c-profile-tabs button.active::after {
-  background: #98B68B !important;
-}
-
-body.theme-night .overlay.loved-ones-overlay,
-body.theme-night .overlay.loved-ones-overlay .loved-ones-sheet {
-  background: linear-gradient(170deg, #1C2421 0%, #151B19 65%, #181F1D 100%) !important;
-}
-body.theme-night .loved-ones-title { color: #EAD29B !important; }
-body.theme-night .loved-ones-hint { color: #B9C3BA !important; }
-body.theme-night .loved-ones-close-btn { background: linear-gradient(145deg, #2B3530, #222B27) !important; color: #F1F4EF !important; border: 0; }
-body.theme-night .loved-ones-dots-btn { background: linear-gradient(145deg, #2D362E, #222923) !important; color: #EAD29B !important; border: 0; }
-body.theme-night .loved-ones-rel-btn,
-body.theme-night .loved-ones-dua-card {
-  background: linear-gradient(145deg, #252E2A, #1D2421) !important;
-  border: 0 !important;
-  color: #F1F4EF !important;
-}
-body.theme-night .loved-ones-name-input {
-  background: #26302C !important;
-  border-color: rgba(236, 242, 236, .12) !important;
-  color: #F1F4EF !important;
-}
-body.theme-night .loved-ones-name-input:focus {
-  border-color: #DEC07E !important;
-  color: #EAD29B !important;
-}
-
-/* 8. Mushaf Reader, Header, Quick Bar, Ayah Menu & Index */
-body.theme-night #mushaf-wrap.page-color-classic,
-body.theme-night #app-header.page-color-classic,
-body.theme-night #autoscroll-wrap.page-color-classic,
-body.theme-night.oled-true-black #mushaf-wrap.page-color-classic,
-body.theme-night.oled-true-black #app-header.page-color-classic,
-body.theme-night.oled-true-black #mushaf-wrap.page-color-dark,
-body.theme-night.oled-true-black #app-header.page-color-dark,
-body.theme-night.oled-true-black #autoscroll-wrap.page-color-classic,
-body.theme-night.oled-true-black #autoscroll-wrap.page-color-dark {
-  --paper: #161C1A !important;
-  --paper-deep: #212A26 !important;
-  --mushaf-ink: #F1F4EF !important;
-  --ink-soft: #AAB5AC !important;
-  --page-accent: #DEC07E !important;
-  --pill-shade: #212A26 !important;
-}
-body.theme-night :is(.mushaf-quick-bar, .mip-cap, .mip-ayah-menu, #mushaf-info-popup),
-body.theme-night.oled-true-black :is(.mushaf-quick-bar, .mip-cap, .mip-ayah-menu, #mushaf-info-popup) {
-  background: linear-gradient(145deg, #242E2A, #1D2522) !important;
-  border-color: rgba(236, 242, 236, .08) !important;
-}
-body.theme-night :is(.mip-ayah-pill, .mip-page-pill) { color: #EAD29B !important; }
-body.theme-night #mushaf-info-group .mip-page-pill { border-color: rgba(152, 182, 139, .45) !important; }
-body.theme-night .mip-page-ruler-marker { background: #DEC07E !important; box-shadow: 0 0 0 2px rgba(22, 28, 26, .9) !important; }
-body.theme-night #index-overlay .ajza-juz-divider { background: #161C1A !important; }
-body.theme-night #index-overlay :is(.surah-item, .hizb-quarter-item, .index-resume-card, .index-search-row, .ayah-hit-item) {
-  background: linear-gradient(145deg, #242D29, #1D2421) !important;
-  border-color: rgba(236, 242, 236, .055) !important;
-}
-body.theme-night #index-overlay :is(.surah-item-current, .hizb-quarter-item-current, .surah-item-current:hover, .hizb-quarter-item-current:hover) {
-  background: linear-gradient(135deg, rgba(152, 182, 139, .26), rgba(152, 182, 139, .14)) !important;
-  border-color: rgba(187, 212, 174, .36) !important;
-}
-body.theme-night #index-overlay :is(.surah-item-current .surah-item-name, .hizb-quarter-item-current .hizb-quarter-text) { color: #F4F8F2 !important; }
-body.theme-night #index-overlay :is(.surah-item-current .surah-item-sub, .hizb-quarter-item-current .hizb-quarter-sub) { color: #D2E5C7 !important; }
-body.theme-night #index-overlay :is(.surah-item-current .surah-item-num, .surah-item-current .surah-item-page, .hizb-quarter-item-current .hizb-quarter-badge, .hizb-quarter-item-current .hizb-quarter-page) {
-  background: rgba(152, 182, 139, .22) !important;
-  color: #EAD29B !important;
-}
-body.theme-night #index-overlay .fullpage-bottom-bar {
-  background: linear-gradient(180deg, #212A26, #1A221E) !important;
-  border-top-color: rgba(236, 242, 236, .07) !important;
-}
-body.theme-night #index-overlay .fullpage-bar-btn.active {
-  background: linear-gradient(135deg, rgba(152, 182, 139, .24), rgba(152, 182, 139, .12)) !important;
-  color: #C4DAB8 !important;
-}
-
-/* Harmonized translucent icon badges for Ayah/Explore action tiles */
-body.theme-night .clr-1 { background: rgba(229, 148, 150, .15) !important; color: #E89E9F !important; }
-body.theme-night .clr-2 { background: rgba(152, 182, 139, .16) !important; color: #BBD4AE !important; }
-body.theme-night .clr-3 { background: rgba(148, 182, 212, .16) !important; color: #B3CEE6 !important; }
-body.theme-night .clr-5 { background: rgba(222, 192, 126, .16) !important; color: #EAD29B !important; }
-body.theme-night .clr-6 { background: rgba(176, 165, 208, .16) !important; color: #CFC4EB !important; }
-body.theme-night .clr-8 { background: rgba(154, 182, 192, .16) !important; color: #B6D2DC !important; }
-body.theme-night .clr-9 { background: rgba(144, 178, 224, .16) !important; color: #B4D0F4 !important; }
-body.theme-night .clr-10 { background: rgba(152, 182, 139, .16) !important; color: #B4D4AD !important; }
-
-/* 9. Progress Tracks, Dividers, Dialogs, Toasts & Scroll Selection */
-body.theme-night :is(.icon-btn, .page-close-btn, .khatma-topbar-btn, .misbaha-icon-btn, .prayer-icon-btn, .tf-close) {
-  background: linear-gradient(145deg, #2B3530, #222B27) !important;
-  border-color: rgba(236, 242, 236, .08) !important;
-  color: #F1F4EF !important;
-}
-body.theme-night :is(.progress-track, .progress-bg, .prayer-ap-progress-track, .khatma-progress-track, .khatma-list-card-track) {
-  background: #2D3833 !important;
-}
-body.theme-night :is(.progress-fill, .prayer-ap-progress-fill, .khatma-progress-fill, .khatma-list-card-fill) {
-  background: linear-gradient(90deg, #98B68B, #DEC07E) !important;
-}
-body.theme-night :is(.apk-update-dialog, .apk-update-ready-toast, .feature-tour-dialog, #toast, #notif-popup) {
-  background: linear-gradient(145deg, #252E2A, #1E2522) !important;
-  border-color: rgba(236, 242, 236, .10) !important;
-  color: #F1F4EF !important;
-}
-body.theme-night .apk-update-version { color: #EAD29B !important; }
-body.theme-night ::selection { background: rgba(152, 182, 139, .30) !important; color: #fff !important; }
-body.theme-night :focus-visible { outline-color: rgba(187, 212, 174, .72) !important; }
-
-html body #view-tools .nav-section-title {
-  margin-top: 18px !important;
-  padding: 18px 2px 0 !important;
-}
-
-/* =========================================================================
-   Islamic Services Overlays: Lag-Free Dimming Backdrop (Light & Dark)
-   Uses a single GPU-composited ::before opacity scrim with zero blur and
-   keeps the container transparent so closing never pops or stalls frames.
-   ========================================================================= */
-:is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay) {
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-:is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay)::before {
+:is(#qadaa-overlay, #islamic-occasions-overlay, #stats-overlay, #zakat-overlay)::before {
   content: '' !important;
-  background: rgba(10, 14, 12, .42) !important;
+  background: rgba(0, 0, 0, .42) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   transition: opacity 150ms cubic-bezier(.22, .61, .36, 1) !important;
   will-change: opacity;
 }
-:is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay).overlay-closing:not(.open)::before {
+:is(#qadaa-overlay, #islamic-occasions-overlay, #stats-overlay, #zakat-overlay).overlay-closing:not(.open)::before {
   opacity: 0 !important;
 }
-:is(#qadaa-overlay, #zakat-overlay, #islamic-occasions-overlay, #stats-overlay) > .overlay-sheet {
+body.theme-night.oled-true-black :is(#qadaa-overlay, #islamic-occasions-overlay, #stats-overlay, #zakat-overlay) > .overlay-sheet {
+  background: #000 !important;
   contain: layout paint;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   will-change: transform;
 }
-
-/* =========================================================================
-   Artistic, Eye-Comfortable Home Prayer Card (#btn-menu-prayer-widget)
-   Calm twilight horizon aesthetic with subtle crescent glow, refined
-   typography, and a soft capsule countdown that stays easy on the eyes.
-   ========================================================================= */
-#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact {
-  position: relative !important;
-  overflow: hidden !important;
-  isolation: isolate !important;
-  padding: 9px 12px 7px !important;
-  border-radius: 20px !important;
-  border: 1px solid rgba(90, 114, 78, .16) !important;
-  background:
-    radial-gradient(circle at 12% 10%, rgba(196, 158, 76, .16), transparent 52%),
-    radial-gradient(ellipse at 90% 108%, rgba(114, 146, 98, .14), transparent 58%),
-    linear-gradient(138deg, #F8FAF5 0%, #EEF2E8 56%, #F5EFE2 100%) !important;
-  box-shadow: 0 8px 20px rgba(48, 60, 42, .08), inset 0 1px 0 rgba(255, 255, 255, .82) !important;
-  transition: transform .16s ease, box-shadow .16s ease !important;
-}
-#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact:active {
-  transform: scale(.985) !important;
-}
-#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact::before {
-  content: '' !important;
-  position: absolute !important;
-  top: -18px !important;
-  inset-inline-start: -16px !important;
-  width: 66px !important;
-  height: 66px !important;
-  border-radius: 50% !important;
-  border: 1px solid rgba(184, 148, 70, .18) !important;
-  box-shadow: inset 0 0 0 10px rgba(184, 148, 70, .05) !important;
-  pointer-events: none !important;
-  z-index: 0 !important;
-}
-#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact::after {
-  content: '' !important;
-  display: block !important;
-  position: absolute !important;
-  inset-inline: 18% !important;
-  bottom: 0 !important;
-  height: 2px !important;
-  border-radius: 99px !important;
-  background: linear-gradient(90deg, transparent, rgba(152, 182, 139, .55) 35%, rgba(212, 178, 102, .55) 65%, transparent) !important;
-  pointer-events: none !important;
-  z-index: 0 !important;
-}
-#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact > .prayer-home-primary,
-#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact > .prayer-home-trace {
-  position: relative !important;
-  z-index: 1 !important;
-}
-#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact .prayer-home-name {
-  color: #2A3829 !important;
-  font-weight: 800 !important;
-  letter-spacing: -.01em !important;
-}
-#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact .prayer-home-time {
-  color: #5D7053 !important;
-  font-weight: 700 !important;
-  font-variant-numeric: tabular-nums !important;
-}
-#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact .prayer-home-countdown {
-  padding: 3px 8px !important;
-  border-radius: 999px !important;
-  background: rgba(92, 118, 80, .10) !important;
-  border: 1px solid rgba(92, 118, 80, .14) !important;
-  color: #3E5336 !important;
-  align-items: center !important;
-  flex-direction: row !important;
-  gap: 4px !important;
-}
-#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact .prayer-home-countdown small {
-  color: #6B7C61 !important;
-  font-weight: 700 !important;
-}
-#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact #home-mini-prayer-countdown {
-  color: #2F4329 !important;
-  font-weight: 800 !important;
-  font-variant-numeric: tabular-nums !important;
-}
-#view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact > .prayer-home-trace {
-  opacity: .34 !important;
-  color: #6E8C62 !important;
-}
-
-/* Dark Mode Artistic Prayer Card — Twilight Emerald & Soft Gold */
-body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact,
-body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-mini-card {
-  border: 1px solid rgba(226, 236, 226, .09) !important;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(222, 192, 126, .19), transparent 52%),
-    radial-gradient(ellipse at 88% 108%, rgba(132, 174, 134, .18), transparent 58%),
-    linear-gradient(142deg, #253430 0%, #1C2623 54%, #232922 100%) !important;
-  box-shadow: 0 10px 26px rgba(5, 10, 8, .28), inset 0 1px 0 rgba(255, 255, 255, .07) !important;
-}
-body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact::before {
-  border-color: rgba(222, 192, 126, .17) !important;
-  box-shadow: inset 0 0 0 10px rgba(222, 192, 126, .045) !important;
-}
-body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact::after {
-  background: linear-gradient(90deg, transparent, rgba(152, 182, 139, .58) 34%, rgba(222, 192, 126, .62) 66%, transparent) !important;
-}
-body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact .prayer-home-name {
-  color: #F3F6F1 !important;
-}
-body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact .prayer-home-time {
-  color: #BFD3B6 !important;
-}
-body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact .prayer-home-countdown {
-  background: rgba(222, 192, 126, .13) !important;
-  border: 1px solid rgba(222, 192, 126, .20) !important;
-  color: #EAD29B !important;
-}
-body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact .prayer-home-countdown small {
-  color: #C9D3C4 !important;
-}
-body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact #home-mini-prayer-countdown {
-  color: #F2DFAC !important;
-}
-body.theme-night #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact > .prayer-home-trace {
-  opacity: .42 !important;
-  color: #A4C396 !important;
-}
-
-/* Keep the memorization CTA anchored at the card's lower-left corner. */
-#view-tools .home-square-row.home-row-60-40 > .home-quiz-card .home-quiz-cta {
-  position: absolute !important;
-  inset-inline-start: auto !important;
-  left: 10px !important;
-  right: auto !important;
-  bottom: 10px !important;
-  transform: none !important;
+html body #view-tools .nav-section-title {
+  margin-top: 18px !important;
+  padding: 18px 2px 0 !important;
 }

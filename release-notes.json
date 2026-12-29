@@ -1,38 +1,47 @@
 {
   "ar": [
-    "ضبطنا تعتيم الخلفية خلف نوافذ الخدمات الإسلامية وأزلنا التقطيع عند الإغلاق.",
-    "أعدنا تصميم كارت الصلاة بأسلوب هادئ وفني مع تدرجات مريحة للعين وكبسولة عداد ناعمة."
+    "أزلنا طبقة اللون الأخضر وأعدنا ألوان الوضع الداكن تمامًا كما كانت قبل التعديل.",
+    "وحدنا خلفية الهيدر مع الصفحة الرئيسية ليظهرا كسطح واحد متصل بدون فاصل.",
+    "حافظنا على سلاسة التعتيم خلف نوافذ الخدمات الإسلامية بدون لاج عند الإغلاق."
   ],
   "fa": [
-    "تیرگی پس‌زمینه پنجره‌های خدمات اسلامی اصلاح و لگ هنگام بستن آن‌ها برطرف شد.",
-    "کارت نماز با طراحی هنری، آرام و گرادیانت‌های چشم‌نواز و شمارنده کپسولی بازطراحی شد."
+    "لایه سبز حذف شد و رنگ‌های حالت تاریک دقیقاً به حالت قبلی بازگردانده شد.",
+    "رنگ هدر و صفحه اصلی یکپارچه شد تا به‌صورت یک سطح واحد دیده شوند.",
+    "تیرگی روان پس‌زمینه پنجره‌های خدمات اسلامی بدون لگ هنگام بستن حفظ شد."
   ],
   "en": [
-    "Fixed dimming backdrops behind Islamic Services overlays and removed close lag.",
-    "Redesigned the Home prayer card with calm twilight gradients, subtle art accents, and a soft countdown pill."
+    "Removed the green tint layer and restored Dark Mode colors to their previous look.",
+    "Made the Home header share the exact seamless surface as the Home page.",
+    "Kept the smooth, lag-free dimming backdrop behind Islamic Services overlays."
   ],
   "fr": [
-    "Assombrissement corrigé derrière les services islamiques et fermeture rendue fluide.",
-    "Carte de prière repensée avec des dégradés doux, des touches discrètes et un compteur épuré."
+    "Suppression de la teinte verte et retour aux couleurs précédentes du mode sombre.",
+    "L’en-tête et la page d’accueil forment désormais une surface continue sans séparation.",
+    "Maintien du fond assombri fluide et sans latence derrière les services islamiques."
   ],
   "tr": [
-    "İslami hizmetler pencerelerinin arka plan karartması düzeltildi ve kapanış takılması giderildi.",
-    "Namaz kartı sakin geçişler, zarif dokunuşlar ve göz yormayan sayaç kapsülüyle yenilendi."
+    "Yeşil ton katmanı kaldırıldı ve Karanlık Mod renkleri önceki haline döndürüldü.",
+    "Üst başlık ve ana sayfa tek bir kesintisiz yüzey olarak birleştirildi.",
+    "İslami hizmetler pencerelerinin arkasındaki akıcı ve takılmasız karartma korundu."
   ],
   "ur": [
-    "اسلامی خدمات کی ونڈوز کے پیچھے کا ڈمنگ بیک ڈراپ درست کر کے بند ہونے کا لیگ ختم کیا۔",
-    "نماز کارڈ کو پرسکون گریڈینٹس، ہلکے فنی انداز اور نرم کاؤنٹ ڈاؤن کیپسول کے ساتھ دوبارہ ڈیزائن کیا۔"
+    "سبز رنگ کی تہہ ہٹا کر ڈارک موڈ کے رنگ پچھلی حالت میں بحال کر دیے گئے۔",
+    "ہیڈر اور ہوم پیج کا پس منظر ایک ہی متصل سطح کی طرح یکساں کر دیا گیا۔",
+    "اسلامی خدمات کی ونڈوز کے پیچھے نرم اور بغیر لیگ کے ڈمنگ بیک ڈراپ برقرار رکھا گیا۔"
   ],
   "id": [
-    "Latar redup di balik layanan Islami diperbaiki dan lag saat menutup telah dihilangkan.",
-    "Kartu salat didesain ulang dengan gradien tenang, aksen halus, dan kapsul hitung mundur nyaman di mata."
+    "Lapisan hijau dihapus dan warna Mode Gelap dikembalikan seperti sebelumnya.",
+    "Header dan halaman Beranda kini menyatu sebagai satu permukaan tanpa batas.",
+    "Latar redup halus tanpa lag di balik layanan Islami tetap dipertahankan."
   ],
   "ru": [
-    "Исправлено затемнение за окнами исламских сервисов и убраны лаги при закрытии.",
-    "Карточка молитвы переработана со спокойными градиентами и мягкой капсулой таймера."
+    "Убран зелёный оттенок, цвета тёмной темы возвращены к прежнему виду.",
+    "Заголовок и главная страница объединены в одну бесшовную поверхность.",
+    "Сохранено плавное затемнение без лагов за окнами исламских сервисов."
   ],
   "es": [
-    "Corregimos el fondo oscuro de los servicios islámicos y eliminamos el lag al cerrar.",
-    "Rediseñamos la tarjeta de oración con degradados suaves, detalles sutiles y contador elegante."
+    "Quitamos la capa verde y restauramos los colores del modo oscuro como estaban antes.",
+    "Unificamos el encabezado y la pantalla de Inicio como una sola superficie continua.",
+    "Mantuvimos el fondo oscuro fluido y sin lag detrás de los servicios islámicos."
   ]
 }
