@@ -1,47 +1,47 @@
 {
   "ar": [
-    "وسّطنا اسم المناسبة وتاريخها وثبّتنا عداد الأيام إلى يمين الاسم.",
-    "أزلنا خلفية التحديد من تبويبي المنشورات وإعادة النشر في الملف الشخصي.",
-    "خففنا حشو كارت متابعة القراءة وطابقنا شريط أندرويد السفلي مع خلفية البدء."
+    "حسّنا انتقال الصفحات عند الإغلاق بالسحب لتظهر الرئيسية مباشرة.",
+    "ضبطنا عداد الصلاة ومحاذاة بطاقة المناسبة والتاريخ.",
+    "أضفنا انتقالًا سلسًا لفتح إعدادات مجتمع الأشرف من الحافة اليسرى."
   ],
   "en": [
-    "Centered the occasion name and date, with the day count on the right.",
-    "Removed the filled selection background from profile Posts and Reposts tabs.",
-    "Trimmed reading-card padding and matched Android's bottom bar to the launch background."
+    "Improved swipe-close transitions so the home screen appears immediately.",
+    "Refined the prayer counter and centered the occasion card date.",
+    "Added a smooth left-edge transition for Community settings."
   ],
   "fa": [
-    "نام مناسبت و تاریخ آن در مرکز قرار گرفت و شمارش روزها در سمت راست نام نمایش داده می‌شود.",
-    "پس‌زمینه انتخاب تب‌های پست‌ها و بازنشر در نمایه حذف شد.",
-    "فاصله کارت مطالعه کمتر شد و نوار پایین اندروید با پس‌زمینه آغاز هماهنگ شد."
+    "انتقال صفحات هنگام بستن با کشیدن بهبود یافت تا صفحه اصلی بلافاصله نمایش داده شود.",
+    "شمارنده نماز و هم‌ترازی تاریخ کارت مناسبت تنظیم شد.",
+    "انتقال نرم از لبه چپ برای تنظیمات جامعه اشرف اضافه شد."
   ],
   "fr": [
-    "Le nom et la date de l’occasion sont centrés, avec le compte des jours à droite.",
-    "Suppression du fond de sélection des onglets Publications et Republications du profil.",
-    "Espacement réduit sur la carte de lecture; la barre Android reprend le fond de démarrage."
+    "Amélioration des fermetures par balayage pour afficher immédiatement l accueil.",
+    "Compteur de prière et date de la carte d occasion mieux alignés.",
+    "Ajout d une transition fluide depuis le bord gauche pour les réglages de la communauté."
   ],
   "tr": [
-    "Etkinlik adı ve tarihi ortalandı; gün sayacı adın sağına alındı.",
-    "Profildeki Gönderiler ve Yeniden Paylaşımlar sekmelerinin dolu seçili arka planı kaldırıldı.",
-    "Okuma kartının dolgusu azaltıldı, Android alt çubuğu açılış arka planıyla eşleştirildi."
+    "Kaydırarak kapatmada ana ekranın hemen görünmesi sağlandı.",
+    "Namaz sayacı ve etkinlik kartı tarihi hizalandı.",
+    "Topluluk ayarları için sol kenardan yumuşak geçiş eklendi."
   ],
   "ur": [
-    "موقع کا نام اور تاریخ درمیان میں رکھی، دنوں کی گنتی نام کے دائیں جانب دکھائی۔",
-    "پروفائل میں پوسٹس اور ری پوسٹس کے منتخب ٹیب کا بھرا ہوا پس منظر ہٹا دیا۔",
-    "مطالعہ کارڈ کی جگہ کم کی اور اینڈرائیڈ نچلی بار کو آغاز کے پس منظر جیسا کیا."
+    "سوائپ سے بند کرتے وقت ہوم اسکرین فوراً دکھائی دے گی۔",
+    "نماز کاؤنٹر اور تقریب کارڈ کی تاریخ کی ترتیب درست کی گئی۔",
+    "کمیونٹی سیٹنگز کے لیے بائیں کنارے سے ہموار منتقلی شامل کی گئی۔"
   ],
   "id": [
-    "Nama dan tanggal acara dipusatkan, dengan hitungan hari di sebelah kanan nama.",
-    "Latar pilihan penuh pada tab Postingan dan Posting Ulang di profil dihapus.",
-    "Padding kartu baca dikurangi dan bilah bawah Android disamakan dengan latar pembuka."
+    "Transisi tutup geser diperbaiki agar beranda langsung terlihat.",
+    "Penghitung salat dan tanggal kartu acara dirapikan.",
+    "Transisi halus dari tepi kiri ditambahkan untuk pengaturan komunitas."
   ],
   "ru": [
-    "Название и дата события выровнены по центру, счётчик дней расположен справа.",
-    "Убран сплошной фон выбранных вкладок публикаций и репостов в профиле.",
-    "Отступы карточки чтения уменьшены, фон нижней панели Android совпадает с экраном запуска."
+    "Закрытие свайпом улучшено: главный экран появляется сразу.",
+    "Выровнены счётчик молитвы и дата карточки события.",
+    "Добавлен плавный переход от левого края к настройкам сообщества."
   ],
   "es": [
-    "Se centraron el nombre y la fecha del evento, y el contador de días quedó a la derecha.",
-    "Se quitó el fondo sólido de selección en las pestañas Publicaciones y Republicaciones del perfil.",
-    "Se redujo el relleno de lectura y la barra inferior de Android coincide con el fondo de inicio."
+    "Se mejoró el cierre por deslizamiento para mostrar el inicio de inmediato.",
+    "Se ajustaron el contador de oración y la fecha de la tarjeta de evento.",
+    "Se añadió una transición suave desde el borde izquierdo para los ajustes de la comunidad."
   ]
 }
