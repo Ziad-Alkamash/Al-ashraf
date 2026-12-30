@@ -1,47 +1,47 @@
 {
   "ar": [
-    "حسّنا انتقال الصفحات عند الإغلاق بالسحب لتظهر الرئيسية مباشرة.",
-    "ضبطنا عداد الصلاة ومحاذاة بطاقة المناسبة والتاريخ.",
-    "أضفنا انتقالًا سلسًا لفتح إعدادات مجتمع الأشرف من الحافة اليسرى."
+    "أصلحنا إغلاق صفحة الختمة بالسحب لتظهر الرئيسية مباشرة بدون طبقة فاصلة.",
+    "حرّكنا اسم المناسبة وتاريخها قليلًا لليسار وثبّتنا العداد يمينًا بمحاذاة الاسم.",
+    "وسّطنا عنوان المناسبة في أعلى الكارت وضبطنا محاذاة كلمة يوم مع التاريخ."
   ],
   "en": [
-    "Improved swipe-close transitions so the home screen appears immediately.",
-    "Refined the prayer counter and centered the occasion card date.",
-    "Added a smooth left-edge transition for Community settings."
+    "Fixed swiping the Khatma page closed so the home screen appears immediately without a separator layer.",
+    "Shifted the occasion name and date left and pinned the counter on the right beside the name.",
+    "Centered the occasion label at the top and aligned the day unit with the date."
   ],
   "fa": [
-    "انتقال صفحات هنگام بستن با کشیدن بهبود یافت تا صفحه اصلی بلافاصله نمایش داده شود.",
-    "شمارنده نماز و هم‌ترازی تاریخ کارت مناسبت تنظیم شد.",
-    "انتقال نرم از لبه چپ برای تنظیمات جامعه اشرف اضافه شد."
+    "بستن صفحه ختم قرآن با کشیدن اصلاح شد تا صفحه اصلی بدون لایه جداکننده فوراً نمایش داده شود.",
+    "نام و تاریخ مناسبت کمی به چپ منتقل و شمارنده در سمت راست کنار نام ثابت شد.",
+    "عنوان مناسبت در بالا وسط شد و واحد روز با تاریخ هم‌تراز شد."
   ],
   "fr": [
-    "Amélioration des fermetures par balayage pour afficher immédiatement l accueil.",
-    "Compteur de prière et date de la carte d occasion mieux alignés.",
-    "Ajout d une transition fluide depuis le bord gauche pour les réglages de la communauté."
+    "La fermeture par balayage de la page Khatma affiche maintenant l accueil sans couche séparatrice.",
+    "Le nom et la date de l occasion sont décalés à gauche et le compteur reste à droite.",
+    "Le libellé de l occasion est centré en haut et l unité du jour alignée avec la date."
   ],
   "tr": [
-    "Kaydırarak kapatmada ana ekranın hemen görünmesi sağlandı.",
-    "Namaz sayacı ve etkinlik kartı tarihi hizalandı.",
-    "Topluluk ayarları için sol kenardan yumuşak geçiş eklendi."
+    "Hatim sayfasını kaydırarak kapatma düzeltildi; ana ekran ayırıcı katman olmadan hemen görünür.",
+    "Etkinlik adı ve tarihi biraz sola, sayaç ise adın yanına sağa alındı.",
+    "Etkinlik etiketi üstte ortalandı ve gün birimi tarihle hizalandı."
   ],
   "ur": [
-    "سوائپ سے بند کرتے وقت ہوم اسکرین فوراً دکھائی دے گی۔",
-    "نماز کاؤنٹر اور تقریب کارڈ کی تاریخ کی ترتیب درست کی گئی۔",
-    "کمیونٹی سیٹنگز کے لیے بائیں کنارے سے ہموار منتقلی شامل کی گئی۔"
+    "ختمہ صفحہ سوائپ سے بند کرنے پر اب ہوم اسکرین فوراً دکھائی دیتی ہے۔",
+    "تقریب کا نام اور تاریخ بائیں منتقل، کاؤنٹر نام کے ساتھ دائیں رکھا گیا۔",
+    "تقریب کا عنوان اوپر درمیان میں اور دن کا یونٹ تاریخ کے ساتھ برابر کیا گیا۔"
   ],
   "id": [
-    "Transisi tutup geser diperbaiki agar beranda langsung terlihat.",
-    "Penghitung salat dan tanggal kartu acara dirapikan.",
-    "Transisi halus dari tepi kiri ditambahkan untuk pengaturan komunitas."
+    "Penutupan halaman Khatma dengan geser diperbaiki agar beranda langsung tampil tanpa lapisan pemisah.",
+    "Nama dan tanggal acara digeser sedikit ke kiri, penghitung dipasang di kanan di samping nama.",
+    "Label acara dipusatkan di atas dan satuan hari disejajarkan dengan tanggal."
   ],
   "ru": [
-    "Закрытие свайпом улучшено: главный экран появляется сразу.",
-    "Выровнены счётчик молитвы и дата карточки события.",
-    "Добавлен плавный переход от левого края к настройкам сообщества."
+    "Закрытие страницы хатмы свайпом исправлено: главный экран появляется сразу без разделяющего слоя.",
+    "Название и дата события смещены влево, счётчик закреплён справа рядом с названием.",
+    "Метка события выровнена по центру сверху, единица дня — по строке даты."
   ],
   "es": [
-    "Se mejoró el cierre por deslizamiento para mostrar el inicio de inmediato.",
-    "Se ajustaron el contador de oración y la fecha de la tarjeta de evento.",
-    "Se añadió una transición suave desde el borde izquierdo para los ajustes de la comunidad."
+    "Se corrigió el cierre por deslizamiento de la página de Jatmah para mostrar el inicio sin una capa separadora.",
+    "El nombre y la fecha del evento se movieron a la izquierda y el contador quedó a la derecha junto al nombre.",
+    "La etiqueta del evento se centró arriba y la unidad de días se alineó con la fecha."
   ]
 }
