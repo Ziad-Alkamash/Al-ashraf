@@ -1,13 +1,11 @@
 {
   "ar": [
-    "صغّرنا رقم عداد المناسبة بكسلًا مع إبقاء كلمة يوم بحجمها ومكانها.",
-    "أنزلنا رقم عداد المناسبة قليلًا من دون تحريك كلمة يوم، وأنزلنا عداد الصلاة بدرجة بسيطة.",
+    "ضبطنا حجم وموضع رقم عداد المناسبة مع إبقاء كلمة يوم ثابتة، وأنزلنا عداد الصلاة بدرجة بسيطة.",
     "أوقفنا حركة القص المنطلقة من البوتومبار لصفحة الختمة ونظفنا أي حركة معلقة، حتى لا تظهر طبقة سادة عند الإغلاق أو إعادة الفتح.",
     "أزلنا طبقة الأب العازلة نهائيًا؛ تظهر الصفحة الأصلية مباشرة تحت الختمة أثناء الإغلاق بالسحب وإعادة الفتح."
   ],
   "en": [
-    "Reduced the occasion counter number by one pixel while keeping the day label unchanged.",
-    "Moved only the occasion number slightly down and lowered the prayer counter a little.",
+    "Adjusted the occasion counter size and position while keeping the day label unchanged, and lowered the prayer counter slightly.",
     "Disabled the bottom-bar clip animation for Khatma and cleared stale animations so no solid layer appears on close or reopen.",
     "Removed the parent backdrop completely so the original page stays directly underneath Khatma while it closes or reopens."
   ],
