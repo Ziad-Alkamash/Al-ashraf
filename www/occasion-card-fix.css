@@ -125,8 +125,8 @@
 #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info .occ-next-name {
   position: absolute !important;
   top: 47% !important;
-  left: 12% !important;
-  right: 68px !important;
+  left: 10% !important;
+  right: 72px !important;
   width: auto !important;
   max-width: none !important;
   transform: translateY(-50%) !important;
@@ -138,8 +138,8 @@
 #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) #home-occ-live-days,
 #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-cd-days {
   position: absolute !important;
-  top: 47% !important;
-  right: 4px !important;
+  top: 53% !important;
+  right: 2px !important;
   left: auto !important;
   width: 56px !important;
   min-width: 56px !important;
@@ -174,8 +174,8 @@
 #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info .occ-next-date {
   position: absolute !important;
   top: 70% !important;
-  left: 12% !important;
-  right: 68px !important;
+  left: 10% !important;
+  right: 72px !important;
   width: auto !important;
   max-width: none !important;
   transform: none !important;
