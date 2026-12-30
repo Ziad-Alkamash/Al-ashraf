@@ -1373,6 +1373,18 @@
     return true;
   }
 
+  // إغلاق صفحة الختمة المفتوحة مباشرة من الرئيسية. أثناء السحب تتحرك الصفحة
+  // كاملة فوق الرئيسية، وبعد انتهاء الحركة نرجع لأدوات المسلم فورًا من غير
+  // أنيميشن خروج إضافي يترك طبقة فاصلة أو خلفية مؤقتة بين الصفحتين.
+  function finishKhatmaHomeClose() {
+    const view = $('#view-home');
+    if (!view) return false;
+    view.classList.remove('view-explore-child-overlay', 'view-card-overlay', 'view-leaving');
+    view.style.removeProperty('--view-exit-offset');
+    switchToTab('tools', false, true, true);
+    return true;
+  }
+
   function switchToTab(tab, viaPopstate, skipEnterAnim, instantTransition, bottomBarOrigin) {
     if (tab !== 'quran') clearQcfSvgMetaControls();
     else requestAnimationFrame(() => {
@@ -1727,7 +1739,7 @@
     initDragToClose('#view-prayer .prayer-ap-heading', '#view-prayer .prayer-ap-page', () => switchToTab('tools'), {
       ignoreWhen: () => !!$('#prayer-tab-panel-settings:not(.hidden)')
     });
-    initDragToClose('#view-home .khatma-topbar', '#view-home .list-page', () => switchToTab('tools'), {
+    initDragToClose('#view-home .khatma-topbar', '#view-home .list-page', () => finishKhatmaHomeClose(), {
       cardClose: () => closeExploreChildView('home', '#view-home .list-page')
     });
 
@@ -23306,7 +23318,7 @@
     // زرّ الإغلاق (X) بأعلى صفحة الختمة — يرجّع لصفحة الرئيسية (تبويب "tools")
     const btnClose = $('#btn-khatma-close');
     if (btnClose) btnClose.addEventListener('click', () => {
-      if (!closeExploreChildView('home', '#view-home .list-page')) switchToTab('tools');
+      if (!closeExploreChildView('home', '#view-home .list-page')) finishKhatmaHomeClose();
     });
 
     // زرّ السهم بجانب اسم الختمة — يفتح سجل الختمات لاختيار/التنقّل بين الختمات

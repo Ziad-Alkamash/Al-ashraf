@@ -95,6 +95,96 @@
   z-index: 4 !important;
 }
 
+/* Final compact occasion layout: the label stays centered at the top, the
+   title and day count share one horizontal line, and the dates sit directly
+   below them. The count is kept on the physical right edge so it never
+   overlaps the title in RTL layouts. */
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-square-inner {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-top {
+  position: absolute !important;
+  inset: 6px 0 auto !important;
+  width: 100% !important;
+  height: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transform: none !important;
+  z-index: 6 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-top .occ-next-label {
+  width: 100% !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info .occ-next-name {
+  position: absolute !important;
+  top: 47% !important;
+  left: 12% !important;
+  right: 68px !important;
+  width: auto !important;
+  max-width: none !important;
+  transform: translateY(-50%) !important;
+  margin: 0 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  z-index: 6 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) #home-occ-live-days,
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-cd-days {
+  position: absolute !important;
+  top: 47% !important;
+  right: 4px !important;
+  left: auto !important;
+  width: 56px !important;
+  min-width: 56px !important;
+  max-width: 56px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  transform: translateY(-50%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 1px !important;
+  margin: 0 !important;
+  text-align: center !important;
+  z-index: 7 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-cd-number {
+  display: block !important;
+  font-size: clamp(25px, 7vw, 32px) !important;
+  line-height: .92 !important;
+  font-weight: 900 !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-cd-unit {
+  display: block !important;
+  font-size: clamp(9px, 2.2vw, 11px) !important;
+  line-height: 1 !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info .occ-next-date {
+  position: absolute !important;
+  top: 70% !important;
+  left: 12% !important;
+  right: 68px !important;
+  width: auto !important;
+  max-width: none !important;
+  transform: none !important;
+  margin: 0 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  z-index: 6 !important;
+}
+
 /* Prayer mini-card: keep the countdown on the left, centered vertically,
    with a clearer digital size instead of the faint tiny label. */
 #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact {
