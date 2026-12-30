@@ -8489,3 +8489,66 @@ body.theme-night #view-tools .home-top-square-row > #home-occasion-card:not(.hid
   border-radius: 2px !important;
   background: var(--c-ink) !important;
 }
+
+/* Final occasion-card alignment: label at the top center, title centered,
+   dates directly below it, and the day counter fixed on the right. */
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-square-inner {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-top {
+  position: absolute !important;
+  top: 5px !important;
+  left: 50% !important;
+  right: auto !important;
+  inset-inline: auto !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 12px !important;
+  margin: 0 !important;
+  z-index: 4 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-label {
+  width: 100% !important;
+  text-align: center !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info .occ-next-name {
+  position: absolute !important;
+  top: 48% !important;
+  left: 50% !important;
+  right: auto !important;
+  inset-inline: auto !important;
+  transform: translate(-50%, -50%) !important;
+  width: calc(100% - 82px) !important;
+  max-width: calc(100% - 82px) !important;
+  margin: 0 !important;
+  text-align: center !important;
+  z-index: 4 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-live-pill {
+  position: absolute !important;
+  top: 48% !important;
+  right: 8px !important;
+  left: auto !important;
+  inset-inline: auto 8px !important;
+  transform: translateY(-50%) !important;
+  z-index: 5 !important;
+}
+#view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .occ-next-info .occ-next-date {
+  position: absolute !important;
+  top: 70% !important;
+  left: 50% !important;
+  right: auto !important;
+  inset-inline: auto !important;
+  transform: translateX(-50%) !important;
+  width: calc(100% - 24px) !important;
+  max-width: calc(100% - 24px) !important;
+  margin: 0 !important;
+  text-align: center !important;
+  z-index: 4 !important;
+}
