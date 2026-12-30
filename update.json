@@ -1,62 +1,62 @@
 {
   "enabled": true,
-  "versionName": "6.1.88",
-  "versionCode": 231,
+  "versionName": "6.1.89",
+  "versionCode": 232,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-30",
-  "tagName": "v6.1.88",
+  "tagName": "v6.1.89",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "f4c66f4f7f394a8b21fb8871c2cf90b40c6b328fdc15e37c7804cb5cd7a5a17b",
+  "sha256": "d74a5f31a80d8765c9679d612bf31365b3a30b319234a41fde0d78d2b93c0cc7",
   "releaseNotes": [
-    "أزلنا أثر السحب والأنيميشن وموضع التمرير من صفحة الختمة عند الإغلاق وإعادة الفتح.",
-    "خفضنا عداد المناسبة ليحاذي اسم المناسبة، وجعلنا كلمة يوم بمحاذاة التاريخ.",
-    "ثبّتنا موضع كارت المناسبة بعد كل فتح حتى لا يظهر محتواه متداخلًا أو أسفل الشاشة."
+    "حذفنا قواعد كارت المناسبة القديمة المتعارضة وأبقينا تخطيطًا واحدًا ثابتًا.",
+    "أصلحنا طبقة الخلفية وحركة صفحة الختمة حتى تعود الرئيسية مباشرة عند السحب.",
+    "نظفنا التحويلات والتمرير قبل إعادة فتح الختمة حتى تبدأ دائمًا من أعلى الشاشة."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "أزلنا أثر السحب والأنيميشن وموضع التمرير من صفحة الختمة عند الإغلاق وإعادة الفتح.",
-      "خفضنا عداد المناسبة ليحاذي اسم المناسبة، وجعلنا كلمة يوم بمحاذاة التاريخ.",
-      "ثبّتنا موضع كارت المناسبة بعد كل فتح حتى لا يظهر محتواه متداخلًا أو أسفل الشاشة."
+      "حذفنا قواعد كارت المناسبة القديمة المتعارضة وأبقينا تخطيطًا واحدًا ثابتًا.",
+      "أصلحنا طبقة الخلفية وحركة صفحة الختمة حتى تعود الرئيسية مباشرة عند السحب.",
+      "نظفنا التحويلات والتمرير قبل إعادة فتح الختمة حتى تبدأ دائمًا من أعلى الشاشة."
     ],
     "en": [
-      "Cleared swipe transforms, animations, and scroll position when closing or reopening Khatma.",
-      "Lowered the occasion counter to align with the name and placed the day unit with the date.",
-      "Stabilized the occasion card after every open so its content never appears displaced."
+      "Removed conflicting occasion-card rules and kept one stable layout.",
+      "Fixed the background layer and Khatma swipe close so home returns immediately.",
+      "Reset transforms and scroll before reopening Khatma so it always starts at the top."
     ],
     "fa": [
-      "اثر حرکت، انیمیشن و موقعیت اسکرول هنگام بستن یا بازکردن صفحه ختم قرآن پاک می‌شود.",
-      "شمارنده مناسبت پایین‌تر و هم‌تراز نام شد و واحد روز کنار تاریخ قرار گرفت.",
-      "موقعیت کارت مناسبت پس از هر بار بازشدن ثابت شد."
+      "قواعد متضاد کارت مناسبت حذف و یک چیدمان ثابت نگه داشته شد.",
+      "لایه پس‌زمینه و بستن صفحه ختم قرآن با کشیدن اصلاح شد.",
+      "تبدیل‌ها و اسکرول پیش از بازکردن ختم قرآن پاک می‌شوند."
     ],
     "fr": [
-      "Les transformations, animations et le défilement sont réinitialisés à la fermeture de Khatma.",
-      "Le compteur de l occasion est abaissé et l unité du jour alignée avec la date.",
-      "La carte de l occasion reste stable à chaque ouverture."
+      "Les anciennes règles contradictoires de la carte ont été supprimées.",
+      "La couche d arrière-plan et la fermeture par balayage de Khatma sont corrigées.",
+      "Les transformations et le défilement sont réinitialisés avant la réouverture."
     ],
     "tr": [
-      "Hatim kapanırken kaydırma dönüşümleri, animasyonlar ve kaydırma konumu temizleniyor.",
-      "Etkinlik sayacı adla hizalanacak şekilde aşağı alındı ve gün birimi tarihe yerleştirildi.",
-      "Etkinlik kartı her açılışta sabit konumda kalıyor."
+      "Çakışan etkinlik kartı kuralları kaldırıldı ve tek düzen bırakıldı.",
+      "Khatma kaydırma kapanışındaki arka plan katmanı düzeltildi.",
+      "Yeniden açmadan önce dönüşümler ve kaydırma sıfırlanıyor."
     ],
     "ur": [
-      "ختمہ بند یا دوبارہ کھولتے وقت سوائپ، اینیمیشن اور اسکرول پوزیشن صاف کی گئی۔",
-      "تقریب کاؤنٹر کو نام کے برابر نیچے کیا اور دن کا یونٹ تاریخ کے ساتھ رکھا۔",
-      "تقریب کارڈ ہر بار کھلنے پر درست جگہ پر رہتا ہے۔"
+      "متضاد ایونٹ کارڈ قواعد ہٹا کر ایک مستحکم لے آؤٹ رکھا گیا۔",
+      "ختمہ کے سوائپ کلوز اور بیک گراؤنڈ لیئر کو درست کیا گیا۔",
+      "دوبارہ کھولنے سے پہلے ٹرانسفارم اور اسکرول صاف کیے جاتے ہیں۔"
     ],
     "id": [
-      "Transformasi geser, animasi, dan posisi gulir dibersihkan saat Khatma ditutup atau dibuka lagi.",
-      "Penghitung acara diturunkan agar sejajar dengan nama dan satuan hari ditempatkan dengan tanggal.",
-      "Kartu acara tetap stabil setiap kali dibuka."
+      "Aturan kartu acara yang bertentangan dihapus dan satu tata letak stabil dipakai.",
+      "Lapisan latar dan penutupan Khatma dengan geser diperbaiki.",
+      "Transformasi dan gulir direset sebelum Khatma dibuka lagi."
     ],
     "ru": [
-      "При закрытии хатмы очищаются преобразования свайпа, анимации и позиция прокрутки.",
-      "Счётчик события опущен к названию, а единица дня выровнена с датой.",
-      "Карточка события сохраняет правильное положение при каждом открытии."
+      "Удалены конфликтующие правила карточки события, оставлен один макет.",
+      "Исправлены фон и закрытие хатмы свайпом.",
+      "Перед повторным открытием сбрасываются преобразования и прокрутка."
     ],
     "es": [
-      "Se limpian las transformaciones, animaciones y el desplazamiento al cerrar o reabrir Jatmah.",
-      "El contador del evento se bajó para alinearlo con el nombre y la unidad de días con la fecha.",
-      "La tarjeta del evento mantiene su posición correcta en cada apertura."
+      "Se eliminaron reglas conflictivas y se dejó un diseño estable para la tarjeta.",
+      "Se corrigieron la capa de fondo y el cierre por deslizamiento de Jatmah.",
+      "Se reinician las transformaciones y el desplazamiento antes de reabrir Jatmah."
     ]
   }
 }
