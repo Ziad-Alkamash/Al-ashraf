@@ -1365,6 +1365,9 @@
       view.style.removeProperty('transform');
       view.classList.remove('view-explore-child-overlay', 'view-card-overlay');
       view.classList.add('view-leave-instant');
+      view.classList.remove('bottom-bar-pop-enter');
+      view.style.removeProperty('--bottom-pop-x');
+      view.style.removeProperty('--bottom-pop-y');
       view._exploreChildClosing = false;
       exploreChildViewReturns.delete(tab);
       exploreCatReturn = null;
@@ -1393,6 +1396,9 @@
     view.getAnimations?.().forEach((animation) => animation.cancel());
     page?.getAnimations?.().forEach((animation) => animation.cancel());
     view.classList.remove('view-explore-child-overlay', 'view-card-overlay', 'view-leaving');
+    view.classList.remove('bottom-bar-pop-enter');
+    view.style.removeProperty('--bottom-pop-x');
+    view.style.removeProperty('--bottom-pop-y');
     view.style.removeProperty('--view-exit-offset');
     view.style.removeProperty('transform');
     view.style.removeProperty('transition');
@@ -1410,7 +1416,12 @@
     const page = view?.querySelector('.list-page');
     if (!view) return;
     document.body.classList.remove('explore-child-view-open');
+    view.getAnimations?.().forEach((animation) => animation.cancel());
+    page?.getAnimations?.().forEach((animation) => animation.cancel());
     view.classList.remove('view-card-overlay', 'view-explore-child-overlay', 'view-leaving', 'view-leave-instant');
+    view.classList.remove('bottom-bar-pop-enter');
+    view.style.removeProperty('--bottom-pop-x');
+    view.style.removeProperty('--bottom-pop-y');
     view.style.removeProperty('--view-exit-offset');
     view.style.removeProperty('transform');
     view.style.removeProperty('transition');
@@ -1583,7 +1594,10 @@
       && !!previousView
       && previousView.classList.contains('view-card-overlay')
       && $('#view-tools').classList.contains('active');
-    if (bottomBarOrigin && nextView) {
+    // صفحة الختمة نفسها لا تستخدم قصّة clip-path المنطلقة من زر البوتومبار؛
+    // هذه الحركة كانت تترك جزءًا سادة/مقصوصًا عند الإغلاق ثم إعادة الفتح.
+    // تفتح الختمة على سطحها الكامل، بينما تظل الحركة متاحة لباقي الصفحات.
+    if (bottomBarOrigin && nextView && tab !== 'home') {
       playBottomBarPopEnter(nextView, bottomBarOrigin);
     } else if (instantTransition && previousView && tab !== previousView.id.replace('view-', '')) {
       playViewFadeEnterAnim(nextView);

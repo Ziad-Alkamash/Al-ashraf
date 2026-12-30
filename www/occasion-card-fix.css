@@ -60,10 +60,11 @@
 }
 #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-cd-number {
   display: block !important;
-  font-size: clamp(25px, 7vw, 32px) !important;
+  font-size: calc(clamp(25px, 7vw, 32px) - 1px) !important;
   line-height: .92 !important;
   font-weight: 900 !important;
   white-space: nowrap !important;
+  transform: translateY(2px) !important;
 }
 #view-tools .home-top-square-row > #home-occasion-card:not(.hidden) .home-occ-cd-unit {
   display: block !important;
@@ -107,6 +108,7 @@
   align-items: center !important;
   justify-content: center !important;
   text-align: center !important;
+  transform: translateY(4px) !important;
 }
 #view-tools .home-top-square-row > #btn-menu-prayer-widget.prayer-home-compact > .prayer-home-countdown small {
   font-size: clamp(8px, 2vw, 9.5px) !important;

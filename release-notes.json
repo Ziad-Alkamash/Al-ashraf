@@ -1,47 +1,47 @@
 {
   "ar": [
-    "أنزلنا عداد المناسبة قليلًا ليبقى متوازنًا مع اسم المناسبة والتاريخ.",
-    "أزلنا طبقة الخلفية المؤقتة أثناء إغلاق صفحة الختمة بالسحب لتظهر الرئيسية تحتها مباشرة.",
-    "منعنا إنشاء خلفية رجوع مستقلة للختمة ونظفنا حالة التعتيم قبل الإغلاق وإعادة الفتح."
+    "صغّرنا رقم عداد المناسبة بكسلًا مع إبقاء كلمة يوم بحجمها ومكانها.",
+    "أنزلنا رقم عداد المناسبة قليلًا من دون تحريك كلمة يوم، وأنزلنا عداد الصلاة بدرجة بسيطة.",
+    "أوقفنا حركة القص المنطلقة من البوتومبار لصفحة الختمة ونظفنا أي حركة معلقة، حتى لا تظهر طبقة سادة عند الإغلاق أو إعادة الفتح."
   ],
   "en": [
-    "Lowered the occasion counter slightly to align with the occasion name and date.",
-    "Removed the temporary background layer while dismissing Khatma so home stays visible underneath.",
-    "Prevented a separate Khatma return backdrop and cleared dimmer state before close and reopen."
+    "Reduced the occasion counter number by one pixel while keeping the day label unchanged.",
+    "Moved only the occasion number slightly down and lowered the prayer counter a little.",
+    "Disabled the bottom-bar clip animation for Khatma and cleared stale animations so no solid layer appears on close or reopen."
   ],
   "fa": [
-    "شمارنده مناسبت کمی پایین‌تر آمد تا با نام و تاریخ هماهنگ باشد.",
-    "لایه پس‌زمینه موقت هنگام بستن صفحه ختم قرآن حذف شد تا خانه زیر آن دیده شود.",
-    "پس‌زمینه بازگشت جداگانه حذف و وضعیت تیرگی پیش از بستن و بازکردن پاک می‌شود."
+    "عدد شمارنده مناسبت یک پیکسل کوچک شد و برچسب روز بدون تغییر ماند.",
+    "فقط عدد مناسبت کمی پایین آمد و شمارنده نماز اندکی پایین‌تر شد.",
+    "حرکت برش نوار پایین برای ختم قرآن غیرفعال و انیمیشن‌های باقی‌مانده پاک شد."
   ],
   "fr": [
-    "Le compteur de l occasion a été légèrement descendu pour s aligner au nom et à la date.",
-    "La couche temporaire est supprimée lors de la fermeture de Khatma pour garder l accueil visible.",
-    "Le fond de retour séparé est désactivé et l état d assombrissement est réinitialisé."
+    "Le nombre du compteur d événement a été réduit d un pixel, sans changer le libellé du jour.",
+    "Seul le nombre de l événement descend légèrement et le compteur de prière est un peu abaissé.",
+    "L animation de découpe du bouton inférieur est désactivée pour Khatma et les animations bloquées sont nettoyées."
   ],
   "tr": [
-    "Etkinlik sayacı ad ve tarihle hizalanması için biraz aşağı alındı.",
-    "Khatma kapanırken geçici arka plan katmanı kaldırıldı ve ana sayfa altta görünür kaldı.",
-    "Ayrı Khatma dönüş arka planı engellendi ve kapatma öncesi karartma temizlendi."
+    "Etkinlik sayısı bir piksel küçültüldü; gün etiketi aynı kaldı.",
+    "Yalnızca etkinlik sayısı biraz aşağı alındı ve namaz sayacı hafifçe indirildi.",
+    "Khatma için alt çubuk kırpma animasyonu kapatıldı ve kalan animasyonlar temizlendi."
   ],
   "ur": [
-    "ایونٹ کاؤنٹر کو نام اور تاریخ کے ساتھ سیدھ کے لیے تھوڑا نیچے کیا گیا۔",
-    "ختمہ بند کرتے وقت عارضی پس منظر کی تہہ ہٹا دی گئی تاکہ ہوم نیچے نظر آئے۔",
-    "الگ ختمہ بیک ڈراپ روکا گیا اور بند کرنے سے پہلے ڈِمر حالت صاف کی گئی۔"
+    "ایونٹ کاؤنٹر کا نمبر ایک پکسل چھوٹا کیا گیا، دن کا لیبل وہی رکھا گیا۔",
+    "صرف ایونٹ نمبر کو تھوڑا نیچے کیا گیا اور نماز کاؤنٹر معمولی نیچے کیا گیا۔",
+    "ختمہ کے لیے نیچے والے بار کی کلپ اینیمیشن بند اور رکی ہوئی اینیمیشن صاف کی گئی۔"
   ],
   "id": [
-    "Penghitung acara diturunkan sedikit agar sejajar dengan nama dan tanggal.",
-    "Lapisan latar sementara dihapus saat Khatma ditutup agar halaman utama tetap terlihat.",
-    "Latar kembali Khatma terpisah dinonaktifkan dan status redup dibersihkan sebelum menutup."
+    "Angka penghitung acara diperkecil satu piksel tanpa mengubah label hari.",
+    "Hanya angka acara yang diturunkan sedikit dan penghitung salat diturunkan sedikit.",
+    "Animasi clip bilah bawah untuk Khatma dimatikan dan animasi lama dibersihkan."
   ],
   "ru": [
-    "Счётчик события немного опущен для выравнивания с названием и датой.",
-    "Временный слой фона убран при закрытии хатмы, чтобы главная страница была видна снизу.",
-    "Отдельный фон возврата хатмы отключён, а затемнение очищается перед закрытием."
+    "Число счётчика события уменьшено на один пиксель, подпись дня не изменена.",
+    "Опущено только число события, а счётчик молитвы слегка смещён вниз.",
+    "Анимация обрезки от нижней панели для хатмы отключена, зависшие анимации очищаются."
   ],
   "es": [
-    "El contador del evento se bajó un poco para alinearlo con el nombre y la fecha.",
-    "Se eliminó la capa de fondo temporal al cerrar Jatmah para mantener visible el inicio.",
-    "Se desactivó el fondo de retorno separado y se limpia el oscurecimiento antes de cerrar."
+    "El número del contador del evento se redujo un píxel y la etiqueta del día no cambió.",
+    "Solo se bajó un poco el número del evento y el contador de oración descendió ligeramente.",
+    "Se desactivó el recorte desde la barra inferior para Jatmah y se limpiaron animaciones pendientes."
   ]
 }
