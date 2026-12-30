@@ -1,27 +1,27 @@
 {
   "enabled": true,
-  "versionName": "6.1.91",
-  "versionCode": 234,
+  "versionName": "6.1.93",
+  "versionCode": 236,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-30",
-  "tagName": "v6.1.91",
+  "tagName": "v6.1.93",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "7cc123e1c0579f5afc927b080a9f0b28b7f5ba04c8a0cef5da3b4f061463f2ef",
+  "sha256": "766fa051d92f22fd05b84a0bf6dda54b325cd1a40f14d517f8a22db21f5d948d",
   "releaseNotes": [
-    "صغّرنا رقم عداد المناسبة بكسلًا مع إبقاء كلمة يوم بحجمها ومكانها.",
-    "أنزلنا رقم عداد المناسبة قليلًا من دون تحريك كلمة يوم، وأنزلنا عداد الصلاة بدرجة بسيطة.",
-    "أوقفنا حركة القص المنطلقة من البوتومبار لصفحة الختمة ونظفنا أي حركة معلقة، حتى لا تظهر طبقة سادة عند الإغلاق أو إعادة الفتح."
+    "ضبطنا حجم وموضع رقم عداد المناسبة مع إبقاء كلمة يوم ثابتة، وأنزلنا عداد الصلاة بدرجة بسيطة.",
+    "أوقفنا حركة القص المنطلقة من البوتومبار لصفحة الختمة ونظفنا أي حركة معلقة، حتى لا تظهر طبقة سادة عند الإغلاق أو إعادة الفتح.",
+    "أزلنا طبقة الأب العازلة نهائيًا؛ تظهر الصفحة الأصلية مباشرة تحت الختمة أثناء الإغلاق بالسحب وإعادة الفتح."
   ],
   "localizedReleaseNotes": {
     "ar": [
-      "صغّرنا رقم عداد المناسبة بكسلًا مع إبقاء كلمة يوم بحجمها ومكانها.",
-      "أنزلنا رقم عداد المناسبة قليلًا من دون تحريك كلمة يوم، وأنزلنا عداد الصلاة بدرجة بسيطة.",
-      "أوقفنا حركة القص المنطلقة من البوتومبار لصفحة الختمة ونظفنا أي حركة معلقة، حتى لا تظهر طبقة سادة عند الإغلاق أو إعادة الفتح."
+      "ضبطنا حجم وموضع رقم عداد المناسبة مع إبقاء كلمة يوم ثابتة، وأنزلنا عداد الصلاة بدرجة بسيطة.",
+      "أوقفنا حركة القص المنطلقة من البوتومبار لصفحة الختمة ونظفنا أي حركة معلقة، حتى لا تظهر طبقة سادة عند الإغلاق أو إعادة الفتح.",
+      "أزلنا طبقة الأب العازلة نهائيًا؛ تظهر الصفحة الأصلية مباشرة تحت الختمة أثناء الإغلاق بالسحب وإعادة الفتح."
     ],
     "en": [
-      "Reduced the occasion counter number by one pixel while keeping the day label unchanged.",
-      "Moved only the occasion number slightly down and lowered the prayer counter a little.",
-      "Disabled the bottom-bar clip animation for Khatma and cleared stale animations so no solid layer appears on close or reopen."
+      "Adjusted the occasion counter size and position while keeping the day label unchanged, and lowered the prayer counter slightly.",
+      "Disabled the bottom-bar clip animation for Khatma and cleared stale animations so no solid layer appears on close or reopen.",
+      "Removed the parent backdrop completely so the original page stays directly underneath Khatma while it closes or reopens."
     ],
     "fa": [
       "عدد شمارنده مناسبت یک پیکسل کوچک شد و برچسب روز بدون تغییر ماند.",
