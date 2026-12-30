@@ -1379,13 +1379,41 @@
   function finishKhatmaHomeClose() {
     const view = $('#view-home');
     if (!view) return false;
+    const page = view.querySelector('.list-page');
+    // امسح أي أثر لحركة السحب أو Web Animation قبل إخفاء الصفحة، حتى لا
+    // تعود الختمة في المرة التالية وهي عالقة أسفل الشاشة أو بنصف ارتفاعها.
+    view.getAnimations?.().forEach((animation) => animation.cancel());
+    page?.getAnimations?.().forEach((animation) => animation.cancel());
     view.classList.remove('view-explore-child-overlay', 'view-card-overlay', 'view-leaving');
     view.style.removeProperty('--view-exit-offset');
+    view.style.removeProperty('transform');
+    view.style.removeProperty('transition');
+    view.style.removeProperty('pointer-events');
+    page?.style.removeProperty('transform');
+    page?.style.removeProperty('transition');
+    page?.style.removeProperty('pointer-events');
+    if (page) page.scrollTop = 0;
     switchToTab('tools', false, true, true);
     return true;
   }
 
+  function resetKhatmaHomeSurface() {
+    const view = $('#view-home');
+    const page = view?.querySelector('.list-page');
+    if (!view) return;
+    view.classList.remove('view-card-overlay', 'view-explore-child-overlay', 'view-leaving', 'view-leave-instant');
+    view.style.removeProperty('--view-exit-offset');
+    view.style.removeProperty('transform');
+    view.style.removeProperty('transition');
+    view.style.removeProperty('pointer-events');
+    page?.style.removeProperty('transform');
+    page?.style.removeProperty('transition');
+    page?.style.removeProperty('pointer-events');
+    if (page) page.scrollTop = 0;
+  }
+
   function switchToTab(tab, viaPopstate, skipEnterAnim, instantTransition, bottomBarOrigin) {
+    if (tab === 'home') resetKhatmaHomeSurface();
     if (tab !== 'quran') clearQcfSvgMetaControls();
     else requestAnimationFrame(() => {
       if (document.body.classList.contains('header-hidden')) return;
