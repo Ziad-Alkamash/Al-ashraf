@@ -311,7 +311,13 @@
     shell?.classList.remove('nav-hidden');
     shell?.classList.toggle('community-feed-active',page==='feed'&&mode!=='profile');
     lastContentScroll=0;
-    if(pageChanged){requestAnimationFrame(()=>root.querySelector('.c-screen-foreground')?.classList.add('c-page-enter')||(!communityPageBackdrop&&root.classList.add('c-page-enter')));}
+    if(pageChanged){
+      requestAnimationFrame(()=>{
+        const enterEl = root.querySelector('.c-screen-foreground') || root;
+        enterEl.classList.add('c-page-enter');
+        if (page === 'settings') enterEl.classList.add('c-settings-page-enter');
+      });
+    }
     overlay.querySelectorAll('.community-nav button').forEach(el=>{
       const key=el.dataset.cAction;
       const active=key==='home'?page==='feed'&&mode!=='profile':key==='notifications'?page==='notifications':key==='followRequests'?page==='followRequests':key==='settings'?page==='settings':key==='me'&&page==='profile'&&profileUid===me?.uid;

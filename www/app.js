@@ -541,6 +541,19 @@
       sheet.style.removeProperty('pointer-events');
     }
   }
+  // حرّك الصفحة الكاملة نفسها عند الإغلاق حتى تظهر الرئيسية تحتها مباشرة.
+  // تحريك المحتوى الداخلي وحده كان يكشف طبقة خلفية سادة قبل تبديل التبويب.
+  function overlayMotionElement(sheetEl) {
+    const overlay = sheetEl?.closest('.overlay');
+    if (overlay && (overlay.classList.contains('overlay-fullpage') || overlay.classList.contains('khatma-full-overlay'))) {
+      return overlay;
+    }
+    const view = sheetEl?.closest('.view');
+    if (view && (view.classList.contains('view-card-overlay') || view.classList.contains('view-explore-child-overlay') || view.id === 'view-live')) {
+      return view;
+    }
+    return sheetEl;
+  }
   function closeOverlayVisually(el, instant) {
     if (!el) return;
     if (el.id === 'settings-overlay' && audioOverlayReturnBarKey) {
@@ -560,7 +573,7 @@
     overlayCloseTimers.delete(el);
     el.classList.remove('overlay-close-instant', 'overlay-closing');
     const sheet = el.querySelector('.overlay-sheet');
-    const motionEl = el.classList.contains('overlay-fullpage') ? el : (sheet || el);
+    const motionEl = (el.classList.contains('overlay-fullpage') || el.classList.contains('khatma-full-overlay')) ? el : (sheet || el);
     if (instant) {
       el.classList.add('overlay-close-instant');
       el.classList.remove('open');
@@ -874,7 +887,7 @@
 
   function slideSheetOut(sheetEl, currentDragY, onClosed, onDone, duration = SWIPE_CLOSE_MS, skipExploreBackdrop = false) {
     const overlay = sheetEl.closest('.overlay');
-    const motionEl = overlay && overlay.classList.contains('overlay-fullpage') ? overlay : sheetEl;
+    const motionEl = overlayMotionElement(sheetEl);
     const closeMs = Math.max(0, Number(duration) || SWIPE_CLOSE_MS);
     const backdrop = skipExploreBackdrop ? null : beginExploreBackdrop(sheetEl, currentDragY);
     const rect = motionEl.getBoundingClientRect();
@@ -951,8 +964,7 @@
     const sheetEl = $(sheetSelector);
     if (!headerEl || !sheetEl || headerEl.dataset.dragToCloseBound) return;
     headerEl.dataset.dragToCloseBound = '1';
-    const parentOverlay = sheetEl.closest('.overlay');
-    const motionEl = parentOverlay && parentOverlay.classList.contains('overlay-fullpage') ? parentOverlay : sheetEl;
+    const motionEl = overlayMotionElement(sheetEl);
 
     const THRESHOLD = 90;
     const BODY_DEAD_ZONE = 10;  // px: سحب المحتوى لازم يعدّي دي الأول (عشان نقرة بإصبع بيرتعش مايتحسبش سحب)
