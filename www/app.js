@@ -1349,6 +1349,10 @@
     const currentTransform = motionEl ? getComputedStyle(motionEl).transform : getComputedStyle(view).transform;
     if (motionEl) motionEl.style.removeProperty('transform');
     view.style.removeProperty('transform');
+    // The page is sliding away over the section it came from.  Remove the
+    // temporary parent dimmer before the slide starts so the tools surface
+    // remains visible underneath instead of exposing a flat black plate.
+    if (tab === 'home') document.body.classList.remove('explore-child-view-open');
     if (motionEl) motionEl._dtcClosing = true;
     view._exploreChildClosing = true;
     const animation = view.animate([
@@ -1380,6 +1384,10 @@
     const view = $('#view-home');
     if (!view) return false;
     const page = view.querySelector('.list-page');
+    // Clear any child-page dimmer before revealing the tools page.  Leaving
+    // this class until the next frame creates the solid layer seen while the
+    // khatma page is dismissed with a swipe.
+    document.body.classList.remove('explore-child-view-open');
     // امسح أي أثر لحركة السحب أو Web Animation قبل إخفاء الصفحة، حتى لا
     // تعود الختمة في المرة التالية وهي عالقة أسفل الشاشة أو بنصف ارتفاعها.
     view.getAnimations?.().forEach((animation) => animation.cancel());
@@ -1401,6 +1409,7 @@
     const view = $('#view-home');
     const page = view?.querySelector('.list-page');
     if (!view) return;
+    document.body.classList.remove('explore-child-view-open');
     view.classList.remove('view-card-overlay', 'view-explore-child-overlay', 'view-leaving', 'view-leave-instant');
     view.style.removeProperty('--view-exit-offset');
     view.style.removeProperty('transform');
@@ -1768,6 +1777,9 @@
       ignoreWhen: () => !!$('#prayer-tab-panel-settings:not(.hidden)')
     });
     initDragToClose('#view-home .khatma-topbar', '#view-home .list-page', () => finishKhatmaHomeClose(), {
+      // الختمة صفحة رئيسية كاملة؛ أثناء سحبها نُبقي أدوات المسلم نفسها تحتها
+      // بدل إنشاء backdrop مستقل قد يظهر كطبقة سادة لحظة الإغلاق.
+      skipExploreBackdrop: true,
       cardClose: () => closeExploreChildView('home', '#view-home .list-page')
     });
 
