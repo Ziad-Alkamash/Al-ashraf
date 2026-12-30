@@ -6590,6 +6590,20 @@ body.theme-night.oled-true-black #downloaded-audio-overlay {
   --ap-olive-soft: #202124 !important;
   --ap-hl: #25262a !important;
 }
+
+/* Final precedence rule for Khatma navigation.  Several legacy dark-mode
+   blocks below intentionally paint every view with the app gradient; that
+   must not repaint the shell while Khatma is sliding over its parent page. */
+html body.khatma-page-open #app-main,
+html body.khatma-page-open #view-home,
+html body.explore-child-view-open #app-main,
+html body.explore-child-view-open #view-home,
+html body.khatma-child-view-open #app-main,
+html body.khatma-child-view-open #view-home {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
 body.theme-night #downloaded-audio-overlay :is(.ap-sheet, .ap-panel, #selected-reciter-section, #selected-reciter-card, #user-playlists-section, #downloaded-audio-list, #user-playlists-list),
 body.theme-night.oled-true-black #downloaded-audio-overlay :is(.ap-sheet, .ap-panel, #selected-reciter-section, #selected-reciter-card, #user-playlists-section, #downloaded-audio-list, #user-playlists-list) {
   background: transparent !important;
@@ -8561,4 +8575,16 @@ body.theme-night #view-tools .home-top-square-row > #home-occasion-card:not(.hid
   margin: 0 !important;
   text-align: center !important;
   z-index: 4 !important;
+}
+
+/* Khatma shell transparency must be the last cascade rule. */
+html body.khatma-page-open #app-main,
+html body.khatma-page-open #view-home,
+html body.explore-child-view-open #app-main,
+html body.explore-child-view-open #view-home,
+html body.khatma-child-view-open #app-main,
+html body.khatma-child-view-open #view-home {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
 }
