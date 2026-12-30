@@ -1,13 +1,13 @@
 {
   "ar": [
-    "ضبطنا حجم وموضع رقم عداد المناسبة مع إبقاء كلمة يوم ثابتة، وأنزلنا عداد الصلاة بدرجة بسيطة.",
+    "أصبح تشغيل أي قارئ من الصوتيات أو قوائم التشغيل مؤقتًا للجلسة ولا يغيّر القارئ الافتراضي.",
     "أوقفنا حركة القص المنطلقة من البوتومبار لصفحة الختمة ونظفنا أي حركة معلقة، حتى لا تظهر طبقة سادة عند الإغلاق أو إعادة الفتح.",
-    "أزلنا طبقة الأب العازلة نهائيًا؛ تظهر الصفحة الأصلية مباشرة تحت الختمة أثناء الإغلاق بالسحب وإعادة الفتح."
+    "لا يتغير القارئ الافتراضي إلا بالاختيار اليدوي من مشغل المصحف أو قائمة القارئ الافتراضي في الصوتيات."
   ],
   "en": [
-    "Adjusted the occasion counter size and position while keeping the day label unchanged, and lowered the prayer counter slightly.",
+    "Playing a reader from audio categories or playlists now stays session-only and never changes the default reader.",
     "Disabled the bottom-bar clip animation for Khatma and cleared stale animations so no solid layer appears on close or reopen.",
-    "Removed the parent backdrop completely so the original page stays directly underneath Khatma while it closes or reopens."
+    "The default reader changes only after an explicit choice in the Mushaf player or the Audio default-reader picker."
   ],
   "fa": [
     "عدد شمارنده مناسبت یک پیکسل کوچک شد و برچسب روز بدون تغییر ماند.",

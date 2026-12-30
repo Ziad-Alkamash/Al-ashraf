@@ -16170,16 +16170,13 @@
 
   // تشغيل تلاوة قارئ من سورتها الأولى مباشرةً (نفس آلية "القرّاء المحمّلون")
   function apPlayReciter(ed, surah) {
-    const isMujawwad = MUJAWWAD_RECITER_IDS.includes(ed);
-    const isMuallim = String(ed).startsWith('muallim.');
-    if (!isMujawwad && !isMuallim && getSelectedReciter() !== ed) {
-      setSelectedReciter(ed);
-      document.dispatchEvent(new CustomEvent('reciter-changed'));
-    }
+    // تشغيل قارئ من مكتبة الصوتيات لا يغيّر القارئ الافتراضي. نمرر المعرّف
+    // إلى المشغّل كاختيار جلسة فقط؛ تغيير الافتراضي محفوظ للاختيار اليدوي
+    // من قائمة القارئ الافتراضي أو من مشغّل المصحف.
     closeAudioCategoryIfOpen();
     openPlayerOverlayOver('#downloaded-audio-overlay', { view: 'main' });
     setTimeout(() => {
-      if (window.__playerControls) window.__playerControls.playSurah(surah || 1, (isMujawwad || isMuallim) ? ed : undefined);
+      if (window.__playerControls) window.__playerControls.playSurah(surah || 1, ed);
     }, 260);
   }
 
@@ -16202,15 +16199,12 @@
   }
   function apResume(rec) {
     const ed = rec.reciter;
-    const isMujawwad = MUJAWWAD_RECITER_IDS.includes(ed);
-    if (!isMujawwad && getSelectedReciter() !== ed) {
-      setSelectedReciter(ed);
-      document.dispatchEvent(new CustomEvent('reciter-changed'));
-    }
+    // الاستكمال من بطاقة آخر استماع تشغيل لجلسة سابقة، وليس اختيارًا يدويًا
+    // للقارئ الافتراضي.
     openPlayerOverlayOver('#downloaded-audio-overlay', { view: 'main' });
     setTimeout(() => {
       if (!window.__playerControls) return;
-      window.__playerControls.playSurah(rec.surah, isMujawwad ? ed : undefined);
+      window.__playerControls.playSurah(rec.surah, ed);
       let tries = 0;
       const iv = setInterval(() => {
         tries++;
@@ -16716,13 +16710,7 @@
         resetMushafPageTransform(activePage);
       }
     }
-    const previousReciter = getSelectedReciter();
     try { localStorage.setItem(MUSHAF_EDITION_KEY, id); } catch (_) { /* تجاهل */ }
-    const editionReciter = getSelectedReciter();
-    if (editionReciter !== previousReciter) {
-      setSelectedReciter(editionReciter);
-      document.dispatchEvent(new CustomEvent('reciter-changed'));
-    }
     safeCall(renderSelectedReciterCard, 'renderSelectedReciterCard');
     updateMushafEditionQuickButton();
     renderMushafEditionsList();
@@ -19796,18 +19784,12 @@
   }
 
   function playReciterSurahFromList(editionId, surahNumber) {
-    // التلاوات المجودة (MUJAWWAD_RECITER_IDS) معزولة عن باقي التطبيق: تشغيلها
-    // ما يغيّرش "القارئ المختار" العام (اللي بيُستخدم في باقي صفحات الابلكيشن)،
-    // فبنمرر القارئ مباشرة لـ playSurah بدل تخزينه في RECITER_KEY. أي قارئ
-    // عادي غير ده بيفضل بنفس السلوك القديم: يبقى هو "القارئ المختار" العام
-    const isMujawwad = MUJAWWAD_RECITER_IDS.includes(editionId);
+    // أي قارئ من قائمة الصوتيات معزول عن "القارئ الافتراضي" العام؛ نمرر
+    // القارئ مباشرة للمشغّل بدل تخزينه في RECITER_KEY. القارئ الافتراضي لا
+    // يتغيّر إلا باختيار يدوي من مشغّل المصحف أو قائمة القارئ الافتراضي.
     const isMuallim = String(editionId).startsWith('muallim.');
     const available = isMuallim ? apTeachingSurahNumbers(editionId) : getReciterSupportedSurahs(editionId);
     if (available.length && !available.includes(Number(surahNumber))) surahNumber = available[0];
-    if (!isMujawwad && !isMuallim && getSelectedReciter() !== editionId) {
-      setSelectedReciter(editionId);
-      document.dispatchEvent(new CustomEvent('reciter-changed'));
-    }
     // #downloaded-audio-overlay مقفولة أصلًا في اللحظة دي (المستخدم واقف على
     // #reciter-surahs-overlay)، فبنسيب openPlayerOverlayOver هي اللي تقفل
     // الصفحة الصح وتفتح المشغّل مباشرة على صفحته الرئيسية (view:'main') بدل
@@ -19815,7 +19797,7 @@
     // كـ"قايمة السور القديمة" ولاج قبل ما يفتح المشغّل صح
     openPlayerOverlayOver('#reciter-surahs-overlay', { view: 'main' });
     setTimeout(() => {
-      if (window.__playerControls) window.__playerControls.playSurah(surahNumber, (isMujawwad || isMuallim) ? editionId : undefined);
+      if (window.__playerControls) window.__playerControls.playSurah(surahNumber, editionId);
     }, 260);
   }
 
@@ -31160,11 +31142,7 @@
       });
     }
     const activateChosenEdition = (editionId) => {
-      const previousReciter = getSelectedReciter();
       try { localStorage.setItem(MUSHAF_EDITION_KEY, editionId); } catch (_) { /* تجاهل */ }
-      const editionReciter = getSelectedReciter();
-      setSelectedReciter(editionReciter);
-      if (editionReciter !== previousReciter) document.dispatchEvent(new CustomEvent('reciter-changed'));
       safeCall(renderSelectedReciterCard, 'renderSelectedReciterCard');
       updateMushafEditionQuickButton();
     };
@@ -31856,7 +31834,6 @@
 
   window.addEventListener('mp3quran-catalog-updated', () => {
     const available = getRecitersForCurrentMushaf();
-    if (available.length) setSelectedReciter(getSelectedReciter());
     renderReciterChips('#reciter-choices');
     if ($('#mujawwad-reciters-grid')) renderMujawwadRecitersGrid();
     const search = $('#reciter-quick-picker-search');
