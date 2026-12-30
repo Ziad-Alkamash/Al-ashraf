@@ -1,12 +1,12 @@
 {
   "enabled": true,
-  "versionName": "6.1.93",
-  "versionCode": 236,
+  "versionName": "6.1.94",
+  "versionCode": 237,
   "minimumVersionCode": 13,
   "releaseDate": "2026-12-30",
-  "tagName": "v6.1.93",
+  "tagName": "v6.1.94",
   "downloadUrl": "https://github.com/Ziad-Alkamash/Al-ashraf/releases/latest/download/AlAshraf.apk",
-  "sha256": "766fa051d92f22fd05b84a0bf6dda54b325cd1a40f14d517f8a22db21f5d948d",
+  "sha256": "9d1ae321f4c0add08771e2ce249f94a3a7bf54798529565d3b2b625fdad0329b",
   "releaseNotes": [
     "ضبطنا حجم وموضع رقم عداد المناسبة مع إبقاء كلمة يوم ثابتة، وأنزلنا عداد الصلاة بدرجة بسيطة.",
     "أوقفنا حركة القص المنطلقة من البوتومبار لصفحة الختمة ونظفنا أي حركة معلقة، حتى لا تظهر طبقة سادة عند الإغلاق أو إعادة الفتح.",
