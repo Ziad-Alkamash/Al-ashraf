@@ -1349,10 +1349,11 @@
     const currentTransform = motionEl ? getComputedStyle(motionEl).transform : getComputedStyle(view).transform;
     if (motionEl) motionEl.style.removeProperty('transform');
     view.style.removeProperty('transform');
-    // The page is sliding away over the section it came from.  Remove the
-    // temporary parent dimmer before the slide starts so the tools surface
-    // remains visible underneath instead of exposing a flat black plate.
-    if (tab === 'home') document.body.classList.remove('explore-child-view-open');
+    // Keep the parent surface transparent for the whole closing slide.  The
+    // old code removed the state before the animation, which made #app-main
+    // paint its solid background over the tools page and exposed a flat plate
+    // between Khatma and the page underneath.  switchToTab() clears the state
+    // after the child view is gone.
     if (motionEl) motionEl._dtcClosing = true;
     view._exploreChildClosing = true;
     const animation = view.animate([
@@ -1387,10 +1388,9 @@
     const view = $('#view-home');
     if (!view) return false;
     const page = view.querySelector('.list-page');
-    // Clear any child-page dimmer before revealing the tools page.  Leaving
-    // this class until the next frame creates the solid layer seen while the
-    // khatma page is dismissed with a swipe.
-    document.body.classList.remove('explore-child-view-open');
+    // Keep the transparent parent state while the Khatma surface is moving
+    // away.  Clearing it before the slide makes #app-main paint a solid plate;
+    // switchToTab('tools') clears it after the underlying page is active.
     // امسح أي أثر لحركة السحب أو Web Animation قبل إخفاء الصفحة، حتى لا
     // تعود الختمة في المرة التالية وهي عالقة أسفل الشاشة أو بنصف ارتفاعها.
     view.getAnimations?.().forEach((animation) => animation.cancel());
@@ -1415,7 +1415,9 @@
     const view = $('#view-home');
     const page = view?.querySelector('.list-page');
     if (!view) return;
+    document.body.classList.remove('khatma-page-open');
     document.body.classList.remove('explore-child-view-open');
+    document.body.classList.remove('khatma-child-view-open');
     view.getAnimations?.().forEach((animation) => animation.cancel());
     page?.getAnimations?.().forEach((animation) => animation.cancel());
     view.classList.remove('view-card-overlay', 'view-explore-child-overlay', 'view-leaving', 'view-leave-instant');
@@ -1561,6 +1563,13 @@
     if (bottomBarTab) setToolsBarSelection(bottomBarTab);
     $$('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${tab}` || (keepToolsBehindCardPage && v.id === 'view-tools') || (keepQuranBehindKhatma && v.id === 'view-quran') || (keepPrayerBehindQibla && v.id === 'view-prayer')));
     document.body.classList.toggle('explore-child-view-open', exploreChildViewReturns.has(tab));
+    // صفحة الختمة لا تحتاج طبقة التعتيم الخاصة بصفحات الاستكشاف؛ إبقاء
+    // الطبقة أثناء إغلاقها كان يترك سطحًا سادة بين الصفحة والرئيسية.
+    document.body.classList.toggle('khatma-child-view-open', tab === 'home' && exploreChildViewReturns.has(tab));
+    // Keep the app shell transparent while the full Khatma page is above a
+    // visible parent page.  Without this marker #app-main paints a flat
+    // background during the swipe-close frame.
+    document.body.classList.toggle('khatma-page-open', tab === 'home' && keepKhatmaParentVisible);
     if (nextView) {
       nextView.classList.toggle('view-card-overlay', keepKhatmaParentVisible);
       nextView.classList.toggle('view-explore-child-overlay', exploreChildViewReturns.has(tab));

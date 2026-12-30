@@ -18273,16 +18273,25 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: 229;
-  background: rgba(0, 0, 0, .52);
+  /* لا نرسم طبقة مستقلة خلف الصفحات الفرعية؛ الصفحة الرئيسية تظل هي السطح الموجود تحتها. */
+  background: transparent;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition: opacity 240ms cubic-bezier(.22, .72, .25, 1), visibility 0s linear 240ms;
 }
 body.explore-child-view-open::before {
-  opacity: 1;
-  visibility: visible;
-  transition-delay: 0s;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: none !important;
+}
+/* صفحة الختمة الكاملة لها سطحها الخاص، ولا تحتاج طبقة تعتيم فوق الصفحة
+   الأصلية. إخفاؤها هنا يمنع ظهور لوح سادة خلف الختمة عند الإغلاق بالسحب. */
+body.khatma-child-view-open::before {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 body.explore-child-view-open .overlay.open:not(#explore-category-overlay) {
   z-index: 240 !important;

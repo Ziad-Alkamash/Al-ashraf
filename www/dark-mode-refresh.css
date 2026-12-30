@@ -112,6 +112,16 @@ body.theme-night :is(.tools-bottom-bar, .mushaf-quick-bar, .community-nav, .bott
   box-shadow: 0 10px 30px rgba(0, 0, 0, .38) !important;
   color: var(--dm-muted) !important;
 }
+
+/* لا تُنشئ صفحات الختمة طبقة سوداء مستقلة فوق الصفحة التي فتحت منها. سطح
+   الكارت الداخلي نفسه يظل مرئيًا، أما الغلاف وحاوية التطبيق فيبقيان شفافين
+   أثناء السحب والإغلاق حتى تظهر الصفحة الأصلية تحتهما مباشرة. */
+body.khatma-page-open :is(#app-main, #view-home),
+body.explore-child-view-open :is(#app-main, #view-home),
+body.khatma-child-view-open :is(#app-main, #view-home) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
 body.theme-night :is(.tools-bar-btn.active, .community-nav button.active, .tab.active, [role="tab"][aria-selected="true"], .segmented-btn.active, .filter-chip.active) {
   color: var(--dm-olive-bright) !important;
   background: #25291e !important;
